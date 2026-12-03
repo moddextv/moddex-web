@@ -9,6 +9,7 @@ import { config } from '@/config';
 import { tiersFrom } from '@/misc/donationTiers';
 import { logger } from '@/misc/Logger';
 import { getBadges, getTopDonation } from '@/utils/api/moddex/public';
+import { getMyDonations } from '@/utils/api/moddex/me';
 import { getIndexStats } from '@/utils/stats';
 import { Metadata } from 'next';
 import { CSSProperties, FC, ReactNode } from 'react';
@@ -76,7 +77,13 @@ export default async function DonatePage({ params }: MetaProps) {
     auth()
   ]);
   const roleRecords = stats.mods + stats.vips;
-  const tiers = tiersFrom(catalogue, config.stripe.donation.default * 100, top.totalCents);
+  const mine = session?.user?.id
+    ? await getMyDonations(session.user.id).catch((error) => {
+        logger.warn('donate: own donations unreadable, asking the full top price', error);
+        return null;
+      })
+    : null;
+  const tiers = tiersFrom(catalogue, config.stripe.donation.default * 100, top.totalCents, mine);
 
   return (
     <main id="main" className="flex-grow">
@@ -89,7 +96,11 @@ export default async function DonatePage({ params }: MetaProps) {
         </header>
 
         <section className="enter pb-16" style={{ '--i': 1 } as CSSProperties}>
-          <DonateForm tiers={tiers} login={session?.user?.login ?? null} />
+          <DonateForm
+            tiers={tiers}
+            login={session?.user?.login ?? null}
+            givenCents={mine?.totalCents ?? 0}
+          />
         </section>
 
         <section

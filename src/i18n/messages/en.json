@@ -276,8 +276,19 @@
     "discover": "Discover",
     "don": {
       "anonymous": "anonymous",
+      "byDonor": "Per person",
+      "byPayment": "Each payment",
+      "donorsSummary": {
+        "one": "{count} person with an account",
+        "other": "{count} people with an account"
+      },
+      "latest": "Latest",
       "noAccountLinked": "no twitch account was linked to this donation",
+      "payments": "Payments",
+      "place": "#",
       "summary": "{shown} shown · {total} counted",
+      "unlinked": "No linked account: {total} from {count} payments, not on the board.",
+      "view": "View",
       "who": "Who"
     },
     "donations": "Donations",
@@ -403,6 +414,7 @@
       "one": "{count} badge included.",
       "other": "{count} badges included, click to preview."
     },
+    "givenCounted": "The {given} you already gave counts too, so the preview shows everything you will wear.",
     "heading": "{brandName} runs on one server and no advertising",
     "holds": {
       "accounts": "accounts",
@@ -431,6 +443,8 @@
     "stripeUnreachable": "We couldn't reach Stripe, so nothing was charged. Try again in a moment.",
     "tooSmall": "Enter at least {amount}.",
     "top": "Top",
+    "topCounted": "The {given} you already gave counts, so this is all you are missing for the crown.",
+    "topHeld": "The crown is yours. Thank you for keeping moddex running!",
     "topIncluded": {
       "one": "Takes the top donator crown.",
       "other": "Takes the top donator crown. {count} badges included, click to preview."

@@ -276,8 +276,19 @@
     "discover": "Discover",
     "don": {
       "anonymous": "anonym",
+      "byDonor": "Pro Person",
+      "byPayment": "Einzeln",
+      "donorsSummary": {
+        "one": "{count} Person mit Konto",
+        "other": "{count} Personen mit Konto"
+      },
+      "latest": "Zuletzt",
       "noAccountLinked": "mit dieser Spende wurde kein Twitch-Account verknüpft",
+      "payments": "Spenden",
+      "place": "#",
       "summary": "{shown} angezeigt · {total} gezählt",
+      "unlinked": "Ohne verknüpftes Konto: {total} aus {count} Spenden, nicht in der Rangliste.",
+      "view": "Ansicht",
       "who": "Wer"
     },
     "donations": "Spenden",
@@ -403,6 +414,7 @@
       "one": "{count} Badge enthalten.",
       "other": "{count} Badges enthalten, klicken für die Vorschau."
     },
+    "givenCounted": "Deine bisherigen {given} zählen mit, die Vorschau zeigt alles, was du danach trägst.",
     "heading": "{brandName} läuft auf einem Server und ohne Werbung",
     "holds": {
       "accounts": "Accounts",
@@ -431,6 +443,8 @@
     "stripeUnreachable": "Stripe war nicht erreichbar, es wurde nichts abgebucht. Bitte gleich noch einmal versuchen.",
     "tooSmall": "Gib mindestens {amount} ein.",
     "top": "Top",
+    "topCounted": "Deine bisherigen {given} zählen mit, so viel fehlt dir noch zur Krone.",
+    "topHeld": "Die Krone gehört dir. Danke, dass du moddex am Laufen hältst!",
     "topIncluded": {
       "one": "Holt die Top-Donator-Krone.",
       "other": "Holt die Top-Donator-Krone. {count} Badges enthalten, klicken für die Vorschau."

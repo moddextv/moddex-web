@@ -107,3 +107,9 @@ export const setModeratedChannels = (
     '/v1/me/moderated-channels',
     { authenticated: true, method: 'POST', actor: userId, body: { channels, complete } }
   );
+
+export const getMyDonations = (userId: string) =>
+  call<{ userId: string; totalCents: number; top: boolean }>('/v1/me/donations', {
+    authenticated: true,
+    actor: userId
+  });

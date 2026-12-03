@@ -276,8 +276,19 @@
     "discover": "探索",
     "don": {
       "anonymous": "匿名",
+      "byDonor": "依人",
+      "byPayment": "逐筆",
+      "donorsSummary": {
+        "one": "{count} 位有帳號的人",
+        "other": "{count} 位有帳號的人"
+      },
+      "latest": "最近",
       "noAccountLinked": "這筆贊助沒有連結任何 Twitch 帳號",
+      "payments": "筆數",
+      "place": "#",
       "summary": "顯示 {shown} 筆 · 計數 {total} 筆",
+      "unlinked": "未綁定帳號：{count} 筆共 {total}，不列入排行。",
+      "view": "檢視",
       "who": "誰"
     },
     "donations": "贊助",
@@ -403,6 +414,7 @@
       "one": "包含 {count} 個徽章。",
       "other": "包含 {count} 個徽章，點一下預覽。"
     },
+    "givenCounted": "你已贊助的 {given} 也會計算，預覽顯示你之後會擁有的全部徽章。",
     "heading": "{brandName} 靠一台伺服器運作，沒有廣告",
     "holds": {
       "accounts": "個帳號",
@@ -431,6 +443,8 @@
     "stripeUnreachable": "我們連不上 Stripe，所以沒有扣款。請稍後再試。",
     "tooSmall": "請輸入至少 {amount}。",
     "top": "榜首",
+    "topCounted": "你已贊助的 {given} 會一併計算，只差這麼多就能拿到皇冠。",
+    "topHeld": "皇冠是你的。謝謝你讓 moddex 持續運作！",
     "topIncluded": {
       "one": "拿下頂級贊助者皇冠。",
       "other": "拿下頂級贊助者皇冠。包含 {count} 個徽章，點一下預覽。"

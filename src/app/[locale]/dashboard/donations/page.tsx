@@ -4,7 +4,7 @@ import { alternatesFor } from '@/misc/metadata';
 import { Metadata } from 'next';
 
 import { Donations } from '@/components/Dashboard/Donations';
-import { listDonations } from '@/actions/dashboard';
+import { listDonations, listDonors } from '@/actions/dashboard';
 
 interface MetaProps {
   params: Promise<{ locale: string }>;
@@ -22,7 +22,7 @@ export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata>
 
 export default async function DonationsPage({ params }: MetaProps) {
   const t = getTranslator(asLocale((await params).locale));
-  const result = await listDonations();
+  const [result, donors] = await Promise.all([listDonations(), listDonors()]);
 
   if (!result.ok) {
     return (
@@ -36,7 +36,7 @@ export default async function DonationsPage({ params }: MetaProps) {
 
   return (
     <section className="enter pb-6">
-      <Donations initial={result.data} />
+      <Donations initial={result.data} donors={donors.ok ? donors.data : null} />
     </section>
   );
 }

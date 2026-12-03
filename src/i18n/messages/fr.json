@@ -276,8 +276,19 @@
     "discover": "Découverte",
     "don": {
       "anonymous": "anonyme",
+      "byDonor": "Par personne",
+      "byPayment": "Chaque don",
+      "donorsSummary": {
+        "one": "{count} personne avec un compte",
+        "other": "{count} personnes avec un compte"
+      },
+      "latest": "Dernier",
       "noAccountLinked": "aucun compte twitch n'était lié à ce don",
+      "payments": "Dons",
+      "place": "#",
       "summary": "{shown} affichés · {total} comptés",
+      "unlinked": "Sans compte lié : {total} sur {count} dons, hors classement.",
+      "view": "Vue",
       "who": "Qui"
     },
     "donations": "Dons",
@@ -403,6 +414,7 @@
       "one": "{count} badge inclus.",
       "other": "{count} badges inclus, clique pour voir."
     },
+    "givenCounted": "Tes {given} déjà donnés comptent aussi, l'aperçu montre tout ce que tu porteras.",
     "heading": "{brandName} tourne sur un seul serveur et sans publicité",
     "holds": {
       "accounts": "comptes",
@@ -431,6 +443,8 @@
     "stripeUnreachable": "Nous n'avons pas pu joindre Stripe, donc rien n'a été débité. Réessaie dans un instant.",
     "tooSmall": "Entre au moins {amount}.",
     "top": "Top",
+    "topCounted": "Tes {given} déjà donnés comptent, il ne te manque que ça pour la couronne.",
+    "topHeld": "La couronne est à toi. Merci de faire tourner moddex !",
     "topIncluded": {
       "one": "Prend la couronne de top donateur.",
       "other": "Prend la couronne de top donateur. {count} badges inclus, clique pour voir."

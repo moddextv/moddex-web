@@ -11,6 +11,12 @@ export interface Tier {
   key: string;
   cents: number;
   badges: TierBadge[];
+  held?: boolean;
+}
+
+export interface Mine {
+  totalCents: number;
+  top: boolean;
 }
 
 export const MIN_CENTS = 100;
@@ -32,7 +38,8 @@ const family = (catalogue: BadgeCatalogueEntry[], parent: string) =>
 export const tiersFrom = (
   catalogue: BadgeCatalogueEntry[],
   baseCents: number,
-  topCents: number | null
+  topCents: number | null,
+  mine: Mine | null = null
 ): Tier[] => {
   const donator = family(catalogue, 'donator');
   const crown = family(catalogue, 'top-donator');
@@ -41,7 +48,7 @@ export const tiersFrom = (
     ...new Set([baseCents, ...donator.map((entry) => entry.unlockCents ?? baseCents)])
   ].sort((a, b) => a - b);
 
-  const tiers = steps.map((cents) => ({
+  const tiers: Tier[] = steps.map((cents) => ({
     key: String(cents),
     cents,
     badges: donator.filter((entry) => (entry.unlockCents ?? baseCents) <= cents).map(face)
@@ -49,11 +56,14 @@ export const tiersFrom = (
 
   const last = steps.at(-1) ?? baseCents;
 
+  // a dollar over the top total, minus what this person already gave, rounded up to a whole one
+  const missing = Math.max(topCents ?? 0, last) + 100 - (mine?.totalCents ?? 0);
+
   tiers.push({
     key: 'top',
-    // a dollar over the top total, rounded up to a whole one: $25.50 asks $27, $150.99 asks $152
-    cents: Math.ceil((Math.max(topCents ?? 0, last) + 100) / 100) * 100,
-    badges: [...crown, ...donator].map(face)
+    cents: Math.max(Math.ceil(missing / 100) * 100, MIN_CENTS),
+    badges: [...crown, ...donator].map(face),
+    held: mine?.top ?? false
   });
 
   return tiers;
@@ -64,6 +74,15 @@ export const tierFor = (tiers: Tier[], cents: number): Tier | null =>
   tiers
     .filter((tier) => tier.key !== 'top')
     .reduce<Tier | null>((best, tier) => (tier.cents <= cents ? tier : best), null);
+
+// what somebody wears after paying this amount on top of what they already gave
+export const unlockedBy = (tiers: Tier[], cents: number, givenCents = 0): Tier | null => {
+  const top = tiers.find((tier) => tier.key === 'top');
+
+  if (top && (top.held || cents >= top.cents)) return top;
+
+  return tierFor(tiers, cents + givenCents);
+};
 
 // whole dollars read as $5, not $5.00, in every locale's own order
 export const wholeDollars = (formatted: string): string => formatted.replace(/[.,]00(?=\D*$)/, '');

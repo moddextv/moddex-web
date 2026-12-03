@@ -251,3 +251,22 @@ export const revokeClientKey = (actor: string, id: number) =>
     method: 'DELETE',
     actor
   });
+
+export interface DonorEntry {
+  place: number;
+  userId: string;
+  login: string | null;
+  displayName: string | null;
+  totalCents: number;
+  payments: number;
+  latest: string | null;
+  top: boolean;
+}
+
+export interface DonorBoard {
+  items: DonorEntry[];
+  unlinked: { totalCents: number; payments: number };
+}
+
+export const getDonorBoard = (actor: string) =>
+  call<DonorBoard>('/v1/admin/donations/donors', { authenticated: true, actor });

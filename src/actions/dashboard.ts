@@ -10,11 +10,13 @@ import {
   getAuditLog,
   getConnections,
   getDonationLedger,
+  getDonorBoard,
   getJobHealth,
   type AuditPage,
   type ChannelConnections,
   type JobHealth,
-  type Ledger
+  type Ledger,
+  type DonorBoard
 } from '@/utils/api/moddex/admin';
 import { requirePermission } from '@/utils/authz';
 import { attempt } from '@/actions/attempt';
@@ -50,6 +52,14 @@ export async function listDonations(cursor?: string): Promise<ActionResult<Ledge
     const { userId } = await admin();
 
     return getDonationLedger(userId, { limit: 50, ...(cursor ? { cursor } : {}) });
+  });
+}
+
+export async function listDonors(): Promise<ActionResult<DonorBoard>> {
+  return attempt('listDonors', async () => {
+    const { userId } = await admin();
+
+    return getDonorBoard(userId);
   });
 }
 

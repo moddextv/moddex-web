@@ -276,8 +276,19 @@
     "discover": "Descubrir",
     "don": {
       "anonymous": "anónimo",
+      "byDonor": "Por persona",
+      "byPayment": "Cada pago",
+      "donorsSummary": {
+        "one": "{count} persona con cuenta",
+        "other": "{count} personas con cuenta"
+      },
+      "latest": "Último",
       "noAccountLinked": "no se vinculó ninguna cuenta de twitch a esta donación",
+      "payments": "Pagos",
+      "place": "#",
       "summary": "{shown} mostradas · {total} contadas",
+      "unlinked": "Sin cuenta vinculada: {total} de {count} pagos, fuera de la clasificación.",
+      "view": "Vista",
       "who": "Quién"
     },
     "donations": "Donaciones",
@@ -403,6 +414,7 @@
       "one": "{count} insignia incluida.",
       "other": "{count} insignias incluidas, haz clic para verlas."
     },
+    "givenCounted": "Los {given} que ya diste también cuentan, la vista previa muestra todo lo que llevarás.",
     "heading": "{brandName} funciona con un solo servidor y sin publicidad",
     "holds": {
       "accounts": "cuentas",
@@ -431,6 +443,8 @@
     "stripeUnreachable": "No hemos podido conectar con Stripe, así que no se ha cobrado nada. Inténtalo de nuevo en un momento.",
     "tooSmall": "Introduce al menos {amount}.",
     "top": "Top",
+    "topCounted": "Los {given} que ya diste cuentan, así que solo te falta esto para la corona.",
+    "topHeld": "La corona es tuya. ¡Gracias por mantener moddex en marcha!",
     "topIncluded": {
       "one": "Se lleva la corona de mayor donante.",
       "other": "Se lleva la corona de mayor donante. {count} insignias incluidas, haz clic para verlas."

@@ -1092,6 +1092,10 @@
 		grid-template-columns: minmax(0, 1fr) 120px 110px 110px;
 	}
 
+	.cols-donors {
+		grid-template-columns: 44px minmax(0, 1fr) 80px 120px 110px;
+	}
+
 	.cols-audit {
 		grid-template-columns: 96px minmax(0, 1fr) 150px 150px;
 	}
@@ -1134,6 +1138,15 @@
 		}
 
 		.cols-donations > :nth-child(3) {
+			display: none;
+		}
+
+		.cols-donors {
+			grid-template-columns: 32px minmax(0, 1fr) 100px;
+		}
+
+		.cols-donors > :nth-child(3),
+		.cols-donors > :nth-child(4) {
 			display: none;
 		}
 

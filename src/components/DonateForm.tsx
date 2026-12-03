@@ -7,14 +7,22 @@ import { startCheckout } from '@/actions/checkout';
 import { useAction } from '@/hooks/useAction';
 import { Mark } from '@/components/UI/Mark';
 import { BadgePreview } from '@/components/BadgePreview';
-import { MAX_CENTS, MIN_CENTS, Tier, isAmount, tierFor, wholeDollars } from '@/misc/donationTiers';
+import {
+  MAX_CENTS,
+  MIN_CENTS,
+  Tier,
+  isAmount,
+  unlockedBy,
+  wholeDollars
+} from '@/misc/donationTiers';
 
 interface DonateFormProps {
   tiers: Tier[];
   login: string | null;
+  givenCents: number;
 }
 
-export const DonateForm: FC<DonateFormProps> = ({ tiers, login }) => {
+export const DonateForm: FC<DonateFormProps> = ({ tiers, login, givenCents }) => {
   const { t, locale } = useI18n();
   const [choice, setChoice] = useState<string>(tiers[0]?.key ?? 'custom');
   const [custom, setCustom] = useState('');
@@ -26,8 +34,9 @@ export const DonateForm: FC<DonateFormProps> = ({ tiers, login }) => {
   const picked = tiers.find((tier) => tier.key === choice) ?? null;
   const typed = Math.round(Number(custom.replace(',', '.')) * 100) || 0;
   const cents = picked ? picked.cents : typed;
-  const valid = isAmount(cents);
-  const unlocked = picked ?? tierFor(tiers, cents);
+  const held = picked?.held ?? false;
+  const valid = isAmount(cents) && !held;
+  const unlocked = unlockedBy(tiers, cents, givenCents);
   const base = tiers[0];
 
   const handleSubmit = (event: FormEvent) => {
@@ -51,17 +60,32 @@ export const DonateForm: FC<DonateFormProps> = ({ tiers, login }) => {
       />
 
       <form onSubmit={handleSubmit} className="panel">
-        <p className="flex items-baseline justify-center gap-1 mb-6">
-          <span key={cents} className="tip-amount text-[3rem] font-extrabold leading-none tabular">
-            {amount.map((part, index) => (
-              <span key={index}>
-                {index > 0 && <span className="text-mod">$</span>}
-                {part}
-              </span>
-            ))}
-          </span>
-          <span className="text-meta text-primary-400 ml-2">{t('donate.oneTime')}</span>
-        </p>
+        {held ? (
+          <p className="text-h2 font-extrabold text-center mb-6">{t('donate.topHeld')}</p>
+        ) : (
+          <p className="flex items-baseline justify-center gap-1 mb-6">
+            <span
+              key={cents}
+              className="tip-amount text-[3rem] font-extrabold leading-none tabular"
+            >
+              {amount.map((part, index) => (
+                <span key={index}>
+                  {index > 0 && <span className="text-mod">$</span>}
+                  {part}
+                </span>
+              ))}
+            </span>
+            <span className="text-meta text-primary-400 ml-2">{t('donate.oneTime')}</span>
+          </p>
+        )}
+
+        {!held && givenCents > 0 && (
+          <p className="text-ui text-primary-400 text-center -mt-3 mb-5">
+            {t(choice === 'top' ? 'donate.topCounted' : 'donate.givenCounted', {
+              given: short(givenCents)
+            })}
+          </p>
+        )}
 
         <fieldset disabled={checkout.pending} className="mb-5">
           <legend className="sr-only">{t('donate.chooseAmount')}</legend>
