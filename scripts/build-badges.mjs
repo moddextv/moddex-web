@@ -78,8 +78,20 @@ const BADGES = [
   { slug: 'affiliate', fill: '#E800FF', ink: PAPER, glyph: 'diamond' },
   { slug: 'partner', fill: '#8E4AFF', ink: PAPER, glyph: 'check' },
   { slug: 'staff', fill: '#2E2E2E', ink: PAPER, glyph: 'wrench' },
-  { slug: 'donator', fill: '#15803D', ink: PAPER, glyph: 'heart' },
-  { slug: 'top-donator', fill: '#FACC15', ink: INK, glyph: 'crown' },
+  {
+    slug: 'donator',
+    fill: '#15803D',
+    ink: PAPER,
+    glyph: 'heart',
+    neon: { bg: '#04110A', dim: '#0B2A17', tube: '#22C55E', core: '#86EFAC' }
+  },
+  {
+    slug: 'top-donator',
+    fill: '#FACC15',
+    ink: INK,
+    glyph: 'crown',
+    neon: { bg: '#141003', dim: '#3A2E05', tube: '#FACC15', core: '#FDE68A' }
+  },
   { slug: 'admin', fill: '#F87171', ink: INK, glyph: 'mark' },
   { slug: 'bot', fill: '#008585', ink: PAPER, glyph: 'robot' },
   { slug: 'booster', fill: '#FF73FA', ink: INK, glyph: 'boost' },
@@ -87,13 +99,73 @@ const BADGES = [
   { slug: 'verified', fill: '#0EA5E9', ink: INK, glyph: 'fingerprint' },
 
   // color variants are worn in chat only, so no discord emoji is ever uploaded for one
-  { slug: 'donator-sky', fill: '#0369A1', ink: PAPER, glyph: 'heart', variant: true },
-  { slug: 'donator-violet', fill: '#6D28D9', ink: PAPER, glyph: 'heart', variant: true },
-  { slug: 'donator-rose', fill: '#BE123C', ink: PAPER, glyph: 'heart', variant: true },
-  { slug: 'donator-ember', fill: '#C2410C', ink: PAPER, glyph: 'heart', variant: true },
-  { slug: 'top-donator-onyx', fill: '#18181B', ink: '#FACC15', glyph: 'crown', variant: true },
-  { slug: 'top-donator-platinum', fill: '#E4E4E7', ink: INK, glyph: 'crown', variant: true }
+  {
+    slug: 'donator-sky',
+    fill: '#0369A1',
+    ink: PAPER,
+    glyph: 'heart',
+    variant: true,
+    neon: { bg: '#03111C', dim: '#0A2A40', tube: '#38BDF8', core: '#7DD3FC' }
+  },
+  {
+    slug: 'donator-violet',
+    fill: '#6D28D9',
+    ink: PAPER,
+    glyph: 'heart',
+    variant: true,
+    neon: { bg: '#0B0518', dim: '#24104A', tube: '#A855F7', core: '#D8B4FE' }
+  },
+  {
+    slug: 'donator-rose',
+    fill: '#BE123C',
+    ink: PAPER,
+    glyph: 'heart',
+    variant: true,
+    neon: { bg: '#16040A', dim: '#3A0A18', tube: '#F43F5E', core: '#FDA4AF' }
+  },
+  {
+    slug: 'donator-ember',
+    fill: '#C2410C',
+    ink: PAPER,
+    glyph: 'heart',
+    variant: true,
+    neon: { bg: '#160803', dim: '#3A1606', tube: '#F97316', core: '#FDBA74' }
+  },
+  {
+    slug: 'top-donator-onyx',
+    fill: '#18181B',
+    ink: '#FACC15',
+    glyph: 'crown',
+    variant: true,
+    neon: { bg: '#000000', dim: '#141416', tube: '#FDE047', core: '#FDE68A', frame: '#52525B' }
+  },
+  {
+    slug: 'top-donator-platinum',
+    fill: '#E4E4E7',
+    ink: INK,
+    glyph: 'crown',
+    variant: true,
+    neon: { bg: '#0E0E11', dim: '#2A2A30', tube: '#E4E4E7', core: '#FFFFFF' }
+  }
 ];
+
+// a dark tile with the mark and the frame lit like a tube
+const neon = ({ neon: n }) => {
+  const frame = n.frame ?? n.tube;
+  const halo = (color, wide) =>
+    `<feDropShadow dx="0" dy="0" stdDeviation="${wide ? 5 : 1.5}" flood-color="${color}" flood-opacity="${wide ? 0.85 : 1}"/>`;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">\n` +
+    `  <defs><radialGradient id="bg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="${n.dim}"/><stop offset="1" stop-color="${n.bg}"/></radialGradient>` +
+    `<filter id="tube" x="-50%" y="-50%" width="200%" height="200%">${halo(n.tube)}${halo(n.tube, true)}</filter>` +
+    `<filter id="frame" x="-50%" y="-50%" width="200%" height="200%">${halo(frame)}${halo(frame, true)}</filter></defs>\n` +
+    `  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>\n` +
+    `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="${frame}" stroke-width="3" filter="url(#frame)"/>\n` +
+    `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="${n.frame ? '#A1A1AA' : n.core}" stroke-width="1"/>\n` +
+    `  <g filter="url(#tube)">${mark(n.core)}</g>\n` +
+    `</svg>\n`
+  );
+};
 
 const srgb = (v) => {
   const c = v / 255;
@@ -173,7 +245,7 @@ for (const badge of BADGES) {
   if (ratio < 3) drift++;
 
   const glyph = svgFor(badge, badge.glyph);
-  const mark = svgFor(badge, 'mark');
+  const mark = badge.neon ? neon(badge) : svgFor(badge, 'mark');
 
   const icon = iconPaths(badge.slug);
   const marks = markPaths(badge.slug);
