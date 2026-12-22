@@ -449,6 +449,7 @@
       "disableBody": "{name} ne fonctionne plus dès maintenant. Ce qui a déjà été utilisé reste.",
       "disableFailed": "Le lot n'a pas pu être désactivé.",
       "whoRedeemed": "Qui l’a utilisé",
+      "hideRedeemed": "Masquer la liste",
       "noRedemptions": "Personne n’a encore utilisé ce lot.",
       "takeBackTitle": "Annuler cette utilisation ?",
       "takeBackBody": "{login} perd les jours Patron et les badges donnés par ce code. Le code reste utilisé.",

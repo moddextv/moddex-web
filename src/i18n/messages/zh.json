@@ -449,6 +449,7 @@
       "disableBody": "{name} 會立即失效。已兌換的部分會保留。",
       "disableFailed": "無法關閉這一批。",
       "whoRedeemed": "兌換者",
+      "hideRedeemed": "隱藏清單",
       "noRedemptions": "還沒有人兌換這批代碼。",
       "takeBackTitle": "撤回這次兌換？",
       "takeBackBody": "{login} 將失去此代碼給予的 Patron 天數和徽章。代碼仍算已使用。",

@@ -449,6 +449,7 @@
       "disableBody": "{name} deja de funcionar al instante. Lo que ya se canjeó se queda.",
       "disableFailed": "No se pudo desactivar el lote.",
       "whoRedeemed": "Quién lo canjeó",
+      "hideRedeemed": "Ocultar la lista",
       "noRedemptions": "Nadie ha canjeado este lote todavía.",
       "takeBackTitle": "¿Anular este canje?",
       "takeBackBody": "{login} pierde los días Patron y las insignias que dio este código. El código sigue usado.",

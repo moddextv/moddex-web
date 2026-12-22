@@ -449,6 +449,7 @@
       "disableBody": "{name} funktioniert ab sofort nicht mehr. Was schon eingelöst ist, bleibt.",
       "disableFailed": "Der Stapel konnte nicht ausgeschaltet werden.",
       "whoRedeemed": "Wer eingelöst hat",
+      "hideRedeemed": "Liste ausblenden",
       "noRedemptions": "Diesen Stapel hat noch niemand eingelöst.",
       "takeBackTitle": "Diese Einlösung zurücknehmen?",
       "takeBackBody": "{login} verliert die Patron-Tage und Badges aus diesem Code. Der Code bleibt verbraucht.",

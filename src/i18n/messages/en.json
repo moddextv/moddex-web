@@ -449,6 +449,7 @@
       "disableBody": "{name} stops working at once. Whatever was redeemed already stays.",
       "disableFailed": "The batch could not be turned off.",
       "whoRedeemed": "Who redeemed",
+      "hideRedeemed": "Hide list",
       "noRedemptions": "Nobody has redeemed this batch yet.",
       "takeBackTitle": "Take this redemption back?",
       "takeBackBody": "{login} loses the Patron days and badges this code gave. The code stays used.",
