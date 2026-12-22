@@ -23,7 +23,7 @@ const SECTIONS = [
   { id: 'held', title: '2. What is held about an account', short: '2. What is held' },
   { id: 'source', title: '3. Where it comes from', short: '3. Where from' },
   { id: 'signing-in', title: '4. Signing in and linked accounts', short: '4. Sign-in' },
-  { id: 'donations', title: '5. Donations', short: '5. Donations' },
+  { id: 'donations', title: '5. Payments', short: '5. Payments' },
   { id: 'not-collected', title: '6. What is never collected', short: '6. Never collected' },
   { id: 'analytics', title: '7. Visitor counting', short: '7. Visitor counting' },
   { id: 'retention', title: '8. How long it is kept', short: '8. Retention' },
@@ -117,15 +117,22 @@ export default async function PrivacyPage({ params }: PageProps) {
         </Para>
       </Clause>
 
-      <Clause id="donations" title="5. Donations">
+      <Clause id="donations" title="5. Payments">
         <Para>
-          Stripe processes donations. Card details stay with Stripe and never reach {name}. What we
-          store is the payment reference, the amount, and the name and email address Stripe hands
-          back.
+          Payments go through Stripe, which sells on our behalf as merchant of record through its
+          Link service. Your card details, billing address, receipt and any refund request stay with
+          Stripe and Link, under their own privacy policies, and never reach {name}. What we keep is
+          the payment reference, the account it belongs to, what it bought and the amount. Donations
+          made before December 2026 also stored the name and email address Stripe handed back.
+          Payments since then store neither.
         </Para>
         <Para>
-          The donate page shows the highest donation total any one account has reached, as an amount
-          and never with a name, because that is what the top supporter badge costs to take. Whoever
+          A Patron subscription adds the date it runs until. A gift records who gave it, unless the
+          giver chose to stay anonymous, and the person receiving it is shown that name once.
+        </Para>
+        <Para>
+          The support page shows the highest total any one account has reached, as an amount and
+          never with a name, because that is what the top supporter badge costs to take. Whoever
           holds that badge wears it publicly, so the two together say what they gave.
         </Para>
       </Clause>
@@ -168,8 +175,8 @@ export default async function PrivacyPage({ params }: PageProps) {
           who you are.
         </Para>
         <Para>
-          Addresses are recorded without their query string. That&apos;s on purpose: the donation
-          confirmation page carries a Stripe reference in its address, and a counter writes
+          Addresses are recorded without their query string. That&apos;s on purpose: the page you
+          return to after paying carries a Stripe reference in its address, and a counter writes
           addresses down verbatim.
         </Para>
       </Clause>
@@ -217,9 +224,10 @@ export default async function PrivacyPage({ params }: PageProps) {
 
       <Clause id="processors" title="10. Who else sees it">
         <Para>
-          Twitch, as the source of the data and the sign-in provider. Stripe, for donations.
-          Discord, if you choose to link an account. The server is rented hosting. Nobody else gets
-          access to the database, and no third party receives the data for their own purposes.
+          Twitch, as the source of the data and the sign-in provider. Stripe and its Link service,
+          for payments. Discord, if you choose to link an account. The server is rented hosting.
+          Nobody else gets access to the database, and no third party receives the data for their
+          own purposes.
         </Para>
       </Clause>
 

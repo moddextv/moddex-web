@@ -21,7 +21,7 @@ const SECTIONS = [
   { id: 'acceptance', title: '1. Acceptance', short: '1. Acceptance' },
   { id: 'service', title: '2. What this service does', short: '2. What this does' },
   { id: 'your-data', title: '3. Your data', short: '3. Your data' },
-  { id: 'accounts', title: '4. Accounts and donations', short: '4. Accounts' },
+  { id: 'accounts', title: '4. Accounts and payments', short: '4. Accounts' },
   { id: 'use', title: '5. Acceptable use', short: '5. Acceptable use' },
   { id: 'disclaimer', title: '6. Disclaimer and liability', short: '6. Disclaimer' },
   { id: 'changes', title: '7. Changes', short: '7. Changes' },
@@ -81,17 +81,25 @@ export default async function TosPage({ params }: PageProps) {
         </Para>
       </Clause>
 
-      <Clause id="accounts" title="4. Accounts and donations">
+      <Clause id="accounts" title="4. Accounts and payments">
         <Para>
-          Signing in goes through Twitch OAuth, so we never see your Twitch password. Stripe
-          processes donations and handles the card details end to end. We store only the payment
-          reference, the amount, and the name and email Stripe hands back.
+          Signing in goes through Twitch OAuth, so we never see your Twitch password. Payments go
+          through Stripe, which sells as merchant of record through its Link service and handles the
+          card details, sales tax and receipts.
         </Para>
         <Para>
-          Donations are voluntary contributions toward running costs, not purchases. The cosmetic
-          badges that come with one carry no monetary value and may change or be withdrawn.
-          Donations are generally non-refundable, but if something went wrong, write to us and
-          we&apos;ll sort it out.
+          Support, gifts and shop badges are one-time payments. Patron renews every month or every
+          year until you stop it in your settings, and then runs to the end of the period already
+          paid for. What you get is cosmetic: badges in chat and on {name}, with no monetary value.
+          Their designs may change. A badge bought in the shop stays yours for as long as the
+          service runs.
+        </Para>
+        <Para>
+          Badges arrive right after the payment. By paying you ask for that to happen at once and
+          accept that this ends the right of withdrawal for digital content under EU and similar
+          consumer law. Within 60 days you can still ask for a refund through Link, and a refund
+          takes back what that payment bought. If something went wrong, write to us and we&apos;ll
+          sort it out.
         </Para>
       </Clause>
 
