@@ -16,6 +16,10 @@ const entry = (
   wearable: true,
   variantOf,
   unlockCents,
+  staticOf: null,
+  priceCents: null,
+  saleFrom: null,
+  saleUntil: null,
   holders: null,
   images: {
     icon: { svg: `/badges/${slug}/icon.svg`, png: '' },
@@ -25,15 +29,15 @@ const entry = (
 
 // the shape production answers, shuffled, with a badge that has nothing to do with donating
 const CATALOGUE = [
-  entry('donator-rose', 43, 'donator', 2500),
-  entry('top-donator', 30),
-  entry('donator', 40),
+  entry('supporter-rose', 43, 'supporter', 2500),
+  entry('top-supporter', 30),
+  entry('supporter', 40),
   entry('verified', 45),
-  entry('donator-sky', 41, 'donator', 1000),
-  entry('top-donator-onyx', 31, 'top-donator'),
-  entry('donator-violet', 42, 'donator', 1000),
-  entry('donator-ember', 44, 'donator', 2500),
-  entry('top-donator-platinum', 32, 'top-donator')
+  entry('supporter-sky', 41, 'supporter', 1000),
+  entry('top-supporter-onyx', 31, 'top-supporter'),
+  entry('supporter-violet', 42, 'supporter', 1000),
+  entry('supporter-ember', 44, 'supporter', 2500),
+  entry('top-supporter-platinum', 32, 'top-supporter')
 ];
 
 const slugs = (cents: number) =>
@@ -95,15 +99,19 @@ describe('the tiers are read off the catalogue, not written down twice', () => {
       .at(-1)!
       .badges.map((badge) => badge.slug);
 
-    expect(top.slice(0, 3)).toEqual(['top-donator', 'top-donator-onyx', 'top-donator-platinum']);
+    expect(top.slice(0, 3)).toEqual([
+      'top-supporter',
+      'top-supporter-onyx',
+      'top-supporter-platinum'
+    ]);
     expect(top).not.toContain('verified');
   });
 
   it('gives a custom amount the highest tier it reaches, and none below the first', () => {
     expect(slugs(499)).toBeUndefined();
-    expect(slugs(500)).toEqual(['donator']);
-    expect(slugs(999)).toEqual(['donator']);
-    expect(slugs(1000)).toEqual(['donator', 'donator-sky', 'donator-violet']);
+    expect(slugs(500)).toEqual(['supporter']);
+    expect(slugs(999)).toEqual(['supporter']);
+    expect(slugs(1000)).toEqual(['supporter', 'supporter-sky', 'supporter-violet']);
     expect(slugs(100_000)).toHaveLength(5);
   });
 

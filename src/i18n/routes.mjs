@@ -22,6 +22,7 @@ export const LOCALIZED_SEGMENTS = [
   'login-failed',
   'privacy',
   'settings',
+  'support',
   'tos',
   'u',
   'user'

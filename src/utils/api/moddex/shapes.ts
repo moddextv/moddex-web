@@ -23,6 +23,10 @@ export const badgesShape = arrayOf(
     wearable: bool,
     variantOf: nullable(str),
     unlockCents: nullable(num),
+    staticOf: nullable(str),
+    priceCents: nullable(num),
+    saleFrom: nullable(str),
+    saleUntil: nullable(str),
     holders: nullable(num),
     images: object({
       icon: object({ svg: str, png: str }),

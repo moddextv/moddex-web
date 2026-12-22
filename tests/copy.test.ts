@@ -109,8 +109,9 @@ const TECHNICAL = new Set([
 ]);
 
 // english on purpose, and why. the legal pages carry their own notice
+// TODO: SupportPrototype leaves this list when the real /support replaces it
 const ENGLISH_ON_PURPOSE =
-  /Icons\.tsx|[\\/]design[\\/]|[\\/]privacy[\\/]|[\\/]tos[\\/]|Legal\.tsx|ogCard\.tsx/;
+  /Icons\.tsx|[\\/]design[\\/]|[\\/]privacy[\\/]|[\\/]tos[\\/]|Legal\.tsx|ogCard\.tsx|SupportPrototype\.tsx/;
 
 // a name is not copy: nothing below is translatable in any language
 const NAMES = new Set(['moddex', 'twitch', 'HTTP', '&copy;']);

@@ -125,7 +125,7 @@ export default async function PrivacyPage({ params }: PageProps) {
         </Para>
         <Para>
           The donate page shows the highest donation total any one account has reached, as an amount
-          and never with a name, because that is what the top donator badge costs to take. Whoever
+          and never with a name, because that is what the top supporter badge costs to take. Whoever
           holds that badge wears it publicly, so the two together say what they gave.
         </Para>
       </Clause>

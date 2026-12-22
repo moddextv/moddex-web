@@ -79,7 +79,7 @@ export default async function AboutPage({ params }: PageProps) {
             title={t('about.donated.title')}
             icon={
               <Image
-                src="/badges/donator/icon.svg"
+                src="/badges/supporter/icon.svg"
                 alt={t('badges.alt', { name: t('badges.donator') })}
                 width={28}
                 height={28}

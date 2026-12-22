@@ -20,32 +20,36 @@ const ROOT = join(__dirname, '..');
  */
 const CATALOGUE = {
   id: 3,
-  slug: 'top-donator',
-  name: 'top donator',
-  chatName: 'moddex top donator',
+  slug: 'top-supporter',
+  name: 'top supporter',
+  chatName: 'moddex top supporter',
   order: 30,
   wearable: true,
   variantOf: null,
   unlockCents: null,
+  staticOf: null,
+  priceCents: null,
+  saleFrom: null,
+  saleUntil: null,
   holders: 1,
   images: {
     icon: {
-      svg: 'https://moddex.tv/badges/top-donator/icon.svg',
-      png: 'https://moddex.tv/badges/top-donator/icon.png'
+      svg: 'https://moddex.tv/badges/top-supporter/icon.svg',
+      png: 'https://moddex.tv/badges/top-supporter/icon.png'
     },
     chat: {
-      1: 'https://moddex.tv/badges/top-donator/1x.webp',
-      2: 'https://moddex.tv/badges/top-donator/2x.webp',
-      4: 'https://moddex.tv/badges/top-donator/4x.webp'
+      1: 'https://moddex.tv/badges/top-supporter/1x.webp',
+      2: 'https://moddex.tv/badges/top-supporter/2x.webp',
+      4: 'https://moddex.tv/badges/top-supporter/4x.webp'
     }
   }
 };
 
 const LEAN = {
   id: 3,
-  slug: 'top-donator',
-  name: 'top donator',
-  svg: 'https://moddex.tv/badges/top-donator/icon.svg'
+  slug: 'top-supporter',
+  name: 'top supporter',
+  svg: 'https://moddex.tv/badges/top-supporter/icon.svg'
 };
 
 describe('the badge catalogue shape', () => {

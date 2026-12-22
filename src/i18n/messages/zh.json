@@ -26,7 +26,7 @@
   "badges": {
     "alt": "{name} 徽章",
     "donator": "贊助者",
-    "donatorBody": "在 moddex 顯示你名字的每個地方，都會出現在名字旁邊。累計贊助 5 美元以上即可，永久有效。",
+    "donatorBody": "在 moddex 顯示你名字的每個地方，都會出現在名字旁邊。任何一筆完成的付款即可，永久有效。",
     "holders": {
       "one": "{n} 人持有",
       "other": "{n} 人持有"

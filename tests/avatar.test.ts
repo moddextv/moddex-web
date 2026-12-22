@@ -61,7 +61,9 @@ describe('the twitch avatar variant', () => {
   });
 
   it('leaves anything that is not a twitch url alone', () => {
-    expect(avatarVariant('/badges/top-donator/icon.svg', 36)).toBe('/badges/top-donator/icon.svg');
+    expect(avatarVariant('/badges/top-supporter/icon.svg', 36)).toBe(
+      '/badges/top-supporter/icon.svg'
+    );
   });
 });
 

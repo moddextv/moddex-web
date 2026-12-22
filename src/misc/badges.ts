@@ -35,6 +35,10 @@ export interface BadgeCatalogueEntry {
   wearable: boolean;
   variantOf: string | null;
   unlockCents: number | null;
+  staticOf: string | null;
+  priceCents: number | null;
+  saleFrom: string | null;
+  saleUntil: string | null;
   holders: number | null;
   images: {
     icon: { svg: string; png: string };

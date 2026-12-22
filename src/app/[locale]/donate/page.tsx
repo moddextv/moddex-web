@@ -117,14 +117,14 @@ export default async function DonatePage({ params }: MetaProps) {
             <h2 className="text-h2 mb-5">{t('donate.whatYouGet')}</h2>
             <div className="flex flex-col gap-6">
               <Badge
-                src="/badges/donator/icon.svg"
+                src="/badges/supporter/icon.svg"
                 name={t('badges.donator')}
                 alt={t('badges.alt', { name: t('badges.donator') })}
               >
                 {t('badges.donatorBody')}
               </Badge>
               <Badge
-                src="/badges/top-donator/icon.svg"
+                src="/badges/top-supporter/icon.svg"
                 name={t('badges.topDonator')}
                 alt={t('badges.alt', { name: t('badges.topDonator') })}
               >

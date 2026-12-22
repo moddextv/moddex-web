@@ -37,7 +37,7 @@ const Donor: FC<{ row: DonorEntry; t: Translator }> = ({ row, t }) => (
     )}
     {row.top && (
       <Image
-        src="/badges/top-donator/icon.svg"
+        src="/badges/top-supporter/icon.svg"
         alt={t('badges.alt', { name: t('badges.topDonator') })}
         title={t('badges.topDonator')}
         width={20}

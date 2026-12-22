@@ -25,13 +25,13 @@
   },
   "badges": {
     "alt": "Das Badge {name}",
-    "donator": "Donator",
-    "donatorBody": "Steht überall neben deinem Namen, wo moddex ihn zeigt. Ab 5 $ Spenden insgesamt, dauerhaft.",
+    "donator": "Supporter",
+    "donatorBody": "Steht überall neben deinem Namen, wo moddex ihn zeigt. Mit jeder Zahlung, die durchgeht, dauerhaft.",
     "holders": {
       "one": "{n} Träger",
       "other": "{n} Träger"
     },
-    "topDonator": "Top-Donator",
+    "topDonator": "Top-Supporter",
     "topDonatorBody": "Trägt immer nur ein Account: wer am meisten gegeben hat. Es wandert weiter, sobald dich jemand überholt."
   },
   "browse": {
@@ -447,8 +447,8 @@
     "topCounted": "Deine bisherigen {given} zählen mit, so viel fehlt dir noch zur Krone.",
     "topHeld": "Die Krone gehört dir. Danke, dass du moddex am Laufen hältst!",
     "topIncluded": {
-      "one": "Holt die Top-Donator-Krone.",
-      "other": "Holt die Top-Donator-Krone. {count} Badges enthalten, klicken für die Vorschau."
+      "one": "Holt die Top-Supporter-Krone.",
+      "other": "Holt die Top-Supporter-Krone. {count} Badges enthalten, klicken für die Vorschau."
     },
     "whatYouGet": "Was du bekommst",
     "yours": "Deins ab einer Spende von {amount}."
@@ -626,7 +626,7 @@
   },
   "login": {
     "attachDonation": "Eine Spende zuordnen",
-    "attachDonationBody": "Damit das Donator-Badge automatisch ankommt, statt von Hand vergeben zu werden.",
+    "attachDonationBody": "Damit das Supporter-Badge automatisch ankommt, statt von Hand vergeben zu werden.",
     "blurb": "{brandName} muss wissen, welcher Twitch-Account deiner ist, bevor du daran etwas ändern kannst. Alles andere auf der Seite funktioniert auch abgemeldet.",
     "canDo": "Was ein angemeldeter Account kann",
     "continue": "Weiter mit Twitch",

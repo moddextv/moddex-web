@@ -28,18 +28,32 @@ describe('the badge doors', () => {
   it('keeps the three doors a lockout rule depends on', () => {
     expect(kindOf('admin')).toBe('admins');
     expect(kindOf('bot')).toBe('bots');
-    expect(kindOf('donator')).toBe('badge');
+    expect(kindOf('supporter')).toBe('badge');
     expect(kindOf('translator')).toBe('badge');
   });
 
-  it('leaves the color variants out, which a donation total unlocks and nobody grants', () => {
+  it('leaves out what is unlocked, bought, a twin or a subscription', () => {
+    const row = (
+      slug: string,
+      variantOf: string | null = null,
+      staticOf: string | null = null,
+      priceCents: number | null = null
+    ) => ({
+      slug,
+      variantOf,
+      staticOf,
+      priceCents
+    });
     const catalogue = [
-      { slug: 'donator', variantOf: null },
-      { slug: 'donator-rose', variantOf: 'donator' },
-      { slug: 'top-donator-onyx', variantOf: 'top-donator' }
+      row('supporter'),
+      row('supporter-rose', 'supporter'),
+      row('top-supporter-onyx', 'top-supporter'),
+      row('supporter-animated', null, 'supporter'),
+      row('nebula', null, null, 399),
+      row('patron')
     ];
 
-    expect(grantable(catalogue).map((badge) => badge.slug)).toEqual(['donator']);
+    expect(grantable(catalogue).map((badge) => badge.slug)).toEqual(['supporter']);
   });
 
   // verified is not twitch's, so the sentence naming twitch is the wrong one
@@ -77,7 +91,7 @@ describe('the badge doors', () => {
     const verified = { id: 10, slug: 'verified', name: 'verified', svg: '' };
 
     expect(wears([verified], 'verified')).toBe(true);
-    expect(wears([verified], 'donator')).toBe(false);
+    expect(wears([verified], 'supporter')).toBe(false);
     expect(wears(undefined, 'verified')).toBe(false);
   });
 });
@@ -88,7 +102,7 @@ describe('the verified roster', () => {
 
     expect(listsHolders('verified')).toBe(true);
 
-    for (const badge of ['staff', 'partner', 'affiliate', 'donator']) {
+    for (const badge of ['staff', 'partner', 'affiliate', 'supporter']) {
       expect(listsHolders(badge)).toBe(false);
     }
   });

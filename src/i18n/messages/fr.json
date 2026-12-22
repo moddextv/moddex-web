@@ -6,7 +6,7 @@
       "two": "Ce qui est conservé sur un compte, et comment y mettre fin, se trouve sur la <privacy>page de confidentialité</privacy>. Le retrait tient en un interrupteur et prend effet immédiatement. Les <tos>conditions</tos> disent le reste. {name} n'est ni affilié à Twitch Interactive, Inc., ni approuvé ni sponsorisé par eux."
     },
     "donated": {
-      "one": "Ton don compte toujours ici. Nous avons choisi d'honorer chaque don fait sous l'ancien nom plutôt que de repartir de zéro : le badge de donateur gagné à l'époque a suivi avec le reste des données et figure aujourd'hui sur ton profil.",
+      "one": "Ton don compte toujours ici. Nous avons choisi d'honorer chaque don fait sous l'ancien nom plutôt que de repartir de zéro : le badge de soutien gagné à l'époque a suivi avec le reste des données et figure aujourd'hui sur ton profil.",
       "title": "Si tu as fait un don du temps de modchecker",
       "two": "C'est l'explication la plus probable si tu portes un badge sur un site auquel tu ne te souviens pas avoir donné. Il n'y a rien à réclamer, rien à renouveler, et cela n'expire pas. Si tu avais donné à l'époque et que le badge manque, dis-le sur <discord>le Discord</discord> et il sera attribué à la main."
     },
@@ -25,13 +25,13 @@
   },
   "badges": {
     "alt": "Le badge {name}",
-    "donator": "donateur",
-    "donatorBody": "Apparaît à côté de ton nom partout où moddex l'affiche. À partir de 5 $ de dons au total, définitivement.",
+    "donator": "soutien",
+    "donatorBody": "Apparaît à côté de ton nom partout où moddex l'affiche. Avec chaque paiement qui passe, définitivement.",
     "holders": {
       "one": "{n} détenteur",
       "other": "{n} détenteurs"
     },
-    "topDonator": "top donateur",
+    "topDonator": "top soutien",
     "topDonatorBody": "Porté par un seul compte à la fois, celui qui a le plus donné. Il change de main dès que quelqu'un te dépasse."
   },
   "browse": {
@@ -447,8 +447,8 @@
     "topCounted": "Tes {given} déjà donnés comptent, il ne te manque que ça pour la couronne.",
     "topHeld": "La couronne est à toi. Merci de faire tourner moddex !",
     "topIncluded": {
-      "one": "Prend la couronne de top donateur.",
-      "other": "Prend la couronne de top donateur. {count} badges inclus, clique pour voir."
+      "one": "Prend la couronne de top soutien.",
+      "other": "Prend la couronne de top soutien. {count} badges inclus, clique pour voir."
     },
     "whatYouGet": "Ce que tu reçois",
     "yours": "À toi avec un don de {amount} ou plus."
@@ -626,7 +626,7 @@
   },
   "login": {
     "attachDonation": "Rattacher un don",
-    "attachDonationBody": "Pour que le badge de donateur arrive automatiquement au lieu d'être attribué à la main.",
+    "attachDonationBody": "Pour que le badge de soutien arrive automatiquement au lieu d'être attribué à la main.",
     "blurb": "{brandName} doit savoir quel compte Twitch est le tien avant de te laisser y changer quoi que ce soit. Tout le reste du site fonctionne sans connexion.",
     "canDo": "Ce qu'un compte connecté peut faire",
     "continue": "Continuer avec Twitch",

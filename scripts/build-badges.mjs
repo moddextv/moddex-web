@@ -70,6 +70,10 @@ const glyphs = {
     `<path d="M64 100 V70"/>` +
     `</g>`,
 
+  star: (ink) =>
+    `<path d="M64 32 L72.8 54.9 L97.3 56.2 L78.3 71.6 L84.6 95.3 L64 82 L43.4 95.3 L49.7 71.6 ` +
+    `L30.7 56.2 L55.2 54.9 Z" fill="${ink}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`,
+
   mark: (ink) => mark(ink)
 };
 
@@ -79,14 +83,14 @@ const BADGES = [
   { slug: 'partner', fill: '#8E4AFF', ink: PAPER, glyph: 'check' },
   { slug: 'staff', fill: '#2E2E2E', ink: PAPER, glyph: 'wrench' },
   {
-    slug: 'donator',
+    slug: 'supporter',
     fill: '#15803D',
     ink: PAPER,
     glyph: 'heart',
     neon: { bg: '#04110A', dim: '#0B2A17', tube: '#22C55E', core: '#86EFAC' }
   },
   {
-    slug: 'top-donator',
+    slug: 'top-supporter',
     fill: '#FACC15',
     ink: INK,
     glyph: 'crown',
@@ -97,10 +101,17 @@ const BADGES = [
   { slug: 'booster', fill: '#FF73FA', ink: INK, glyph: 'boost' },
   { slug: 'translator', fill: '#2563EB', ink: PAPER, glyph: 'globe' },
   { slug: 'verified', fill: '#0EA5E9', ink: INK, glyph: 'fingerprint' },
+  {
+    slug: 'patron',
+    fill: '#0F766E',
+    ink: PAPER,
+    glyph: 'star',
+    neon: { bg: '#021314', dim: '#083436', tube: '#2DD4BF', core: '#99F6E4' }
+  },
 
   // color variants are worn in chat only, so no discord emoji is ever uploaded for one
   {
-    slug: 'donator-sky',
+    slug: 'supporter-sky',
     fill: '#0369A1',
     ink: PAPER,
     glyph: 'heart',
@@ -108,7 +119,7 @@ const BADGES = [
     neon: { bg: '#03111C', dim: '#0A2A40', tube: '#38BDF8', core: '#7DD3FC' }
   },
   {
-    slug: 'donator-violet',
+    slug: 'supporter-violet',
     fill: '#6D28D9',
     ink: PAPER,
     glyph: 'heart',
@@ -116,7 +127,7 @@ const BADGES = [
     neon: { bg: '#0B0518', dim: '#24104A', tube: '#A855F7', core: '#D8B4FE' }
   },
   {
-    slug: 'donator-rose',
+    slug: 'supporter-rose',
     fill: '#BE123C',
     ink: PAPER,
     glyph: 'heart',
@@ -124,7 +135,7 @@ const BADGES = [
     neon: { bg: '#16040A', dim: '#3A0A18', tube: '#F43F5E', core: '#FDA4AF' }
   },
   {
-    slug: 'donator-ember',
+    slug: 'supporter-ember',
     fill: '#C2410C',
     ink: PAPER,
     glyph: 'heart',
@@ -132,7 +143,15 @@ const BADGES = [
     neon: { bg: '#160803', dim: '#3A1606', tube: '#F97316', core: '#FDBA74' }
   },
   {
-    slug: 'top-donator-onyx',
+    slug: 'supporter-fuchsia',
+    fill: '#A21CAF',
+    ink: PAPER,
+    glyph: 'heart',
+    variant: true,
+    neon: { bg: '#14031A', dim: '#3B0A45', tube: '#D946EF', core: '#F5D0FE' }
+  },
+  {
+    slug: 'top-supporter-onyx',
     fill: '#18181B',
     ink: '#FACC15',
     glyph: 'crown',
@@ -140,7 +159,7 @@ const BADGES = [
     neon: { bg: '#000000', dim: '#141416', tube: '#FDE047', core: '#FDE68A', frame: '#52525B' }
   },
   {
-    slug: 'top-donator-platinum',
+    slug: 'top-supporter-platinum',
     fill: '#E4E4E7',
     ink: INK,
     glyph: 'crown',
@@ -148,6 +167,24 @@ const BADGES = [
     neon: { bg: '#0E0E11', dim: '#2A2A30', tube: '#E4E4E7', core: '#FFFFFF' }
   }
 ];
+
+// shop designs and every animated twin are drawn by render-badges.mjs, which needs chrome
+const DESIGNS = join(dirname(fileURLToPath(import.meta.url)), 'designs');
+const LOOPS = JSON.parse(readFileSync(join(DESIGNS, 'loops.json'), 'utf8'));
+const designs = readdirSync(DESIGNS)
+  .filter((file) => file.endsWith('.svg'))
+  .map((file) => file.replace(/\.svg$/, ''));
+
+for (const slug of designs.filter((one) => !LOOPS[one])) {
+  BADGES.push({ slug, design: readFileSync(join(DESIGNS, `${slug}.svg`), 'utf8'), variant: true });
+}
+
+// a twin wears its static badge's icon; only the chat mark moves
+for (const slug of Object.keys(LOOPS)) {
+  const of = BADGES.find((one) => one.slug === slug.replace(/-animated$/, ''));
+  if (!of) throw new Error(`${slug} has no static badge`);
+  BADGES.push({ ...of, slug, variant: true, twin: true });
+}
 
 // a dark tile with the mark and the frame lit like a tube
 const neon = ({ neon: n }) => {
@@ -240,19 +277,21 @@ const report = [];
 const expected = [];
 
 for (const badge of BADGES) {
-  const ink = badge.ink;
-  const ratio = contrast(badge.fill, ink);
-  if (ratio < 3) drift++;
+  // a design brings its own drawing, which is both its icon and its chat mark
+  const drawn = badge.design ?? null;
+  const ratio = drawn ? null : contrast(badge.fill, badge.ink);
+  if (ratio !== null && ratio < 3) drift++;
 
-  const glyph = svgFor(badge, badge.glyph);
-  const mark = badge.neon ? neon(badge) : svgFor(badge, 'mark');
+  const glyph = drawn ?? svgFor(badge, badge.glyph);
+  const chrome = Boolean(drawn || badge.twin);
+  const mark = chrome ? null : badge.neon ? neon(badge) : svgFor(badge, 'mark');
 
   const icon = iconPaths(badge.slug);
   const marks = markPaths(badge.slug);
 
   if (check) {
-    const drawn = existsSync(icon.svg) && readFileSync(icon.svg, 'utf8') === glyph;
-    const wrong = drawn ? [] : ['icon.svg DRIFT'];
+    const same = existsSync(icon.svg) && readFileSync(icon.svg, 'utf8') === glyph;
+    const wrong = same ? [] : ['icon.svg DRIFT'];
 
     if (!badge.variant && !existsSync(icon.png)) wrong.push('icon.png missing');
 
@@ -260,22 +299,29 @@ for (const badge of BADGES) {
     // mistake three densities exist to avoid
     for (const { path, size } of marks) {
       if (!existsSync(path)) {
-        wrong.push(`${basename(path)} missing`);
+        wrong.push(`${basename(path)} missing${chrome ? ', run: npm run badges:render' : ''}`);
         continue;
       }
 
-      const meta = await sharp(path).metadata();
+      const meta = await sharp(path, { animated: true }).metadata();
+      const height = meta.pageHeight ?? meta.height;
 
-      if (meta.width !== size || meta.height !== size) {
-        wrong.push(`${basename(path)} is ${meta.width}x${meta.height}, wants ${size}`);
+      if (meta.width !== size || height !== size) {
+        wrong.push(`${basename(path)} is ${meta.width}x${height}, wants ${size}`);
+      }
+      if (Boolean(badge.twin) !== (meta.pages ?? 1) > 1) {
+        wrong.push(`${basename(path)} ${badge.twin ? 'does not move' : 'moves'}`);
       }
     }
 
     drift += wrong.length;
 
     report.push(
-      `  ${badge.slug.padEnd(20)} ${badge.fill}  glyph ${ink}  ${ratio.toFixed(2)}:1  ` +
-        `${ratio >= 3 ? 'ok ' : 'LOW'}  ${wrong.length ? `${wrong.length} PROBLEM` : 'files ok'}` +
+      `  ${badge.slug.padEnd(28)} ${drawn ? 'design ' : `${badge.fill}`}  ` +
+        (ratio === null
+          ? ''
+          : `glyph ${badge.ink}  ${ratio.toFixed(2)}:1  ${ratio >= 3 ? 'ok ' : 'LOW'}  `) +
+        `${wrong.length ? `${wrong.length} PROBLEM` : 'files ok'}` +
         (wrong.length ? `\n               ${wrong.join('\n               ')}` : '')
     );
 
@@ -296,6 +342,8 @@ for (const badge of BADGES) {
         .png({ compressionLevel: 9 })
         .toFile(icon.png);
     }
+
+    if (!mark) continue;
 
     for (const { path, size } of marks) {
       await sharp(Buffer.from(svgAt(mark, size)))
@@ -324,5 +372,7 @@ if (check) {
   console.log(drift ? `\n${drift} file(s) differ. Run: npm run badges` : '\nall ok');
   process.exit(drift ? 1 : 0);
 } else {
-  console.log(`wrote ${BADGES.length} badge directories to public/badges`);
+  console.log(
+    `wrote ${BADGES.length} badge directories to public/badges; chat marks of designs and twins: npm run badges:render`
+  );
 }

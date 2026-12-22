@@ -6,7 +6,7 @@
       "two": "What is held about an account, and how to make it stop, is on the <privacy>privacy page</privacy>. The opt-out is one switch and takes effect immediately. The <tos>terms</tos> say the rest. {name} is not affiliated with, endorsed by, or sponsored by Twitch Interactive, Inc."
     },
     "donated": {
-      "one": "Your donation still counts here. We decided to honor every donation made under the old name rather than start the ledger over, so the donator badge you earned then came across with the rest of the data and is on your profile now.",
+      "one": "Your donation still counts here. We decided to honor every donation made under the old name rather than start the ledger over, so the supporter badge you earned then came across with the rest of the data and is on your profile now.",
       "title": "If you donated back when it was modchecker",
       "two": "That is the likely answer if you are wearing a badge on a site you don't remember giving anything to. There is nothing to claim and nothing to renew, and it doesn't expire. If you did donate back then and the badge isn't showing, say so in <discord>the Discord</discord> and it will be put right by hand."
     },
@@ -25,13 +25,13 @@
   },
   "badges": {
     "alt": "The {name} badge",
-    "donator": "donator",
-    "donatorBody": "Sits beside your name everywhere moddex shows it. A donation total of $5 or more, permanently.",
+    "donator": "supporter",
+    "donatorBody": "Sits beside your name everywhere moddex shows it. Any payment that goes through, permanently.",
     "holders": {
       "one": "{n} holder",
       "other": "{n} holders"
     },
-    "topDonator": "top donator",
+    "topDonator": "top supporter",
     "topDonatorBody": "Held by exactly one account at a time, whoever has given the most. It moves when somebody passes you."
   },
   "browse": {
@@ -447,8 +447,8 @@
     "topCounted": "The {given} you already gave counts, so this is all you are missing for the crown.",
     "topHeld": "The crown is yours. Thank you for keeping moddex running!",
     "topIncluded": {
-      "one": "Takes the top donator crown.",
-      "other": "Takes the top donator crown. {count} badges included, click to preview."
+      "one": "Takes the top supporter crown.",
+      "other": "Takes the top supporter crown. {count} badges included, click to preview."
     },
     "whatYouGet": "What you get",
     "yours": "Yours with a donation of {amount} or more."
@@ -626,7 +626,7 @@
   },
   "login": {
     "attachDonation": "Attach a donation",
-    "attachDonationBody": "So the donator badge lands automatically instead of being assigned by hand.",
+    "attachDonationBody": "So the supporter badge lands automatically instead of being assigned by hand.",
     "blurb": "{brandName} has to know which Twitch account is yours before it can let you change anything about it. Everything else on the site works signed out.",
     "canDo": "What a signed-in account can do",
     "continue": "Continue with Twitch",

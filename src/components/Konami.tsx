@@ -18,13 +18,14 @@ const CODE = [
 const PARTY_MS = 6000;
 
 const RAIN = [
-  'donator',
-  'donator-sky',
-  'donator-violet',
-  'donator-rose',
-  'donator-ember',
-  'top-donator',
-  'top-donator-onyx',
+  'supporter',
+  'supporter-sky',
+  'supporter-violet',
+  'supporter-rose',
+  'supporter-ember',
+  'supporter-fuchsia',
+  'top-supporter',
+  'top-supporter-onyx',
   'booster',
   'verified',
   'translator',

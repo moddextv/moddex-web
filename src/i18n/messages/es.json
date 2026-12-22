@@ -6,7 +6,7 @@
       "two": "Qué se guarda sobre una cuenta, y cómo pararlo, está en la <privacy>página de privacidad</privacy>. La exclusión es un solo interruptor y se aplica al instante. Los <tos>términos</tos> dicen el resto. {name} no está afiliado, respaldado ni patrocinado por Twitch Interactive, Inc."
     },
     "donated": {
-      "one": "Tu donación sigue contando aquí. Decidimos respetar todas las donaciones hechas con el nombre anterior en lugar de empezar el registro de cero, así que la insignia de donante que ganaste entonces vino con el resto de los datos y ya está en tu perfil.",
+      "one": "Tu donación sigue contando aquí. Decidimos respetar todas las donaciones hechas con el nombre anterior en lugar de empezar el registro de cero, así que la insignia de colaborador que ganaste entonces vino con el resto de los datos y ya está en tu perfil.",
       "title": "Si donaste cuando era modchecker",
       "two": "Esa es probablemente la respuesta si llevas una insignia en una web a la que no recuerdas haber dado nada. No hay nada que reclamar ni que renovar, y no caduca. Si donaste entonces y la insignia no aparece, dilo en <discord>el Discord</discord> y se arreglará a mano."
     },
@@ -25,13 +25,13 @@
   },
   "badges": {
     "alt": "La insignia de {name}",
-    "donator": "donante",
-    "donatorBody": "Aparece junto a tu nombre en todas partes donde moddex lo muestra. Con un total donado de 5 $ o más, para siempre.",
+    "donator": "colaborador",
+    "donatorBody": "Aparece junto a tu nombre en todas partes donde moddex lo muestra. Con cualquier pago que se complete, para siempre.",
     "holders": {
       "one": "{n} titular",
       "other": "{n} titulares"
     },
-    "topDonator": "mayor donante",
+    "topDonator": "mayor colaborador",
     "topDonatorBody": "La lleva exactamente una cuenta cada vez, la que más ha dado. Cambia de manos cuando alguien te supera."
   },
   "browse": {
@@ -447,8 +447,8 @@
     "topCounted": "Los {given} que ya diste cuentan, así que solo te falta esto para la corona.",
     "topHeld": "La corona es tuya. ¡Gracias por mantener moddex en marcha!",
     "topIncluded": {
-      "one": "Se lleva la corona de mayor donante.",
-      "other": "Se lleva la corona de mayor donante. {count} insignias incluidas, haz clic para verlas."
+      "one": "Se lleva la corona de mayor colaborador.",
+      "other": "Se lleva la corona de mayor colaborador. {count} insignias incluidas, haz clic para verlas."
     },
     "whatYouGet": "Lo que recibes",
     "yours": "Tuya con una donación de {amount} o más."
@@ -626,7 +626,7 @@
   },
   "login": {
     "attachDonation": "Vincular una donación",
-    "attachDonationBody": "Así la insignia de donante llega automáticamente en vez de asignarse a mano.",
+    "attachDonationBody": "Así la insignia de colaborador llega automáticamente en vez de asignarse a mano.",
     "blurb": "{brandName} tiene que saber cuál es tu cuenta de Twitch antes de dejarte cambiar nada de ella. Todo lo demás de la web funciona sin iniciar sesión.",
     "canDo": "Qué puede hacer una cuenta con sesión iniciada",
     "continue": "Continuar con Twitch",

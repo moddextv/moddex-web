@@ -20,9 +20,21 @@ const KINDS: Record<string, Kind> = {
 
 export const kindOf = (badge: string): Kind => KINDS[badge] ?? 'badge';
 
-// a color variant is unlocked by a donation total, so nobody holds or grants one here
-export const grantable = <T extends { variantOf: string | null }>(catalogue: T[]): T[] =>
-  catalogue.filter((badge) => !badge.variantOf);
+// variants are unlocked, designs bought, twins follow, patron is a subscription: none is granted here
+export const grantable = <
+  T extends {
+    slug: string;
+    variantOf: string | null;
+    staticOf: string | null;
+    priceCents: number | null;
+  }
+>(
+  catalogue: T[]
+): T[] =>
+  catalogue.filter(
+    (badge) =>
+      !badge.variantOf && !badge.staticOf && badge.priceCents === null && badge.slug !== 'patron'
+  );
 
 // a flag few enough to list, read-only, through its own index
 export const listsHolders = (badge: string): boolean => badge === 'verified';
@@ -42,8 +54,9 @@ export const SOURCES: Record<string, string> = {
   partner: 'twitch',
   staff: 'twitch',
   verified: 'signing in',
-  donator: 'the donations',
-  'top donator': 'the donations',
+  supporter: 'the donations',
+  'top supporter': 'the donations',
+  patron: 'the subscription',
   booster: 'discord boosts'
 };
 

@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "badges": "node scripts/build-badges.mjs",
     "badges:check": "node scripts/build-badges.mjs --check",
+    "badges:render": "node scripts/render-badges.mjs",
     "flags": "node scripts/build-flags.mjs",
     "flags:check": "node scripts/build-flags.mjs --check",
     "og": "node scripts/build-og.mjs",

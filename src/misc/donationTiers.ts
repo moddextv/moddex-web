@@ -41,17 +41,17 @@ export const tiersFrom = (
   topCents: number | null,
   mine: Mine | null = null
 ): Tier[] => {
-  const donator = family(catalogue, 'donator');
-  const crown = family(catalogue, 'top-donator');
+  const supporter = family(catalogue, 'supporter');
+  const crown = family(catalogue, 'top-supporter');
 
   const steps = [
-    ...new Set([baseCents, ...donator.map((entry) => entry.unlockCents ?? baseCents)])
+    ...new Set([baseCents, ...supporter.map((entry) => entry.unlockCents ?? baseCents)])
   ].sort((a, b) => a - b);
 
   const tiers: Tier[] = steps.map((cents) => ({
     key: String(cents),
     cents,
-    badges: donator.filter((entry) => (entry.unlockCents ?? baseCents) <= cents).map(face)
+    badges: supporter.filter((entry) => (entry.unlockCents ?? baseCents) <= cents).map(face)
   }));
 
   const last = steps.at(-1) ?? baseCents;
@@ -62,7 +62,7 @@ export const tiersFrom = (
   tiers.push({
     key: 'top',
     cents: Math.max(Math.ceil(missing / 100) * 100, MIN_CENTS),
-    badges: [...crown, ...donator].map(face),
+    badges: [...crown, ...supporter].map(face),
     held: mine?.top ?? false
   });
 
