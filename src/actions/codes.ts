@@ -11,7 +11,10 @@ import {
   revokePatronGrant,
   type CodeBatch,
   type NewCodeBatch,
-  type PatronGrant
+  type PatronGrant,
+  getRedemptions,
+  revokeRedemption,
+  type Redemption
 } from '@/utils/api/moddex/admin';
 import { requirePermission } from '@/utils/authz';
 import { permissions } from '@/utils/permissions';
@@ -74,5 +77,26 @@ export async function takeBackPatronGrant(id: number): Promise<ActionResult<{ re
     const { userId } = await admin();
 
     return revokePatronGrant(userId, id);
+  });
+}
+
+export async function listRedemptions(
+  batchId: number
+): Promise<ActionResult<{ items: Redemption[] }>> {
+  return attempt('listRedemptions', async () => {
+    const { userId } = await admin();
+
+    return getRedemptions(userId, batchId);
+  });
+}
+
+export async function takeBackRedemption(
+  batchId: number,
+  who: string
+): Promise<ActionResult<{ revoked: boolean }>> {
+  return attempt('takeBackRedemption', async () => {
+    const { userId } = await admin();
+
+    return revokeRedemption(userId, batchId, who);
   });
 }

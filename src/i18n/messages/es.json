@@ -447,7 +447,13 @@
       "disable": "Desactivar",
       "disableTitle": "¿Desactivar este lote?",
       "disableBody": "{name} deja de funcionar al instante. Lo que ya se canjeó se queda.",
-      "disableFailed": "No se pudo desactivar el lote."
+      "disableFailed": "No se pudo desactivar el lote.",
+      "whoRedeemed": "Quién lo canjeó",
+      "noRedemptions": "Nadie ha canjeado este lote todavía.",
+      "takeBackTitle": "¿Anular este canje?",
+      "takeBackBody": "{login} pierde los días Patron y las insignias que dio este código. El código sigue usado.",
+      "takeBackFailed": "No se pudo anular el canje.",
+      "loadFailed": "No se pudo cargar la lista."
     },
     "patron": {
       "heading": "Tiempo de Patron",
@@ -458,7 +464,7 @@
       "granted": "{login} es Patron hasta el {date}.",
       "failed": "No se pudo dar el tiempo.",
       "none": "Aún no se ha dado nada.",
-      "viaCode": "de un código",
+      "viaCode": "de un código, se anula en Códigos",
       "revoked": "retirado",
       "takeBack": "Retirar",
       "takeBackTitle": "¿Retirar este tiempo?",
@@ -1133,7 +1139,8 @@
       "expired": "Ese código ha caducado.",
       "usedUp": "Ese código está agotado.",
       "already": "Ya canjeaste este.",
-      "alreadyPatron": "Ya eres Patron, así que una prueba no añade nada."
+      "alreadyPatron": "Ya eres Patron, así que una prueba no añade nada.",
+      "tooFast": "Un intento cada pocos segundos. Espera un momento y vuelve a intentarlo."
     }
   }
 }

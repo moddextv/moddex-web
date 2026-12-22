@@ -447,7 +447,13 @@
       "disable": "關閉",
       "disableTitle": "要關閉這一批嗎？",
       "disableBody": "{name} 會立即失效。已兌換的部分會保留。",
-      "disableFailed": "無法關閉這一批。"
+      "disableFailed": "無法關閉這一批。",
+      "whoRedeemed": "兌換者",
+      "noRedemptions": "還沒有人兌換這批代碼。",
+      "takeBackTitle": "撤回這次兌換？",
+      "takeBackBody": "{login} 將失去此代碼給予的 Patron 天數和徽章。代碼仍算已使用。",
+      "takeBackFailed": "無法撤回這次兌換。",
+      "loadFailed": "無法載入清單。"
     },
     "patron": {
       "heading": "Patron 時間",
@@ -458,7 +464,7 @@
       "granted": "{login} 的 Patron 到 {date}。",
       "failed": "無法給予時間。",
       "none": "尚未給予任何時間。",
-      "viaCode": "來自兌換碼",
+      "viaCode": "來自代碼，在「代碼」中撤回",
       "revoked": "已收回",
       "takeBack": "收回",
       "takeBackTitle": "要收回這段時間嗎？",
@@ -1133,7 +1139,8 @@
       "expired": "這個兌換碼已過期。",
       "usedUp": "這個兌換碼已用完。",
       "already": "你已經兌換過這個了。",
-      "alreadyPatron": "你已經是 Patron，試用不會增加任何東西。"
+      "alreadyPatron": "你已經是 Patron，試用不會增加任何東西。",
+      "tooFast": "每幾秒只能嘗試一次。請稍候再試。"
     }
   }
 }

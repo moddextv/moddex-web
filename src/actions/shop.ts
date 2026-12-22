@@ -209,6 +209,7 @@ export async function setPatronRenewal(renew: boolean): Promise<ActionResult<Ren
 
 const REFUSALS = new Set([
   'locked',
+  'tooFast',
   'unknown',
   'disabled',
   'notStarted',

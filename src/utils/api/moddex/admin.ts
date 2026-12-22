@@ -319,6 +319,28 @@ export const disableCodeBatch = (actor: string, id: number) =>
     actor
   });
 
+export interface Redemption {
+  userId: string;
+  login: string | null;
+  displayName: string | null;
+  redeemedAt: string | null;
+  revokedAt: string | null;
+  days: number;
+  badges: string[];
+}
+
+export const getRedemptions = (actor: string, batchId: number) =>
+  call<{ items: Redemption[] }>(`/v1/admin/codes/${batchId}/redemptions`, {
+    authenticated: true,
+    actor
+  });
+
+export const revokeRedemption = (actor: string, batchId: number, userId: string) =>
+  call<{ revoked: boolean; days: number; badges: string[] }>(
+    `/v1/admin/codes/${batchId}/redemptions/${encodeURIComponent(userId)}`,
+    { authenticated: true, method: 'DELETE', actor }
+  );
+
 export interface PatronGrant {
   id: number;
   userId: string;

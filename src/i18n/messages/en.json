@@ -447,7 +447,13 @@
       "disable": "Turn off",
       "disableTitle": "Turn off this batch?",
       "disableBody": "{name} stops working at once. Whatever was redeemed already stays.",
-      "disableFailed": "The batch could not be turned off."
+      "disableFailed": "The batch could not be turned off.",
+      "whoRedeemed": "Who redeemed",
+      "noRedemptions": "Nobody has redeemed this batch yet.",
+      "takeBackTitle": "Take this redemption back?",
+      "takeBackBody": "{login} loses the Patron days and badges this code gave. The code stays used.",
+      "takeBackFailed": "The redemption could not be taken back.",
+      "loadFailed": "The list could not be loaded."
     },
     "patron": {
       "heading": "Patron time",
@@ -458,7 +464,7 @@
       "granted": "{login} is a Patron until {date}.",
       "failed": "The time could not be granted.",
       "none": "Nothing granted yet.",
-      "viaCode": "from a code",
+      "viaCode": "from a code, taken back under Codes",
       "revoked": "taken back",
       "takeBack": "Take back",
       "takeBackTitle": "Take this time back?",
@@ -1133,7 +1139,8 @@
       "expired": "That code has expired.",
       "usedUp": "That code has been used up.",
       "already": "You have redeemed this one already.",
-      "alreadyPatron": "You are a Patron already, so a trial has nothing to add."
+      "alreadyPatron": "You are a Patron already, so a trial has nothing to add.",
+      "tooFast": "One try every few seconds. Wait a moment and try again."
     }
   }
 }

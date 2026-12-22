@@ -423,6 +423,7 @@ export const Support: FC<{
         [
           'locked',
           'unknown',
+          'tooFast',
           'disabled',
           'notStarted',
           'expired',

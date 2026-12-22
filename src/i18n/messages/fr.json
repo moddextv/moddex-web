@@ -447,7 +447,13 @@
       "disable": "Désactiver",
       "disableTitle": "Désactiver ce lot ?",
       "disableBody": "{name} ne fonctionne plus dès maintenant. Ce qui a déjà été utilisé reste.",
-      "disableFailed": "Le lot n'a pas pu être désactivé."
+      "disableFailed": "Le lot n'a pas pu être désactivé.",
+      "whoRedeemed": "Qui l’a utilisé",
+      "noRedemptions": "Personne n’a encore utilisé ce lot.",
+      "takeBackTitle": "Annuler cette utilisation ?",
+      "takeBackBody": "{login} perd les jours Patron et les badges donnés par ce code. Le code reste utilisé.",
+      "takeBackFailed": "L’utilisation n’a pas pu être annulée.",
+      "loadFailed": "La liste n’a pas pu être chargée."
     },
     "patron": {
       "heading": "Temps Patron",
@@ -458,7 +464,7 @@
       "granted": "{login} est Patron jusqu'au {date}.",
       "failed": "Le temps n'a pas pu être accordé.",
       "none": "Rien accordé pour le moment.",
-      "viaCode": "d'un code",
+      "viaCode": "par un code, à annuler sous Codes",
       "revoked": "repris",
       "takeBack": "Reprendre",
       "takeBackTitle": "Reprendre ce temps ?",
@@ -1133,7 +1139,8 @@
       "expired": "Ce code a expiré.",
       "usedUp": "Ce code est épuisé.",
       "already": "Vous avez déjà utilisé celui-ci.",
-      "alreadyPatron": "Vous êtes déjà Patron, un essai n'ajoute rien."
+      "alreadyPatron": "Vous êtes déjà Patron, un essai n'ajoute rien.",
+      "tooFast": "Un essai toutes les quelques secondes. Attends un instant et réessaie."
     }
   }
 }

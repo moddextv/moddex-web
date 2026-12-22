@@ -11,10 +11,12 @@ import {
   listPatronGrants,
   makeCodeBatch,
   stopCodeBatch,
-  takeBackPatronGrant
+  takeBackPatronGrant,
+  listRedemptions,
+  takeBackRedemption
 } from '@/actions/codes';
 import { useI18n } from '@/i18n/context';
-import type { CodeBatch, PatronGrant } from '@/utils/api/moddex/admin';
+import type { CodeBatch, PatronGrant, Redemption } from '@/utils/api/moddex/admin';
 
 interface Design {
   slug: string;
@@ -28,7 +30,10 @@ interface CodesProps {
   origin: string;
 }
 
-type Asked = { kind: 'batch'; batch: CodeBatch } | { kind: 'grant'; grant: PatronGrant };
+type Asked =
+  | { kind: 'batch'; batch: CodeBatch }
+  | { kind: 'grant'; grant: PatronGrant }
+  | { kind: 'redemption'; batch: CodeBatch; one: Redemption };
 
 const status = (batch: CodeBatch, now: number) => {
   if (batch.disabledAt) return 'disabled';
@@ -48,6 +53,21 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
   const [problem, setProblem] = useState('');
   const [minted, setMinted] = useState<{ name: string; codes: string[] } | null>(null);
   const [asked, setAsked] = useState<Asked | null>(null);
+  const [openBatch, setOpenBatch] = useState<number | null>(null);
+  const [redeemed, setRedeemed] = useState<Redemption[] | null>(null);
+
+  const loadRedeemed = async (batchId: number) => {
+    const result = await listRedemptions(batchId);
+    if (!result.ok) return setProblem(t('dash.codes.loadFailed'));
+    setRedeemed(result.data.items);
+  };
+
+  const toggleRedeemed = (batchId: number) => {
+    if (openBatch === batchId) return setOpenBatch(null);
+    setOpenBatch(batchId);
+    setRedeemed(null);
+    start(() => loadRedeemed(batchId));
+  };
 
   const [name, setName] = useState('');
   const [kind, setKind] = useState<'gift' | 'trial'>('gift');
@@ -130,15 +150,18 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
       const result =
         asked.kind === 'batch'
           ? await stopCodeBatch(asked.batch.id)
-          : await takeBackPatronGrant(asked.grant.id);
+          : asked.kind === 'redemption'
+            ? await takeBackRedemption(asked.batch.id, asked.one.userId)
+            : await takeBackPatronGrant(asked.grant.id);
       setAsked(null);
 
       if (!result.ok) {
-        return asked.kind === 'batch'
-          ? setProblem(t('dash.codes.disableFailed'))
-          : setGrantProblem(t('dash.patron.takeBackFailed'));
+        if (asked.kind === 'batch') return setProblem(t('dash.codes.disableFailed'));
+        if (asked.kind === 'redemption') return setProblem(t('dash.codes.takeBackFailed'));
+        return setGrantProblem(t('dash.patron.takeBackFailed'));
       }
 
+      if (asked.kind === 'redemption') await loadRedeemed(asked.batch.id);
       await reload();
     });
 
@@ -361,14 +384,72 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
                     </span>
                   </span>
 
-                  {!batch.disabledAt && (
-                    <button
-                      className="btn btn-ghost shrink-0"
-                      disabled={pending}
-                      onClick={() => setAsked({ kind: 'batch', batch })}
-                    >
-                      {t('dash.codes.disable')}
-                    </button>
+                  <span className="flex gap-2 shrink-0">
+                    {batch.uses > 0 && (
+                      <button
+                        className="btn btn-ghost"
+                        aria-expanded={openBatch === batch.id}
+                        onClick={() => toggleRedeemed(batch.id)}
+                      >
+                        {openBatch === batch.id ? t('dash.keys.hide') : t('dash.codes.whoRedeemed')}
+                      </button>
+                    )}
+                    {!batch.disabledAt && (
+                      <button
+                        className="btn btn-ghost"
+                        disabled={pending}
+                        onClick={() => setAsked({ kind: 'batch', batch })}
+                      >
+                        {t('dash.codes.disable')}
+                      </button>
+                    )}
+                  </span>
+
+                  {openBatch === batch.id && (
+                    <ul className="w-full flex flex-col pl-4 border-l border-primary-700/70">
+                      {redeemed === null ? (
+                        <li className="text-ui text-primary-400 py-2">{t('dash.loading')}</li>
+                      ) : redeemed.length === 0 ? (
+                        <li className="text-ui text-primary-400 py-2">
+                          {t('dash.codes.noRedemptions')}
+                        </li>
+                      ) : (
+                        redeemed.map((one) => (
+                          <li
+                            key={one.userId}
+                            className={clsx(
+                              'flex flex-wrap items-center justify-between gap-3 py-2',
+                              one.revokedAt && 'opacity-60'
+                            )}
+                          >
+                            <span className="flex flex-col min-w-0">
+                              <span className="text-ui font-bold truncate">
+                                {one.displayName ?? one.login ?? one.userId}
+                              </span>
+                              <span className="text-ui text-primary-400">
+                                {[
+                                  one.redeemedAt ? t.date(one.redeemedAt) : '',
+                                  one.days ? t('dash.codes.daysCount', { count: one.days }) : '',
+                                  one.badges.map(nameOf).join(', '),
+                                  one.revokedAt ? t('dash.patron.revoked') : ''
+                                ]
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </span>
+                            </span>
+                            {!one.revokedAt && (
+                              <button
+                                className="btn btn-ghost shrink-0"
+                                disabled={pending}
+                                onClick={() => setAsked({ kind: 'redemption', batch, one })}
+                              >
+                                {t('dash.patron.takeBack')}
+                              </button>
+                            )}
+                          </li>
+                        ))
+                      )}
+                    </ul>
                   )}
                 </li>
               );
@@ -445,7 +526,7 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
                   </span>
                 </span>
 
-                {!one.revokedAt && (
+                {!one.revokedAt && one.source !== 'code' && (
                   <button
                     className="btn btn-ghost shrink-0"
                     disabled={pending}
@@ -464,7 +545,11 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
         open={asked !== null}
         pending={pending}
         title={
-          asked?.kind === 'grant' ? t('dash.patron.takeBackTitle') : t('dash.codes.disableTitle')
+          asked?.kind === 'grant'
+            ? t('dash.patron.takeBackTitle')
+            : asked?.kind === 'redemption'
+              ? t('dash.codes.takeBackTitle')
+              : t('dash.codes.disableTitle')
         }
         body={
           asked?.kind === 'grant'
@@ -472,9 +557,13 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
                 login: asked.grant.login ?? asked.grant.userId,
                 count: asked.grant.days
               })
-            : t('dash.codes.disableBody', { name: asked?.batch.name ?? '' })
+            : asked?.kind === 'redemption'
+              ? t('dash.codes.takeBackBody', {
+                  login: asked.one.displayName ?? asked.one.login ?? asked.one.userId
+                })
+              : t('dash.codes.disableBody', { name: asked?.batch.name ?? '' })
         }
-        confirm={asked?.kind === 'grant' ? t('dash.patron.takeBack') : t('dash.codes.disable')}
+        confirm={asked?.kind === 'batch' ? t('dash.codes.disable') : t('dash.patron.takeBack')}
         cancel={t('common.cancel')}
         onConfirm={confirm}
         onCancel={() => setAsked(null)}

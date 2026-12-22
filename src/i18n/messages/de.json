@@ -447,7 +447,13 @@
       "disable": "Ausschalten",
       "disableTitle": "Diesen Stapel ausschalten?",
       "disableBody": "{name} funktioniert ab sofort nicht mehr. Was schon eingelöst ist, bleibt.",
-      "disableFailed": "Der Stapel konnte nicht ausgeschaltet werden."
+      "disableFailed": "Der Stapel konnte nicht ausgeschaltet werden.",
+      "whoRedeemed": "Wer eingelöst hat",
+      "noRedemptions": "Diesen Stapel hat noch niemand eingelöst.",
+      "takeBackTitle": "Diese Einlösung zurücknehmen?",
+      "takeBackBody": "{login} verliert die Patron-Tage und Badges aus diesem Code. Der Code bleibt verbraucht.",
+      "takeBackFailed": "Die Einlösung konnte nicht zurückgenommen werden.",
+      "loadFailed": "Die Liste konnte nicht geladen werden."
     },
     "patron": {
       "heading": "Patron-Zeit",
@@ -458,7 +464,7 @@
       "granted": "{login} ist Patron bis {date}.",
       "failed": "Die Zeit konnte nicht gutgeschrieben werden.",
       "none": "Noch nichts gutgeschrieben.",
-      "viaCode": "aus einem Code",
+      "viaCode": "aus einem Code, zurücknehmen unter Codes",
       "revoked": "zurückgenommen",
       "takeBack": "Zurücknehmen",
       "takeBackTitle": "Diese Zeit zurücknehmen?",
@@ -1133,7 +1139,8 @@
       "expired": "Dieser Code ist abgelaufen.",
       "usedUp": "Dieser Code ist aufgebraucht.",
       "already": "Diesen Code hast du schon eingelöst.",
-      "alreadyPatron": "Du bist schon Patron, ein Test bringt dir nichts dazu."
+      "alreadyPatron": "Du bist schon Patron, ein Test bringt dir nichts dazu.",
+      "tooFast": "Ein Versuch alle paar Sekunden. Warte kurz und versuch es nochmal."
     }
   }
 }
