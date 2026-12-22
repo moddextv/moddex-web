@@ -247,6 +247,8 @@ export async function redeemCode(
     const back = (path: string) => `${serverConfig.baseUrl}${localePath(asLocale(locale), path)}`;
     const month = PLANS.find((one) => one.key === 'month')!;
     const checkout = await stripe.checkout.sessions.create({
+      // the shortest Stripe allows, so a code switched off cannot linger in an open tab
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       mode: 'subscription',
       managed_payments: { enabled: true },
       payment_method_collection: 'always',

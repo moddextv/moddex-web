@@ -14,6 +14,16 @@ const VIEWS: { id: AuditView; key: string }[] = [
   { id: 'logins', key: 'dash.auditLogins' }
 ];
 
+// the stored message keeps the raw ids; on screen they read as the names the row already carries
+const readable = (row: AuditEntry): string =>
+  [row.actor, row.subject].reduce(
+    (text, party) =>
+      party?.login && party.id
+        ? text.replace(new RegExp(`\\b${party.id}\\b`, 'g'), party.name || party.login)
+        : text,
+    row.message
+  );
+
 const Who: FC<{ row: AuditEntry }> = ({ row }) => {
   const t = useT();
   const party: AuditParty | null = row.actor ?? row.subject;
@@ -118,7 +128,9 @@ export const AuditLog: FC<{ initial: AuditPage }> = ({ initial }) => {
           <div key={row.id} className="row cols-audit">
             <span className="text-ui text-primary-400 truncate">{row.type}</span>
 
-            <span className="text-ui min-w-0 break-words">{row.message}</span>
+            <span className="text-ui min-w-0 break-words" title={row.message}>
+              {readable(row)}
+            </span>
 
             <span className="min-w-0 truncate">
               <Who row={row} />

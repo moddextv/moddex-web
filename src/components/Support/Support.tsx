@@ -1325,6 +1325,14 @@ export const Support: FC<{
               </div>
             </form>
           )}
+
+          {!me && (
+            <div id="code" className="panel scroll-mt-24">
+              <p className="text-meta text-primary-400 mb-3">{t('support.code.title')}</p>
+              {code ? <p className="text-ui tabular mb-3 break-all">{code}</p> : null}
+              {signInButton(true)}
+            </div>
+          )}
         </aside>
       </div>
 
