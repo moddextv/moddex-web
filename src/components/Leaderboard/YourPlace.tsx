@@ -18,6 +18,7 @@ export const YourPlace: FC<YourPlaceProps> = ({ you, scale, tone, locale }) => {
 
   return (
     <Link
+      prefetch={false}
       href={localePath(locale, `/user/${you.login}`)}
       className="row your-place mx-2 mb-3"
       style={{ gridTemplateColumns: 'minmax(0, 1fr) auto' }}

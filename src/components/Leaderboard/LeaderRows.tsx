@@ -59,6 +59,7 @@ export const LeaderRows: FC<{
 
       {items.map((row, index) => (
         <Link
+          prefetch={false}
           key={row.id}
           href={localePath(locale, `/user/${row.login}`)}
           className={clsx('row cols-leaders', row.id === youId && 'is-you')}

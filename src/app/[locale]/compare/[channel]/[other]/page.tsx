@@ -42,6 +42,7 @@ const Side: FC<{
   align: 'left' | 'right';
 }> = ({ account, locale, align }) => (
   <Link
+    prefetch={false}
     href={localePath(locale, `/channel/${account.login}`)}
     className={clsx(
       'compare-side flex items-center gap-4 min-w-0',
@@ -91,7 +92,11 @@ export default async function ComparePage({ params, searchParams }: PageProps) {
             <p className="text-lead text-primary-300 mb-6">
               {t(problem === 'same' ? 'compare.same' : 'compare.missing')}
             </p>
-            <Link href={localePath(locale, `/channel/${channel}`)} className="btn btn-soft">
+            <Link
+              prefetch={false}
+              href={localePath(locale, `/channel/${channel}`)}
+              className="btn btn-soft"
+            >
               {t('compare.back', { login: channel })}
             </Link>
           </section>
@@ -180,6 +185,7 @@ export default async function ComparePage({ params, searchParams }: PageProps) {
               <div className="rows">
                 {counts.items.map((user) => (
                   <Link
+                    prefetch={false}
                     key={user.id}
                     href={localePath(locale, `/user/${user.login}`)}
                     className="row"

@@ -22,6 +22,7 @@ const DirectionTabs: FC<{ login: string; isUser: boolean }> = ({ login, isUser }
   return (
     <nav className="tabs mt-8" aria-label={t('profile.directionLabel')}>
       <Link
+        prefetch={false}
         href={path(`/channel/${login}`)}
         className="tab tab-mod"
         aria-current={isUser ? undefined : 'page'}
@@ -35,6 +36,7 @@ const DirectionTabs: FC<{ login: string; isUser: boolean }> = ({ login, isUser }
       </Link>
 
       <Link
+        prefetch={false}
         href={path(`/user/${login}`)}
         className="tab tab-vip"
         aria-current={isUser ? 'page' : undefined}

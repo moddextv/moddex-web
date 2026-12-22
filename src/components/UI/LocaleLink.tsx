@@ -32,10 +32,13 @@ export const LocaleLink: FC<LocaleLinkProps> = ({
 }) => {
   const { path } = useI18n();
   const internal = href.startsWith('/') && !href.startsWith('//');
+  // a profile is a full server render, and a list shows hundreds of them
+  const profile = /^\/(user|channel|u|c|compare)\//.test(href);
 
   return (
     <Link
       href={internal ? path(href) : href}
+      prefetch={profile ? false : undefined}
       className={className}
       target={target}
       rel={rel}

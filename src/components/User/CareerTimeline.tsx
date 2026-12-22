@@ -62,6 +62,7 @@ const Years: FC<{ steps: CareerStep[]; locale: Locale; offset: number }> = ({
           >
             <span className={clsx('career-dot', TONE[step.role].tone)} aria-hidden="true" />
             <Link
+              prefetch={false}
               href={localePath(locale, `/channel/${step.channel.login}`)}
               className="flex items-center gap-2.5 min-w-0"
             >
