@@ -22,13 +22,13 @@ const SURFACES = [
 const POINTS_ELSEWHERE = [['app', '[locale]', 'tos', 'page.tsx']];
 
 describe('the opt-out promise', () => {
-  // the legal pages pass locale={DEFAULT_LOCALE} because they are english
-  // whatever you read them in, so this matches the tag rather than the string
+  // the legal pages are english whatever you read them in, so they use the
+  // server variant, which reads the same message in the default locale
   it.each(SURFACES)('%s/%s states it through the shared component', (...parts) => {
     const source = read(...parts);
 
-    expect(source).toContain("from '@/components/OptOutPromise'");
-    expect(source).toMatch(/<OptOutEffect[\s/]/);
+    expect(source).toMatch(/from '@\/components\/OptOutPromise(English)?'/);
+    expect(source).toMatch(/<OptOutEffect(English)?[\s/]/);
   });
 
   it.each(POINTS_ELSEWHERE)('%s/%s sends the reader to the page that promises it', (...parts) => {
@@ -56,6 +56,9 @@ describe('the opt-out promise', () => {
   // so it has to survive translation rather than only exist in the english jsx
   it('keeps the emphasis that carries the meaning — served, not deleted', () => {
     expect(read('components', 'OptOutPromise.tsx')).toContain('em: (chunk) => <em>{chunk}</em>');
+    expect(read('components', 'OptOutPromiseEnglish.tsx')).toContain(
+      'em: (chunk) => <em>{chunk}</em>'
+    );
 
     for (const locale of LOCALES) {
       const effect = dictionaryOf(locale)['optOut.effect'] ?? '';
