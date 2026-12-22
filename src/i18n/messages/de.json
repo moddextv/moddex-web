@@ -403,11 +403,11 @@
     "codes": {
       "tab": "Codes",
       "heading": "Codes",
-      "blurb": "Ein Code verteilt Patron-Tage, Shop-Badges oder beides. Ein Geschenk-Code gibt sie sofort. Ein Test-Code öffnet einen Checkout, der nach einer Karte fragt und nach den freien Tagen zum Monatsabo wird. Jedes Konto löst einen Stapel einmal ein.",
+      "blurb": "Ein Code verteilt Patron-Tage, Shop-Badges oder beides. Ein Geschenk-Code gibt sie sofort. Ein Probe-Code öffnet einen Checkout, der nach einer Karte fragt und nach den freien Tagen zum Monatsabo wird. Jedes Konto löst einen Stapel einmal ein.",
       "name": "Name",
       "kind": "Art",
       "gift": "Geschenk",
-      "trial": "Test",
+      "trial": "Probe",
       "giftHint": "Sofort gutgeschrieben, ohne Karte.",
       "trialHint": "Karte nötig, danach $2.99 im Monat, ausser gekündigt. Höchstens 730 Tage.",
       "daysLabel": "Patron-Tage",

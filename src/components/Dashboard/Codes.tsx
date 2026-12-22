@@ -63,6 +63,7 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
   const [grantDays, setGrantDays] = useState('30');
   const [reason, setReason] = useState('');
   const [granted, setGranted] = useState('');
+  const [grantProblem, setGrantProblem] = useState('');
 
   const now = Date.now();
   const nameOf = (slug: string) => designs.find((one) => one.slug === slug)?.name ?? slug;
@@ -106,13 +107,14 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
   const grant = (event: FormEvent) => {
     event.preventDefault();
     start(async () => {
-      setProblem('');
+      setGrantProblem('');
       setGranted('');
       const who = login.trim().replace(/^@/, '');
       const result = await grantPatronTime(who, Number(grantDays), reason.trim());
 
-      if (!result.ok) return setProblem(t('dash.patron.failed'));
-      if ('unknown' in result.data) return setProblem(t('dash.noAccountCalled', { login: who }));
+      if (!result.ok) return setGrantProblem(t('dash.patron.failed'));
+      if ('unknown' in result.data)
+        return setGrantProblem(t('dash.noAccountCalled', { login: who }));
 
       setGranted(t('dash.patron.granted', { login: who, date: t.date(result.data.until) }));
       setLogin('');
@@ -132,9 +134,9 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
       setAsked(null);
 
       if (!result.ok) {
-        return setProblem(
-          asked.kind === 'batch' ? t('dash.codes.disableFailed') : t('dash.patron.takeBackFailed')
-        );
+        return asked.kind === 'batch'
+          ? setProblem(t('dash.codes.disableFailed'))
+          : setGrantProblem(t('dash.patron.takeBackFailed'));
       }
 
       await reload();
@@ -154,8 +156,6 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
 
   return (
     <div className="flex flex-col gap-6">
-      {problem ? <p className="text-ui text-donator">{problem}</p> : null}
-
       <div className="panel">
         <h2 className="text-h2 mb-2">{t('dash.codes.heading')}</h2>
         <p className="text-read text-primary-300 max-w-prose mb-6">{t('dash.codes.blurb')}</p>
@@ -287,6 +287,7 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
             >
               {t('dash.codes.create')}
             </button>
+            {problem ? <p className="text-ui text-donator mt-3">{problem}</p> : null}
           </div>
         </form>
 
@@ -410,7 +411,9 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
             {t('dash.patron.grant')}
           </button>
         </form>
-        <p className="text-ui text-mod mb-4 min-h-5">{granted}</p>
+        <p className={clsx('text-ui mb-4 min-h-5', grantProblem ? 'text-donator' : 'text-mod')}>
+          {grantProblem || granted}
+        </p>
 
         {grants.length === 0 ? (
           <p className="text-read text-primary-300">{t('dash.patron.none')}</p>
