@@ -148,7 +148,7 @@ describe('a page that writes its own openGraph still ships an image', () => {
     ['page.tsx'],
     ['channel', 'page.tsx'],
     ['user', 'page.tsx'],
-    ['donate', 'page.tsx'],
+    ['support', 'page.tsx'],
     ['privacy', 'page.tsx'],
     ['tos', 'page.tsx']
   ];

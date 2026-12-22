@@ -100,7 +100,7 @@ export default async function AboutPage({ params }: PageProps) {
             <Para>
               {rich('about.cost.one', {
                 docs: (chunk) => <Ext href={docsUrl}>{chunk}</Ext>,
-                donate: (chunk) => <Inline href="/donate">{chunk}</Inline>
+                donate: (chunk) => <Inline href="/support">{chunk}</Inline>
               })}
             </Para>
             <Para>

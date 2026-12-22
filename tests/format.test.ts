@@ -90,13 +90,12 @@ describe('signInOptions', () => {
     expect(signInOptions('/dashboard')).toEqual({ redirectTo: '/settings' });
   });
 
-  it('stays put on the donation pages, where signing in is a step', () => {
-    expect(signInOptions('/donate')).toBeUndefined();
-    expect(signInOptions('/donate/success')).toBeUndefined();
+  it('stays put on the support page, where signing in is a step', () => {
+    expect(signInOptions('/support')).toBeUndefined();
   });
 
-  it('does not treat a lookalike route as a donation page', () => {
-    expect(signInOptions('/user/donatello')).toEqual({ redirectTo: '/settings' });
+  it('does not treat a lookalike route as the support page', () => {
+    expect(signInOptions('/user/supporterman')).toEqual({ redirectTo: '/settings' });
   });
 
   it('lands the reader back in the language they were reading', () => {
@@ -109,9 +108,8 @@ describe('signInOptions', () => {
    * and a startsWith against the english route missed it: a german reader was
    * taken off the checkout to settings, mid donation.
    */
-  it('recognises the donation page under its translated slug', () => {
-    expect(signInOptions('/de/spenden')).toBeUndefined();
-    expect(signInOptions('/de/spenden/success')).toBeUndefined();
-    expect(signInOptions('/fr/don')).toBeUndefined();
+  it('recognises the support page in another language', () => {
+    expect(signInOptions('/de/support')).toBeUndefined();
+    expect(signInOptions('/support?paid=1')).toBeUndefined();
   });
 });

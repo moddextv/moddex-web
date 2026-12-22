@@ -23,9 +23,6 @@ export const serverConfig = {
   },
 
   stripe: {
-    secretKey: required('STRIPE_SECRET_KEY'),
-    donation: {
-      price: required('STRIPE_DONATION_PRICE')
-    }
+    secretKey: required('STRIPE_SECRET_KEY')
   }
 };

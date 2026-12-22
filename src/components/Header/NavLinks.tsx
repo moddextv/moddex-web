@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 import { HeartIcon } from '@/components/Icons';
 
-// the corners are the two axes, not decoration — donate is neither
+// the corners are the two axes, not decoration — support is neither
 const LINKS = [
   { href: '/channel', key: 'pages.channels', corner: 'corner-tl', tone: 'text-mod' },
   { href: '/user', key: 'pages.accounts', corner: 'corner-br', tone: 'text-vip' }
@@ -18,7 +18,7 @@ export const NavLinks: FC = () => {
   const { t, path } = useI18n();
 
   const at = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const donate = path('/donate');
+  const support = path('/support');
 
   return (
     <nav className="flex items-center gap-1 min-w-0" aria-label={t('nav.main')}>
@@ -40,13 +40,13 @@ export const NavLinks: FC = () => {
 
       {/* a heart on a phone, where three words and the menu do not fit beside the mark */}
       <Link
-        href={donate}
-        aria-current={at(donate) ? 'page' : undefined}
-        aria-label={t('pages.donate')}
-        className={clsx('nav-link', at(donate) && 'is-active')}
+        href={support}
+        aria-current={at(support) ? 'page' : undefined}
+        aria-label={t('pages.support')}
+        className={clsx('nav-link', at(support) && 'is-active')}
       >
         <HeartIcon size={16} color="sm:hidden text-vip" />
-        <span className="hidden sm:inline">{t('pages.donate')}</span>
+        <span className="hidden sm:inline">{t('pages.support')}</span>
       </Link>
     </nav>
   );

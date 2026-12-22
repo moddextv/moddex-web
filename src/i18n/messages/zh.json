@@ -405,55 +405,6 @@
     "signInBlurb": "這裡只限團隊，所以 moddex 必須先知道哪個 Twitch 帳號是你的才能確認。",
     "signInHeading": "儀表板需要 Twitch 登入"
   },
-  "donate": {
-    "addsUp": "贊助會累計，所以兩筆小額可以解鎖一筆大額會解鎖的內容。",
-    "chatOnly": "這些顏色現在就會顯示在 moddex 上你的名字旁邊，等 FrankerFaceZ 外掛上線後也會出現在 Twitch 聊天裡。現在就到設定裡選好，到時就已經設定完成。",
-    "chooseAmount": "選擇金額",
-    "continue": "前往 Stripe",
-    "custom": "自訂",
-    "customLabel": "金額（美元）",
-    "cycle": {
-      "one": "包含 {count} 個徽章。",
-      "other": "包含 {count} 個徽章，點一下預覽。"
-    },
-    "givenCounted": "你已贊助的 {given} 也會計算，預覽顯示你之後會擁有的全部徽章。",
-    "heading": "{brandName} 靠一台伺服器運作，沒有廣告",
-    "holds": {
-      "accounts": "個帳號",
-      "backups": "的備份保留",
-      "backupsValue": "14 天",
-      "channels": "個頻道",
-      "roleRecords": "筆身分紀錄",
-      "title": "這些錢撐起什麼"
-    },
-    "howItWorks": "徽章怎麼運作",
-    "lead": "沒有付費方案，沒有東西鎖在登入後面，API 是開放的。贊助是唯一讓它維持這樣的東西。",
-    "metaDescription": "{brandName} 靠一台伺服器運作，沒有廣告。沒有付費方案，沒有東西鎖在登入後面，API 是開放的。",
-    "nextBadge": "顯示下一個徽章",
-    "oneTime": "一次性，美元",
-    "opening": "正在開啟 Stripe",
-    "previewName": "你的名字",
-    "signedIn": "已用 {login} 登入，徽章會自動放到這個帳號上。",
-    "signedOut": "先用 Twitch 登入，徽章就會自動放到你的個人頁上。未登入贊助也可以，只是之後要在 Discord 留個訊息。",
-    "startsAt": "徽章從 {amount} 開始。低於這個金額一樣有幫助。",
-    "straight": {
-      "one": "這是對營運成本的貢獻，不是購買。",
-      "three": "原則上不退款。如果出了問題，寫信給我們，我們會處理。",
-      "title": "把話說清楚",
-      "two": "徽章是裝飾。它們不會解鎖任何東西，也沒有金錢價值。"
-    },
-    "stripeUnreachable": "我們連不上 Stripe，所以沒有扣款。請稍後再試。",
-    "tooSmall": "請輸入至少 {amount}。",
-    "top": "榜首",
-    "topCounted": "你已贊助的 {given} 會一併計算，只差這麼多就能拿到皇冠。",
-    "topHeld": "皇冠是你的。謝謝你讓 moddex 持續運作！",
-    "topIncluded": {
-      "one": "拿下頂級贊助者皇冠。",
-      "other": "拿下頂級贊助者皇冠。包含 {count} 個徽章，點一下預覽。"
-    },
-    "whatYouGet": "你會得到什麼",
-    "yours": "贊助 {amount} 以上即可擁有。"
-  },
   "errors": {
     "banned": {
       "body": "Twitch 不再提供這個帳號，所以 {brandName} 也不會顯示它的個人頁。它持有的身分仍留在索引中，只是在這段期間隱藏。",
@@ -470,21 +421,6 @@
       "sticks": "這種通常不會改變。",
       "stillIndexed": "仍在索引中",
       "unrecognized": "我們照原樣顯示 Twitch 說的內容，就算我們不認得它。"
-    },
-    "checkout": {
-      "askDiscord": "到 Discord 詢問",
-      "badge": "贊助者徽章",
-      "body": "{brandName} 無法從 Stripe 讀回結帳工作階段，所以無法顯示摘要。這不影響贊助本身。",
-      "byHand": "如果一小時後徽章還是沒出現，把 Stripe 收據寄給我們，我們會手動指派。",
-      "checkProfile": "查看你的個人頁",
-      "emailed": "Stripe 會寄送",
-      "granted": "由 webhook 授予",
-      "heading": "你的付款沒問題。有問題的是這個頁面。",
-      "payment": "付款",
-      "receipt": "收據",
-      "taken": "由 Stripe 收取",
-      "thisPage": "這個頁面",
-      "unreadable": "無法讀取工作階段"
     },
     "common": {
       "lookUp": "查別人"
@@ -708,10 +644,6 @@
     "yourAvatar": "你的 Twitch 頭像"
   },
   "notices": {
-    "noCheckout": {
-      "body": "這個網址只有在 Stripe 結帳之後才有意義。你大概是從書籤過來的。",
-      "heading": "沒有結帳可以顯示"
-    },
     "optedOut": {
       "after": "沒有出錯，也沒有東西需要重試。",
       "body": "<name>{username}</name> 打開了退出索引。",
@@ -753,14 +685,14 @@
     "channels": "頻道",
     "dashboard": "儀表板",
     "discord": "Discord",
-    "donate": "贊助",
     "home": "首頁",
     "leaderboard": "排行榜",
     "privacy": "隱私",
     "profile": "我的個人頁",
     "settings": "設定",
     "status": "狀態",
-    "terms": "條款"
+    "terms": "條款",
+    "support": "支持"
   },
   "past": {
     "toggle": "過去",
@@ -938,34 +870,180 @@
       "scopes": "Twitch 沒有給予讀取你擔任版主頻道的權限，所以沒有分享任何東西。",
       "signin": "你的工作階段在完成前結束了。請登入後再試一次。",
       "state": "那個連結已過期或不屬於這個工作階段。請從上方的按鈕重新開始。"
+    },
+    "patron": {
+      "title": "Patron",
+      "renews": "你的訂閱將於 {date} 續訂。",
+      "ends": "你的訂閱將於 {date} 結束，不會續訂。你的徽章會保留，只是恢復靜止。",
+      "gifted": "你的 Patron 到 {date}。到<link>支持頁面</link>訂閱就能繼續。",
+      "none": "你還不是 Patron。Patron 和商店在<link>支持頁面</link>。",
+      "stop": "停止續訂",
+      "keep": "繼續續訂",
+      "failed": "沒有成功。請稍後再試一次。"
     }
   },
   "site": {
     "description": "一個 Twitch 帳號擁有版主、VIP 或創始人身分的每個頻道，以及取得的日期。Twitch 給實況主看自己的名單。{brandName} 保存另一半。",
     "tagline": "Twitch 版主、VIP 和創始人名單"
   },
-  "success": {
-    "amount": "金額",
-    "assignedTo": "指派給",
-    "body": "贊助是唯一讓 {brandName} 免費閱讀的東西，也沒有付費方案在等著上線。你的累計贊助解鎖的一切已經在 <login>{login}</login> 上，在你名字旁邊，也可以在設定裡選來在聊天中佩戴。",
-    "emailed": "由 Stripe 寄送",
-    "heading": "真心感謝你",
-    "metaTitle": "謝謝你",
-    "noLogin": {
-      "askDiscord": "到 Discord 詢問",
-      "body": "Stripe 沒有回傳 Twitch 使用者名稱，所以沒有個人頁可以放徽章。把下面的參考編號和你的 Twitch 名稱寄給我們，我們會手動指派。",
-      "heading": "付款成功。徽章還需要一個步驟。",
-      "notReturned": "Stripe 沒有回傳",
-      "reference": "付款參考編號"
+  "support": {
+    "metaDescription": "幫助 {brandName} 持續運作，並換得 Twitch 聊天室徽章：會累積的顏色、Patron、禮物和商店。",
+    "heading": "支持 moddex",
+    "lead": "moddex 免費，也會一直免費。幫它繼續運作，你在聊天室的名字就會顯示出來。",
+    "paid": "<b>謝謝你！</b>付款已完成。徽章會在一分鐘內出現，還沒看到的話請重新整理。",
+    "giftReceived": {
+      "one": "{from} 送了你 {count} 個月的 Patron。",
+      "other": "{from} 送了你 {count} 個月的 Patron。"
     },
-    "receipt": "收據",
-    "reference": "參考編號",
-    "seeProfile": "在你的個人頁上查看",
-    "settled": "付款完成",
-    "unlocked": {
-      "one": "這筆贊助解鎖了它。",
-      "other": "這筆贊助解鎖了這些。點一下逐一查看。"
+    "giftReceivedAnonymous": {
+      "one": "有人送了你 {count} 個月的 Patron。",
+      "other": "有人送了你 {count} 個月的 Patron。"
     },
-    "wearOne": "選一個來佩戴"
+    "signIn": "用 Twitch 登入",
+    "inCart": "已加入購物車",
+    "names": {
+      "supporter": "綠色",
+      "supporter-sky": "天藍",
+      "supporter-violet": "紫羅蘭",
+      "supporter-rose": "玫瑰",
+      "supporter-ember": "餘燼",
+      "supporter-fuchsia": "桃紅",
+      "top-supporter": "最大支持者",
+      "top-supporter-onyx": "黑瑪瑙皇冠",
+      "top-supporter-platinum": "白金皇冠",
+      "patron": "Patron",
+      "verified": "已驗證"
+    },
+    "mine": {
+      "title": "你在聊天室的徽章",
+      "signedIn": "已登入為 {login}",
+      "signedOut": "未登入",
+      "pitch": "用 Twitch 登入，<b>已驗證</b>就是你的，免費。你在這裡得到的一切都會放到這個帳號。",
+      "pick": "聊天室會在你的名字旁顯示一個徽章。在這裡選，或者都不要。",
+      "none": "無",
+      "inChat": "顯示中",
+      "takeOff": "取下",
+      "wear": "配戴",
+      "renews": "Patron，{date} 續訂",
+      "until": "Patron 到 {date}"
+    },
+    "give": {
+      "eyebrow": "單次、任意金額、會累積",
+      "title": "支持",
+      "total": "你的累計",
+      "next": "<b>{name}</b> 需要 {at}，還差 {missing}",
+      "all": "所有顏色都已解鎖",
+      "unlocked": "已解鎖",
+      "gets": "{amount} 可以換到 {name}",
+      "any": "任意",
+      "top": "最高",
+      "custom": "自訂",
+      "customLabel": "金額（美元）",
+      "add": "加入 {amount}",
+      "change": "改成 {amount}",
+      "unlocks": "這會解鎖 {names}"
+    },
+    "patron": {
+      "eyebrow": "每月或每年",
+      "title": "Patron",
+      "perk1": "專屬徽章",
+      "perk1Text": "青色霓虹，只要你還在就能配戴。",
+      "perk2": "附贈綠色",
+      "perk2Text": "第一個顏色從第一天就解鎖，而且永遠是你的。",
+      "perk3": "你配戴的一切都會動",
+      "perk3Text": "已驗證、你的顏色和商店徽章。隨時可以停止，它們就會恢復靜止。",
+      "self": "給自己",
+      "monthly": "每月",
+      "yearly": "每年",
+      "free": "送 2 個月",
+      "addMonthly": "加入每月方案",
+      "addYearly": "加入每年方案",
+      "cancel": "隨時可以在設定中取消。",
+      "startsAfter": "等你目前的時間在 {date} 結束後才開始收費。",
+      "subscribed": "你是 Patron，將於 {date} 續訂。<link>到設定中管理。</link>"
+    },
+    "gift": {
+      "title": "送給 Twitch 上的某人",
+      "login": "Twitch 登入名稱",
+      "placeholder": "twitch 帳號",
+      "months": {
+        "one": "{count} 個月",
+        "other": "{count} 個月"
+      },
+      "add": "加入禮物",
+      "anonymous": "匿名",
+      "once": "付一次，不會續訂",
+      "unknown": "這裡沒有叫 {login} 的 Twitch 帳號。",
+      "tooMany": "每次付款最多 {count} 份禮物。"
+    },
+    "shop": {
+      "eyebrow": "永久擁有，有沒有 Patron 都一樣",
+      "title": "商店",
+      "previewing": "預覽中",
+      "limited": "限定",
+      "daysLeft": {
+        "one": "剩 {count} 天",
+        "other": "剩 {count} 天"
+      },
+      "wearLabel": "配戴 {name}",
+      "previewLabel": "在聊天室預覽 {name}",
+      "owned": "已擁有",
+      "add": "加入購物車",
+      "coming": "即將推出",
+      "from": "{date} 起",
+      "soon": "即將推出"
+    },
+    "chat": {
+      "title": "你的聊天室",
+      "animated": "動態",
+      "noBadge": "不用徽章",
+      "previewOnly": "僅預覽，<stop>停止</stop>",
+      "none": "聊天室不顯示徽章",
+      "moving": "動態中，你是 Patron",
+      "still": "動畫已關閉",
+      "withPatron": "Patron 才會動",
+      "you": "你",
+      "line1": "謝謝實況 FeelsStrongMan",
+      "line2": "這波太神了 EZ Clap",
+      "line3": "gg peepoHappy",
+      "line4": "聊天室炸了 WAYTOODANK",
+      "line6": "第一次來 AYAYA"
+    },
+    "cart": {
+      "title": "購物車",
+      "empty": "清空",
+      "nothing": "支持、Patron、禮物和徽章都會放在這裡，一次付清。",
+      "support": "支持",
+      "oneTime": "單次",
+      "design": "商店徽章，永久擁有",
+      "monthly": "Patron，每月",
+      "yearly": "Patron，每年",
+      "renewsMonth": "每月續訂，隨時可取消",
+      "renewsYear": "每年續訂，隨時可取消",
+      "giftFor": "送給 {login} 的禮物",
+      "giftNote": {
+        "one": "{count} 個月，單次",
+        "other": "{count} 個月，單次"
+      },
+      "giftNoteAnonymous": {
+        "one": "{count} 個月，單次，匿名",
+        "other": "{count} 個月，單次，匿名"
+      },
+      "remove": "移除 {name}",
+      "total": "總計",
+      "becomes": "你的累計會變成 {total}。",
+      "becomesUnlocking": "你的累計會變成 {total}，解鎖 {names}。",
+      "pay": "支付 {amount}",
+      "opening": "正在開啟付款",
+      "through": "信用卡、Apple Pay、Google Pay 等。適用時會在結帳時加上稅金。",
+      "bar": {
+        "one": "{count} 項，{amount}",
+        "other": "{count} 項，{amount}"
+      },
+      "checkOut": "結帳",
+      "failed": "沒有成功。請稍後再試一次。",
+      "subscribed": "你已經有進行中的 Patron 訂閱，所以方案已從購物車移除。",
+      "stale": "購物車裡有東西已經停售或你已經擁有。請移除後再試一次。"
+    }
   }
 }

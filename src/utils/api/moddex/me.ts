@@ -135,3 +135,10 @@ export const getModeratedShare = (userId: string) =>
     channels: number | null;
     complete: boolean | null;
   }>('/v1/me/moderated-channels', { authenticated: true, actor: userId });
+
+export const takeGiftNotices = (userId: string) =>
+  call<{ items: { months: number; from: string | null }[] }>('/v1/me/gift-notices', {
+    authenticated: true,
+    method: 'DELETE',
+    actor: userId
+  });

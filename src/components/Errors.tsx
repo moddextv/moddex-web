@@ -93,8 +93,8 @@ export const UnknownPage: FC = () => {
         <LocaleLink href="/user" className="btn btn-soft">
           {t('pages.accounts')}
         </LocaleLink>
-        <LocaleLink href="/donate" className="btn btn-soft">
-          {t('pages.donate')}
+        <LocaleLink href="/support" className="btn btn-soft">
+          {t('pages.support')}
         </LocaleLink>
         <LocaleLink href="/docs" className="btn btn-soft">
           {t('pages.apiDocs')}
@@ -168,56 +168,6 @@ export const BannedUser: FC<{ username: string; reason?: string }> = ({ username
           {t('errors.banned.unrecognized')}
         </p>
       )}
-    </StatePage>
-  );
-};
-
-export const CheckoutUnreadable: FC = () => {
-  const { t } = useI18n();
-
-  return (
-    <StatePage>
-      <h1 className="text-h1 mb-4">{t('errors.checkout.heading')}</h1>
-      <p className="text-lead text-primary-300 max-w-prose mb-8">
-        {t('errors.checkout.body', { brandName: config.brand.name })}
-      </p>
-
-      <Facts
-        rows={[
-          { label: t('errors.checkout.payment'), value: <Good>{t('errors.checkout.taken')}</Good> },
-          {
-            label: t('errors.checkout.receipt'),
-            value: <Good>{t('errors.checkout.emailed')}</Good>
-          },
-          { label: t('errors.checkout.badge'), value: <Good>{t('errors.checkout.granted')}</Good> },
-          {
-            label: t('errors.checkout.thisPage'),
-            value: (
-              <span className="text-ui text-founder font-semibold">
-                {t('errors.checkout.unreadable')}
-              </span>
-            )
-          }
-        ]}
-      />
-
-      <div className="flex flex-wrap gap-3">
-        <LocaleLink href="/settings" className="btn">
-          {t('errors.checkout.checkProfile')}
-        </LocaleLink>
-        <a
-          href={config.brand.discordUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-soft"
-        >
-          {t('errors.checkout.askDiscord')}
-        </a>
-      </div>
-
-      <p className="text-ui text-primary-400 mt-6 max-w-prose">
-        {t('errors.checkout.byHand')} <Status code={400} />
-      </p>
     </StatePage>
   );
 };

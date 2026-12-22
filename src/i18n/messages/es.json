@@ -203,7 +203,7 @@
       "affiliate": "Afiliados",
       "partner": "Partners",
       "staff": "Staff",
-      "verified": "Verificados"
+      "verified": "Verificado"
     },
     "sort": {
       "activeAria": "Ordenado por {label}, {ends}. Pulsa para invertir.",
@@ -405,55 +405,6 @@
     "signInBlurb": "Es solo para el equipo, así que moddex tiene que saber cuál es tu cuenta de Twitch antes de comprobarlo.",
     "signInHeading": "El panel necesita iniciar sesión con Twitch"
   },
-  "donate": {
-    "addsUp": "Las donaciones se suman, así que dos pequeñas desbloquean lo mismo que una grande.",
-    "chatOnly": "Los colores aparecen junto a tu nombre en moddex ya, y en el chat de Twitch cuando salga el complemento de FrankerFaceZ. Elige el tuyo en tus ajustes y ya estará puesto cuando llegue.",
-    "chooseAmount": "Elige un importe",
-    "continue": "Continuar a Stripe",
-    "custom": "Otro",
-    "customLabel": "Importe en USD",
-    "cycle": {
-      "one": "{count} insignia incluida.",
-      "other": "{count} insignias incluidas, haz clic para verlas."
-    },
-    "givenCounted": "Los {given} que ya diste también cuentan, la vista previa muestra todo lo que llevarás.",
-    "heading": "{brandName} funciona con un solo servidor y sin publicidad",
-    "holds": {
-      "accounts": "cuentas",
-      "backups": "de copias guardadas",
-      "backupsValue": "14 días",
-      "channels": "canales",
-      "roleRecords": "registros de roles",
-      "title": "Lo que sostiene el dinero"
-    },
-    "howItWorks": "Cómo funcionan las insignias",
-    "lead": "Sin plan de pago, nada tras un inicio de sesión, y la api es abierta. Las donaciones son lo único que lo mantiene así.",
-    "metaDescription": "{brandName} funciona con un solo servidor y sin publicidad. Sin plan de pago, nada tras un inicio de sesión, y la api es abierta.",
-    "nextBadge": "Ver la siguiente insignia",
-    "oneTime": "pago único, USD",
-    "opening": "Abriendo Stripe",
-    "previewName": "TuNombreAquí",
-    "signedIn": "Has iniciado sesión como {login}, así que las insignias llegan a esa cuenta automáticamente.",
-    "signedOut": "Inicia sesión con Twitch primero y la insignia llega a tu perfil automáticamente. Donar sin sesión también funciona, solo hace falta un mensaje en el Discord después.",
-    "startsAt": "La insignia empieza en {amount}. Cualquier cantidad menor también ayuda.",
-    "straight": {
-      "one": "Una contribución a los gastos, no una compra.",
-      "three": "En general no es reembolsable. Si algo salió mal, escríbenos y lo arreglamos.",
-      "title": "Para ser claros",
-      "two": "Las insignias son estéticas. No desbloquean nada y no tienen valor monetario."
-    },
-    "stripeUnreachable": "No hemos podido conectar con Stripe, así que no se ha cobrado nada. Inténtalo de nuevo en un momento.",
-    "tooSmall": "Introduce al menos {amount}.",
-    "top": "Top",
-    "topCounted": "Los {given} que ya diste cuentan, así que solo te falta esto para la corona.",
-    "topHeld": "La corona es tuya. ¡Gracias por mantener moddex en marcha!",
-    "topIncluded": {
-      "one": "Se lleva la corona de mayor colaborador.",
-      "other": "Se lleva la corona de mayor colaborador. {count} insignias incluidas, haz clic para verlas."
-    },
-    "whatYouGet": "Lo que recibes",
-    "yours": "Tuya con una donación de {amount} o más."
-  },
   "errors": {
     "banned": {
       "body": "Twitch no está sirviendo esta cuenta, así que {brandName} tampoco sirve un perfil para ella. Los roles que tenía siguen en el índice, solo ocultos mientras dure esto.",
@@ -470,21 +421,6 @@
       "sticks": "Esto suele ser definitivo.",
       "stillIndexed": "Sigue indexado",
       "unrecognized": "Te mostramos lo que haya dicho Twitch, aunque no lo reconozcamos."
-    },
-    "checkout": {
-      "askDiscord": "Preguntar en Discord",
-      "badge": "Insignia de donante",
-      "body": "{brandName} no ha podido recuperar la sesión de pago de Stripe, así que no puede mostrarte un resumen. Nada de eso afecta a la donación en sí.",
-      "byHand": "Si dentro de una hora sigue faltando la insignia, envíanos el recibo de Stripe y te la asignamos a mano.",
-      "checkProfile": "Mira tu perfil",
-      "emailed": "Stripe te lo enviará por correo",
-      "granted": "Concedida por el webhook",
-      "heading": "Tu pago está bien. Esta página no.",
-      "payment": "Pago",
-      "receipt": "Recibo",
-      "taken": "Cobrado por Stripe",
-      "thisPage": "Esta página",
-      "unreadable": "No se pudo leer la sesión"
     },
     "common": {
       "lookUp": "Buscar a otra persona"
@@ -708,10 +644,6 @@
     "yourAvatar": "Tu avatar de Twitch"
   },
   "notices": {
-    "noCheckout": {
-      "body": "Esta dirección solo tiene sentido justo después de un pago con Stripe. Seguramente vienes de un marcador.",
-      "heading": "No hay ningún pago que mostrar"
-    },
     "optedOut": {
       "after": "No ha fallado nada y no hay nada que reintentar.",
       "body": "<name>{username}</name> activó la exclusión.",
@@ -753,14 +685,14 @@
     "channels": "Canales",
     "dashboard": "Panel",
     "discord": "Discord",
-    "donate": "Donar",
     "home": "Inicio",
     "leaderboard": "Clasificación",
     "privacy": "Privacidad",
     "profile": "Mi perfil",
     "settings": "Ajustes",
     "status": "Estado",
-    "terms": "Términos"
+    "terms": "Términos",
+    "support": "Apoyar"
   },
   "past": {
     "toggle": "Anteriores",
@@ -938,34 +870,180 @@
       "scopes": "Twitch retuvo el permiso para leer los canales que moderas, así que no se compartió nada.",
       "signin": "Tu sesión terminó antes de acabar. Inicia sesión e inténtalo de nuevo.",
       "state": "Ese enlace ha caducado o no era de esta sesión. Empieza de nuevo desde el botón de arriba."
+    },
+    "patron": {
+      "title": "Patron",
+      "renews": "Tu suscripción se renueva el {date}.",
+      "ends": "Tu suscripción termina el {date} y no se renovará. Tus insignias se quedan, solo vuelven a estar quietas.",
+      "gifted": "Eres Patron hasta el {date}. Suscríbete en <link>la página de apoyo</link> para seguir.",
+      "none": "No eres Patron. Patron y la tienda están en <link>la página de apoyo</link>.",
+      "stop": "Dejar de renovar",
+      "keep": "Seguir renovando",
+      "failed": "No se pudo completar. Inténtalo de nuevo en un momento."
     }
   },
   "site": {
     "description": "Todos los canales donde una cuenta de Twitch es mod, VIP o fundador, y el día en que lo consiguió. Twitch le muestra a cada streamer su propia lista. {brandName} guarda la otra mitad.",
     "tagline": "Listas de mods, VIP y fundadores de Twitch"
   },
-  "success": {
-    "amount": "Importe",
-    "assignedTo": "Asignado a",
-    "body": "Las donaciones son lo único que mantiene {brandName} gratis, y no hay ningún plan de pago esperando entre bastidores. Lo que haya ganado tu total ya está en <login>{login}</login>, junto a tu nombre y en tus ajustes para llevarlo en el chat.",
-    "emailed": "Enviado por Stripe",
-    "heading": "Gracias, de verdad",
-    "metaTitle": "Gracias",
-    "noLogin": {
-      "askDiscord": "Preguntar en Discord",
-      "body": "Stripe no devolvió un nombre de usuario de Twitch, así que no hay perfil donde poner la insignia. Envíanos la referencia de abajo y tu nombre de Twitch y te la asignamos a mano.",
-      "heading": "El pago ha ido bien. A la insignia le falta un paso.",
-      "notReturned": "no devuelto por Stripe",
-      "reference": "Referencia del pago"
+  "support": {
+    "metaDescription": "Ayuda a que {brandName} siga funcionando y consigue insignias para el chat de Twitch: colores que se suman, Patron, regalos y una tienda.",
+    "heading": "Apoya a moddex",
+    "lead": "moddex es gratis y seguirá siéndolo. Ayuda a mantenerlo en marcha y tu nombre en el chat lo muestra.",
+    "paid": "<b>¡Gracias!</b> Tu pago se completó. Las insignias aparecen en menos de un minuto, recarga si todavía no están.",
+    "giftReceived": {
+      "one": "{from} te regaló {count} mes de Patron.",
+      "other": "{from} te regaló {count} meses de Patron."
     },
-    "receipt": "Recibo",
-    "reference": "Referencia",
-    "seeProfile": "Verla en tu perfil",
-    "settled": "Pago completado",
-    "unlocked": {
-      "one": "Desbloqueada con esta donación.",
-      "other": "Desbloqueadas con esta donación. Pásalas para verlas."
+    "giftReceivedAnonymous": {
+      "one": "Alguien te regaló {count} mes de Patron.",
+      "other": "Alguien te regaló {count} meses de Patron."
     },
-    "wearOne": "Elige una para llevar"
+    "signIn": "Iniciar sesión con Twitch",
+    "inCart": "En el carrito",
+    "names": {
+      "supporter": "Verde",
+      "supporter-sky": "Cielo",
+      "supporter-violet": "Violeta",
+      "supporter-rose": "Rosa",
+      "supporter-ember": "Brasa",
+      "supporter-fuchsia": "Fucsia",
+      "top-supporter": "Mayor colaborador",
+      "top-supporter-onyx": "Corona de ónix",
+      "top-supporter-platinum": "Corona de platino",
+      "patron": "Patron",
+      "verified": "Verificado"
+    },
+    "mine": {
+      "title": "Tu insignia en el chat",
+      "signedIn": "Sesión iniciada como {login}",
+      "signedOut": "Sin sesión",
+      "pitch": "Inicia sesión con Twitch y <b>Verificado</b> es tuyo, gratis. Todo lo que consigas aquí llega a esa cuenta.",
+      "pick": "El chat muestra una insignia junto a tu nombre. Elígela aquí, o ninguna.",
+      "none": "Ninguna",
+      "inChat": "En el chat",
+      "takeOff": "Quitar",
+      "wear": "Usar",
+      "renews": "Patron, se renueva el {date}",
+      "until": "Patron hasta el {date}"
+    },
+    "give": {
+      "eyebrow": "Una vez, cualquier cantidad, se va sumando",
+      "title": "Apoyar",
+      "total": "Tu total",
+      "next": "<b>{name}</b> con {at}, faltan {missing}",
+      "all": "Todos los colores desbloqueados",
+      "unlocked": "Desbloqueado",
+      "gets": "Con {amount} consigues {name}",
+      "any": "Libre",
+      "top": "Top",
+      "custom": "Otra",
+      "customLabel": "Cantidad en dólares",
+      "add": "Añadir {amount}",
+      "change": "Cambiar a {amount}",
+      "unlocks": "Esto desbloquea {names}"
+    },
+    "patron": {
+      "eyebrow": "Mensual o anual",
+      "title": "Patron",
+      "perk1": "Una insignia propia",
+      "perk1Text": "Neón verde azulado, tuyo mientras sigas.",
+      "perk2": "El verde viene incluido",
+      "perk2Text": "El primer color se desbloquea el primer día y se queda contigo.",
+      "perk3": "Todo lo que llevas se mueve",
+      "perk3Text": "Verificado, tus colores y tus insignias de la tienda. Déjalo cuando quieras y simplemente vuelven a quedarse quietas.",
+      "self": "Para ti",
+      "monthly": "Mensual",
+      "yearly": "Anual",
+      "free": "2 meses gratis",
+      "addMonthly": "Añadir mensual",
+      "addYearly": "Añadir anual",
+      "cancel": "Cancela cuando quieras en tus ajustes.",
+      "startsAfter": "El cobro empieza cuando tu tiempo actual termine el {date}.",
+      "subscribed": "Eres Patron y se renueva el {date}. <link>Gestiónalo en tus ajustes.</link>"
+    },
+    "gift": {
+      "title": "Regalar a alguien en Twitch",
+      "login": "Usuario de Twitch",
+      "placeholder": "usuario de twitch",
+      "months": {
+        "one": "{count} mes",
+        "other": "{count} meses"
+      },
+      "add": "Añadir regalo",
+      "anonymous": "Anónimo",
+      "once": "Se paga una vez, nunca se renueva",
+      "unknown": "Aquí no hay ninguna cuenta de Twitch llamada {login}.",
+      "tooMany": "Como máximo {count} regalos por pago."
+    },
+    "shop": {
+      "eyebrow": "Tuyas para siempre, con o sin Patron",
+      "title": "Tienda",
+      "previewing": "Vista previa",
+      "limited": "Limitada",
+      "daysLeft": {
+        "one": "queda {count} día",
+        "other": "quedan {count} días"
+      },
+      "wearLabel": "Usar {name}",
+      "previewLabel": "Ver {name} en el chat",
+      "owned": "Tuya",
+      "add": "Añadir al carrito",
+      "coming": "Próximamente",
+      "from": "Desde el {date}",
+      "soon": "Pronto"
+    },
+    "chat": {
+      "title": "Tu chat",
+      "animated": "Animada",
+      "noBadge": "Sin insignia",
+      "previewOnly": "Solo vista previa, <stop>parar</stop>",
+      "none": "El chat no muestra insignia",
+      "moving": "Se mueve, eres Patron",
+      "still": "Animación apagada",
+      "withPatron": "Se mueve con Patron",
+      "you": "tú",
+      "line1": "gracias por el directo FeelsStrongMan",
+      "line2": "qué clutch EZ Clap",
+      "line3": "gg peepoHappy",
+      "line4": "el chat está on fire WAYTOODANK",
+      "line6": "primera vez aquí AYAYA"
+    },
+    "cart": {
+      "title": "Carrito",
+      "empty": "Vaciar",
+      "nothing": "Apoyo, Patron, regalos e insignias llegan todos aquí, y pagas una sola vez.",
+      "support": "Apoyar",
+      "oneTime": "Una vez",
+      "design": "Insignia de la tienda, tuya para siempre",
+      "monthly": "Patron, mensual",
+      "yearly": "Patron, anual",
+      "renewsMonth": "Se renueva cada mes, cancela cuando quieras",
+      "renewsYear": "Se renueva cada año, cancela cuando quieras",
+      "giftFor": "Regalo para {login}",
+      "giftNote": {
+        "one": "{count} mes, una vez",
+        "other": "{count} meses, una vez"
+      },
+      "giftNoteAnonymous": {
+        "one": "{count} mes, una vez, anónimo",
+        "other": "{count} meses, una vez, anónimo"
+      },
+      "remove": "Quitar {name}",
+      "total": "Total",
+      "becomes": "Tu total pasa a {total}.",
+      "becomesUnlocking": "Tu total pasa a {total} y desbloquea {names}.",
+      "pay": "Pagar {amount}",
+      "opening": "Abriendo el pago",
+      "through": "Tarjeta, Apple Pay, Google Pay y más. El impuesto se añade al pagar donde corresponda.",
+      "bar": {
+        "one": "{count} artículo, {amount}",
+        "other": "{count} artículos, {amount}"
+      },
+      "checkOut": "Pagar",
+      "failed": "No se pudo completar. Inténtalo de nuevo en un momento.",
+      "subscribed": "Ya tienes una suscripción Patron activa, así que el plan salió del carrito.",
+      "stale": "Algo de tu carrito ya no está a la venta o ya es tuyo. Quítalo e inténtalo de nuevo."
+    }
   }
 }

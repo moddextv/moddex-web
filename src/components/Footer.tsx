@@ -42,8 +42,8 @@ export const Footer: FC<{ locale: Locale }> = ({ locale }) => {
             <FooterLink href="/about" icon={<span className="w-[18px]" aria-hidden="true" />}>
               {t('pages.about', { brandName: config.brand.name })}
             </FooterLink>
-            <FooterLink href="/donate" icon={<span className="w-[18px]" aria-hidden="true" />}>
-              {t('pages.donate')}
+            <FooterLink href="/support" icon={<span className="w-[18px]" aria-hidden="true" />}>
+              {t('pages.support')}
             </FooterLink>
             <FooterLink
               href={config.brand.discordUrl}

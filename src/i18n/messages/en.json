@@ -405,55 +405,6 @@
     "signInBlurb": "It's team only, so moddex has to know which Twitch account is yours before it can check.",
     "signInHeading": "The dashboard needs a Twitch sign-in"
   },
-  "donate": {
-    "addsUp": "Donations add up, so two smaller ones unlock what one larger one would.",
-    "chatOnly": "The colors show beside your name on moddex now, and in Twitch chat once the FrankerFaceZ add-on ships. Pick yours in your settings and it is already set when it does.",
-    "chooseAmount": "Choose an amount",
-    "continue": "Continue to Stripe",
-    "custom": "Custom",
-    "customLabel": "Amount in USD",
-    "cycle": {
-      "one": "{count} badge included.",
-      "other": "{count} badges included, click to preview."
-    },
-    "givenCounted": "The {given} you already gave counts too, so the preview shows everything you will wear.",
-    "heading": "{brandName} runs on one server and no advertising",
-    "holds": {
-      "accounts": "accounts",
-      "backups": "of backups retained",
-      "backupsValue": "14 days",
-      "channels": "channels",
-      "roleRecords": "role records",
-      "title": "What the money holds up"
-    },
-    "howItWorks": "How the badges work",
-    "lead": "No paid tier, nothing behind a login, and the api is open. Donations are the only thing keeping it that way.",
-    "metaDescription": "{brandName} runs on one server and no advertising. No paid tier, nothing behind a login, and the api is open.",
-    "nextBadge": "Show the next badge",
-    "oneTime": "one time, USD",
-    "opening": "Opening Stripe",
-    "previewName": "YourNameHere",
-    "signedIn": "Signed in as {login}, so the badges land on that account automatically.",
-    "signedOut": "Sign in with Twitch first and the badge lands on your profile automatically. Donating signed out works too, it just needs a message in the Discord afterward.",
-    "startsAt": "The badge starts at {amount}. Anything below still helps.",
-    "straight": {
-      "one": "A contribution to running costs, not a purchase.",
-      "three": "Generally non-refundable. If something went wrong, write and we'll sort it out.",
-      "title": "Being straight about it",
-      "two": "The badges are cosmetic. They don't unlock anything and carry no monetary value."
-    },
-    "stripeUnreachable": "We couldn't reach Stripe, so nothing was charged. Try again in a moment.",
-    "tooSmall": "Enter at least {amount}.",
-    "top": "Top",
-    "topCounted": "The {given} you already gave counts, so this is all you are missing for the crown.",
-    "topHeld": "The crown is yours. Thank you for keeping moddex running!",
-    "topIncluded": {
-      "one": "Takes the top supporter crown.",
-      "other": "Takes the top supporter crown. {count} badges included, click to preview."
-    },
-    "whatYouGet": "What you get",
-    "yours": "Yours with a donation of {amount} or more."
-  },
   "errors": {
     "banned": {
       "body": "Twitch isn't serving this account, so {brandName} won't serve a profile for it either. Any roles it held stay in the index, just hidden for as long as this lasts.",
@@ -470,21 +421,6 @@
       "sticks": "This one usually sticks.",
       "stillIndexed": "Still indexed",
       "unrecognized": "We show you whatever Twitch said, even when we don't recognize it."
-    },
-    "checkout": {
-      "askDiscord": "Ask on Discord",
-      "badge": "Donator badge",
-      "body": "{brandName} couldn't read the checkout session back from Stripe, so it can't show you a summary. None of that touches the donation itself.",
-      "byHand": "If the badge is still missing an hour from now, send us the Stripe receipt and we'll assign it by hand.",
-      "checkProfile": "Check your profile",
-      "emailed": "Stripe will email it",
-      "granted": "Granted by the webhook",
-      "heading": "Your payment is fine. This page isn't.",
-      "payment": "Payment",
-      "receipt": "Receipt",
-      "taken": "Taken by Stripe",
-      "thisPage": "This page",
-      "unreadable": "Couldn't read the session"
     },
     "common": {
       "lookUp": "Look up someone else"
@@ -708,10 +644,6 @@
     "yourAvatar": "Your Twitch avatar"
   },
   "notices": {
-    "noCheckout": {
-      "body": "This address only means something right after a Stripe checkout. You've probably come from a bookmark.",
-      "heading": "There's no checkout to show"
-    },
     "optedOut": {
       "after": "Nothing went wrong, and there's nothing to retry.",
       "body": "<name>{username}</name> switched the opt-out on.",
@@ -753,14 +685,14 @@
     "channels": "Channels",
     "dashboard": "Dashboard",
     "discord": "Discord",
-    "donate": "Donate",
     "home": "Home",
     "leaderboard": "Leaderboard",
     "privacy": "Privacy",
     "profile": "My profile",
     "settings": "Settings",
     "status": "Status",
-    "terms": "Terms"
+    "terms": "Terms",
+    "support": "Support"
   },
   "past": {
     "toggle": "Earlier",
@@ -938,34 +870,180 @@
       "scopes": "Twitch withheld the permission to read your moderated channels, so nothing was shared.",
       "signin": "Your session ended before this finished. Sign in and try again.",
       "state": "That link expired or didn't belong to this session. Start again from the button above."
+    },
+    "patron": {
+      "title": "Patron",
+      "renews": "Your subscription renews on {date}.",
+      "ends": "Your subscription ends on {date} and will not renew. Your badges stay, they just stand still again.",
+      "gifted": "You are a patron until {date}. Subscribe on <link>the support page</link> to keep it going.",
+      "none": "You are not a patron. Patron and the shop are on <link>the support page</link>.",
+      "stop": "Stop renewing",
+      "keep": "Keep renewing",
+      "failed": "That did not go through. Try again in a moment."
     }
   },
   "site": {
     "description": "Every channel a Twitch account holds mod, vip or founder in, and the day they got it. Twitch shows a broadcaster their own list. {brandName} keeps the other half.",
     "tagline": "Twitch mod, vip and founder lists"
   },
-  "success": {
-    "amount": "Amount",
-    "assignedTo": "Assigned to",
-    "body": "Donations are the only thing keeping {brandName} free to read, and there's no paid tier waiting in the wings. Whatever your total has earned is on <login>{login}</login> already, beside your name and in your settings to wear in chat.",
-    "emailed": "Emailed by Stripe",
-    "heading": "Thank you, genuinely",
-    "metaTitle": "Thank you",
-    "noLogin": {
-      "askDiscord": "Ask on Discord",
-      "body": "Stripe didn't pass back a Twitch username, so there's no profile to put the badge on. Send us the reference below plus your Twitch name and we'll assign it by hand.",
-      "heading": "The payment worked. The badge needs one more step.",
-      "notReturned": "not returned by Stripe",
-      "reference": "Payment reference"
+  "support": {
+    "metaDescription": "Keep {brandName} running and get badges for Twitch chat: colours that add up, Patron, gifts and a shop.",
+    "heading": "Support moddex",
+    "lead": "moddex is free and stays free. Help keep it running and your name in chat gets something to show for it.",
+    "paid": "<b>Thank you!</b> Your payment went through. Badges show up within a minute, reload if they are not here yet.",
+    "giftReceived": {
+      "one": "{from} gave you {count} month of Patron.",
+      "other": "{from} gave you {count} months of Patron."
     },
-    "receipt": "Receipt",
-    "reference": "Reference",
-    "seeProfile": "See it on your profile",
-    "settled": "Payment settled",
-    "unlocked": {
-      "one": "Unlocked with this donation.",
-      "other": "Unlocked with this donation. Click through them."
+    "giftReceivedAnonymous": {
+      "one": "Somebody gave you {count} month of Patron.",
+      "other": "Somebody gave you {count} months of Patron."
     },
-    "wearOne": "Pick one to wear"
+    "signIn": "Sign in with Twitch",
+    "inCart": "In cart",
+    "names": {
+      "supporter": "Green",
+      "supporter-sky": "Sky",
+      "supporter-violet": "Violet",
+      "supporter-rose": "Rose",
+      "supporter-ember": "Ember",
+      "supporter-fuchsia": "Fuchsia",
+      "top-supporter": "Top supporter",
+      "top-supporter-onyx": "Onyx crown",
+      "top-supporter-platinum": "Platinum crown",
+      "patron": "Patron",
+      "verified": "Verified"
+    },
+    "mine": {
+      "title": "Your badge in chat",
+      "signedIn": "Signed in as {login}",
+      "signedOut": "Not signed in",
+      "pitch": "Sign in with Twitch and <b>Verified</b> is yours, free. Everything you get here lands on that account.",
+      "pick": "Chat shows one badge next to your name. Pick it here, or none at all.",
+      "none": "None",
+      "inChat": "In chat",
+      "takeOff": "Take off",
+      "wear": "Wear",
+      "renews": "Patron, renews {date}",
+      "until": "Patron until {date}"
+    },
+    "give": {
+      "eyebrow": "One-time, any amount, it adds up",
+      "title": "Support",
+      "total": "Your total",
+      "next": "<b>{name}</b> at {at}, {missing} to go",
+      "all": "Every colour unlocked",
+      "unlocked": "Unlocked",
+      "gets": "{amount} gets you {name}",
+      "any": "Any",
+      "top": "Top",
+      "custom": "Custom",
+      "customLabel": "Amount in dollars",
+      "add": "Add {amount}",
+      "change": "Change to {amount}",
+      "unlocks": "This unlocks {names}"
+    },
+    "patron": {
+      "eyebrow": "Monthly or yearly",
+      "title": "Patron",
+      "perk1": "A badge of its own",
+      "perk1Text": "Teal neon, yours to wear for as long as you stay.",
+      "perk2": "Green comes with it",
+      "perk2Text": "The first colour unlocks the day you start, and it stays yours.",
+      "perk3": "Everything you wear moves",
+      "perk3Text": "Verified, your colours and your shop badges. Stop any time and they stand still again.",
+      "self": "For yourself",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "free": "2 months free",
+      "addMonthly": "Add monthly",
+      "addYearly": "Add yearly",
+      "cancel": "Cancel any time in your settings.",
+      "startsAfter": "Billing starts when your current time runs out on {date}.",
+      "subscribed": "You are a patron and it renews on {date}. <link>Manage it in your settings.</link>"
+    },
+    "gift": {
+      "title": "Gift to someone on Twitch",
+      "login": "Twitch login",
+      "placeholder": "twitch login",
+      "months": {
+        "one": "{count} mo",
+        "other": "{count} mo"
+      },
+      "add": "Add gift",
+      "anonymous": "Anonymous",
+      "once": "Paid once, never renews",
+      "unknown": "There is no Twitch account called {login} here.",
+      "tooMany": "Up to {count} gifts per payment."
+    },
+    "shop": {
+      "eyebrow": "Yours for good, with or without Patron",
+      "title": "Shop",
+      "previewing": "Previewing",
+      "limited": "Limited",
+      "daysLeft": {
+        "one": "{count} day left",
+        "other": "{count} days left"
+      },
+      "wearLabel": "Wear {name}",
+      "previewLabel": "Preview {name} in chat",
+      "owned": "Owned",
+      "add": "Add to cart",
+      "coming": "Coming",
+      "from": "From {date}",
+      "soon": "Soon"
+    },
+    "chat": {
+      "title": "Your chat",
+      "animated": "Animated",
+      "noBadge": "No badge",
+      "previewOnly": "Preview only, <stop>stop</stop>",
+      "none": "Chat shows no badge",
+      "moving": "Moving, you are a patron",
+      "still": "Animation off",
+      "withPatron": "Moves with Patron",
+      "you": "you",
+      "line1": "thanks for the stream FeelsStrongMan",
+      "line2": "that clutch EZ Clap",
+      "line3": "gg peepoHappy",
+      "line4": "chat is cooking WAYTOODANK",
+      "line6": "first time here AYAYA"
+    },
+    "cart": {
+      "title": "Cart",
+      "empty": "Empty",
+      "nothing": "Support, Patron, gifts and badges all land here, and you pay once.",
+      "support": "Support",
+      "oneTime": "One-time",
+      "design": "Shop badge, yours for good",
+      "monthly": "Patron, monthly",
+      "yearly": "Patron, yearly",
+      "renewsMonth": "Renews every month, cancel any time",
+      "renewsYear": "Renews every year, cancel any time",
+      "giftFor": "Gift for {login}",
+      "giftNote": {
+        "one": "{count} month, once",
+        "other": "{count} months, once"
+      },
+      "giftNoteAnonymous": {
+        "one": "{count} month, once, anonymous",
+        "other": "{count} months, once, anonymous"
+      },
+      "remove": "Remove {name}",
+      "total": "Total",
+      "becomes": "Your total becomes {total}.",
+      "becomesUnlocking": "Your total becomes {total}, unlocking {names}.",
+      "pay": "Pay {amount}",
+      "opening": "Opening checkout",
+      "through": "Card, Apple Pay, Google Pay and more. Sales tax is added at checkout where it applies.",
+      "bar": {
+        "one": "{count} item, {amount}",
+        "other": "{count} items, {amount}"
+      },
+      "checkOut": "Check out",
+      "failed": "That did not go through. Try again in a moment.",
+      "subscribed": "You already have a running Patron subscription, so the plan left your cart.",
+      "stale": "Something in your cart is no longer for sale or already yours. Remove it and try again."
+    }
   }
 }

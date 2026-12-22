@@ -203,7 +203,7 @@
       "affiliate": "Affiliés",
       "partner": "Partenaires",
       "staff": "Staff",
-      "verified": "Vérifiés"
+      "verified": "Vérifié"
     },
     "sort": {
       "activeAria": "Trié par {label}, {ends}. Appuie pour inverser.",
@@ -405,55 +405,6 @@
     "signInBlurb": "C'est réservé à l'équipe, donc moddex doit savoir quel compte Twitch est le tien avant de pouvoir vérifier.",
     "signInHeading": "Le tableau de bord demande une connexion Twitch"
   },
-  "donate": {
-    "addsUp": "Les dons s'additionnent, deux petits débloquent donc ce qu'un plus gros débloquerait.",
-    "chatOnly": "Les couleurs apparaissent déjà à côté de ton nom sur moddex, et dans le chat Twitch dès que l'add-on FrankerFaceZ sortira. Choisis la tienne dans tes paramètres et elle sera déjà en place.",
-    "chooseAmount": "Choisis un montant",
-    "continue": "Continuer vers Stripe",
-    "custom": "Libre",
-    "customLabel": "Montant en USD",
-    "cycle": {
-      "one": "{count} badge inclus.",
-      "other": "{count} badges inclus, clique pour voir."
-    },
-    "givenCounted": "Tes {given} déjà donnés comptent aussi, l'aperçu montre tout ce que tu porteras.",
-    "heading": "{brandName} tourne sur un seul serveur et sans publicité",
-    "holds": {
-      "accounts": "comptes",
-      "backups": "de sauvegardes conservées",
-      "backupsValue": "14 jours",
-      "channels": "chaînes",
-      "roleRecords": "enregistrements de rôles",
-      "title": "Ce que l'argent fait tenir"
-    },
-    "howItWorks": "Comment marchent les badges",
-    "lead": "Pas d'offre payante, rien derrière une connexion, et l'api est ouverte. Les dons sont la seule chose qui maintient cela.",
-    "metaDescription": "{brandName} tourne sur un seul serveur et sans publicité. Pas d'offre payante, rien derrière une connexion, et l'api est ouverte.",
-    "nextBadge": "Voir le badge suivant",
-    "oneTime": "une fois, USD",
-    "opening": "Ouverture de Stripe",
-    "previewName": "TonPseudo",
-    "signedIn": "Connecté en tant que {login}, les badges arrivent donc automatiquement sur ce compte.",
-    "signedOut": "Connecte-toi d'abord avec Twitch et le badge arrive automatiquement sur ton profil. Donner sans être connecté fonctionne aussi, il faut juste un message sur le Discord ensuite.",
-    "startsAt": "Le badge commence à {amount}. En dessous, ça aide quand même.",
-    "straight": {
-      "one": "Une contribution aux frais de fonctionnement, pas un achat.",
-      "three": "En général non remboursable. Si quelque chose s'est mal passé, écris-nous et on arrangera ça.",
-      "title": "Pour être clair",
-      "two": "Les badges sont décoratifs. Ils ne débloquent rien et n'ont aucune valeur monétaire."
-    },
-    "stripeUnreachable": "Nous n'avons pas pu joindre Stripe, donc rien n'a été débité. Réessaie dans un instant.",
-    "tooSmall": "Entre au moins {amount}.",
-    "top": "Top",
-    "topCounted": "Tes {given} déjà donnés comptent, il ne te manque que ça pour la couronne.",
-    "topHeld": "La couronne est à toi. Merci de faire tourner moddex !",
-    "topIncluded": {
-      "one": "Prend la couronne de top soutien.",
-      "other": "Prend la couronne de top soutien. {count} badges inclus, clique pour voir."
-    },
-    "whatYouGet": "Ce que tu reçois",
-    "yours": "À toi avec un don de {amount} ou plus."
-  },
   "errors": {
     "banned": {
       "body": "Twitch ne sert pas ce compte, donc {brandName} ne servira pas de profil pour lui non plus. Les rôles qu'il détenait restent dans l'index, simplement masqués tant que cela dure.",
@@ -470,21 +421,6 @@
       "sticks": "Celui-ci est généralement définitif.",
       "stillIndexed": "Toujours indexé",
       "unrecognized": "Nous affichons ce que Twitch a dit, même quand nous ne le reconnaissons pas."
-    },
-    "checkout": {
-      "askDiscord": "Demander sur Discord",
-      "badge": "Badge de donateur",
-      "body": "{brandName} n'a pas pu relire la session de paiement depuis Stripe, il ne peut donc pas te montrer de récapitulatif. Rien de tout cela ne touche au don lui-même.",
-      "byHand": "Si le badge manque encore dans une heure, envoie-nous le reçu Stripe et nous l'attribuerons à la main.",
-      "checkProfile": "Vérifier ton profil",
-      "emailed": "Stripe l'enverra par e-mail",
-      "granted": "Attribué par le webhook",
-      "heading": "Ton paiement va bien. Cette page, non.",
-      "payment": "Paiement",
-      "receipt": "Reçu",
-      "taken": "Encaissé par Stripe",
-      "thisPage": "Cette page",
-      "unreadable": "Session illisible"
     },
     "common": {
       "lookUp": "Chercher quelqu'un d'autre"
@@ -708,10 +644,6 @@
     "yourAvatar": "Ton avatar Twitch"
   },
   "notices": {
-    "noCheckout": {
-      "body": "Cette adresse n'a de sens que juste après un paiement Stripe. Tu viens probablement d'un favori.",
-      "heading": "Il n'y a aucun paiement à afficher"
-    },
     "optedOut": {
       "after": "Rien n'a échoué, et il n'y a rien à réessayer.",
       "body": "<name>{username}</name> a activé le retrait.",
@@ -753,14 +685,14 @@
     "channels": "Chaînes",
     "dashboard": "Tableau de bord",
     "discord": "Discord",
-    "donate": "Faire un don",
     "home": "Accueil",
     "leaderboard": "Classement",
     "privacy": "Confidentialité",
     "profile": "Mon profil",
     "settings": "Paramètres",
     "status": "Statut",
-    "terms": "Conditions"
+    "terms": "Conditions",
+    "support": "Soutenir"
   },
   "past": {
     "toggle": "Auparavant",
@@ -938,34 +870,180 @@
       "scopes": "Twitch a retenu l'autorisation de lire tes chaînes modérées, donc rien n'a été partagé.",
       "signin": "Ta session s'est terminée avant la fin. Connecte-toi et réessaie.",
       "state": "Ce lien a expiré ou n'appartenait pas à cette session. Recommence depuis le bouton ci-dessus."
+    },
+    "patron": {
+      "title": "Patron",
+      "renews": "Ton abonnement se renouvelle le {date}.",
+      "ends": "Ton abonnement se termine le {date} et ne sera pas renouvelé. Tes badges restent, ils redeviennent simplement fixes.",
+      "gifted": "Tu es Patron jusqu'au {date}. Abonne-toi sur <link>la page de soutien</link> pour continuer.",
+      "none": "Tu n'es pas Patron. Patron et la boutique sont sur <link>la page de soutien</link>.",
+      "stop": "Arrêter le renouvellement",
+      "keep": "Continuer le renouvellement",
+      "failed": "Ça n'est pas passé. Réessaie dans un instant."
     }
   },
   "site": {
     "description": "Toutes les chaînes où un compte Twitch est mod, vip ou fondateur, et le jour où il l'est devenu. Twitch montre à un streamer sa propre liste. {brandName} garde l'autre moitié.",
     "tagline": "Listes de mods, vips et fondateurs Twitch"
   },
-  "success": {
-    "amount": "Montant",
-    "assignedTo": "Attribué à",
-    "body": "Les dons sont la seule chose qui garde {brandName} librement consultable, et aucune offre payante n'attend en coulisses. Tout ce que ton total a débloqué est déjà sur <login>{login}</login>, à côté de ton nom et dans tes paramètres pour le porter dans le chat.",
-    "emailed": "Envoyé par e-mail par Stripe",
-    "heading": "Merci, sincèrement",
-    "metaTitle": "Merci",
-    "noLogin": {
-      "askDiscord": "Demander sur Discord",
-      "body": "Stripe n'a pas renvoyé de nom Twitch, il n'y a donc pas de profil sur lequel poser le badge. Envoie-nous la référence ci-dessous avec ton nom Twitch et nous l'attribuerons à la main.",
-      "heading": "Le paiement a fonctionné. Le badge demande une étape de plus.",
-      "notReturned": "non renvoyé par Stripe",
-      "reference": "Référence de paiement"
+  "support": {
+    "metaDescription": "Aide {brandName} à tourner et obtiens des badges pour le chat Twitch : des couleurs qui s'additionnent, Patron, des cadeaux et une boutique.",
+    "heading": "Soutenir moddex",
+    "lead": "moddex est gratuit et le restera. Aide à le faire tourner, et ton nom dans le chat le montre.",
+    "paid": "<b>Merci !</b> Ton paiement est passé. Les badges arrivent en moins d'une minute, recharge la page s'ils ne sont pas encore là.",
+    "giftReceived": {
+      "one": "{from} t'a offert {count} mois de Patron.",
+      "other": "{from} t'a offert {count} mois de Patron."
     },
-    "receipt": "Reçu",
-    "reference": "Référence",
-    "seeProfile": "Le voir sur ton profil",
-    "settled": "Paiement réglé",
-    "unlocked": {
-      "one": "Débloqué avec ce don.",
-      "other": "Débloqués avec ce don. Clique pour les parcourir."
+    "giftReceivedAnonymous": {
+      "one": "Quelqu'un t'a offert {count} mois de Patron.",
+      "other": "Quelqu'un t'a offert {count} mois de Patron."
     },
-    "wearOne": "En choisir un à porter"
+    "signIn": "Se connecter avec Twitch",
+    "inCart": "Dans le panier",
+    "names": {
+      "supporter": "Vert",
+      "supporter-sky": "Ciel",
+      "supporter-violet": "Violet",
+      "supporter-rose": "Rose",
+      "supporter-ember": "Braise",
+      "supporter-fuchsia": "Fuchsia",
+      "top-supporter": "Meilleur soutien",
+      "top-supporter-onyx": "Couronne onyx",
+      "top-supporter-platinum": "Couronne platine",
+      "patron": "Patron",
+      "verified": "Vérifié"
+    },
+    "mine": {
+      "title": "Ton badge dans le chat",
+      "signedIn": "Connecté en tant que {login}",
+      "signedOut": "Non connecté",
+      "pitch": "Connecte-toi avec Twitch et <b>Vérifié</b> est à toi, gratuitement. Tout ce que tu obtiens ici arrive sur ce compte.",
+      "pick": "Le chat affiche un badge à côté de ton nom. Choisis-le ici, ou aucun.",
+      "none": "Aucun",
+      "inChat": "Dans le chat",
+      "takeOff": "Retirer",
+      "wear": "Porter",
+      "renews": "Patron, renouvelé le {date}",
+      "until": "Patron jusqu'au {date}"
+    },
+    "give": {
+      "eyebrow": "Une fois, n'importe quel montant, ça s'additionne",
+      "title": "Soutenir",
+      "total": "Ton total",
+      "next": "<b>{name}</b> à {at}, encore {missing}",
+      "all": "Toutes les couleurs débloquées",
+      "unlocked": "Débloqué",
+      "gets": "{amount} te donne {name}",
+      "any": "Libre",
+      "top": "Top",
+      "custom": "Autre",
+      "customLabel": "Montant en dollars",
+      "add": "Ajouter {amount}",
+      "change": "Passer à {amount}",
+      "unlocks": "Ça débloque {names}"
+    },
+    "patron": {
+      "eyebrow": "Mensuel ou annuel",
+      "title": "Patron",
+      "perk1": "Un badge à part",
+      "perk1Text": "Néon turquoise, à toi tant que tu restes.",
+      "perk2": "Le vert est inclus",
+      "perk2Text": "La première couleur se débloque dès le premier jour et reste à toi.",
+      "perk3": "Tout ce que tu portes s'anime",
+      "perk3Text": "Vérifié, tes couleurs et tes badges de la boutique. Arrête quand tu veux, ils redeviennent simplement fixes.",
+      "self": "Pour toi",
+      "monthly": "Mensuel",
+      "yearly": "Annuel",
+      "free": "2 mois offerts",
+      "addMonthly": "Ajouter le mensuel",
+      "addYearly": "Ajouter l'annuel",
+      "cancel": "Résiliable à tout moment dans tes paramètres.",
+      "startsAfter": "La facturation commence quand ton temps actuel se termine le {date}.",
+      "subscribed": "Tu es Patron et ça se renouvelle le {date}. <link>Gère-le dans tes paramètres.</link>"
+    },
+    "gift": {
+      "title": "Offrir à quelqu'un sur Twitch",
+      "login": "Identifiant Twitch",
+      "placeholder": "identifiant twitch",
+      "months": {
+        "one": "{count} mois",
+        "other": "{count} mois"
+      },
+      "add": "Ajouter le cadeau",
+      "anonymous": "Anonyme",
+      "once": "Payé une fois, jamais renouvelé",
+      "unknown": "Il n'y a pas de compte Twitch nommé {login} ici.",
+      "tooMany": "{count} cadeaux au plus par paiement."
+    },
+    "shop": {
+      "eyebrow": "À toi pour de bon, avec ou sans Patron",
+      "title": "Boutique",
+      "previewing": "Aperçu",
+      "limited": "Limité",
+      "daysLeft": {
+        "one": "encore {count} jour",
+        "other": "encore {count} jours"
+      },
+      "wearLabel": "Porter {name}",
+      "previewLabel": "Voir {name} dans le chat",
+      "owned": "Possédé",
+      "add": "Ajouter au panier",
+      "coming": "Bientôt",
+      "from": "À partir du {date}",
+      "soon": "Bientôt"
+    },
+    "chat": {
+      "title": "Ton chat",
+      "animated": "Animé",
+      "noBadge": "Aucun badge",
+      "previewOnly": "Aperçu seulement, <stop>arrêter</stop>",
+      "none": "Le chat n'affiche aucun badge",
+      "moving": "Animé, tu es Patron",
+      "still": "Animation coupée",
+      "withPatron": "S'anime avec Patron",
+      "you": "toi",
+      "line1": "merci pour le stream FeelsStrongMan",
+      "line2": "quel clutch EZ Clap",
+      "line3": "gg peepoHappy",
+      "line4": "le chat s'emballe WAYTOODANK",
+      "line6": "première fois ici AYAYA"
+    },
+    "cart": {
+      "title": "Panier",
+      "empty": "Vider",
+      "nothing": "Soutien, Patron, cadeaux et badges arrivent tous ici, et tu paies une seule fois.",
+      "support": "Soutenir",
+      "oneTime": "Une fois",
+      "design": "Badge de la boutique, à toi pour de bon",
+      "monthly": "Patron, mensuel",
+      "yearly": "Patron, annuel",
+      "renewsMonth": "Renouvelé chaque mois, résiliable à tout moment",
+      "renewsYear": "Renouvelé chaque année, résiliable à tout moment",
+      "giftFor": "Cadeau pour {login}",
+      "giftNote": {
+        "one": "{count} mois, une fois",
+        "other": "{count} mois, une fois"
+      },
+      "giftNoteAnonymous": {
+        "one": "{count} mois, une fois, anonyme",
+        "other": "{count} mois, une fois, anonyme"
+      },
+      "remove": "Retirer {name}",
+      "total": "Total",
+      "becomes": "Ton total passe à {total}.",
+      "becomesUnlocking": "Ton total passe à {total}, ce qui débloque {names}.",
+      "pay": "Payer {amount}",
+      "opening": "Ouverture du paiement",
+      "through": "Carte, Apple Pay, Google Pay et plus. La taxe s'ajoute au paiement là où elle s'applique.",
+      "bar": {
+        "one": "{count} article, {amount}",
+        "other": "{count} articles, {amount}"
+      },
+      "checkOut": "Payer",
+      "failed": "Ça n'est pas passé. Réessaie dans un instant.",
+      "subscribed": "Tu as déjà un abonnement Patron en cours, la formule a donc quitté ton panier.",
+      "stale": "Quelque chose dans ton panier n'est plus en vente ou t'appartient déjà. Retire-le et réessaie."
+    }
   }
 }

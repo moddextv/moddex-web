@@ -19,9 +19,16 @@ import {
   getSelectedUserChatBadge
 } from '@/utils/badges';
 import { getBadges } from '@/utils/api/moddex/public';
-import { getChannelConnection, getHiddenChannels, getModeratedShare } from '@/utils/api/moddex/me';
+import {
+  getChannelConnection,
+  getHiddenChannels,
+  getModeratedShare,
+  getUserChatBadges
+} from '@/utils/api/moddex/me';
 import { TwitchIcon } from '@/components/Icons';
 import { HiddenChannels } from '@/components/Settings/HiddenChannels';
+import { Patron } from '@/components/Settings/Patron';
+import { patronRenewal } from '@/utils/stripe';
 import { getUserById, getUserIgnoreState } from '@/utils/user';
 import { NO_CHAT_BADGE, UserChatBadges } from '@/misc/badges';
 import { config } from '@/config';
@@ -83,6 +90,13 @@ export default async function SettingsPage({
     patron: false,
     twins: {}
   };
+
+  const [patronUntil, renewal] = await Promise.all([
+    getUserChatBadges<unknown>(userId)
+      .then((mine) => mine.patronUntil ?? null)
+      .catch(() => null),
+    patronRenewal(userId).catch(() => null)
+  ]);
 
   const [isIgnored, availableUserChatBadges, self, connection, hidden, share] = await Promise.all([
     getUserIgnoreState(userId),
@@ -166,6 +180,20 @@ export default async function SettingsPage({
             </div>
           </section>
         )}
+
+        <section
+          id="patron"
+          className="enter pb-6 scroll-mt-24"
+          style={{ '--i': 3 } as CSSProperties}
+          aria-labelledby="settings-patron"
+        >
+          <div className="panel">
+            <h2 id="settings-patron" className="text-h2 mb-4">
+              {t('settings.patron.title')}
+            </h2>
+            <Patron until={patronUntil} renewal={renewal} />
+          </div>
+        </section>
 
         <section
           className="enter pb-4"

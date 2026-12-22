@@ -281,11 +281,11 @@ export const NavMenu: FC<NavMenuProps> = ({ session }) => {
 
                 <DropdownItem
                   key="donate"
-                  textValue={t('pages.donate')}
-                  href={path('/donate')}
-                  {...here(path('/donate'))}
+                  textValue={t('pages.support')}
+                  href={path('/support')}
+                  {...here(path('/support'))}
                 >
-                  {t('pages.donate')}
+                  {t('pages.support')}
                 </DropdownItem>
 
                 <DropdownItem

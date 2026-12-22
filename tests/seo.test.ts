@@ -33,7 +33,12 @@ const pages = (dir = APP, prefix = ''): { route: string; file: string }[] =>
 const ROUTES = pages();
 
 // /c and /u only call permanentRedirect, so they render nothing to describe
-const REDIRECTS = ['/c/[username]/[[...role]]', '/u/[username]/[[...role]]'];
+const REDIRECTS = [
+  '/c/[username]/[[...role]]',
+  '/u/[username]/[[...role]]',
+  '/donate',
+  '/donate/success'
+];
 
 // the tab urls re-export the profile page, metadata included
 const INHERITED = ['/channel/[username]/[role]', '/user/[username]/[role]'];
@@ -76,23 +81,17 @@ describe('robots.txt', () => {
     expect(robots().sitemap).toBe('https://moddex.tv/sitemap.xml');
   });
 
-  it.each(['/dashboard', '/settings', '/insights', '/donate/success', '/design'])(
-    'keeps %s out',
-    (path) => {
-      expect(disallow).toContain(path);
-    }
-  );
+  it.each(['/dashboard', '/settings', '/insights', '/design'])('keeps %s out', (path) => {
+    expect(disallow).toContain(path);
+  });
 
   // the same page under three languages is three urls, and the translated slug
   // means /de/spenden/success is not something a reader of this list can guess
-  it.each(['/dashboard', '/settings', '/donate/success', '/design'])(
-    'keeps %s out in every language too',
-    (path) => {
-      for (const locale of LOCALES) {
-        expect(disallow, `${locale} ${path}`).toContain(localePath(locale, path));
-      }
+  it.each(['/dashboard', '/settings', '/design'])('keeps %s out in every language too', (path) => {
+    for (const locale of LOCALES) {
+      expect(disallow, `${locale} ${path}`).toContain(localePath(locale, path));
     }
-  );
+  });
 
   // /insights is served by caddy and /api by the api. naming a locale beside
   // either is the mistake the allowlist exists to prevent
@@ -102,7 +101,7 @@ describe('robots.txt', () => {
     }
   });
 
-  it.each(['/', '/channel', '/user', '/leaderboard', '/donate', '/about', '/privacy', '/tos'])(
+  it.each(['/', '/channel', '/user', '/leaderboard', '/support', '/about', '/privacy', '/tos'])(
     'allows %s',
     (path) => {
       expect(disallow.some((rule) => path === rule || path.startsWith(`${rule}/`))).toBe(false);
@@ -158,8 +157,7 @@ describe('a page disallowed in robots.txt also sends noindex', () => {
   it.each([
     ['dashboard', 'page.tsx'],
     ['settings', 'page.tsx'],
-    ['design', 'page.tsx'],
-    ['donate', 'success', 'page.tsx']
+    ['design', 'page.tsx']
   ])('%s/%s', (...parts) => {
     expect(read(...parts)).toContain('robots: { index: false, follow: false }');
   });
@@ -184,7 +182,7 @@ describe('the sitemap lists pages, not rows', () => {
   const paths = async () =>
     (await entries()).map((entry) => entry.url.replace('https://moddex.tv', ''));
 
-  it.each(['/', '/channel', '/user', '/leaderboard', '/donate', '/about', '/privacy', '/tos'])(
+  it.each(['/', '/channel', '/user', '/leaderboard', '/support', '/about', '/privacy', '/tos'])(
     'carries %s',
     async (path) => {
       expect(await paths()).toContain(path);

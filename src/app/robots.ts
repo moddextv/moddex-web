@@ -4,7 +4,7 @@ import { LOCALIZED_SEGMENTS } from '@/i18n/routes.mjs';
 import type { MetadataRoute } from 'next';
 
 // a dashboard on this domain rather than a subdomain, so it reads as a page
-const PRIVATE = ['/insights', '/dashboard', '/settings', '/donate/success', '/design', '/api/'];
+const PRIVATE = ['/insights', '/dashboard', '/settings', '/design', '/api/'];
 
 // /u and /c redirect into the same profiles, so a list naming one needs both
 const PROFILES = ['/user', '/channel', '/u', '/c'];

@@ -82,27 +82,3 @@ export const TeamOnly: FC<{ login?: string }> = ({ login }) => {
     </StatePage>
   );
 };
-
-export const NoCheckout: FC = () => {
-  const { t } = useI18n();
-
-  return (
-    <StatePage>
-      <h1 className="text-h1 mb-4">{t('notices.noCheckout.heading')}</h1>
-      <p className="text-lead text-primary-300 max-w-prose mb-8">{t('notices.noCheckout.body')}</p>
-
-      <div className="flex flex-wrap gap-3">
-        <LocaleLink href="/donate" className="btn">
-          {t('pages.donate')}
-        </LocaleLink>
-        <LocaleLink href="/" className="btn btn-soft">
-          {t('pages.home')}
-        </LocaleLink>
-      </div>
-
-      <p className="text-ui text-primary-400 mt-8">
-        <Status code={404} />
-      </p>
-    </StatePage>
-  );
-};
