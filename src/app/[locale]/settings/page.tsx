@@ -91,10 +91,13 @@ export default async function SettingsPage({
     twins: {}
   };
 
-  const [patronUntil, renewal] = await Promise.all([
+  const [{ patronUntil, patronVia }, renewal] = await Promise.all([
     getUserChatBadges<unknown>(userId)
-      .then((mine) => mine.patronUntil ?? null)
-      .catch(() => null),
+      .then((mine) => ({
+        patronUntil: mine.patronUntil ?? null,
+        patronVia: mine.patronVia ?? null
+      }))
+      .catch(() => ({ patronUntil: null, patronVia: null })),
     patronRenewal(userId).catch(() => null)
   ]);
 
@@ -191,7 +194,7 @@ export default async function SettingsPage({
             <h2 id="settings-patron" className="text-h2 mb-4">
               {t('settings.patron.title')}
             </h2>
-            <Patron until={patronUntil} renewal={renewal} />
+            <Patron until={patronUntil} renewal={renewal} byRole={patronVia === 'admin'} />
           </div>
         </section>
 

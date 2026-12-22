@@ -399,7 +399,75 @@
     "trendsTitle": "每晚工作的趨勢",
     "twitchLogin": "Twitch 登入名稱",
     "when": "時間",
-    "yield": "讓路"
+    "yield": "讓路",
+    "codes": {
+      "tab": "兌換碼",
+      "heading": "兌換碼",
+      "blurb": "兌換碼可發放 Patron 天數、商店徽章或兩者。禮物碼會立即給予。試用碼會開啟需要信用卡的結帳，免費天數結束後轉為月費訂閱。每個帳號對每一批只能兌換一次。",
+      "name": "名稱",
+      "kind": "類型",
+      "gift": "禮物",
+      "trial": "試用",
+      "giftHint": "立即給予，不需信用卡。",
+      "trialHint": "需要信用卡，之後每月 $2.99，除非取消。最多 730 天。",
+      "daysLabel": "Patron 天數",
+      "uses": "每個碼的使用次數",
+      "count": "產生幾個碼",
+      "custom": "自訂兌換碼",
+      "customHint": "字母與數字，4 到 32 個。留空則自動產生。",
+      "starts": "開始",
+      "expires": "結束",
+      "badges": "徽章",
+      "create": "建立兌換碼",
+      "createFailed": "無法建立兌換碼。",
+      "taken": "這個兌換碼已存在。",
+      "shownOnce": "請現在複製。只會儲存雜湊值，之後無法再顯示。",
+      "copyAll": "全部複製",
+      "copyLink": "複製連結",
+      "download": "下載 CSV",
+      "none": "還沒有兌換碼。",
+      "unreadable": "無法讀取兌換碼。",
+      "daysCount": {
+        "one": "{count} 天 Patron",
+        "other": "{count} 天 Patron"
+      },
+      "codesCount": {
+        "one": "{count} 個碼",
+        "other": "{count} 個碼"
+      },
+      "used": "已使用 {uses} / {total}",
+      "until": "至 {date}",
+      "status": {
+        "active": "啟用中",
+        "scheduled": "已排程",
+        "expired": "已過期",
+        "usedUp": "已用完",
+        "disabled": "已關閉"
+      },
+      "disable": "關閉",
+      "disableTitle": "要關閉這一批嗎？",
+      "disableBody": "{name} 會立即失效。已兌換的部分會保留。",
+      "disableFailed": "無法關閉這一批。"
+    },
+    "patron": {
+      "heading": "Patron 時間",
+      "blurb": "免費送給某人 Patron 天數，並附上理由。管理員因身分即為 Patron，不需要。贈送的時間會讓聊天中的徽章動起來，但不會讓任何人變綠。",
+      "days": "天數",
+      "reason": "理由",
+      "grant": "給予",
+      "granted": "{login} 的 Patron 到 {date}。",
+      "failed": "無法給予時間。",
+      "none": "尚未給予任何時間。",
+      "viaCode": "來自兌換碼",
+      "revoked": "已收回",
+      "takeBack": "收回",
+      "takeBackTitle": "要收回這段時間嗎？",
+      "takeBackBody": {
+        "one": "{login} 會失去 {count} 天 Patron。",
+        "other": "{login} 會失去 {count} 天 Patron。"
+      },
+      "takeBackFailed": "無法收回時間。"
+    }
   },
   "dashboard": {
     "signInBlurb": "這裡只限團隊，所以 moddex 必須先知道哪個 Twitch 帳號是你的才能確認。",
@@ -879,7 +947,8 @@
       "none": "你還不是 Patron。Patron 和商店在<link>支持頁面</link>。",
       "stop": "停止續訂",
       "keep": "繼續續訂",
-      "failed": "沒有成功。請稍後再試一次。"
+      "failed": "沒有成功。請稍後再試一次。",
+      "byRole": "只要你持有管理員徽章，你就是 Patron。沒有需要續訂的東西。"
     }
   },
   "site": {
@@ -925,7 +994,8 @@
       "takeOff": "取下",
       "wear": "配戴",
       "renews": "Patron，{date} 續訂",
-      "until": "Patron 到 {date}"
+      "until": "Patron 到 {date}",
+      "byRole": "管理員身分的 Patron"
     },
     "give": {
       "eyebrow": "單次、任意金額、會累積",
@@ -960,7 +1030,8 @@
       "addYearly": "加入每年方案",
       "cancel": "隨時可以在設定中取消。",
       "startsAfter": "等你目前的時間在 {date} 結束後才開始收費。",
-      "subscribed": "你是 Patron，將於 {date} 續訂。<link>到設定中管理。</link>"
+      "subscribed": "你是 Patron，將於 {date} 續訂。<link>到設定中管理。</link>",
+      "byRole": "只要你是管理員，你就因身分而是 Patron。這裡不需要購買。"
     },
     "gift": {
       "title": "送給 Twitch 上的某人",
@@ -1044,6 +1115,25 @@
       "failed": "沒有成功。請稍後再試一次。",
       "subscribed": "你已經有進行中的 Patron 訂閱，所以方案已從購物車移除。",
       "stale": "購物車裡有東西已經停售或你已經擁有。請移除後再試一次。"
+    },
+    "code": {
+      "title": "有兌換碼嗎？",
+      "redeem": "兌換",
+      "field": "兌換碼",
+      "days": {
+        "one": "你獲得 {count} 天 Patron。",
+        "other": "你獲得 {count} 天 Patron。"
+      },
+      "badges": "{names} 已加入你的徽章。",
+      "failed": "無法兌換這個碼。",
+      "locked": "錯誤次數太多，請 15 分鐘後再試。",
+      "unknown": "這個兌換碼不存在。",
+      "disabled": "這個兌換碼已被關閉。",
+      "notStarted": "這個兌換碼尚未啟用。",
+      "expired": "這個兌換碼已過期。",
+      "usedUp": "這個兌換碼已用完。",
+      "already": "你已經兌換過這個了。",
+      "alreadyPatron": "你已經是 Patron，試用不會增加任何東西。"
     }
   }
 }

@@ -2,12 +2,12 @@
 
 import clsx from 'clsx';
 import { signIn } from 'next-auth/react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { CSSProperties, FC, FormEvent, ReactNode, useEffect, useMemo, useState } from 'react';
 import { CheckIcon, TwitchIcon } from '@/components/Icons';
 import { useI18n } from '@/i18n/context';
 import { useAction } from '@/hooks/useAction';
-import { findGiftRecipient, startCart } from '@/actions/shop';
+import { findGiftRecipient, redeemCode, startCart } from '@/actions/shop';
 import { setChatBadgeAnimate, setSelectedUserChatBadge } from '@/actions/settings';
 import { GIFTS, MAX_GIFTS, PLANS, type GiftMonths, type PlanKey } from '@/misc/shop';
 import { signInOptions } from '@/utils/signIn';
@@ -46,6 +46,7 @@ export interface Me {
   selected: string | null;
   animate: boolean;
   patronUntil: string | null;
+  patronVia: 'admin' | null;
   renews: boolean;
   gifts: { months: number; from: string | null }[];
 }
@@ -247,9 +248,11 @@ export const Support: FC<{
   twins: string[];
   me: Me | null;
   paid: boolean;
-}> = ({ locale, topCents, steps: ladder, names, items, upcoming, twins, me, paid }) => {
+  code?: string | null;
+}> = ({ locale, topCents, steps: ladder, names, items, upcoming, twins, me, paid, code }) => {
   const { t, rich } = useI18n();
   const pathname = usePathname();
+  const router = useRouter();
   const usd = (cents: number) => t.money(cents, 'USD').replace(/[.,]00(?=\D*$)/, '');
   const dollars = (cents: number) => usd(Math.ceil(cents / 100) * 100);
   const day = (iso: string) => t.date(iso);
@@ -270,6 +273,7 @@ export const Support: FC<{
   const [customOpen, setCustomOpen] = useState(false);
   const [customText, setCustomText] = useState('10');
   const [toast, setToast] = useState<string | null>(null);
+  const [codeText, setCodeText] = useState(code ?? '');
 
   useEffect(() => setNow(Date.now()), []);
 
@@ -303,6 +307,7 @@ export const Support: FC<{
   const motion = useAction(setChatBadgeAnimate, { onFailure: () => setAnimate((on) => !on) });
   const lookup = useAction(findGiftRecipient);
   const pay = useAction(startCart);
+  const redeem = useAction(redeemCode);
 
   const total = me?.totalCents ?? 0;
   const topAt = topCents + 1;
@@ -310,7 +315,9 @@ export const Support: FC<{
   const holdsGreen = owned.has('supporter');
   // a patron holds green whatever they gave, the ladder above it still needs money
   const counted = holdsGreen ? Math.max(total, ladder[0]?.cents ?? 100) : total;
-  const patron = Boolean(me?.patronUntil && now !== null && Date.parse(me.patronUntil) > now);
+  const byRole = me?.patronVia === 'admin';
+  const patron =
+    byRole || Boolean(me?.patronUntil && now !== null && Date.parse(me.patronUntil) > now);
   const moving = patron && animate;
 
   const STEPS = useMemo(
@@ -398,6 +405,53 @@ export const Support: FC<{
     put({ key: `gift-${to}`, type: 'gift', to, months: giftMonths, anonymous });
     setGiftTo('');
   };
+
+  const submitCode = async (event: FormEvent) => {
+    event.preventDefault();
+    const result = await redeem.run(locale, codeText.trim());
+    if (!result?.ok) {
+      if (result) setToast(t('support.code.failed'));
+      return;
+    }
+    if ('url' in result.data) {
+      window.location.assign(result.data.url);
+      return;
+    }
+    if ('refused' in result.data) {
+      const why = result.data.refused;
+      setToast(
+        [
+          'locked',
+          'unknown',
+          'disabled',
+          'notStarted',
+          'expired',
+          'usedUp',
+          'already',
+          'alreadyPatron'
+        ].includes(why)
+          ? t(`support.code.${why}`)
+          : t('support.code.failed')
+      );
+      return;
+    }
+    const { days, badges } = result.data.gift;
+    setToast(
+      [
+        days ? t('support.code.days', { count: days }) : '',
+        badges.length ? t('support.code.badges', { names: list(badges.map(nameOf)) }) : ''
+      ]
+        .filter(Boolean)
+        .join(' ')
+    );
+    setCodeText('');
+    router.refresh();
+  };
+
+  // a /redeem link lands here with the code filled in
+  useEffect(() => {
+    if (code) document.getElementById('code')?.scrollIntoView({ block: 'center' });
+  }, [code]);
 
   const checkout = async () => {
     if (!cart.length) return;
@@ -567,7 +621,8 @@ export const Support: FC<{
                 </p>
                 <h2 className="text-h2 leading-tight">{t('support.mine.title')}</h2>
               </div>
-              {patron && me?.patronUntil && (
+              {byRole && <p className="text-ui text-primary-400">{t('support.mine.byRole')}</p>}
+              {!byRole && patron && me?.patronUntil && (
                 <p className="text-ui text-primary-400">
                   {t(me.renews ? 'support.mine.renews' : 'support.mine.until', {
                     date: day(me.patronUntil)
@@ -858,7 +913,9 @@ export const Support: FC<{
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-lg border border-[var(--line)] p-4 flex flex-col">
                 <p className="text-meta text-primary-400 mb-3">{t('support.patron.self')}</p>
-                {me?.renews && patron ? (
+                {byRole ? (
+                  <p className="text-ui text-primary-300 mb-4">{t('support.patron.byRole')}</p>
+                ) : me?.renews && patron ? (
                   <p className="text-ui text-primary-300 mb-4">
                     {rich(
                       'support.patron.subscribed',
@@ -1242,6 +1299,32 @@ export const Support: FC<{
               </>
             )}
           </div>
+
+          {me && (
+            <form id="code" onSubmit={submitCode} className="panel scroll-mt-24">
+              <p className="text-meta text-primary-400 mb-3">{t('support.code.title')}</p>
+              <div className="flex gap-2">
+                <span className="search search-md flex-1 min-w-0">
+                  <input
+                    value={codeText}
+                    maxLength={64}
+                    autoComplete="off"
+                    spellCheck={false}
+                    aria-label={t('support.code.field')}
+                    onChange={(event) => setCodeText(event.target.value.toUpperCase())}
+                    className="tabular"
+                  />
+                </span>
+                <button
+                  type="submit"
+                  disabled={redeem.pending || !codeText.trim()}
+                  className="btn btn-soft shrink-0"
+                >
+                  {t('support.code.redeem')}
+                </button>
+              </div>
+            </form>
+          )}
         </aside>
       </div>
 

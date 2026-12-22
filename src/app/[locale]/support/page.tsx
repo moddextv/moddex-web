@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ paid?: string }>;
+  searchParams: Promise<{ paid?: string; code?: string }>;
 }
 
 export const generateMetadata = async ({ params }: Pick<Props, 'params'>): Promise<Metadata> => {
@@ -62,7 +62,7 @@ const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 
 export default async function SupportPage({ params, searchParams }: Props) {
   const locale = asLocale((await params).locale);
-  const { paid } = await searchParams;
+  const { paid, code } = await searchParams;
   const t = getTranslator(locale);
 
   const [catalogue, top, session] = await Promise.all([
@@ -129,6 +129,7 @@ export default async function SupportPage({ params, searchParams }: Props) {
         selected: badges.selected,
         animate: badges.animate ?? true,
         patronUntil: badges.patronUntil ?? null,
+        patronVia: badges.patronVia ?? null,
         renews: Boolean(renewal?.renews),
         gifts: notices.items
       };
@@ -150,6 +151,7 @@ export default async function SupportPage({ params, searchParams }: Props) {
           twins={twins}
           me={me}
           paid={Boolean(paid)}
+          code={typeof code === 'string' ? code.slice(0, 64) : null}
         />
       </Container>
     </main>

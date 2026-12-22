@@ -9,9 +9,10 @@ import { LocaleLink } from '@/components/UI/LocaleLink';
 interface PatronProps {
   until: string | null;
   renewal: { renews: boolean; endsAt: string | null } | null;
+  byRole?: boolean;
 }
 
-export const Patron: FC<PatronProps> = ({ until, renewal: initial }) => {
+export const Patron: FC<PatronProps> = ({ until, renewal: initial, byRole = false }) => {
   const { t, rich } = useI18n();
   const [renewal, setRenewal] = useState(initial);
   const save = useAction(setPatronRenewal, { onSuccess: (next) => setRenewal(next) });
@@ -27,13 +28,15 @@ export const Patron: FC<PatronProps> = ({ until, renewal: initial }) => {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-read text-primary-300 max-w-prose">
-        {renewal && date
-          ? t(renewal.renews ? 'settings.patron.renews' : 'settings.patron.ends', {
-              date: t.date(date)
-            })
-          : active && until
-            ? rich('settings.patron.gifted', { link }, { date: t.date(until) })
-            : rich('settings.patron.none', { link })}
+        {byRole && !renewal
+          ? t('settings.patron.byRole')
+          : renewal && date
+            ? t(renewal.renews ? 'settings.patron.renews' : 'settings.patron.ends', {
+                date: t.date(date)
+              })
+            : active && until
+              ? rich('settings.patron.gifted', { link }, { date: t.date(until) })
+              : rich('settings.patron.none', { link })}
       </p>
       {renewal && (
         <span>

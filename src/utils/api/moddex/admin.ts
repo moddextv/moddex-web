@@ -270,3 +270,84 @@ export interface DonorBoard {
 
 export const getDonorBoard = (actor: string) =>
   call<DonorBoard>('/v1/admin/donations/donors', { authenticated: true, actor });
+
+export interface CodeBatch {
+  id: number;
+  name: string;
+  kind: 'gift' | 'trial';
+  patronDays: number | null;
+  badges: string[];
+  usesPerCode: number;
+  codes: number;
+  uses: number;
+  hint: string | null;
+  startsAt: string | null;
+  expiresAt: string | null;
+  disabledAt: string | null;
+  createdAt: string | null;
+  createdBy: string;
+}
+
+export interface NewCodeBatch {
+  name: string;
+  kind: 'gift' | 'trial';
+  patronDays: number | null;
+  badges: string[];
+  count: number;
+  custom: string | null;
+  usesPerCode: number;
+  startsAt: string | null;
+  expiresAt: string | null;
+}
+
+export const getCodeBatches = (actor: string) =>
+  call<{ items: CodeBatch[] }>('/v1/admin/codes', { authenticated: true, actor });
+
+/** The reply carries the codes in clear, and it is the only time they exist. */
+export const createCodeBatch = (actor: string, batch: NewCodeBatch) =>
+  call<{ id: number; codes: string[] }>('/v1/admin/codes', {
+    authenticated: true,
+    method: 'POST',
+    actor,
+    body: batch
+  });
+
+export const disableCodeBatch = (actor: string, id: number) =>
+  call<{ id: number; disabled: boolean }>(`/v1/admin/codes/${id}`, {
+    authenticated: true,
+    method: 'DELETE',
+    actor
+  });
+
+export interface PatronGrant {
+  id: number;
+  userId: string;
+  login: string | null;
+  displayName: string | null;
+  days: number;
+  source: 'staff' | 'code';
+  codeId: number | null;
+  reason: string | null;
+  createdBy: string | null;
+  createdAt: string | null;
+  revokedAt: string | null;
+  until: string | null;
+}
+
+export const getPatronGrants = (actor: string) =>
+  call<{ items: PatronGrant[] }>('/v1/admin/patron-grants', { authenticated: true, actor });
+
+export const createPatronGrant = (actor: string, userId: string, days: number, reason: string) =>
+  call<{ id: number; until: string }>('/v1/admin/patron-grants', {
+    authenticated: true,
+    method: 'POST',
+    actor,
+    body: { userId, days, reason }
+  });
+
+export const revokePatronGrant = (actor: string, id: number) =>
+  call<{ id: number; revoked: boolean }>(`/v1/admin/patron-grants/${id}`, {
+    authenticated: true,
+    method: 'DELETE',
+    actor
+  });

@@ -399,7 +399,75 @@
     "trendsTitle": "Wie sich die nächtlichen Läufe entwickeln",
     "twitchLogin": "Twitch-Login",
     "when": "Wann",
-    "yield": "Yield"
+    "yield": "Yield",
+    "codes": {
+      "tab": "Codes",
+      "heading": "Codes",
+      "blurb": "Ein Code verteilt Patron-Tage, Shop-Badges oder beides. Ein Geschenk-Code gibt sie sofort. Ein Test-Code öffnet einen Checkout, der nach einer Karte fragt und nach den freien Tagen zum Monatsabo wird. Jedes Konto löst einen Stapel einmal ein.",
+      "name": "Name",
+      "kind": "Art",
+      "gift": "Geschenk",
+      "trial": "Test",
+      "giftHint": "Sofort gutgeschrieben, ohne Karte.",
+      "trialHint": "Karte nötig, danach $2.99 im Monat, ausser gekündigt. Höchstens 730 Tage.",
+      "daysLabel": "Patron-Tage",
+      "uses": "Einlösungen pro Code",
+      "count": "Wie viele Codes",
+      "custom": "Eigener Code",
+      "customHint": "Buchstaben und Ziffern, 4 bis 32. Leer lassen zum Erzeugen.",
+      "starts": "Beginnt",
+      "expires": "Endet",
+      "badges": "Badges",
+      "create": "Codes erstellen",
+      "createFailed": "Die Codes konnten nicht erstellt werden.",
+      "taken": "Diesen Code gibt es schon.",
+      "shownOnce": "Jetzt kopieren. Gespeichert wird nur der Hash, sie lassen sich nicht noch einmal anzeigen.",
+      "copyAll": "Alle kopieren",
+      "copyLink": "Link kopieren",
+      "download": "CSV herunterladen",
+      "none": "Noch keine Codes.",
+      "unreadable": "Die Codes konnten nicht gelesen werden.",
+      "daysCount": {
+        "one": "{count} Patron-Tag",
+        "other": "{count} Patron-Tage"
+      },
+      "codesCount": {
+        "one": "{count} Code",
+        "other": "{count} Codes"
+      },
+      "used": "{uses} von {total} eingelöst",
+      "until": "bis {date}",
+      "status": {
+        "active": "aktiv",
+        "scheduled": "geplant",
+        "expired": "abgelaufen",
+        "usedUp": "aufgebraucht",
+        "disabled": "aus"
+      },
+      "disable": "Ausschalten",
+      "disableTitle": "Diesen Stapel ausschalten?",
+      "disableBody": "{name} funktioniert ab sofort nicht mehr. Was schon eingelöst ist, bleibt.",
+      "disableFailed": "Der Stapel konnte nicht ausgeschaltet werden."
+    },
+    "patron": {
+      "heading": "Patron-Zeit",
+      "blurb": "Schenk jemandem Patron-Tage, mit Begründung. Admins sind Patron über ihre Rolle und brauchen keine. Geschenkte Zeit bewegt Badges im Chat, macht aber niemanden grün.",
+      "days": "Tage",
+      "reason": "Begründung",
+      "grant": "Gutschreiben",
+      "granted": "{login} ist Patron bis {date}.",
+      "failed": "Die Zeit konnte nicht gutgeschrieben werden.",
+      "none": "Noch nichts gutgeschrieben.",
+      "viaCode": "aus einem Code",
+      "revoked": "zurückgenommen",
+      "takeBack": "Zurücknehmen",
+      "takeBackTitle": "Diese Zeit zurücknehmen?",
+      "takeBackBody": {
+        "one": "{login} verliert {count} Patron-Tag.",
+        "other": "{login} verliert {count} Patron-Tage."
+      },
+      "takeBackFailed": "Die Zeit konnte nicht zurückgenommen werden."
+    }
   },
   "dashboard": {
     "signInBlurb": "Es ist nur fürs Team, also muss moddex wissen, welcher Twitch-Account deiner ist, um das zu prüfen.",
@@ -879,7 +947,8 @@
       "none": "Du bist kein Patron. Patron und den Shop findest du auf <link>der Unterstützen-Seite</link>.",
       "stop": "Nicht mehr verlängern",
       "keep": "Weiter verlängern",
-      "failed": "Das hat nicht geklappt. Versuch es gleich nochmal."
+      "failed": "Das hat nicht geklappt. Versuch es gleich nochmal.",
+      "byRole": "Du bist Patron als Admin, solange du dieses Badge hast. Es gibt nichts zu verlängern."
     }
   },
   "site": {
@@ -925,7 +994,8 @@
       "takeOff": "Ablegen",
       "wear": "Tragen",
       "renews": "Patron, verlängert sich am {date}",
-      "until": "Patron bis {date}"
+      "until": "Patron bis {date}",
+      "byRole": "Patron als Admin"
     },
     "give": {
       "eyebrow": "Einmalig, beliebiger Betrag, es summiert sich",
@@ -960,7 +1030,8 @@
       "addYearly": "Jährlich hinzufügen",
       "cancel": "Jederzeit in deinen Einstellungen kündbar.",
       "startsAfter": "Abgerechnet wird erst, wenn deine aktuelle Zeit am {date} abläuft.",
-      "subscribed": "Du bist Patron, und es verlängert sich am {date}. <link>In den Einstellungen verwalten.</link>"
+      "subscribed": "Du bist Patron, und es verlängert sich am {date}. <link>In den Einstellungen verwalten.</link>",
+      "byRole": "Du bist Patron über deine Rolle, solange du Admin bist. Hier gibt es nichts zu kaufen."
     },
     "gift": {
       "title": "Jemandem auf Twitch schenken",
@@ -1044,6 +1115,25 @@
       "failed": "Das hat nicht geklappt. Versuch es gleich nochmal.",
       "subscribed": "Du hast schon ein laufendes Patron-Abo, darum ist der Plan aus dem Warenkorb raus.",
       "stale": "Etwas im Warenkorb gibt es nicht mehr oder gehört dir schon. Nimm es raus und versuch es nochmal."
+    },
+    "code": {
+      "title": "Hast du einen Code?",
+      "redeem": "Einlösen",
+      "field": "Code",
+      "days": {
+        "one": "{count} Patron-Tag gehört dir.",
+        "other": "{count} Patron-Tage gehören dir."
+      },
+      "badges": "{names} ist jetzt bei deinen Badges.",
+      "failed": "Der Code konnte nicht eingelöst werden.",
+      "locked": "Zu viele falsche Codes. Versuch es in 15 Minuten wieder.",
+      "unknown": "Diesen Code gibt es nicht.",
+      "disabled": "Dieser Code wurde ausgeschaltet.",
+      "notStarted": "Dieser Code ist noch nicht aktiv.",
+      "expired": "Dieser Code ist abgelaufen.",
+      "usedUp": "Dieser Code ist aufgebraucht.",
+      "already": "Diesen Code hast du schon eingelöst.",
+      "alreadyPatron": "Du bist schon Patron, ein Test bringt dir nichts dazu."
     }
   }
 }

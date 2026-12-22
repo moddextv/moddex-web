@@ -27,6 +27,7 @@ export const getUserChatBadges = <T>(userId: string) =>
     selected: string | null;
     animate?: boolean;
     patronUntil?: string | null;
+    patronVia?: 'admin' | null;
   }>('/v1/me/chat-badges', {
     authenticated: true,
     actor: userId
@@ -141,4 +142,17 @@ export const takeGiftNotices = (userId: string) =>
     authenticated: true,
     method: 'DELETE',
     actor: userId
+  });
+
+export type Redeemed =
+  | { ok: true; kind: 'gift'; days: number | null; badges: string[] }
+  | { ok: true; kind: 'trial'; days: number; badges: string[]; codeId: number };
+
+export const redeemCodeFor = (userId: string, code: string, ip: string | null) =>
+  call<Redeemed>('/v1/me/codes', {
+    authenticated: true,
+    method: 'POST',
+    actor: userId,
+    body: { code },
+    headers: ip ? { 'x-moddex-client-ip': ip } : {}
   });

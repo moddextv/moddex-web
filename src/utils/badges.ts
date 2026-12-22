@@ -17,11 +17,12 @@ const load = (userId: string) => {
 
   if (!pending) {
     pending = getUserChatBadges<ChatBadge[]>(userId)
-      .then(({ available, selected, animate, patronUntil }) => ({
+      .then(({ available, selected, animate, patronUntil, patronVia }) => ({
         available,
         selected,
         animate: animate ?? true,
-        patron: Boolean(patronUntil && Date.parse(patronUntil) > Date.now())
+        patron:
+          patronVia === 'admin' || Boolean(patronUntil && Date.parse(patronUntil) > Date.now())
       }))
       .finally(() => {
         perRequest.delete(userId);

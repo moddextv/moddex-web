@@ -131,6 +131,11 @@ export default async function PrivacyPage({ params }: PageProps) {
           giver chose to stay anonymous, and the person receiving it is shown that name once.
         </Para>
         <Para>
+          Redeeming a code records which code your account used and when, so it works once per
+          account. A wrong code is kept for a day, with a one-way hash of your network address, to
+          stop anyone guessing codes. Then it is deleted.
+        </Para>
+        <Para>
           The support page shows the highest total any one account has reached, as an amount and
           never with a name, because that is what the top supporter badge costs to take. Whoever
           holds that badge wears it publicly, so the two together say what they gave.

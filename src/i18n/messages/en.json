@@ -399,7 +399,75 @@
     "trendsTitle": "How the nightly work is trending",
     "twitchLogin": "Twitch login",
     "when": "When",
-    "yield": "Yield"
+    "yield": "Yield",
+    "codes": {
+      "tab": "Codes",
+      "heading": "Codes",
+      "blurb": "A code hands out Patron days, shop badges or both. A gift code grants them at once. A trial code opens a checkout that asks for a card and turns into a monthly subscription when the free days are over. Every account redeems a batch once.",
+      "name": "Name",
+      "kind": "Kind",
+      "gift": "Gift",
+      "trial": "Trial",
+      "giftHint": "Granted at once, no card.",
+      "trialHint": "Card required, then $2.99 a month unless cancelled. At most 730 days.",
+      "daysLabel": "Patron days",
+      "uses": "Uses per code",
+      "count": "How many codes",
+      "custom": "Own code",
+      "customHint": "Letters and digits, 4 to 32. Leave empty to generate them.",
+      "starts": "Starts",
+      "expires": "Ends",
+      "badges": "Badges",
+      "create": "Create codes",
+      "createFailed": "The codes could not be created.",
+      "taken": "That code exists already.",
+      "shownOnce": "Copy these now. Only their hashes are stored, so they cannot be shown again.",
+      "copyAll": "Copy all",
+      "copyLink": "Copy the link",
+      "download": "Download CSV",
+      "none": "No codes yet.",
+      "unreadable": "The codes could not be read.",
+      "daysCount": {
+        "one": "{count} Patron day",
+        "other": "{count} Patron days"
+      },
+      "codesCount": {
+        "one": "{count} code",
+        "other": "{count} codes"
+      },
+      "used": "{uses} of {total} used",
+      "until": "until {date}",
+      "status": {
+        "active": "active",
+        "scheduled": "scheduled",
+        "expired": "expired",
+        "usedUp": "used up",
+        "disabled": "off"
+      },
+      "disable": "Turn off",
+      "disableTitle": "Turn off this batch?",
+      "disableBody": "{name} stops working at once. Whatever was redeemed already stays.",
+      "disableFailed": "The batch could not be turned off."
+    },
+    "patron": {
+      "heading": "Patron time",
+      "blurb": "Give somebody Patron days for free, with a reason. Admins are Patrons by role and need none. Free time moves badges in chat but never makes anybody green.",
+      "days": "Days",
+      "reason": "Reason",
+      "grant": "Grant",
+      "granted": "{login} is a Patron until {date}.",
+      "failed": "The time could not be granted.",
+      "none": "Nothing granted yet.",
+      "viaCode": "from a code",
+      "revoked": "taken back",
+      "takeBack": "Take back",
+      "takeBackTitle": "Take this time back?",
+      "takeBackBody": {
+        "one": "{login} loses {count} Patron day.",
+        "other": "{login} loses {count} Patron days."
+      },
+      "takeBackFailed": "The time could not be taken back."
+    }
   },
   "dashboard": {
     "signInBlurb": "It's team only, so moddex has to know which Twitch account is yours before it can check.",
@@ -879,7 +947,8 @@
       "none": "You are not a patron. Patron and the shop are on <link>the support page</link>.",
       "stop": "Stop renewing",
       "keep": "Keep renewing",
-      "failed": "That did not go through. Try again in a moment."
+      "failed": "That did not go through. Try again in a moment.",
+      "byRole": "You are a Patron as an admin, for as long as you hold that badge. There is nothing to renew."
     }
   },
   "site": {
@@ -925,7 +994,8 @@
       "takeOff": "Take off",
       "wear": "Wear",
       "renews": "Patron, renews {date}",
-      "until": "Patron until {date}"
+      "until": "Patron until {date}",
+      "byRole": "Patron as an admin"
     },
     "give": {
       "eyebrow": "One-time, any amount, it adds up",
@@ -960,7 +1030,8 @@
       "addYearly": "Add yearly",
       "cancel": "Cancel any time in your settings.",
       "startsAfter": "Billing starts when your current time runs out on {date}.",
-      "subscribed": "You are a patron and it renews on {date}. <link>Manage it in your settings.</link>"
+      "subscribed": "You are a patron and it renews on {date}. <link>Manage it in your settings.</link>",
+      "byRole": "You are a Patron by role, for as long as you are an admin. Nothing to buy here."
     },
     "gift": {
       "title": "Gift to someone on Twitch",
@@ -1044,6 +1115,25 @@
       "failed": "That did not go through. Try again in a moment.",
       "subscribed": "You already have a running Patron subscription, so the plan left your cart.",
       "stale": "Something in your cart is no longer for sale or already yours. Remove it and try again."
+    },
+    "code": {
+      "title": "Have a code?",
+      "redeem": "Redeem",
+      "field": "Code",
+      "days": {
+        "one": "{count} Patron day is yours.",
+        "other": "{count} Patron days are yours."
+      },
+      "badges": "{names} added to your badges.",
+      "failed": "The code could not be redeemed.",
+      "locked": "Too many wrong codes. Try again in 15 minutes.",
+      "unknown": "That code does not exist.",
+      "disabled": "That code was turned off.",
+      "notStarted": "That code is not active yet.",
+      "expired": "That code has expired.",
+      "usedUp": "That code has been used up.",
+      "already": "You have redeemed this one already.",
+      "alreadyPatron": "You are a Patron already, so a trial has nothing to add."
     }
   }
 }

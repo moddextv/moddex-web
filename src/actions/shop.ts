@@ -9,7 +9,9 @@ import type { ActionResult } from '@/actions/result';
 import { requireUserId } from '@/utils/authz';
 import { getUser } from '@/utils/user';
 import { getBadges } from '@/utils/api/moddex/public';
-import { getUserChatBadges } from '@/utils/api/moddex/me';
+import { getUserChatBadges, redeemCodeFor } from '@/utils/api/moddex/me';
+import { ModdexApiError } from '@/utils/api/moddex/client';
+import { headers } from 'next/headers';
 import { patronSubscription, productFor, renewalOf, stripe, type Renewal } from '@/utils/stripe';
 
 import {
@@ -202,5 +204,65 @@ export async function setPatronRenewal(renew: boolean): Promise<ActionResult<Ren
     if (!sub) return null;
 
     return renewalOf(await stripe.subscriptions.update(sub.id, { cancel_at_period_end: !renew }));
+  });
+}
+
+const REFUSALS = new Set([
+  'locked',
+  'unknown',
+  'disabled',
+  'notStarted',
+  'expired',
+  'usedUp',
+  'already',
+  'alreadyPatron'
+]);
+
+export type CodeResult =
+  { gift: { days: number | null; badges: string[] } } | { url: string } | { refused: string };
+
+export async function redeemCode(
+  locale: string | undefined,
+  code: string
+): Promise<ActionResult<CodeResult>> {
+  return attempt('redeemCode', async () => {
+    const userId = await requireUserId();
+    if (typeof code !== 'string' || !code.trim() || code.length > 64) return { refused: 'unknown' };
+
+    const head = await headers();
+    const ip = head.get('x-forwarded-for')?.split(',')[0]?.trim() || head.get('x-real-ip') || null;
+
+    let redeemed;
+    try {
+      redeemed = await redeemCodeFor(userId, code, ip);
+    } catch (error) {
+      if (error instanceof ModdexApiError && REFUSALS.has(error.code))
+        return { refused: error.code };
+      throw error;
+    }
+
+    if (redeemed.kind === 'gift') return { gift: { days: redeemed.days, badges: redeemed.badges } };
+
+    // a trial is a real subscription that starts charging when the free days are over
+    const back = (path: string) => `${serverConfig.baseUrl}${localePath(asLocale(locale), path)}`;
+    const month = PLANS.find((one) => one.key === 'month')!;
+    const checkout = await stripe.checkout.sessions.create({
+      mode: 'subscription',
+      managed_payments: { enabled: true },
+      payment_method_collection: 'always',
+      line_items: [line(await productFor('patron', 'moddex Patron'), month.cents, 'month')],
+      metadata: { kind: 'trial', buyer: userId, codeId: String(redeemed.codeId) },
+      subscription_data: {
+        trial_period_days: redeemed.days,
+        metadata: { twitchId: userId, codeId: String(redeemed.codeId) },
+        trial_settings: { end_behavior: { missing_payment_method: 'cancel' } }
+      },
+      success_url: `${back('/support')}?paid={CHECKOUT_SESSION_ID}`,
+      cancel_url: back('/support')
+    });
+
+    if (!checkout.url) throw new Error('stripe returned a checkout session without a url');
+
+    return { url: checkout.url };
   });
 }
