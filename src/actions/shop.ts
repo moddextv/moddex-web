@@ -108,7 +108,13 @@ export async function startCart(
 
         designCents += entry.priceCents!;
         items.push(
-          line(await productFor(`design-${slug}`, `${entry.name} chat badge`), entry.priceCents!)
+          line(
+            await productFor(
+              `design-${slug}`,
+              `${entry.name.charAt(0).toUpperCase()}${entry.name.slice(1)} chat badge`
+            ),
+            entry.priceCents!
+          )
         );
       }
 
@@ -134,7 +140,7 @@ export async function startCart(
       }
 
       if (support)
-        items.push(line(await productFor('support', 'moddex supporter colours'), support));
+        items.push(line(await productFor('support', 'moddex Supporter colours'), support));
 
       let trialEnd: number | undefined;
       if (plan) {
