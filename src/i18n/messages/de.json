@@ -95,10 +95,7 @@
   },
   "chatBadge": {
     "animated": "Im Chat animiert",
-    "noBadge": "Kein Badge",
     "sampleMessage": "forsen hat 24 Mods, wow",
-    "selected": "Ausgewählt",
-    "title": "Chat-Badge",
     "where": "Wo das Badge steht"
   },
   "claim": {
@@ -864,8 +861,6 @@
       "title": "Account"
     },
     "badge": {
-      "body": "Wähle jetzt eines, dann steht es bereit, sobald die Chat-Anbindung kommt.",
-      "notLive": "Die Chat-Anbindung ist noch nicht aktiv",
       "title": "Chat-Badge"
     },
     "channel": {

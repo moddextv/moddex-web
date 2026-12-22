@@ -51,16 +51,3 @@ export interface ChatBadge {
   name: string;
   images: ChatUrls;
 }
-
-export interface UserChatBadges {
-  available: ChatBadge[];
-  selected: string;
-  animate: boolean;
-  patron: boolean;
-  twins: Record<string, ChatUrls>;
-}
-
-export const NO_CHAT_BADGE: ChatUrls = { 1: '', 2: '', 4: '' };
-
-// the previews draw at 18-20px, so 2x is the one that is sharp on a retina screen
-export const chatBadgeSrc = (badge: ChatBadge): string => badge.images[2];

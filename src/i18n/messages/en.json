@@ -95,10 +95,7 @@
   },
   "chatBadge": {
     "animated": "Animated in chat",
-    "noBadge": "No badge",
     "sampleMessage": "forsen has 24 mods, wow",
-    "selected": "Selected",
-    "title": "Chat badge",
     "where": "Where the badge sits"
   },
   "claim": {
@@ -864,8 +861,6 @@
       "title": "Account"
     },
     "badge": {
-      "body": "Pick one now and it's already set when chat integration ships.",
-      "notLive": "Chat integration isn't live yet",
       "title": "Chat badge"
     },
     "channel": {

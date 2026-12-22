@@ -7,6 +7,7 @@ import { pageMetadata } from '@/misc/metadata';
 import { logger } from '@/misc/Logger';
 import { onSale } from '@/misc/shop';
 import { Container } from '@/components/UI/Container';
+import { badgeNames } from '@/misc/badgeNames';
 import { Support, type Me, type ShopItem, type Upcoming } from '@/components/Support/Support';
 import { serverConfig } from '@/serverConfig';
 import { getBadges, getTopDonation } from '@/utils/api/moddex/public';
@@ -58,8 +59,6 @@ const chatColor = async (userId: string): Promise<string | null> => {
   }
 };
 
-const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
-
 export default async function SupportPage({ params, searchParams }: Props) {
   const locale = asLocale((await params).locale);
   const { paid, code } = await searchParams;
@@ -71,13 +70,7 @@ export default async function SupportPage({ params, searchParams }: Props) {
     auth()
   ]);
 
-  const translated = (slug: string): string | null => {
-    const key = `support.names.${slug}`;
-    const value = t(key);
-    return value === key ? null : value;
-  };
-  const names: Record<string, string> = {};
-  for (const entry of catalogue) names[entry.slug] = translated(entry.slug) ?? capital(entry.name);
+  const names = badgeNames(catalogue, t);
 
   const steps = catalogue
     .filter((entry) => entry.slug === 'supporter' || entry.variantOf === 'supporter')

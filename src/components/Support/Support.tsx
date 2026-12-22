@@ -12,6 +12,9 @@ import { setChatBadgeAnimate, setSelectedUserChatBadge } from '@/actions/setting
 import { GIFTS, MAX_GIFTS, PLANS, type GiftMonths, type PlanKey } from '@/misc/shop';
 import { signInOptions } from '@/utils/signIn';
 import { asLocale, localePath } from '@/i18n/locales';
+import { BadgeTile, ChatBadgePicker, Wearable } from '@/components/ChatBadgePicker';
+
+export type { Wearable };
 
 export interface ShopItem {
   slug: string;
@@ -30,11 +33,6 @@ export interface Upcoming {
 export interface Step {
   slug: string;
   cents: number;
-}
-
-export interface Wearable {
-  slug: string;
-  name: string;
 }
 
 export interface Me {
@@ -77,35 +75,6 @@ const EMOTES: Record<string, string> = {
 };
 
 const roundUp = (cents: number) => Math.max(100, Math.ceil(cents / 100) * 100);
-
-// the chat marks that ship, at the density closest to the drawn size
-const src = (slug: string, animated: boolean, size: number) =>
-  `/badges/${slug}${animated ? '-animated' : ''}/${size <= 18 ? 1 : size <= 36 ? 2 : 4}x.webp`;
-
-const Tile: FC<{
-  slug: string;
-  name: string;
-  size: number;
-  animated?: boolean;
-  locked?: boolean;
-  className?: string;
-  label?: boolean;
-}> = ({ slug, name, size, animated = false, locked = false, className, label = true }) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img
-    src={src(slug, animated, size)}
-    alt={label ? name : ''}
-    title={name}
-    width={size}
-    height={size}
-    style={{ width: size, height: size }}
-    className={clsx(
-      'shrink-0 transition-[filter,opacity]',
-      locked && 'blur-[3px] opacity-70',
-      className
-    )}
-  />
-);
 
 const Section: FC<{
   id: string;
@@ -189,7 +158,7 @@ const Chat: FC<{ lines: ChatLine[] }> = ({ lines }) => (
     {lines.map((line, index) => (
       <p key={index} className="min-w-0 break-words">
         {line.badge && (
-          <Tile
+          <BadgeTile
             slug={line.badge.slug}
             name={line.badge.name}
             size={18}
@@ -641,72 +610,18 @@ export const Support: FC<{
             ) : (
               <>
                 <p className="text-ui text-primary-400 mb-3">{t('support.mine.pick')}</p>
-                <div
-                  className="flex flex-wrap gap-2"
-                  role="radiogroup"
-                  aria-label={t('support.mine.title')}
-                >
-                  {[null, ...me.wearable].map((badge) => {
-                    const wearing = (worn?.slug ?? null) === (badge?.slug ?? null);
-                    return (
-                      <button
-                        key={badge?.slug ?? 'none'}
-                        type="button"
-                        role="radio"
-                        aria-checked={wearing}
-                        disabled={wear.pending}
-                        onClick={() => choose(badge?.slug ?? null)}
-                        className={clsx(
-                          'flex items-center gap-2.5 rounded-lg border py-1.5 pl-1.5 pr-3 transition-colors',
-                          wearing
-                            ? 'border-mod bg-mod/10'
-                            : 'border-[var(--line)] hover:border-[var(--line-strong)]'
-                        )}
-                      >
-                        {badge ? (
-                          <Tile
-                            slug={badge.slug}
-                            name={badge.name}
-                            size={32}
-                            animated={moving && moves(badge.slug)}
-                          />
-                        ) : (
-                          <span className="h-8 w-8 rounded-md border border-dashed border-[var(--line-strong)]" />
-                        )}
-                        <span className="text-left">
-                          <span className="block text-ui font-semibold leading-tight">
-                            {badge?.name ?? t('support.mine.none')}
-                          </span>
-                          <span
-                            className={clsx(
-                              'flex items-center gap-1 text-micro',
-                              wearing ? 'text-mod font-bold' : 'text-primary-400'
-                            )}
-                          >
-                            {wearing && <CheckIcon size={11} />}
-                            {wearing
-                              ? t('support.mine.inChat')
-                              : !badge
-                                ? t('support.mine.takeOff')
-                                : t('support.mine.wear')}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-                {patron && (
-                  <label className="mt-4 flex w-fit cursor-pointer items-center gap-2.5 text-ui text-primary-200">
-                    <input
-                      type="checkbox"
-                      checked={animate}
-                      disabled={motion.pending}
-                      onChange={(event) => toggleAnimate(event.target.checked)}
-                      className="h-4 w-4 accent-[var(--mod)]"
-                    />
-                    {t('chatBadge.animated')}
-                  </label>
-                )}
+                <ChatBadgePicker
+                  badges={me.wearable}
+                  worn={worn?.slug ?? null}
+                  onChoose={choose}
+                  pending={wear.pending}
+                  patron={patron}
+                  animate={animate}
+                  onAnimate={toggleAnimate}
+                  animatePending={motion.pending}
+                  moves={moves}
+                  label={t('support.mine.title')}
+                />
               </>
             )}
           </section>
@@ -726,7 +641,7 @@ export const Support: FC<{
               </p>
               {next ? (
                 <p className="flex items-center gap-2 text-ui text-primary-400">
-                  <Tile slug={next.slug} name={nameOf(next.slug)} size={20} />
+                  <BadgeTile slug={next.slug} name={nameOf(next.slug)} size={20} />
                   <span>
                     {rich(
                       'support.give.next',
@@ -783,7 +698,7 @@ export const Support: FC<{
                           : 'border-[var(--line)] hover:border-[var(--line-strong)] hover:bg-[var(--raised)]'
                     )}
                   >
-                    <Tile
+                    <BadgeTile
                       slug={step.slug}
                       name={nameOf(step.slug)}
                       size={40}
@@ -902,7 +817,12 @@ export const Support: FC<{
                   key={perk.slug}
                   className="rounded-lg border border-[var(--line)] p-4 flex gap-3"
                 >
-                  <Tile slug={perk.slug} name={nameOf(perk.slug)} size={40} animated={preview} />
+                  <BadgeTile
+                    slug={perk.slug}
+                    name={nameOf(perk.slug)}
+                    size={40}
+                    animated={preview}
+                  />
                   <div>
                     <p className="text-ui font-semibold">{perk.title}</p>
                     <p className="text-meta text-primary-400">{perk.text}</p>
@@ -1101,7 +1021,7 @@ export const Support: FC<{
                           : t('support.shop.previewLabel', { name: item.name })
                       }
                     >
-                      <Tile
+                      <BadgeTile
                         slug={item.slug}
                         name={item.name}
                         size={64}
@@ -1156,7 +1076,7 @@ export const Support: FC<{
                   <p className="text-micro font-bold uppercase tracking-wide h-4 mb-2 text-primary-400">
                     {t('support.shop.coming')}
                   </p>
-                  <Tile
+                  <BadgeTile
                     slug={upcoming.slug}
                     name={upcoming.name}
                     size={64}
@@ -1190,7 +1110,7 @@ export const Support: FC<{
             </div>
             <div className="flex items-center gap-4 mb-4">
               {shown ? (
-                <Tile
+                <BadgeTile
                   key={`${shown.slug}-${shownAnimated}`}
                   slug={shown.slug}
                   name={shown.name}
@@ -1250,7 +1170,7 @@ export const Support: FC<{
                     const { slug, title, note } = describe(line);
                     return (
                       <li key={line.key} className="flex items-center gap-3">
-                        <Tile slug={slug} name={title} size={28} />
+                        <BadgeTile slug={slug} name={title} size={28} />
                         <span className="flex-1 min-w-0">
                           <span className="block text-ui font-semibold truncate">{title}</span>
                           <span className="block text-micro text-primary-400 truncate">{note}</span>

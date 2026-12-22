@@ -2,124 +2,68 @@
 
 import { useT } from '@/i18n/context';
 import { FC, useRef, useState } from 'react';
-import { Image } from '@/components/UI/Image';
-import { UserChatBadges, chatBadgeSrc } from '@/misc/badges';
+import { BadgeTile, ChatBadgePicker, Wearable } from '@/components/ChatBadgePicker';
 import { setChatBadgeAnimate, setSelectedUserChatBadge } from '@/actions/settings';
 import { useAction } from '@/hooks/useAction';
-import clsx from 'clsx';
 
-interface ChatBadgeComponentProps {
-  userChatBadges: UserChatBadges;
+interface Props {
+  badges: Wearable[];
+  selected: string | null;
+  animate: boolean;
+  patron: boolean;
+  twins: string[];
   login: string;
 }
 
-export const ChatBadge: FC<ChatBadgeComponentProps> = ({ userChatBadges, login }) => {
+export const ChatBadge: FC<Props> = ({ badges, selected, animate, patron, twins, login }) => {
   const t = useT();
-  const [selected, setSelected] = useState(userChatBadges.selected);
+  const [worn, setWorn] = useState(selected);
+  const rollback = useRef(worn);
+  const wear = useAction(setSelectedUserChatBadge, { onFailure: () => setWorn(rollback.current) });
 
-  const rollback = useRef(selected);
+  const [moving, setMoving] = useState(animate);
+  const motion = useAction(setChatBadgeAnimate, { onFailure: () => setMoving((on) => !on) });
 
-  const save = useAction(setSelectedUserChatBadge, {
-    onFailure: () => setSelected(rollback.current)
-  });
+  const moves = (slug: string) => twins.includes(slug);
+  const shown = badges.find((badge) => badge.slug === worn);
 
-  const [animate, setAnimate] = useState(userChatBadges.animate);
-  const motion = useAction(setChatBadgeAnimate, { onFailure: () => setAnimate((on) => !on) });
-
-  const loading = save.pending || motion.pending;
-
-  const moving = userChatBadges.patron && animate;
-  const srcOf = (badge: (typeof userChatBadges.available)[number]) =>
-    (moving && userChatBadges.twins[badge.slug]?.[2]) || chatBadgeSrc(badge);
+  const choose = (slug: string | null) => {
+    if (slug === worn || wear.pending) return;
+    rollback.current = worn;
+    setWorn(slug);
+    void wear.run(slug ?? 'none');
+  };
 
   const toggle = (on: boolean) => {
-    setAnimate(on);
+    setMoving(on);
     void motion.run(on);
   };
 
-  const choose = (name: string) => {
-    if (name === selected || loading) return;
-
-    rollback.current = selected;
-    setSelected(name);
-
-    void save.run(name);
-  };
-
-  const preview = userChatBadges.available.find(
-    (badge) => badge.slug === selected && chatBadgeSrc(badge)
-  );
-
   return (
     <>
-      <fieldset disabled={loading}>
-        <legend className="sr-only">{t('chatBadge.title')}</legend>
-        <div className="flex flex-wrap gap-3">
-          {userChatBadges.available.map((badge) => {
-            const active = badge.slug === selected;
-
-            return (
-              <label key={badge.slug} className={clsx('option', active && 'is-active')}>
-                <input
-                  type="radio"
-                  name="chat-badge"
-                  value={badge.slug}
-                  checked={active}
-                  onChange={() => choose(badge.slug)}
-                  className="sr-only"
-                />
-
-                {chatBadgeSrc(badge) ? (
-                  <Image
-                    src={srcOf(badge)}
-                    alt={t('badges.alt', { name: badge.name })}
-                    width={20}
-                    height={20}
-                    radius="sm"
-                  />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="w-5 h-5 rounded-sm border border-primary-600"
-                  />
-                )}
-
-                <span className={active ? 'text-base font-bold' : 'text-base text-primary-300'}>
-                  {badge.slug === 'none' ? t('chatBadge.noBadge') : badge.name}
-                </span>
-
-                {active && (
-                  <span className="text-meta text-mod ml-1">{t('chatBadge.selected')}</span>
-                )}
-              </label>
-            );
-          })}
-        </div>
-
-        {userChatBadges.patron && (
-          <label className="mt-5 flex w-fit cursor-pointer items-center gap-2.5 text-base text-primary-200">
-            <input
-              type="checkbox"
-              checked={animate}
-              onChange={(event) => toggle(event.target.checked)}
-              className="h-4 w-4 accent-[var(--mod)]"
-            />
-            {t('chatBadge.animated')}
-          </label>
-        )}
-      </fieldset>
+      <ChatBadgePicker
+        badges={badges}
+        worn={worn}
+        onChoose={choose}
+        pending={wear.pending}
+        patron={patron}
+        animate={moving}
+        onAnimate={toggle}
+        animatePending={motion.pending}
+        moves={moves}
+        label={t('settings.badge.title')}
+      />
 
       <div className="mt-7 pt-6 border-t border-primary-700/70">
         <p className="text-meta text-primary-400 mb-3">{t('chatBadge.where')}</p>
         <p className="flex items-center gap-2.5 rounded-md bg-primary-900 px-4 py-3">
-          {preview && (
-            <Image
-              key={srcOf(preview)}
-              src={srcOf(preview)}
-              alt={t('badges.alt', { name: preview.name })}
-              width={18}
-              height={18}
-              radius="sm"
+          {shown && (
+            <BadgeTile
+              key={`${shown.slug}-${patron && moving}`}
+              slug={shown.slug}
+              name={shown.name}
+              size={18}
+              animated={patron && moving && moves(shown.slug)}
             />
           )}
           <span className="text-base text-primary-300 min-w-0 break-words">

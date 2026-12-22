@@ -95,10 +95,7 @@
   },
   "chatBadge": {
     "animated": "在聊天室中顯示動畫",
-    "noBadge": "不用徽章",
     "sampleMessage": "forsen 有 24 個版主，哇",
-    "selected": "已選擇",
-    "title": "聊天徽章",
     "where": "徽章顯示的位置"
   },
   "claim": {
@@ -864,8 +861,6 @@
       "title": "帳號"
     },
     "badge": {
-      "body": "現在先選好，聊天整合上線時就已經設定完成。",
-      "notLive": "聊天整合尚未上線",
       "title": "聊天徽章"
     },
     "channel": {

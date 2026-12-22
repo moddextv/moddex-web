@@ -13,11 +13,6 @@ import { ChatBadge } from '@/components/Settings/ChatBadge';
 import { ConnectChannel } from '@/components/Settings/ConnectChannel';
 import { ConnectDiscord } from '@/components/Settings/ConnectDiscord';
 import { SignOutButton } from '@/components/Settings/SignOutButton';
-import {
-  getAvailableUserChatBadges,
-  getChatBadgeMotion,
-  getSelectedUserChatBadge
-} from '@/utils/badges';
 import { getBadges } from '@/utils/api/moddex/public';
 import {
   getChannelConnection,
@@ -30,7 +25,7 @@ import { HiddenChannels } from '@/components/Settings/HiddenChannels';
 import { Patron } from '@/components/Settings/Patron';
 import { patronRenewal } from '@/utils/stripe';
 import { getUserById, getUserIgnoreState } from '@/utils/user';
-import { NO_CHAT_BADGE, UserChatBadges } from '@/misc/badges';
+import { badgeNames } from '@/misc/badgeNames';
 import { config } from '@/config';
 import { CSSProperties, FC, ReactNode } from 'react';
 
@@ -83,27 +78,11 @@ export default async function SettingsPage({
   const userId = session.user.id;
   const login = session.user.login;
 
-  const userChatBadges: UserChatBadges = {
-    available: [],
-    selected: '',
-    animate: true,
-    patron: false,
-    twins: {}
-  };
-
-  const [{ patronUntil, patronVia }, renewal] = await Promise.all([
-    getUserChatBadges<unknown>(userId)
-      .then((mine) => ({
-        patronUntil: mine.patronUntil ?? null,
-        patronVia: mine.patronVia ?? null
-      }))
-      .catch(() => ({ patronUntil: null, patronVia: null })),
-    patronRenewal(userId).catch(() => null)
-  ]);
-
-  const [isIgnored, availableUserChatBadges, self, connection, hidden, share] = await Promise.all([
+  const [mine, catalogue, renewal, isIgnored, self, connection, hidden, share] = await Promise.all([
+    getUserChatBadges<{ slug: string }[]>(userId).catch(() => null),
+    getBadges().catch(() => []),
+    patronRenewal(userId).catch(() => null),
     getUserIgnoreState(userId),
-    getAvailableUserChatBadges(userId),
     getUserById(userId, userId).catch(() => null),
     getChannelConnection(userId).catch(() => ({ connected: false, everConnected: false })),
     getHiddenChannels(userId).catch(() => ({ items: [] })),
@@ -111,24 +90,16 @@ export default async function SettingsPage({
   ]);
 
   const discordId = self?.discord ?? null;
-
-  if (availableUserChatBadges.length) {
-    const [selected, motion, catalogue] = await Promise.all([
-      getSelectedUserChatBadge(userId),
-      getChatBadgeMotion(userId),
-      getBadges().catch(() => [])
-    ]);
-    userChatBadges.selected = selected;
-    userChatBadges.animate = motion.animate;
-    userChatBadges.patron = motion.patron;
-    userChatBadges.twins = Object.fromEntries(
-      catalogue.filter((one) => one.staticOf).map((one) => [one.staticOf!, one.images.chat])
-    );
-    userChatBadges.available = [
-      { slug: 'none', name: 'none', images: NO_CHAT_BADGE },
-      ...availableUserChatBadges
-    ];
-  }
+  const patronUntil = mine?.patronUntil ?? null;
+  const patronVia = mine?.patronVia ?? null;
+  const names = badgeNames(catalogue, t);
+  const wearable = (mine?.available ?? []).map((badge) => ({
+    slug: badge.slug,
+    name: names[badge.slug] ?? badge.slug
+  }));
+  const twins = catalogue.flatMap((entry) => (entry.staticOf ? [entry.staticOf] : []));
+  const patron =
+    patronVia === 'admin' || Boolean(patronUntil && Date.parse(patronUntil) > Date.now());
 
   return (
     <main id="main" className="flex-grow">
@@ -163,7 +134,7 @@ export default async function SettingsPage({
           </div>
         </section>
 
-        {userChatBadges.available.length > 0 && (
+        {wearable.length > 0 && (
           <section
             className="enter pb-6"
             style={{ '--i': 2 } as CSSProperties}
@@ -175,11 +146,17 @@ export default async function SettingsPage({
                 <h2 id="settings-badge" className="text-h2">
                   {t('settings.badge.title')}
                 </h2>
-                <span className="ml-auto text-ui text-founder">{t('settings.badge.notLive')}</span>
               </div>
-              <p className="text-read text-primary-300 mb-6">{t('settings.badge.body')}</p>
+              <p className="text-read text-primary-300 mb-6">{t('support.mine.pick')}</p>
 
-              <ChatBadge userChatBadges={userChatBadges} login={login} />
+              <ChatBadge
+                badges={wearable}
+                selected={mine?.selected ?? null}
+                animate={mine?.animate ?? true}
+                patron={patron}
+                twins={twins}
+                login={login}
+              />
             </div>
           </section>
         )}

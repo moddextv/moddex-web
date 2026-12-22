@@ -95,10 +95,7 @@
   },
   "chatBadge": {
     "animated": "Animé dans le chat",
-    "noBadge": "Aucun badge",
     "sampleMessage": "forsen a 24 mods, wow",
-    "selected": "Sélectionné",
-    "title": "Badge de chat",
     "where": "Où le badge apparaît"
   },
   "claim": {
@@ -864,8 +861,6 @@
       "title": "Compte"
     },
     "badge": {
-      "body": "Choisis-en un maintenant et il sera déjà réglé quand l'intégration au chat arrivera.",
-      "notLive": "L'intégration au chat n'est pas encore active",
       "title": "Badge de chat"
     },
     "channel": {

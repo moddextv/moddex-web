@@ -95,10 +95,7 @@
   },
   "chatBadge": {
     "animated": "Animada en el chat",
-    "noBadge": "Sin insignia",
     "sampleMessage": "forsen tiene 24 mods, madre mía",
-    "selected": "Seleccionada",
-    "title": "Insignia de chat",
     "where": "Dónde va la insignia"
   },
   "claim": {
@@ -864,8 +861,6 @@
       "title": "Cuenta"
     },
     "badge": {
-      "body": "Elige una ahora y ya estará puesta cuando llegue la integración con el chat.",
-      "notLive": "La integración con el chat aún no está activa",
       "title": "Insignia de chat"
     },
     "channel": {
