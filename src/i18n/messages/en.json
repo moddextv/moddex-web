@@ -567,9 +567,9 @@
         "other": "over the last {count} days"
       }
     },
-    "heading": "Every mod list on Twitch, read backwards.",
-    "kicker": "<mod>mods</mod> and <vip>vips</vip>, indexed from both ends",
-    "lead": "Twitch shows a broadcaster who their own mods are. It won't tell you the reverse. {name} does: every channel an account has a role in, and the day they got it.",
+    "heading": "Who mods where on Twitch.",
+    "kicker": "<mod>Mods</mod>, <vip>VIPs</vip> and founders. Look anyone up.",
+    "lead": "Search an account to see every channel it mods or VIPs in, and since when. Search a channel to see its whole team.",
     "optOut": {
       "action": "Opt out",
       "body": "Sign in with Twitch and switch the opt-out on.",

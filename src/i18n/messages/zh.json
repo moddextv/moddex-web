@@ -567,9 +567,9 @@
         "other": "最近 {count} 天"
       }
     },
-    "heading": "Twitch 上的每份版主名單，倒過來讀。",
-    "kicker": "<mod>版主</mod>和 <vip>VIP</vip>，從兩端索引",
-    "lead": "Twitch 給實況主看自己的版主是誰，卻不告訴你反過來的方向。{name} 會：一個帳號擁有身分的每個頻道，以及取得的日期。",
+    "heading": "誰在 Twitch 的哪裡當版主。",
+    "kicker": "<mod>版主</mod>、<vip>VIP</vip> 和創始人，想查誰都行。",
+    "lead": "搜尋一個帳號，就能看到它擔任版主或 VIP 的每個頻道，以及從何時開始。搜尋一個頻道，就能看到它的整個團隊。",
     "optOut": {
       "action": "退出索引",
       "body": "用 Twitch 登入，把退出索引打開。",

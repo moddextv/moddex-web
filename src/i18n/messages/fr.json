@@ -567,9 +567,9 @@
         "other": "sur les {count} derniers jours"
       }
     },
-    "heading": "Toutes les listes de mods de Twitch, lues à l'envers.",
-    "kicker": "<mod>mods</mod> et <vip>vips</vip>, indexés des deux côtés",
-    "lead": "Twitch montre à un streamer qui sont ses propres mods. Il ne te dira pas l'inverse. {name}, si : toutes les chaînes où un compte détient un rôle, et le jour où il l'a obtenu.",
+    "heading": "Qui modère où sur Twitch.",
+    "kicker": "<mod>Mods</mod>, <vip>VIP</vip> et fondateurs. Cherche qui tu veux.",
+    "lead": "Cherche un compte pour voir toutes les chaînes où il est mod ou VIP, et depuis quand. Cherche une chaîne pour voir toute son équipe.",
     "optOut": {
       "action": "Se retirer",
       "body": "Connecte-toi avec Twitch et active le retrait.",
