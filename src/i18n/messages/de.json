@@ -94,6 +94,7 @@
     "title": "Laufbahn"
   },
   "chatBadge": {
+    "animated": "Im Chat animiert",
     "noBadge": "Kein Badge",
     "sampleMessage": "forsen hat 24 Mods, wow",
     "selected": "Ausgewählt",

@@ -21,7 +21,13 @@ export const getUserPermissionLevel = (userId: string) =>
   });
 
 export const getUserChatBadges = <T>(userId: string) =>
-  call<{ userId: string; available: T; selected: string | null }>('/v1/me/chat-badges', {
+  call<{
+    userId: string;
+    available: T;
+    selected: string | null;
+    animate?: boolean;
+    patronUntil?: string | null;
+  }>('/v1/me/chat-badges', {
     authenticated: true,
     actor: userId
   });
@@ -32,6 +38,14 @@ export const setUserChatBadge = (userId: string, badge: string) =>
     method: 'PUT',
     actor: userId,
     body: { badge }
+  });
+
+export const setUserChatBadgeAnimate = (userId: string, animate: boolean) =>
+  call<{ userId: string }>('/v1/me/chat-badge', {
+    authenticated: true,
+    method: 'PUT',
+    actor: userId,
+    body: { animate }
   });
 
 export const setUserSocial = (userId: string, network: string, externalId: string) =>

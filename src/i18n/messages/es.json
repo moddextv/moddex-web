@@ -94,6 +94,7 @@
     "title": "Trayectoria"
   },
   "chatBadge": {
+    "animated": "Animada en el chat",
     "noBadge": "Sin insignia",
     "sampleMessage": "forsen tiene 24 mods, madre mía",
     "selected": "Seleccionada",

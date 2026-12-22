@@ -55,6 +55,9 @@ export interface ChatBadge {
 export interface UserChatBadges {
   available: ChatBadge[];
   selected: string;
+  animate: boolean;
+  patron: boolean;
+  twins: Record<string, ChatUrls>;
 }
 
 export const NO_CHAT_BADGE: ChatUrls = { 1: '', 2: '', 4: '' };

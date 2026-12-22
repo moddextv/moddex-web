@@ -4,7 +4,7 @@ import { useT } from '@/i18n/context';
 import { FC, useRef, useState } from 'react';
 import { Image } from '@/components/UI/Image';
 import { UserChatBadges, chatBadgeSrc } from '@/misc/badges';
-import { setSelectedUserChatBadge } from '@/actions/settings';
+import { setChatBadgeAnimate, setSelectedUserChatBadge } from '@/actions/settings';
 import { useAction } from '@/hooks/useAction';
 import clsx from 'clsx';
 
@@ -23,7 +23,19 @@ export const ChatBadge: FC<ChatBadgeComponentProps> = ({ userChatBadges, login }
     onFailure: () => setSelected(rollback.current)
   });
 
-  const loading = save.pending;
+  const [animate, setAnimate] = useState(userChatBadges.animate);
+  const motion = useAction(setChatBadgeAnimate, { onFailure: () => setAnimate((on) => !on) });
+
+  const loading = save.pending || motion.pending;
+
+  const moving = userChatBadges.patron && animate;
+  const srcOf = (badge: (typeof userChatBadges.available)[number]) =>
+    (moving && userChatBadges.twins[badge.slug]?.[2]) || chatBadgeSrc(badge);
+
+  const toggle = (on: boolean) => {
+    setAnimate(on);
+    void motion.run(on);
+  };
 
   const choose = (name: string) => {
     if (name === selected || loading) return;
@@ -59,7 +71,7 @@ export const ChatBadge: FC<ChatBadgeComponentProps> = ({ userChatBadges, login }
 
                 {chatBadgeSrc(badge) ? (
                   <Image
-                    src={chatBadgeSrc(badge)}
+                    src={srcOf(badge)}
                     alt={t('badges.alt', { name: badge.name })}
                     width={20}
                     height={20}
@@ -83,6 +95,18 @@ export const ChatBadge: FC<ChatBadgeComponentProps> = ({ userChatBadges, login }
             );
           })}
         </div>
+
+        {userChatBadges.patron && (
+          <label className="mt-5 flex w-fit cursor-pointer items-center gap-2.5 text-base text-primary-200">
+            <input
+              type="checkbox"
+              checked={animate}
+              onChange={(event) => toggle(event.target.checked)}
+              className="h-4 w-4 accent-[var(--mod)]"
+            />
+            {t('chatBadge.animated')}
+          </label>
+        )}
       </fieldset>
 
       <div className="mt-7 pt-6 border-t border-primary-700/70">
@@ -90,7 +114,8 @@ export const ChatBadge: FC<ChatBadgeComponentProps> = ({ userChatBadges, login }
         <p className="flex items-center gap-2.5 rounded-md bg-primary-900 px-4 py-3">
           {preview && (
             <Image
-              src={chatBadgeSrc(preview)}
+              key={srcOf(preview)}
+              src={srcOf(preview)}
               alt={t('badges.alt', { name: preview.name })}
               width={18}
               height={18}

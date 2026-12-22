@@ -94,6 +94,7 @@
     "title": "經歷"
   },
   "chatBadge": {
+    "animated": "在聊天室中顯示動畫",
     "noBadge": "不用徽章",
     "sampleMessage": "forsen 有 24 個版主，哇",
     "selected": "已選擇",

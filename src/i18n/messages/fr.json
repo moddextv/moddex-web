@@ -94,6 +94,7 @@
     "title": "Parcours"
   },
   "chatBadge": {
+    "animated": "Animé dans le chat",
     "noBadge": "Aucun badge",
     "sampleMessage": "forsen a 24 mods, wow",
     "selected": "Sélectionné",

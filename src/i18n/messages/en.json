@@ -94,6 +94,7 @@
     "title": "Career"
   },
   "chatBadge": {
+    "animated": "Animated in chat",
     "noBadge": "No badge",
     "sampleMessage": "forsen has 24 mods, wow",
     "selected": "Selected",

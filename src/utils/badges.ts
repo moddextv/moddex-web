@@ -3,14 +3,26 @@ import 'server-only';
 import { ChatBadge } from '@/misc/badges';
 import { getUserChatBadges } from '@/utils/api/moddex/me';
 
-const perRequest = new Map<string, Promise<{ available: ChatBadge[]; selected: string | null }>>();
+type Loaded = {
+  available: ChatBadge[];
+  selected: string | null;
+  animate: boolean;
+  patron: boolean;
+};
+
+const perRequest = new Map<string, Promise<Loaded>>();
 
 const load = (userId: string) => {
   let pending = perRequest.get(userId);
 
   if (!pending) {
     pending = getUserChatBadges<ChatBadge[]>(userId)
-      .then(({ available, selected }) => ({ available, selected }))
+      .then(({ available, selected, animate, patronUntil }) => ({
+        available,
+        selected,
+        animate: animate ?? true,
+        patron: Boolean(patronUntil && Date.parse(patronUntil) > Date.now())
+      }))
       .finally(() => {
         perRequest.delete(userId);
       });
@@ -31,4 +43,13 @@ export const getSelectedUserChatBadge = async (userId: string = ''): Promise<str
   if (!userId) return '';
 
   return (await load(userId)).selected ?? '';
+};
+
+// only a patron is shown the animated twin, so only a patron is offered the choice
+export const getChatBadgeMotion = async (userId: string = '') => {
+  if (!userId) return { animate: true, patron: false };
+
+  const { animate, patron } = await load(userId);
+
+  return { animate, patron };
 };

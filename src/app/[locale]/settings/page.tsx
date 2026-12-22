@@ -13,7 +13,12 @@ import { ChatBadge } from '@/components/Settings/ChatBadge';
 import { ConnectChannel } from '@/components/Settings/ConnectChannel';
 import { ConnectDiscord } from '@/components/Settings/ConnectDiscord';
 import { SignOutButton } from '@/components/Settings/SignOutButton';
-import { getAvailableUserChatBadges, getSelectedUserChatBadge } from '@/utils/badges';
+import {
+  getAvailableUserChatBadges,
+  getChatBadgeMotion,
+  getSelectedUserChatBadge
+} from '@/utils/badges';
+import { getBadges } from '@/utils/api/moddex/public';
 import { getChannelConnection, getHiddenChannels, getModeratedShare } from '@/utils/api/moddex/me';
 import { TwitchIcon } from '@/components/Icons';
 import { HiddenChannels } from '@/components/Settings/HiddenChannels';
@@ -71,7 +76,13 @@ export default async function SettingsPage({
   const userId = session.user.id;
   const login = session.user.login;
 
-  const userChatBadges: UserChatBadges = { available: [], selected: '' };
+  const userChatBadges: UserChatBadges = {
+    available: [],
+    selected: '',
+    animate: true,
+    patron: false,
+    twins: {}
+  };
 
   const [isIgnored, availableUserChatBadges, self, connection, hidden, share] = await Promise.all([
     getUserIgnoreState(userId),
@@ -85,7 +96,17 @@ export default async function SettingsPage({
   const discordId = self?.discord ?? null;
 
   if (availableUserChatBadges.length) {
-    userChatBadges.selected = await getSelectedUserChatBadge(userId);
+    const [selected, motion, catalogue] = await Promise.all([
+      getSelectedUserChatBadge(userId),
+      getChatBadgeMotion(userId),
+      getBadges().catch(() => [])
+    ]);
+    userChatBadges.selected = selected;
+    userChatBadges.animate = motion.animate;
+    userChatBadges.patron = motion.patron;
+    userChatBadges.twins = Object.fromEntries(
+      catalogue.filter((one) => one.staticOf).map((one) => [one.staticOf!, one.images.chat])
+    );
     userChatBadges.available = [
       { slug: 'none', name: 'none', images: NO_CHAT_BADGE },
       ...availableUserChatBadges

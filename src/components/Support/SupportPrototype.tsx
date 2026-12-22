@@ -88,11 +88,10 @@ const PLANS = [
 ] as const;
 const GIFTS = [
   { months: 1, cents: 299 },
-  { months: 3, cents: 897 },
+  { months: 3, cents: 799 },
   { months: 12, cents: 2999 }
 ];
 const AMOUNTS = [500, 1000, 1500, 2500];
-const SHOWS_IN = ['FrankerFaceZ', 'bChat'];
 
 // 7tv global emotes, so the sample chat reads like a real one
 const EMOTES: Record<string, string> = {
@@ -132,6 +131,7 @@ const Tile: FC<{
     title={badge.name}
     width={size}
     height={size}
+    style={{ width: size, height: size }}
     className={clsx(
       'shrink-0 transition-[filter,opacity]',
       locked && 'blur-[3px] opacity-70',
@@ -566,15 +566,6 @@ export const SupportPrototype: FC<{
           moddex is free and stays free. Help keep it running and your name in chat gets something
           to show for it.
         </p>
-        <p className="text-ui text-primary-400">
-          Coming to{' '}
-          {SHOWS_IN.map((name, index) => (
-            <span key={name}>
-              <b className="text-primary-200">{name}</b>
-              {index < SHOWS_IN.length - 2 ? ', ' : index === SHOWS_IN.length - 2 ? ' and ' : ''}
-            </span>
-          ))}
-        </p>
       </header>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
@@ -655,6 +646,18 @@ export const SupportPrototype: FC<{
                     );
                   })}
                 </div>
+                {patron && (
+                  <label className="mt-4 flex w-fit cursor-pointer items-center gap-2.5 text-ui text-primary-200">
+                    <input
+                      type="checkbox"
+                      checked={wantAnimated}
+                      onChange={(event) => setWantAnimated(event.target.checked)}
+                      className="h-4 w-4 accent-[var(--mod)]"
+                    />
+                    Animated in chat
+                    <span className="text-micro text-primary-400">patron</span>
+                  </label>
+                )}
               </>
             )}
           </section>

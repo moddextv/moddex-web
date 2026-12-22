@@ -6,6 +6,7 @@ import {
   clearUserSocial,
   hideChannelFor,
   setUserChatBadge,
+  setUserChatBadgeAnimate,
   setUserIgnored,
   unhideChannelFor
 } from '@/utils/api/moddex/me';
@@ -30,6 +31,16 @@ export async function setSelectedUserChatBadge(newSelectedBadge: string): Promis
     const userId = await requireUserId();
 
     await setUserChatBadge(userId, newSelectedBadge);
+  });
+}
+
+export async function setChatBadgeAnimate(animate: boolean): Promise<ActionResult> {
+  return attempt('setChatBadgeAnimate', async () => {
+    if (typeof animate !== 'boolean') throw new TypeError('animate must be a boolean');
+
+    const userId = await requireUserId();
+
+    await setUserChatBadgeAnimate(userId, animate);
   });
 }
 
