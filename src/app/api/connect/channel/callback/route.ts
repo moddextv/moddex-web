@@ -3,31 +3,49 @@ import { backToSettings } from '@/utils/api/connectRedirect';
 import { auth } from '@/auth';
 import { setChannelConnection, setModeratedChannels } from '@/utils/api/moddex/me';
 import { logger } from '@/misc/Logger';
-import { REQUIRED_SCOPES, exchangeCode, readConnectState } from '@/utils/api/twitchConnect';
+import {
+  REQUIRED_SCOPES,
+  exchangeCode,
+  readConnectState,
+  readShareState
+} from '@/utils/api/twitchConnect';
 
 export async function GET(request: NextRequest) {
   const session = await auth();
   const twitchId = session?.user?.id;
-
-  if (!twitchId) return backToSettings('channel', 'signin');
-
   const params = request.nextUrl.searchParams;
 
-  if (params.get('error')) return backToSettings('channel', 'canceled');
+  // both flows return here, and the signed state says which one this is
+  const sharing = !!twitchId && readShareState(params.get('state'), twitchId);
+  const flow = sharing ? 'moderated' : 'channel';
 
-  if (!readConnectState(params.get('state'), twitchId)) return backToSettings('channel', 'state');
+  if (!twitchId) return backToSettings(flow, 'signin');
+
+  if (params.get('error')) return backToSettings(flow, 'canceled');
+
+  if (!sharing && !readConnectState(params.get('state'), twitchId)) {
+    return backToSettings(flow, 'state');
+  }
 
   const code = params.get('code');
-  if (!code) return backToSettings('channel', 'nocode');
+  if (!code) return backToSettings(flow, 'nocode');
 
   try {
     const result = await exchangeCode(code);
-    if (!result) return backToSettings('channel', 'exchange');
+    if (!result) return backToSettings(flow, 'exchange');
 
-    if (result.userId !== twitchId) return backToSettings('channel', 'mismatch');
+    if (result.userId !== twitchId) return backToSettings(flow, 'mismatch');
+
+    if (sharing) {
+      if (!result.moderated) return backToSettings(flow, 'scopes');
+
+      await setModeratedChannels(twitchId, result.moderated.channels, result.moderated.complete);
+
+      return backToSettings(flow, result.moderated.complete ? 'shared' : 'partial');
+    }
 
     const missing = REQUIRED_SCOPES.filter((scope) => !result.scopes.includes(scope));
-    if (missing.length) return backToSettings('channel', 'scopes');
+    if (missing.length) return backToSettings(flow, 'scopes');
 
     await setChannelConnection(twitchId, result.scopes);
 
@@ -36,12 +54,12 @@ export async function GET(request: NextRequest) {
         await setModeratedChannels(twitchId, result.moderated.channels, result.moderated.complete);
       } catch (error) {
         logger.warn(`connected ${twitchId} but could not store their moderated channels`, error);
-        return backToSettings('channel', 'connected-nosync');
+        return backToSettings(flow, 'connected-nosync');
       }
     }
 
-    return backToSettings('channel', 'connected');
+    return backToSettings(flow, 'connected');
   } catch {
-    return backToSettings('channel', 'failed');
+    return backToSettings(flow, 'failed');
   }
 }

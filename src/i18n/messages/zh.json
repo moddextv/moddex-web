@@ -110,10 +110,11 @@
     "connect": "用 Twitch 連結",
     "user": {
       "ask": "這是你嗎？",
-      "connect": "連結一次，你擔任版主的頻道就直接來自 Twitch。不保存權杖。",
-      "signIn": "登入後，你擔任版主的頻道就直接來自 Twitch。",
+      "connect": "分享一次你的版主清單，你擔任版主的每個頻道都直接來自 Twitch。不保存權杖。",
+      "signIn": "登入並分享你的版主清單，你擔任版主的每個頻道都會直接來自 Twitch。",
       "yours": "你的帳號"
-    }
+    },
+    "share": "從 Twitch 分享"
   },
   "common": {
     "cancel": "取消",
@@ -911,7 +912,32 @@
     "metaDescription": "退出 {domain} 的索引，或選擇哪個徽章顯示在你的名字旁邊。",
     "privacy": "隱私",
     "signInHeading": "設定需要 Twitch 登入",
-    "signedInAs": "以 {login} 登入。變更會立即儲存。"
+    "signedInAs": "以 {login} 登入。變更會立即儲存。",
+    "moderated": {
+      "title": "你擔任版主的頻道",
+      "body": "可選。用於你自己的版主清單。",
+      "pitch": "你擔任版主的完整頻道清單，在 Twitch 上只有你看得到。分享它，{brandName} 就會全部收錄，小頻道和新頻道也一樣。",
+      "noToken": "我們只讀取清單一次，不保存權杖。想更新時再分享一次即可。",
+      "share": "分享我的版主清單",
+      "again": "再分享一次",
+      "last": "上次分享於{when}。",
+      "channels": {
+        "one": "其中有 {n} 個頻道。",
+        "other": "其中有 {n} 個頻道。"
+      }
+    },
+    "moderatedStatus": {
+      "shared": "謝謝，你的清單已儲存。我們還不認識的頻道會在幾分鐘內讀取。",
+      "partial": "Twitch 中途停止回應。已收到的部分已儲存，沒有移除任何東西。稍後再分享一次以補上其餘部分。",
+      "canceled": "已取消。沒有分享任何東西。",
+      "exchange": "Twitch 沒有確認授權。請再試一次。",
+      "failed": "儲存時出了問題，沒有任何變動。請稍後再試。",
+      "mismatch": "你在 Twitch 上核准的帳號和你在這裡登入的帳號不同，所以我們拒絕了這份清單。",
+      "nocode": "Twitch 沒有回傳授權。請再試一次。",
+      "scopes": "Twitch 沒有給予讀取你擔任版主頻道的權限，所以沒有分享任何東西。",
+      "signin": "你的工作階段在完成前結束了。請登入後再試一次。",
+      "state": "那個連結已過期或不屬於這個工作階段。請從上方的按鈕重新開始。"
+    }
   },
   "site": {
     "description": "一個 Twitch 帳號擁有版主、VIP 或創始人身分的每個頻道，以及取得的日期。Twitch 給實況主看自己的名單。{brandName} 保存另一半。",

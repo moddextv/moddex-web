@@ -6,6 +6,7 @@ import { Once } from '@/components/UI/Once';
 import { TwitchIcon } from '@/components/Icons';
 import { UserType } from '@/misc/roles';
 import { CSSProperties } from 'react';
+import { getModeratedShare } from '@/utils/api/moddex/me';
 
 interface ClaimPanelProps {
   locale: Locale;
@@ -20,19 +21,29 @@ const COPY = {
     ask: 'claim.user.ask',
     signIn: 'claim.user.signIn',
     yours: 'claim.user.yours',
-    connect: 'claim.user.connect'
+    connect: 'claim.user.connect',
+    href: '/api/connect/moderated',
+    button: 'claim.share'
   },
   channel: {
     ask: 'claim.channel.ask',
     signIn: 'claim.channel.signIn',
     yours: 'claim.channel.yours',
-    connect: 'claim.channel.connect'
+    connect: 'claim.channel.connect',
+    href: '/api/connect/channel',
+    button: 'claim.connect'
   }
 } as const;
 
 export const ClaimPanel = async ({ locale, type, userId, login, connected }: ClaimPanelProps) => {
   const session = await auth();
-  const state = claimState(session?.user?.id, userId, connected);
+  const viewer = session?.user?.id;
+  // on a person's own profile the panel asks for the list, and stops once it has one
+  const done =
+    type === 'user' && viewer === userId
+      ? Boolean((await getModeratedShare(userId).catch(() => null))?.sharedAt)
+      : connected;
+  const state = claimState(viewer, userId, done);
 
   if (!state) return null;
 
@@ -66,9 +77,9 @@ export const ClaimPanel = async ({ locale, type, userId, login, connected }: Cla
           </form>
         ) : (
           // eslint-disable-next-line @next/next/no-html-link-for-pages
-          <a href="/api/connect/channel" className="btn btn-twitch-quiet shrink-0">
+          <a href={copy.href} className="btn btn-twitch-quiet shrink-0">
             <TwitchIcon size={16} />
-            {t('claim.connect')}
+            {t(copy.button)}
           </a>
         )}
       </div>

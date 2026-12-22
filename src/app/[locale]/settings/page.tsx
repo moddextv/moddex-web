@@ -14,7 +14,8 @@ import { ConnectChannel } from '@/components/Settings/ConnectChannel';
 import { ConnectDiscord } from '@/components/Settings/ConnectDiscord';
 import { SignOutButton } from '@/components/Settings/SignOutButton';
 import { getAvailableUserChatBadges, getSelectedUserChatBadge } from '@/utils/badges';
-import { getChannelConnection, getHiddenChannels } from '@/utils/api/moddex/me';
+import { getChannelConnection, getHiddenChannels, getModeratedShare } from '@/utils/api/moddex/me';
+import { TwitchIcon } from '@/components/Icons';
 import { HiddenChannels } from '@/components/Settings/HiddenChannels';
 import { getUserById, getUserIgnoreState } from '@/utils/user';
 import { NO_CHAT_BADGE, UserChatBadges } from '@/misc/badges';
@@ -49,11 +50,16 @@ export default async function SettingsPage({
   searchParams
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ discord?: string; channel?: string }>;
+  searchParams: Promise<{ discord?: string; channel?: string; moderated?: string }>;
 }) {
   const locale = asLocale((await params).locale);
   const t = getTranslator(locale);
-  const { discord: discordStatus, channel: channelStatus } = await searchParams;
+  const {
+    discord: discordStatus,
+    channel: channelStatus,
+    moderated: sharedStatus
+  } = await searchParams;
+  const sharedMessage = optional(t, sharedStatus && `settings.moderatedStatus.${sharedStatus}`);
   const channelMessage = optional(t, channelStatus && `settings.channelStatus.${channelStatus}`);
   const discordMessage = optional(t, discordStatus && `settings.discordStatus.${discordStatus}`);
   const session = await auth();
@@ -67,12 +73,13 @@ export default async function SettingsPage({
 
   const userChatBadges: UserChatBadges = { available: [], selected: '' };
 
-  const [isIgnored, availableUserChatBadges, self, connection, hidden] = await Promise.all([
+  const [isIgnored, availableUserChatBadges, self, connection, hidden, share] = await Promise.all([
     getUserIgnoreState(userId),
     getAvailableUserChatBadges(userId),
     getUserById(userId, userId).catch(() => null),
     getChannelConnection(userId).catch(() => ({ connected: false, everConnected: false })),
-    getHiddenChannels(userId).catch(() => ({ items: [] }))
+    getHiddenChannels(userId).catch(() => ({ items: [] })),
+    getModeratedShare(userId).catch(() => null)
   ]);
 
   const discordId = self?.discord ?? null;
@@ -142,6 +149,49 @@ export default async function SettingsPage({
         <section
           className="enter pb-4"
           style={{ '--i': 3 } as CSSProperties}
+          aria-labelledby="settings-moderated"
+        >
+          <div className="panel">
+            <h2 id="settings-moderated" className="text-h2 mb-1">
+              {t('settings.moderated.title')}
+            </h2>
+            <p className="text-ui text-primary-400 mb-5">{t('settings.moderated.body')}</p>
+
+            <div className="flex flex-col gap-4">
+              <p className="text-read text-primary-300 max-w-prose">
+                {t('settings.moderated.pitch', { brandName: config.brand.name })}
+              </p>
+              <p className="text-read text-primary-300 max-w-prose">
+                {t('settings.moderated.noToken')}
+              </p>
+              {share?.sharedAt && (
+                <p className="text-ui text-primary-300">
+                  {t('settings.moderated.last', { when: t.ago(share.sharedAt) })}{' '}
+                  {share.channels !== null &&
+                    t('settings.moderated.channels', {
+                      count: share.channels,
+                      n: t.number(share.channels)
+                    })}
+                </p>
+              )}
+              <span>
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                <a href="/api/connect/moderated" className="btn btn-twitch-quiet">
+                  <TwitchIcon size={16} />
+                  {share?.sharedAt ? t('settings.moderated.again') : t('settings.moderated.share')}
+                </a>
+              </span>
+            </div>
+
+            {sharedMessage && (
+              <p className="mt-5 text-ui text-primary-300 max-w-prose">{sharedMessage}</p>
+            )}
+          </div>
+        </section>
+
+        <section
+          className="enter pb-4"
+          style={{ '--i': 4 } as CSSProperties}
           aria-labelledby="settings-channel"
         >
           <div className="panel">
@@ -163,7 +213,7 @@ export default async function SettingsPage({
 
         <section
           className="enter pb-4"
-          style={{ '--i': 4 } as CSSProperties}
+          style={{ '--i': 5 } as CSSProperties}
           aria-labelledby="settings-account"
         >
           <div className="panel-flush">

@@ -110,10 +110,11 @@
     "connect": "Relier avec Twitch",
     "user": {
       "ask": "C'est toi ?",
-      "connect": "Relie-le une fois et tes chaînes modérées arrivent directement de Twitch. Aucun jeton conservé.",
-      "signIn": "Connecte-toi et tes chaînes modérées arrivent directement de Twitch.",
+      "connect": "Partage ta liste de modération une fois et chaque chaîne que tu modères arrive directement de Twitch. Aucun jeton conservé.",
+      "signIn": "Connecte-toi et partage ta liste de modération, et chaque chaîne que tu modères arrive directement de Twitch.",
       "yours": "Ton compte"
-    }
+    },
+    "share": "Partager depuis Twitch"
   },
   "common": {
     "cancel": "Annuler",
@@ -911,7 +912,32 @@
     "metaDescription": "Se retirer de {domain}, ou choisir quel badge s'affiche à côté de ton nom.",
     "privacy": "Confidentialité",
     "signInHeading": "Les paramètres demandent une connexion Twitch",
-    "signedInAs": "Connecté en tant que {login}. Les changements sont enregistrés immédiatement."
+    "signedInAs": "Connecté en tant que {login}. Les changements sont enregistrés immédiatement.",
+    "moderated": {
+      "title": "Les chaînes que tu modères",
+      "body": "Facultatif. Pour ta propre liste de modération.",
+      "pitch": "Toi seul vois sur Twitch la liste complète des chaînes que tu modères. Partage-la et {brandName} les ajoute toutes, y compris les petites et les nouvelles.",
+      "noToken": "Nous lisons la liste une fois et ne gardons aucun jeton. Partage-la de nouveau quand tu veux la mettre à jour.",
+      "share": "Partager ma liste de modération",
+      "again": "La partager de nouveau",
+      "last": "Dernier partage {when}.",
+      "channels": {
+        "one": "{n} chaîne dedans.",
+        "other": "{n} chaînes dedans."
+      }
+    },
+    "moderatedStatus": {
+      "shared": "Merci, ta liste est enregistrée. Les chaînes que nous ne connaissions pas encore seront lues dans quelques minutes.",
+      "partial": "Twitch a cessé de répondre en cours de route. Ce qui est arrivé est enregistré et rien n'a été retiré. Partage de nouveau plus tard pour le reste.",
+      "canceled": "Annulé. Rien n'a été partagé.",
+      "exchange": "Twitch n'a pas confirmé l'autorisation. Réessaie.",
+      "failed": "Quelque chose s'est mal passé pendant l'enregistrement, et rien n'a changé. Réessaie dans un instant.",
+      "mismatch": "Tu as approuvé cela sur Twitch avec un compte différent de celui avec lequel tu es connecté ici, nous avons donc refusé la liste.",
+      "nocode": "Twitch n'a renvoyé aucune autorisation. Réessaie.",
+      "scopes": "Twitch a retenu l'autorisation de lire tes chaînes modérées, donc rien n'a été partagé.",
+      "signin": "Ta session s'est terminée avant la fin. Connecte-toi et réessaie.",
+      "state": "Ce lien a expiré ou n'appartenait pas à cette session. Recommence depuis le bouton ci-dessus."
+    }
   },
   "site": {
     "description": "Toutes les chaînes où un compte Twitch est mod, vip ou fondateur, et le jour où il l'est devenu. Twitch montre à un streamer sa propre liste. {brandName} garde l'autre moitié.",

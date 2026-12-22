@@ -110,10 +110,11 @@
     "connect": "Connect with Twitch",
     "user": {
       "ask": "Is this you?",
-      "connect": "Connect once and your moderated channels come straight from Twitch. No token kept.",
-      "signIn": "Sign in and your moderated channels come straight from Twitch.",
+      "connect": "Share your mod list once and every channel you moderate comes straight from Twitch. No token kept.",
+      "signIn": "Sign in and share your mod list, and every channel you moderate comes straight from Twitch.",
       "yours": "Your account"
-    }
+    },
+    "share": "Share from Twitch"
   },
   "common": {
     "cancel": "Cancel",
@@ -911,7 +912,32 @@
     "metaDescription": "Opt out of {domain}, or choose which badge shows next to your name.",
     "privacy": "Privacy",
     "signInHeading": "Settings need a Twitch sign-in",
-    "signedInAs": "Signed in as {login}. Changes save immediately."
+    "signedInAs": "Signed in as {login}. Changes save immediately.",
+    "moderated": {
+      "title": "Channels you moderate",
+      "body": "Optional. For your own mod list.",
+      "pitch": "Only you can see the full list of channels you moderate on Twitch. Share it and {brandName} adds all of them, small and new channels too.",
+      "noToken": "We read the list once and keep no token. Share it again whenever you want it up to date.",
+      "share": "Share my mod list",
+      "again": "Share it again",
+      "last": "Last shared {when}.",
+      "channels": {
+        "one": "{n} channel in it.",
+        "other": "{n} channels in it."
+      }
+    },
+    "moderatedStatus": {
+      "shared": "Thanks, your list is saved. Channels we did not know yet get read within a few minutes.",
+      "partial": "Twitch stopped answering partway through. What arrived is saved and nothing was removed. Share again later for the rest.",
+      "canceled": "Canceled. Nothing was shared.",
+      "exchange": "Twitch didn't confirm the authorization. Try again.",
+      "failed": "Something went wrong while saving, and nothing changed. Try again in a moment.",
+      "mismatch": "You approved that on Twitch as a different account from the one you're signed in with here, so we refused the list.",
+      "nocode": "Twitch sent back no authorization. Try again.",
+      "scopes": "Twitch withheld the permission to read your moderated channels, so nothing was shared.",
+      "signin": "Your session ended before this finished. Sign in and try again.",
+      "state": "That link expired or didn't belong to this session. Start again from the button above."
+    }
   },
   "site": {
     "description": "Every channel a Twitch account holds mod, vip or founder in, and the day they got it. Twitch shows a broadcaster their own list. {brandName} keeps the other half.",

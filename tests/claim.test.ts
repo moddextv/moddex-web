@@ -39,7 +39,11 @@ describe('the invitation on a profile', () => {
   });
 
   // the connect starts at the route that checks the session, never at twitch
-  it('sends the owner through the connect route', () => {
-    expect(read('components', 'User', 'ClaimPanel.tsx')).toContain('href="/api/connect/channel"');
+  it('sends a channel owner through the connect route and a person through the share route', () => {
+    const panel = read('components', 'User', 'ClaimPanel.tsx');
+
+    expect(panel).toContain("href: '/api/connect/channel'");
+    expect(panel).toContain("href: '/api/connect/moderated'");
+    expect(panel).toContain('href={copy.href}');
   });
 });

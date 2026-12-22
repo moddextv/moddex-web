@@ -1,5 +1,5 @@
 // a flow is a name here, never a new /api/connect prefix
-export const CONNECT_FLOWS = ['channel', 'discord'] as const;
+export const CONNECT_FLOWS = ['channel', 'discord', 'moderated'] as const;
 
 export type ConnectFlow = (typeof CONNECT_FLOWS)[number];
 

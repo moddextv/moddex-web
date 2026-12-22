@@ -37,7 +37,7 @@ export default async function PrivacyPage({ params }: PageProps) {
   const { name, domain, email } = config.brand;
 
   return (
-    <LegalPage title="Privacy" sections={SECTIONS} updated="November 2026">
+    <LegalPage title="Privacy" sections={SECTIONS} updated="December 2026">
       <LegalLanguageNotice locale={locale} />
       <Clause id="summary" title="1. The short version">
         <Para>
@@ -101,6 +101,12 @@ export default async function PrivacyPage({ params }: PageProps) {
           carries the verified badge on its profile. When and how often stays internal. Moddex
           admins can see it, it is never shared, and it&apos;s there so we can tell the site is
           being used and notice an account being misused.
+        </Para>
+        <Para>
+          You can share the list of channels you moderate from{' '}
+          <Inline href="/settings">your settings</Inline>. We record those roles like any other role
+          on this site. The token is used once to read the list and is never stored. We keep when
+          you last shared it and how many channels it held.
         </Para>
         <Para>
           You can link a Discord account in <Inline href="/settings">your settings</Inline>. We

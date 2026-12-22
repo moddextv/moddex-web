@@ -110,10 +110,11 @@
     "connect": "Conectar con Twitch",
     "user": {
       "ask": "¿Eres tú?",
-      "connect": "Conecta una vez y los canales que moderas llegan directamente de Twitch. No guardamos ningún token.",
-      "signIn": "Inicia sesión y los canales que moderas llegan directamente de Twitch.",
+      "connect": "Comparte tu lista de moderación una vez y cada canal que moderas llega directamente de Twitch. No guardamos ningún token.",
+      "signIn": "Inicia sesión y comparte tu lista de moderación, y cada canal que moderas llega directamente de Twitch.",
       "yours": "Tu cuenta"
-    }
+    },
+    "share": "Compartir desde Twitch"
   },
   "common": {
     "cancel": "Cancelar",
@@ -911,7 +912,32 @@
     "metaDescription": "Exclúyete de {domain}, o elige qué insignia aparece junto a tu nombre.",
     "privacy": "Privacidad",
     "signInHeading": "Los ajustes necesitan iniciar sesión con Twitch",
-    "signedInAs": "Sesión iniciada como {login}. Los cambios se guardan al momento."
+    "signedInAs": "Sesión iniciada como {login}. Los cambios se guardan al momento.",
+    "moderated": {
+      "title": "Canales que moderas",
+      "body": "Opcional. Para tu propia lista de moderación.",
+      "pitch": "Solo tú puedes ver en Twitch la lista completa de canales que moderas. Compártela y {brandName} los añade todos, también los pequeños y los nuevos.",
+      "noToken": "Leemos la lista una vez y no guardamos ningún token. Vuelve a compartirla cuando quieras actualizarla.",
+      "share": "Compartir mi lista de moderación",
+      "again": "Volver a compartirla",
+      "last": "Compartida por última vez {when}.",
+      "channels": {
+        "one": "{n} canal en ella.",
+        "other": "{n} canales en ella."
+      }
+    },
+    "moderatedStatus": {
+      "shared": "Gracias, tu lista está guardada. Los canales que aún no conocíamos se leerán en unos minutos.",
+      "partial": "Twitch dejó de responder a mitad de camino. Lo que llegó está guardado y no se quitó nada. Vuelve a compartirla más tarde para el resto.",
+      "canceled": "Cancelado. No se compartió nada.",
+      "exchange": "Twitch no confirmó la autorización. Inténtalo de nuevo.",
+      "failed": "Algo ha fallado al guardar y no ha cambiado nada. Inténtalo de nuevo en un momento.",
+      "mismatch": "Lo aprobaste en Twitch con una cuenta distinta de la que tienes iniciada aquí, así que rechazamos la lista.",
+      "nocode": "Twitch no devolvió ninguna autorización. Inténtalo de nuevo.",
+      "scopes": "Twitch retuvo el permiso para leer los canales que moderas, así que no se compartió nada.",
+      "signin": "Tu sesión terminó antes de acabar. Inicia sesión e inténtalo de nuevo.",
+      "state": "Ese enlace ha caducado o no era de esta sesión. Empieza de nuevo desde el botón de arriba."
+    }
   },
   "site": {
     "description": "Todos los canales donde una cuenta de Twitch es mod, VIP o fundador, y el día en que lo consiguió. Twitch le muestra a cada streamer su propia lista. {brandName} guarda la otra mitad.",

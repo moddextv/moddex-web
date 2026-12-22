@@ -12,10 +12,13 @@ const USERS = 'https://api.twitch.tv/helix/users';
 const MODERATED_CHANNELS = 'https://api.twitch.tv/helix/moderation/channels';
 
 const PURPOSE = purposeOf('channel');
+const SHARE_PURPOSE = purposeOf('moderated');
 
 export const REQUIRED_SCOPES = ['moderation:read', 'channel:read:vips'] as const;
 
-const OPTIONAL_SCOPES = ['user:read:moderated_channels'] as const;
+export const MODERATED_SCOPE = 'user:read:moderated_channels';
+
+const OPTIONAL_SCOPES = [MODERATED_SCOPE] as const;
 
 export const redirectUri = (baseUrl: string): string => callbackUrl(baseUrl, 'channel');
 
@@ -24,12 +27,21 @@ export const mintConnectState = (twitchId: string): string => mintState(PURPOSE,
 export const readConnectState = (state: string | null, twitchId: string): boolean =>
   readState(state, PURPOSE, twitchId);
 
-export const authorizeUrl = (state: string): string => {
+export const mintShareState = (twitchId: string): string => mintState(SHARE_PURPOSE, twitchId);
+
+export const readShareState = (state: string | null, twitchId: string): boolean =>
+  readState(state, SHARE_PURPOSE, twitchId);
+
+// sharing the list asks for that scope alone, and returns through the channel callback
+export const authorizeUrl = (
+  state: string,
+  scopes: readonly string[] = [...REQUIRED_SCOPES, ...OPTIONAL_SCOPES]
+): string => {
   const params = new URLSearchParams({
     client_id: serverConfig.twitch.clientId,
     redirect_uri: redirectUri(serverConfig.baseUrl),
     response_type: 'code',
-    scope: [...REQUIRED_SCOPES, ...OPTIONAL_SCOPES].join(' '),
+    scope: scopes.join(' '),
     state,
     force_verify: 'true'
   });
@@ -67,7 +79,7 @@ export const exchangeCode = async (code: string): Promise<ConnectResult | null> 
 
   if (typeof userId !== 'string' || !/^[0-9]{1,20}$/.test(userId)) return null;
 
-  const moderated = grant.scopes.includes('user:read:moderated_channels')
+  const moderated = grant.scopes.includes(MODERATED_SCOPE)
     ? await fetchModeratedChannels(grant.accessToken, userId)
     : null;
 

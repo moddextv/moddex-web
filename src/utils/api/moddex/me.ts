@@ -113,3 +113,11 @@ export const getMyDonations = (userId: string) =>
     authenticated: true,
     actor: userId
   });
+
+export const getModeratedShare = (userId: string) =>
+  call<{
+    userId: string;
+    sharedAt: string | null;
+    channels: number | null;
+    complete: boolean | null;
+  }>('/v1/me/moderated-channels', { authenticated: true, actor: userId });
