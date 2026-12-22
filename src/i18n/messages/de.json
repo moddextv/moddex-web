@@ -976,7 +976,7 @@
       "other": "Jemand hat dir {count} Monate Patron geschenkt."
     },
     "signIn": "Mit Twitch anmelden",
-    "inCart": "Im Warenkorb",
+    "inCart": "Im Korb",
     "names": {
       "supporter": "Grün",
       "supporter-sky": "Himmel",
@@ -1066,7 +1066,7 @@
       "wearLabel": "{name} tragen",
       "previewLabel": "{name} im Chat ansehen",
       "owned": "Gehört dir",
-      "add": "In den Warenkorb",
+      "add": "In den Korb",
       "coming": "Bald",
       "from": "Ab {date}",
       "soon": "Bald"

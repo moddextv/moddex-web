@@ -44,6 +44,18 @@ const nextConfig = {
 
   output: 'standalone',
   compress: true,
+  // no other site may frame these pages, or a click on the opt-out could be someone else's
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" }
+        ]
+      }
+    ];
+  },
   /**
    * The host alone let anybody run any twitch image through our optimizer, and
    * nothing here needs it: avatars are requested at the size they draw and

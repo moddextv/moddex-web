@@ -610,7 +610,7 @@ export const Support: FC<{
         <p className="text-lead text-primary-300 max-w-prose mx-auto">{t('support.lead')}</p>
       </header>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
         <div className="flex flex-col gap-6 min-w-0">
           <section className="panel">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
@@ -1132,7 +1132,10 @@ export const Support: FC<{
                             ? drop(`badge-${item.slug}`)
                             : put({ key: `badge-${item.slug}`, type: 'badge', slug: item.slug })
                         }
-                        className={clsx('btn !h-9 w-full mt-auto', inCart && 'btn-soft !text-mod')}
+                        className={clsx(
+                          'btn !h-9 !px-2 w-full mt-auto whitespace-nowrap',
+                          inCart && 'btn-soft !text-mod'
+                        )}
                       >
                         {inCart ? (
                           <>

@@ -976,7 +976,7 @@
       "other": "Alguien te regaló {count} meses de Patron."
     },
     "signIn": "Iniciar sesión con Twitch",
-    "inCart": "En el carrito",
+    "inCart": "Añadido",
     "names": {
       "supporter": "Verde",
       "supporter-sky": "Cielo",
@@ -1066,7 +1066,7 @@
       "wearLabel": "Usar {name}",
       "previewLabel": "Ver {name} en el chat",
       "owned": "Tuya",
-      "add": "Añadir al carrito",
+      "add": "Al carrito",
       "coming": "Próximamente",
       "from": "Desde el {date}",
       "soon": "Pronto"

@@ -27,6 +27,9 @@ ENV NEXTAUTH_URL=http://localhost:4999 \
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# the commit, so a tab left open across a deploy reloads instead of calling dead actions
+ARG NEXT_DEPLOYMENT_ID=
+ENV NEXT_DEPLOYMENT_ID=$NEXT_DEPLOYMENT_ID
 RUN npm run build \
  && rm -rf .next/cache .next/standalone/.next/cache
 

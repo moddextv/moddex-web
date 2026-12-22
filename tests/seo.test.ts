@@ -481,3 +481,18 @@ describe('the design page shows every badge that exists', () => {
     expect(listed).toEqual(onDisk);
   });
 });
+
+describe('framing', () => {
+  it('is allowed to this site alone', async () => {
+    const { default: config } = await import('../next.config.mjs');
+    const rules = (await config.headers?.()) ?? [];
+    const rule = rules[0]!;
+    const sent = Object.fromEntries(
+      rule.headers.map((h: { key: string; value: string }) => [h.key, h.value])
+    );
+
+    expect(rule.source).toBe('/:path*');
+    expect(sent['X-Frame-Options']).toBe('SAMEORIGIN');
+    expect(sent['Content-Security-Policy']).toBe("frame-ancestors 'self'");
+  });
+});
