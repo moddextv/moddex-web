@@ -391,7 +391,9 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
                         aria-expanded={openBatch === batch.id}
                         onClick={() => toggleRedeemed(batch.id)}
                       >
-                        {openBatch === batch.id ? t('dash.codes.hideRedeemed') : t('dash.codes.whoRedeemed')}
+                        {openBatch === batch.id
+                          ? t('dash.codes.hideRedeemed')
+                          : t('dash.codes.whoRedeemed')}
                       </button>
                     )}
                     {!batch.disabledAt && (
