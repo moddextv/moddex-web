@@ -436,7 +436,7 @@ export const Support: FC<{
   const worn = me?.wearable.find((badge) => badge.slug === equipped) ?? null;
   const shown: Wearable | null = tryItem ? { slug: tryItem.slug, name: tryItem.name } : worn;
   const shownAnimated =
-    preview && Boolean(shown && moves(shown.slug)) && (tryItem ? true : patron && animate);
+    preview && Boolean(shown && moves(shown.slug)) && (tryItem || !patron ? true : animate);
 
   const sample = (slug: string) => ({ slug, name: nameOf(slug) });
   const lines: ChatLine[] = [
@@ -1047,7 +1047,7 @@ export const Support: FC<{
                         slug={item.slug}
                         name={item.name}
                         size={64}
-                        animated={have ? moving : preview}
+                        animated={have && patron ? moving : preview}
                       />
                     </button>
                     <p className="text-ui font-bold">{item.name}</p>

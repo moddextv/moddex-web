@@ -1001,7 +1001,7 @@
       "none": "Chat shows no badge",
       "moving": "Moving, you are a patron",
       "still": "Animation off",
-      "withPatron": "Moves with Patron",
+      "withPatron": "Preview. In chat it moves with Patron",
       "you": "you",
       "line1": "thanks for the stream FeelsStrongMan",
       "line2": "that clutch EZ Clap",
@@ -1035,7 +1035,7 @@
       "becomesUnlocking": "Your total becomes {total}, unlocking {names}.",
       "pay": "Pay {amount}",
       "opening": "Opening checkout",
-      "through": "Card, Apple Pay, Google Pay and more. Sales tax is added at checkout where it applies.",
+      "through": "Card, Apple Pay, Google Pay and more. Prices include tax.",
       "bar": {
         "one": "{count} item, {amount}",
         "other": "{count} items, {amount}"

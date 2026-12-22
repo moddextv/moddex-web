@@ -1001,7 +1001,7 @@
       "none": "Le chat n'affiche aucun badge",
       "moving": "Animé, tu es Patron",
       "still": "Animation coupée",
-      "withPatron": "S'anime avec Patron",
+      "withPatron": "Aperçu. Dans le chat, il s'anime avec Patron",
       "you": "toi",
       "line1": "merci pour le stream FeelsStrongMan",
       "line2": "quel clutch EZ Clap",
@@ -1035,7 +1035,7 @@
       "becomesUnlocking": "Ton total passe à {total}, ce qui débloque {names}.",
       "pay": "Payer {amount}",
       "opening": "Ouverture du paiement",
-      "through": "Carte, Apple Pay, Google Pay et plus. La taxe s'ajoute au paiement là où elle s'applique.",
+      "through": "Carte, Apple Pay, Google Pay et plus. Prix toutes taxes comprises.",
       "bar": {
         "one": "{count} article, {amount}",
         "other": "{count} articles, {amount}"

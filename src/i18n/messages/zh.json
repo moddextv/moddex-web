@@ -1001,7 +1001,7 @@
       "none": "聊天室不顯示徽章",
       "moving": "動態中，你是 Patron",
       "still": "動畫已關閉",
-      "withPatron": "Patron 才會動",
+      "withPatron": "預覽。在聊天中需要 Patron 才會動",
       "you": "你",
       "line1": "謝謝實況 FeelsStrongMan",
       "line2": "這波太神了 EZ Clap",
@@ -1035,7 +1035,7 @@
       "becomesUnlocking": "你的累計會變成 {total}，解鎖 {names}。",
       "pay": "支付 {amount}",
       "opening": "正在開啟付款",
-      "through": "信用卡、Apple Pay、Google Pay 等。適用時會在結帳時加上稅金。",
+      "through": "信用卡、Apple Pay、Google Pay 等。價格已含稅。",
       "bar": {
         "one": "{count} 項，{amount}",
         "other": "{count} 項，{amount}"

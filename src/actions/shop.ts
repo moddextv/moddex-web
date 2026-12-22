@@ -55,6 +55,7 @@ const line = (product: string, cents: number, recurring?: 'month' | 'year') => (
     currency: 'usd',
     unit_amount: cents,
     product,
+    tax_behavior: 'inclusive' as const,
     ...(recurring ? { recurring: { interval: recurring } } : {})
   },
   quantity: 1

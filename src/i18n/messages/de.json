@@ -1001,7 +1001,7 @@
       "none": "Der Chat zeigt kein Badge",
       "moving": "Bewegt sich, du bist Patron",
       "still": "Animation aus",
-      "withPatron": "Bewegt sich mit Patron",
+      "withPatron": "Vorschau. Im Chat bewegt es sich mit Patron",
       "you": "du",
       "line1": "danke für den Stream FeelsStrongMan",
       "line2": "was ein Clutch EZ Clap",
@@ -1035,7 +1035,7 @@
       "becomesUnlocking": "Dein Total wird {total}, das schaltet {names} frei.",
       "pay": "{amount} bezahlen",
       "opening": "Zahlung wird geöffnet",
-      "through": "Karte, Apple Pay, Google Pay und mehr. Wo nötig, kommt beim Bezahlen die Steuer dazu.",
+      "through": "Karte, Apple Pay, Google Pay und mehr. Preise inklusive Steuer.",
       "bar": {
         "one": "{count} Artikel, {amount}",
         "other": "{count} Artikel, {amount}"

@@ -1001,7 +1001,7 @@
       "none": "El chat no muestra insignia",
       "moving": "Se mueve, eres Patron",
       "still": "Animación apagada",
-      "withPatron": "Se mueve con Patron",
+      "withPatron": "Vista previa. En el chat se mueve con Patron",
       "you": "tú",
       "line1": "gracias por el directo FeelsStrongMan",
       "line2": "qué clutch EZ Clap",
@@ -1035,7 +1035,7 @@
       "becomesUnlocking": "Tu total pasa a {total} y desbloquea {names}.",
       "pay": "Pagar {amount}",
       "opening": "Abriendo el pago",
-      "through": "Tarjeta, Apple Pay, Google Pay y más. El impuesto se añade al pagar donde corresponda.",
+      "through": "Tarjeta, Apple Pay, Google Pay y más. Precios con impuestos incluidos.",
       "bar": {
         "one": "{count} artículo, {amount}",
         "other": "{count} artículos, {amount}"
