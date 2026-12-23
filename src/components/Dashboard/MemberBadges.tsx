@@ -126,15 +126,13 @@ export const MemberBadges: FC<{ catalogue: BadgeCatalogueEntry[]; ownerId?: stri
     const result = await write(badge, member.id, on);
 
     if (result.ok) {
-      // a member wears the LEAN badge, so a catalogue entry has to be narrowed
-      // to it — the catalogue carries images.icon.svg and no top-level svg
       const granted = catalogue.find((one) => one.name === badge);
       const next =
         on && granted
           ? [
               ...(member.badges ?? []),
               {
-                id: granted.id,
+                id: 0,
                 slug: granted.slug,
                 name: granted.name,
                 svg: granted.images.icon.svg
@@ -199,7 +197,7 @@ export const MemberBadges: FC<{ catalogue: BadgeCatalogueEntry[]; ownerId?: stri
               if (kind === 'flag')
                 return (
                   <Owned
-                    key={badge.id}
+                    key={badge.slug}
                     badge={badge}
                     on={on}
                     note={SOURCES[badge.name] ?? null}
@@ -209,7 +207,7 @@ export const MemberBadges: FC<{ catalogue: BadgeCatalogueEntry[]; ownerId?: stri
 
               return (
                 <Switch
-                  key={badge.id}
+                  key={badge.slug}
                   badge={badge}
                   on={on}
                   locked={kind === 'admins' && !!ownerId && member.id === ownerId}

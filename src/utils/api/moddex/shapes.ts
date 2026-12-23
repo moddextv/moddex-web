@@ -11,28 +11,9 @@ const roleUserShape = object({
 });
 const roleUsersShape = arrayOf(roleUserShape);
 
-// the catalogue, which carries both drawings and no top-level svg. The lean
-// badge that rides on a user is the other shape, and it is the one with `svg`
+// the catalogue in either form the api has served; public.ts reads both
 export const badgesShape = arrayOf(
-  object({
-    id: num,
-    slug: str,
-    name: str,
-    chatName: nullable(str),
-    order: nullable(num),
-    wearable: bool,
-    variantOf: nullable(str),
-    unlockCents: nullable(num),
-    staticOf: nullable(str),
-    priceCents: nullable(num),
-    saleFrom: nullable(str),
-    saleUntil: nullable(str),
-    holders: nullable(num),
-    images: object({
-      icon: object({ svg: str, png: str }),
-      chat: object({ 1: str, 2: str, 4: str })
-    })
-  })
+  object({ slug: str, name: str, wearable: bool, images: object({}) })
 );
 
 export const topDonationShape = object({ totalCents: nullable(num) });

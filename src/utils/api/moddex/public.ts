@@ -212,7 +212,48 @@ export interface EventsubHealth {
 export const getEventsubHealth = () =>
   call<EventsubHealth>('/v1/eventsub/health', { revalidate: 30 });
 
-export const getBadges = () => call<BadgeCatalogueEntry[]>('/v1/badges', { expect: badgesShape });
+type CatalogueEntry = {
+  slug: string;
+  name: string;
+  group: string;
+  order: number;
+  animated: boolean;
+  wearable: boolean;
+  images: { icon: string; 1: string; 2: string; 4: string };
+  price?: number;
+  sale?: { from: string | null; until: string | null };
+  variantOf?: string;
+  unlock?: number;
+  holders: number;
+  visibility?: 'public' | 'private' | 'draft';
+};
+
+// TODO drop the second form once api.moddex.tv serves only the first
+export const fromApi = (entry: CatalogueEntry | BadgeCatalogueEntry): BadgeCatalogueEntry => {
+  if (!('group' in entry)) return entry;
+  const { icon, ...chat } = entry.images;
+
+  return {
+    slug: entry.slug,
+    name: entry.name,
+    order: entry.order,
+    wearable: entry.wearable,
+    variantOf: entry.variantOf ?? null,
+    unlockCents: entry.unlock ?? null,
+    staticOf: entry.group === entry.slug ? null : entry.group,
+    priceCents: entry.price ?? null,
+    saleFrom: entry.sale?.from ?? null,
+    saleUntil: entry.sale?.until ?? null,
+    visibility: entry.visibility,
+    holders: entry.holders,
+    images: { icon: { svg: icon, png: icon.replace(/\.svg$/, '.png') }, chat }
+  };
+};
+
+export const getBadges = async () =>
+  (await call<(CatalogueEntry | BadgeCatalogueEntry)[]>('/v1/badges', { expect: badgesShape })).map(
+    fromApi
+  );
 
 export const getTopDonation = () =>
   call<{ totalCents: number | null }>('/v1/donations/top', {

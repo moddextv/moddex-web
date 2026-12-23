@@ -27,10 +27,8 @@ export interface BadgesProps {
  * and a count all speak `name` while the artwork comes from `slug`.
  */
 export interface BadgeCatalogueEntry {
-  id: number;
   slug: string;
   name: string;
-  chatName: string | null;
   order: number | null;
   wearable: boolean;
   variantOf: string | null;

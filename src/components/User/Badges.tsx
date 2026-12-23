@@ -15,7 +15,7 @@ export const Badges: FC<BadgesProps> = ({ badges, size = 24, className }) => {
   return (
     <div className={clsx('badges flex flex-row flex-wrap gap-1', className)}>
       {shown.map((badge) => (
-        <Tooltip key={badge.id} content={<BadgeCard slug={badge.slug} name={badge.name} />}>
+        <Tooltip key={badge.slug} content={<BadgeCard slug={badge.slug} name={badge.name} />}>
           <div>
             <Image
               src={badge.svg}

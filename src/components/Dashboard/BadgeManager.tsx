@@ -140,7 +140,7 @@ export const BadgeManager: FC<{
 
           return (
             <button
-              key={one.id}
+              key={one.slug}
               type="button"
               onClick={() => pick(one.name)}
               className={`option${active ? ' is-active' : ''}`}
