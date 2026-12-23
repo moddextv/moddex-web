@@ -12,7 +12,6 @@
  */
 export const LOCALIZED_SEGMENTS = [
   'about',
-  'badge-list',
   'c',
   'channel',
   'compare',
@@ -29,6 +28,9 @@ export const LOCALIZED_SEGMENTS = [
   'u',
   'user'
 ];
+
+// a page that shares its name with a public/ folder: only the bare path is rewritten
+export const EXACT_SEGMENTS = ['badges'];
 
 /**
  * What a route is called in a language that has its own word for it. A segment

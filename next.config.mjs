@@ -1,6 +1,6 @@
-import { LOCALIZED_SEGMENTS, ROUTE_SLUGS } from './src/i18n/routes.mjs';
+import { EXACT_SEGMENTS, LOCALIZED_SEGMENTS, ROUTE_SLUGS } from './src/i18n/routes.mjs';
 
-export { LOCALIZED_SEGMENTS, ROUTE_SLUGS };
+export { EXACT_SEGMENTS, LOCALIZED_SEGMENTS, ROUTE_SLUGS };
 
 // [locale, route, slug] for every route a language renames, and only those
 const translated = Object.entries(ROUTE_SLUGS).flatMap(([route, byLocale]) =>
@@ -29,6 +29,7 @@ const localeRewrites = [
     { source: `/${segment}`, destination: `/en/${segment}` },
     { source: `/${segment}/:path*`, destination: `/en/${segment}/:path*` }
   ]),
+  ...EXACT_SEGMENTS.map((segment) => ({ source: `/${segment}`, destination: `/en/${segment}` })),
 
   // the translated slug is what the reader sees; the route folder is english
   ...translated.flatMap(([locale, route, slug]) => [
@@ -105,6 +106,8 @@ const nextConfig = {
         destination: 'https://api.moddex.tv/docs',
         permanent: true
       },
+      { source: '/badge-list', destination: '/badges', permanent: true },
+      { source: '/:locale/badge-list', destination: '/:locale/badges', permanent: true },
       ...localeRedirects
     ];
   },

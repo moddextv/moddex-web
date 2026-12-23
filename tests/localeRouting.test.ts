@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, LOCALES, localePath, stripLocale, swapLocale } from '@/i18n/locales';
 import { describe, expect, it } from 'vitest';
-import nextConfig, { LOCALIZED_SEGMENTS, ROUTE_SLUGS } from '../next.config.mjs';
+import nextConfig, { EXACT_SEGMENTS, LOCALIZED_SEGMENTS, ROUTE_SLUGS } from '../next.config.mjs';
 import { alternatesFor, openGraphFor } from '@/misc/metadata';
 
 const rewrites = async () => {
@@ -47,6 +47,12 @@ describe('the locale rewrite is an allowlist', () => {
       expect(find(`/${segment}`)?.destination).toBe(`/${DEFAULT_LOCALE}/${segment}`);
       expect(find(`/${segment}/:path*`)?.destination).toBe(`/${DEFAULT_LOCALE}/${segment}/:path*`);
     }
+
+    // anything below an exact segment is a file in public/, never a page
+    for (const segment of EXACT_SEGMENTS) {
+      expect(find(`/${segment}`)?.destination).toBe(`/${DEFAULT_LOCALE}/${segment}`);
+      expect(rules.some((rule) => rule.source.startsWith(`/${segment}/`))).toBe(false);
+    }
   });
 
   it('covers every route folder that exists, so a new page cannot be silently unlocalized', async () => {
@@ -62,7 +68,7 @@ describe('the locale rewrite is an allowlist', () => {
       )
       .map((entry) => entry.name);
 
-    expect([...folders].sort()).toEqual([...LOCALIZED_SEGMENTS].sort());
+    expect([...folders].sort()).toEqual([...LOCALIZED_SEGMENTS, ...EXACT_SEGMENTS].sort());
   });
 });
 

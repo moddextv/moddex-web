@@ -64,7 +64,7 @@ export const Footer: FC<{ locale: Locale }> = ({ locale }) => {
             <FooterLink href="/channel">{t('footer.byChannel')}</FooterLink>
             <FooterLink href="/user">{t('footer.byAccount')}</FooterLink>
             <FooterLink href="/leaderboard">{t('pages.leaderboard')}</FooterLink>
-            <FooterLink href="/badge-list">{t('pages.badges')}</FooterLink>
+            <FooterLink href="/badges">{t('pages.badges')}</FooterLink>
             <FooterLink href={config.brand.docsUrl} newTab>
               {t('pages.apiDocs')}
             </FooterLink>
