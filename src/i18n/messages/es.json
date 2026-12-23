@@ -765,7 +765,8 @@
     "status": "Estado",
     "terms": "Términos",
     "support": "Apoyar",
-    "badges": "Insignias"
+    "badges": "Insignias",
+    "shop": "Tienda"
   },
   "past": {
     "toggle": "Anteriores",
@@ -1197,5 +1198,28 @@
       "partner": "Un partner de Twitch. Leído de Twitch.",
       "affiliate": "Un afiliado de Twitch. Leído de Twitch."
     }
+  },
+  "shopPage": {
+    "metaDescription": "Insignias de chat para {brandName}: diseños tuyos para siempre, animados para Patrons, y cualquiera se puede regalar.",
+    "heading": "Tienda de insignias",
+    "lead": "Diseños tuyos para siempre, con o sin Patron. Haz clic en uno para verlo junto a tu nombre, o regálalo a alguien en Twitch.",
+    "teaser": {
+      "one": "{count} diseño en la tienda, tuyo para siempre.",
+      "other": "{count} diseños en la tienda, cada uno tuyo para siempre."
+    },
+    "filterLabel": "Mostrar",
+    "filter": {
+      "all": "Todos",
+      "new": "Nuevos",
+      "limited": "Limitada",
+      "owned": "Míos"
+    },
+    "sortLabel": "Orden",
+    "sort": {
+      "featured": "Destacados",
+      "priceUp": "Más baratos primero",
+      "priceDown": "Más caros primero"
+    },
+    "empty": "Aquí no hay nada todavía."
   }
 }

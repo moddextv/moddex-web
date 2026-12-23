@@ -19,6 +19,7 @@ export const NavLinks: FC = () => {
 
   const at = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const support = path('/support');
+  const shop = path('/shop');
 
   return (
     <nav className="flex items-center gap-1 min-w-0" aria-label={t('nav.main')}>
@@ -37,6 +38,14 @@ export const NavLinks: FC = () => {
           </Link>
         );
       })}
+
+      <Link
+        href={shop}
+        aria-current={at(shop) ? 'page' : undefined}
+        className={clsx('nav-link hidden md:inline-flex', at(shop) && 'is-active')}
+      >
+        {t('pages.shop')}
+      </Link>
 
       {/* a heart on a phone, where three words and the menu do not fit beside the mark */}
       <Link

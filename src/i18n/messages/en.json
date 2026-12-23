@@ -765,7 +765,8 @@
     "status": "Status",
     "terms": "Terms",
     "support": "Support",
-    "badges": "Badges"
+    "badges": "Badges",
+    "shop": "Shop"
   },
   "past": {
     "toggle": "Earlier",
@@ -1197,5 +1198,28 @@
       "partner": "A Twitch partner. Read from Twitch.",
       "affiliate": "A Twitch affiliate. Read from Twitch."
     }
+  },
+  "shopPage": {
+    "metaDescription": "Chat badges for {brandName}: designs you keep for good, animated for Patrons, and every one of them can be gifted.",
+    "heading": "Badge shop",
+    "lead": "Designs you keep for good, with or without Patron. Click one to see it beside your name, or gift it to somebody on Twitch.",
+    "teaser": {
+      "one": "{count} design in the shop, each yours for good.",
+      "other": "{count} designs in the shop, each yours for good."
+    },
+    "filterLabel": "Show",
+    "filter": {
+      "all": "All",
+      "new": "New",
+      "limited": "Limited",
+      "owned": "Mine"
+    },
+    "sortLabel": "Order",
+    "sort": {
+      "featured": "Featured",
+      "priceUp": "Cheapest first",
+      "priceDown": "Priciest first"
+    },
+    "empty": "Nothing here yet."
   }
 }

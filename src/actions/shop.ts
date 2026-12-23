@@ -64,6 +64,7 @@ const line = (product: string, cents: number, recurring?: 'month' | 'year') => (
 });
 
 export async function startCart(
+  from: 'support' | 'shop',
   locale: string | undefined,
   cart: CartRequest
 ): Promise<ActionResult<{ url: string } | { refused: string }>> {
@@ -71,6 +72,7 @@ export async function startCart(
     const userId = await requireUserId();
     const session = await auth();
     const back = (path: string) => `${serverConfig.baseUrl}${localePath(asLocale(locale), path)}`;
+    const home = from === 'shop' ? '/shop' : '/support';
 
     try {
       const support = Number(cart?.supportCents ?? 0);
@@ -224,8 +226,8 @@ export async function startCart(
               }
             }
           : {}),
-        success_url: `${back('/support')}?paid={CHECKOUT_SESSION_ID}`,
-        cancel_url: back('/support')
+        success_url: `${back(home)}?paid={CHECKOUT_SESSION_ID}`,
+        cancel_url: back(home)
       });
 
       if (!checkout.url) throw new Error('stripe returned a checkout session without a url');

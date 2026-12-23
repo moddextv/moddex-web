@@ -765,7 +765,8 @@
     "status": "Statut",
     "terms": "Conditions",
     "support": "Soutenir",
-    "badges": "Badges"
+    "badges": "Badges",
+    "shop": "Boutique"
   },
   "past": {
     "toggle": "Auparavant",
@@ -1197,5 +1198,28 @@
       "partner": "Un partenaire Twitch. Lu depuis Twitch.",
       "affiliate": "Un affilié Twitch. Lu depuis Twitch."
     }
+  },
+  "shopPage": {
+    "metaDescription": "Badges de chat pour {brandName} : des designs à toi pour de bon, animés pour les Patrons, et chacun peut être offert.",
+    "heading": "Boutique de badges",
+    "lead": "Des designs à toi pour de bon, avec ou sans Patron. Clique sur un design pour le voir à côté de ton nom, ou offre-le à quelqu’un sur Twitch.",
+    "teaser": {
+      "one": "{count} design dans la boutique, à toi pour de bon.",
+      "other": "{count} designs dans la boutique, chacun à toi pour de bon."
+    },
+    "filterLabel": "Afficher",
+    "filter": {
+      "all": "Tous",
+      "new": "Nouveaux",
+      "limited": "Limité",
+      "owned": "Les miens"
+    },
+    "sortLabel": "Ordre",
+    "sort": {
+      "featured": "En avant",
+      "priceUp": "Moins chers d’abord",
+      "priceDown": "Plus chers d’abord"
+    },
+    "empty": "Rien ici pour l’instant."
   }
 }

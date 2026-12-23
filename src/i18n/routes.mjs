@@ -23,6 +23,7 @@ export const LOCALIZED_SEGMENTS = [
   'privacy',
   'redeem',
   'settings',
+  'shop',
   'support',
   'tos',
   'u',

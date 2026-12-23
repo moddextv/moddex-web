@@ -139,7 +139,7 @@ export default async function BadgesPage({ params }: PageProps) {
                 ))}
               </ul>
               {block.key === 'shop' && (
-                <LocaleLink href="/support#shop" className="btn mt-4 w-fit">
+                <LocaleLink href="/shop" className="btn mt-4 w-fit">
                   {t('badgePage.toShop')}
                 </LocaleLink>
               )}

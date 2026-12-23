@@ -765,7 +765,8 @@
     "status": "狀態",
     "terms": "條款",
     "support": "支持",
-    "badges": "徽章"
+    "badges": "徽章",
+    "shop": "商店"
   },
   "past": {
     "toggle": "過去",
@@ -1197,5 +1198,28 @@
       "partner": "Twitch 合作夥伴。從 Twitch 讀取。",
       "affiliate": "Twitch 聯盟夥伴。從 Twitch 讀取。"
     }
+  },
+  "shopPage": {
+    "metaDescription": "{brandName} 的聊天徽章：永久擁有的設計，Patron 可顯示動畫，每一個都能送人。",
+    "heading": "徽章商店",
+    "lead": "永久擁有的設計，有沒有 Patron 都一樣。點一下就能看到它在你名字旁的樣子，也可以送給 Twitch 上的任何人。",
+    "teaser": {
+      "one": "商店裡有 {count} 個設計，每一個都永久屬於你。",
+      "other": "商店裡有 {count} 個設計，每一個都永久屬於你。"
+    },
+    "filterLabel": "顯示",
+    "filter": {
+      "all": "全部",
+      "new": "新品",
+      "limited": "限定",
+      "owned": "我的"
+    },
+    "sortLabel": "排序",
+    "sort": {
+      "featured": "精選",
+      "priceUp": "價格由低到高",
+      "priceDown": "價格由高到低"
+    },
+    "empty": "這裡還沒有東西。"
   }
 }

@@ -13,6 +13,7 @@ import { GIFTS, MAX_GIFTS, PLANS, type GiftMonths, type PlanKey } from '@/misc/s
 import { signInOptions } from '@/utils/signIn';
 import { asLocale, localePath } from '@/i18n/locales';
 import { BadgeTile, ChatBadgePicker, Wearable } from '@/components/ChatBadgePicker';
+import { LocaleLink } from '@/components/UI/LocaleLink';
 
 export type { Wearable };
 
@@ -21,6 +22,7 @@ export interface ShopItem {
   name: string;
   cents: number;
   until: string | null;
+  fresh: boolean;
 }
 
 export interface Upcoming {
@@ -74,6 +76,12 @@ const EMOTES: Record<string, string> = {
   glorp: '01JBHV8XW010J41MMEJ0HEVXGE',
   AlienDance: '01GGA4YJ1R000BT5S1SGB5R6SH'
 };
+
+type Filter = 'all' | 'new' | 'limited' | 'owned';
+type Sort = 'featured' | 'priceUp' | 'priceDown';
+const FILTERS: Filter[] = ['all', 'new', 'limited', 'owned'];
+const SORTS: Sort[] = ['featured', 'priceUp', 'priceDown'];
+const TEASER = 6;
 
 const roundUp = (cents: number) => Math.max(100, Math.ceil(cents / 100) * 100);
 
@@ -210,6 +218,8 @@ const Pills: FC<{ fill?: boolean; style?: CSSProperties; className?: string }> =
 
 export const Support: FC<{
   locale: string;
+  view: 'support' | 'shop';
+  item?: string | null;
   topCents: number;
   steps: Step[];
   names: Record<string, string>;
@@ -219,7 +229,20 @@ export const Support: FC<{
   me: Me | null;
   paid: boolean;
   code?: string | null;
-}> = ({ locale, topCents, steps: ladder, names, items, upcoming, twins, me, paid, code }) => {
+}> = ({
+  locale,
+  view,
+  item,
+  topCents,
+  steps: ladder,
+  names,
+  items,
+  upcoming,
+  twins,
+  me,
+  paid,
+  code
+}) => {
   const { t, rich } = useI18n();
   const pathname = usePathname();
   const router = useRouter();
@@ -231,7 +254,11 @@ export const Support: FC<{
 
   const [now, setNow] = useState<number | null>(null);
   const [cart, setCart] = useState<Line[]>([]);
-  const [trying, setTrying] = useState<string | null>(null);
+  const [trying, setTrying] = useState<string | null>(
+    item && items.some((one) => one.slug === item) ? item : null
+  );
+  const [filter, setFilter] = useState<Filter>('all');
+  const [sort, setSort] = useState<Sort>('featured');
   const [plan, setPlan] = useState<PlanKey>('year');
   const [giftTo, setGiftTo] = useState('');
   const [giftMonths, setGiftMonths] = useState<GiftMonths>(3);
@@ -456,6 +483,20 @@ export const Support: FC<{
         ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }, [giftingDesign]);
 
+  // the previewed design is the address, so a link to one opens it
+  useEffect(() => {
+    if (view !== 'shop' || now === null) return;
+    const url = new URL(window.location.href);
+    if (trying) url.searchParams.set('item', trying);
+    else url.searchParams.delete('item');
+    window.history.replaceState(window.history.state, '', url);
+  }, [view, trying, now]);
+
+  useEffect(() => {
+    if (view === 'shop' && item)
+      document.getElementById(`item-${item}`)?.scrollIntoView({ block: 'center' });
+  }, [view, item]);
+
   // a /redeem link lands here with the code filled in
   useEffect(() => {
     if (code) document.getElementById('code')?.scrollIntoView({ block: 'center' });
@@ -463,7 +504,7 @@ export const Support: FC<{
 
   const checkout = async () => {
     if (!cart.length) return;
-    const result = await pay.run(locale, {
+    const result = await pay.run(view, locale, {
       supportCents: cartSupport?.type === 'support' ? cartSupport.cents : 0,
       plan: cartPlan?.type === 'plan' ? cartPlan.plan : null,
       gifts: cart.flatMap((line) =>
@@ -606,6 +647,24 @@ export const Support: FC<{
     </button>
   );
 
+  const shelf = items
+    .filter((one) =>
+      filter === 'new'
+        ? one.fresh
+        : filter === 'limited'
+          ? Boolean(one.until)
+          : filter === 'owned'
+            ? owned.has(one.slug)
+            : true
+    )
+    .sort((a, b) =>
+      sort === 'priceUp'
+        ? a.cents - b.cents
+        : sort === 'priceDown'
+          ? b.cents - a.cents
+          : Number(Boolean(b.until)) - Number(Boolean(a.until))
+    );
+
   const freshAfterCart = fresh(counted, total + countsTowardTotal);
   const freshAfterGiving = fresh(counted, after);
 
@@ -632,594 +691,679 @@ export const Support: FC<{
       ))}
 
       <header className="pb-10 text-center">
-        <h1 className="text-h1 mb-3">{t('support.heading')}</h1>
-        <p className="text-lead text-primary-300 max-w-prose mx-auto">{t('support.lead')}</p>
+        <h1 className="text-h1 mb-3">
+          {view === 'shop' ? t('shopPage.heading') : t('support.heading')}
+        </h1>
+        <p className="text-lead text-primary-300 max-w-prose mx-auto">
+          {view === 'shop' ? t('shopPage.lead') : t('support.lead')}
+        </p>
       </header>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
         <div className="flex flex-col gap-6 min-w-0">
-          <section className="panel">
-            <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
-              <div>
-                <p className="text-meta text-primary-400">
-                  {me
-                    ? t('support.mine.signedIn', { login: me.login })
-                    : t('support.mine.signedOut')}
-                </p>
-                <h2 className="text-h2 leading-tight">{t('support.mine.title')}</h2>
-              </div>
-              {byRole && <p className="text-ui text-primary-400">{t('support.mine.byRole')}</p>}
-              {!byRole && patron && me?.patronUntil && (
-                <p className="text-ui text-primary-400">
-                  {t(me.renews ? 'support.mine.renews' : 'support.mine.until', {
-                    date: day(me.patronUntil)
+          {view === 'support' && (
+            <>
+              <section className="panel">
+                <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+                  <div>
+                    <p className="text-meta text-primary-400">
+                      {me
+                        ? t('support.mine.signedIn', { login: me.login })
+                        : t('support.mine.signedOut')}
+                    </p>
+                    <h2 className="text-h2 leading-tight">{t('support.mine.title')}</h2>
+                  </div>
+                  {byRole && <p className="text-ui text-primary-400">{t('support.mine.byRole')}</p>}
+                  {!byRole && patron && me?.patronUntil && (
+                    <p className="text-ui text-primary-400">
+                      {t(me.renews ? 'support.mine.renews' : 'support.mine.until', {
+                        date: day(me.patronUntil)
+                      })}
+                    </p>
+                  )}
+                </div>
+                {!me ? (
+                  <div className="flex flex-wrap items-center gap-4">
+                    <p className="text-ui text-primary-300 flex-1 min-w-60">
+                      {rich('support.mine.pitch', { b: (chunk) => <b>{chunk}</b> })}
+                    </p>
+                    {signInButton()}
+                  </div>
+                ) : (
+                  <>
+                    <p className="text-ui text-primary-400 mb-3">{t('support.mine.pick')}</p>
+                    <ChatBadgePicker
+                      badges={me.wearable}
+                      worn={worn?.slug ?? null}
+                      onChoose={choose}
+                      pending={wear.pending}
+                      patron={patron}
+                      animate={animate}
+                      onAnimate={toggleAnimate}
+                      animatePending={motion.pending}
+                      moves={moves}
+                      label={t('support.mine.title')}
+                    />
+                  </>
+                )}
+              </section>
+
+              <Section
+                id="support"
+                step="1"
+                eyebrow={t('support.give.eyebrow')}
+                title={t('support.give.title')}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                  <p className="text-ui text-primary-400">
+                    {t('support.give.total')}{' '}
+                    <b className="text-h3 font-extrabold text-primary-100 tabular ml-1">
+                      {dollars(total)}
+                    </b>
+                  </p>
+                  {next ? (
+                    <p className="flex items-center gap-2 text-ui text-primary-400">
+                      <BadgeTile slug={next.slug} name={nameOf(next.slug)} size={20} />
+                      <span>
+                        {rich(
+                          'support.give.next',
+                          { b: (chunk) => <b className="text-primary-100">{chunk}</b> },
+                          {
+                            name: nameOf(next.slug),
+                            at: dollars(next.cents),
+                            missing: dollars(next.cents - total)
+                          }
+                        )}
+                      </span>
+                    </p>
+                  ) : (
+                    <p className="text-ui text-primary-400">{t('support.give.all')}</p>
+                  )}
+                </div>
+
+                <div className="relative h-2.5 mb-5">
+                  <Pills />
+                  <Pills
+                    fill
+                    className="opacity-35 transition-[clip-path] duration-700 ease-out"
+                    style={{ clipPath: reach(units(after)) }}
+                  />
+                  <Pills
+                    fill
+                    className="transition-[clip-path] duration-700 ease-out"
+                    style={{ clipPath: reach(units(me?.top ? topAt : counted)) }}
+                  />
+                </div>
+
+                <div className="grid gap-2 grid-cols-4 sm:grid-cols-7 mb-6">
+                  {STEPS.map((step, index) => {
+                    const have = owned.has(step.slug) || counted >= step.cents;
+                    const soon = !have && after >= step.cents;
+                    const needed = roundUp(step.cents - total);
+                    return (
+                      <button
+                        key={step.slug}
+                        type="button"
+                        disabled={have}
+                        onClick={() => pick(needed)}
+                        title={
+                          have
+                            ? t('support.give.unlocked')
+                            : t('support.give.gets', {
+                                amount: usd(needed),
+                                name: nameOf(step.slug)
+                              })
+                        }
+                        className={clsx(
+                          'rounded-lg border py-3 flex flex-col items-center gap-2 transition-colors',
+                          have
+                            ? 'border-mod/50 cursor-default'
+                            : soon
+                              ? 'border-mod bg-mod/10'
+                              : 'border-[var(--line)] hover:border-[var(--line-strong)] hover:bg-[var(--raised)]'
+                        )}
+                      >
+                        <BadgeTile
+                          slug={step.slug}
+                          name={nameOf(step.slug)}
+                          size={40}
+                          locked={!have && !soon}
+                        />
+                        <span className="text-meta font-semibold tabular">
+                          {index === 0 ? t('support.give.any') : dollars(step.cents)}
+                        </span>
+                        <span className="text-micro text-primary-400 -mt-1.5 flex items-center gap-1">
+                          {have && <CheckIcon size={12} />}
+                          {step.slug === 'top-supporter'
+                            ? t('support.give.top')
+                            : nameOf(step.slug)}
+                        </span>
+                      </button>
+                    );
                   })}
-                </p>
-              )}
-            </div>
-            {!me ? (
-              <div className="flex flex-wrap items-center gap-4">
-                <p className="text-ui text-primary-300 flex-1 min-w-60">
-                  {rich('support.mine.pitch', { b: (chunk) => <b>{chunk}</b> })}
-                </p>
-                {signInButton()}
-              </div>
-            ) : (
-              <>
-                <p className="text-ui text-primary-400 mb-3">{t('support.mine.pick')}</p>
-                <ChatBadgePicker
-                  badges={me.wearable}
-                  worn={worn?.slug ?? null}
-                  onChoose={choose}
-                  pending={wear.pending}
-                  patron={patron}
-                  animate={animate}
-                  onAnimate={toggleAnimate}
-                  animatePending={motion.pending}
-                  moves={moves}
-                  label={t('support.mine.title')}
-                />
-              </>
-            )}
-          </section>
+                </div>
 
-          <Section
-            id="support"
-            step="1"
-            eyebrow={t('support.give.eyebrow')}
-            title={t('support.give.title')}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-              <p className="text-ui text-primary-400">
-                {t('support.give.total')}{' '}
-                <b className="text-h3 font-extrabold text-primary-100 tabular ml-1">
-                  {dollars(total)}
-                </b>
-              </p>
-              {next ? (
-                <p className="flex items-center gap-2 text-ui text-primary-400">
-                  <BadgeTile slug={next.slug} name={nameOf(next.slug)} size={20} />
-                  <span>
-                    {rich(
-                      'support.give.next',
-                      { b: (chunk) => <b className="text-primary-100">{chunk}</b> },
-                      {
-                        name: nameOf(next.slug),
-                        at: dollars(next.cents),
-                        missing: dollars(next.cents - total)
-                      }
-                    )}
-                  </span>
-                </p>
-              ) : (
-                <p className="text-ui text-primary-400">{t('support.give.all')}</p>
-              )}
-            </div>
-
-            <div className="relative h-2.5 mb-5">
-              <Pills />
-              <Pills
-                fill
-                className="opacity-35 transition-[clip-path] duration-700 ease-out"
-                style={{ clipPath: reach(units(after)) }}
-              />
-              <Pills
-                fill
-                className="transition-[clip-path] duration-700 ease-out"
-                style={{ clipPath: reach(units(me?.top ? topAt : counted)) }}
-              />
-            </div>
-
-            <div className="grid gap-2 grid-cols-4 sm:grid-cols-7 mb-6">
-              {STEPS.map((step, index) => {
-                const have = owned.has(step.slug) || counted >= step.cents;
-                const soon = !have && after >= step.cents;
-                const needed = roundUp(step.cents - total);
-                return (
+                <div className="flex flex-wrap items-center gap-2">
+                  {AMOUNTS.map((cents) => (
+                    <button
+                      key={cents}
+                      type="button"
+                      onClick={() => pick(cents)}
+                      className={clsx('option', !customOpen && giving === cents && 'is-active')}
+                    >
+                      <span className="tabular font-bold">{usd(cents)}</span>
+                    </button>
+                  ))}
+                  {customOpen ? (
+                    <span className="search is-compact w-28 !border-mod">
+                      <span aria-hidden="true" className="text-primary-400">
+                        $
+                      </span>
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        max={10000}
+                        step="1"
+                        value={customText}
+                        onChange={(event) => {
+                          setCustomText(event.target.value);
+                          setGiving(
+                            Math.min(
+                              10000,
+                              Math.max(0, Math.round(Number(event.target.value) || 0))
+                            ) * 100
+                          );
+                        }}
+                        aria-label={t('support.give.customLabel')}
+                        className="tabular"
+                        autoFocus
+                      />
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCustomText(String(giving / 100));
+                        setCustomOpen(true);
+                      }}
+                      className="option"
+                    >
+                      <span className="font-bold">{t('support.give.custom')}</span>
+                    </button>
+                  )}
                   <button
-                    key={step.slug}
                     type="button"
-                    disabled={have}
-                    onClick={() => pick(needed)}
-                    title={
-                      have
-                        ? t('support.give.unlocked')
-                        : t('support.give.gets', { amount: usd(needed), name: nameOf(step.slug) })
-                    }
+                    disabled={giving < 100}
+                    onClick={() => put({ key: 'support', type: 'support', cents: giving })}
                     className={clsx(
-                      'rounded-lg border py-3 flex flex-col items-center gap-2 transition-colors',
-                      have
-                        ? 'border-mod/50 cursor-default'
-                        : soon
-                          ? 'border-mod bg-mod/10'
-                          : 'border-[var(--line)] hover:border-[var(--line-strong)] hover:bg-[var(--raised)]'
+                      'btn ml-auto disabled:opacity-50',
+                      supportInCart && 'btn-soft !text-mod'
                     )}
                   >
-                    <BadgeTile
-                      slug={step.slug}
-                      name={nameOf(step.slug)}
-                      size={40}
-                      locked={!have && !soon}
-                    />
-                    <span className="text-meta font-semibold tabular">
-                      {index === 0 ? t('support.give.any') : dollars(step.cents)}
-                    </span>
-                    <span className="text-micro text-primary-400 -mt-1.5 flex items-center gap-1">
-                      {have && <CheckIcon size={12} />}
-                      {step.slug === 'top-supporter' ? t('support.give.top') : nameOf(step.slug)}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {AMOUNTS.map((cents) => (
-                <button
-                  key={cents}
-                  type="button"
-                  onClick={() => pick(cents)}
-                  className={clsx('option', !customOpen && giving === cents && 'is-active')}
-                >
-                  <span className="tabular font-bold">{usd(cents)}</span>
-                </button>
-              ))}
-              {customOpen ? (
-                <span className="search is-compact w-28 !border-mod">
-                  <span aria-hidden="true" className="text-primary-400">
-                    $
-                  </span>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={10000}
-                    step="1"
-                    value={customText}
-                    onChange={(event) => {
-                      setCustomText(event.target.value);
-                      setGiving(
-                        Math.min(10000, Math.max(0, Math.round(Number(event.target.value) || 0))) *
-                          100
-                      );
-                    }}
-                    aria-label={t('support.give.customLabel')}
-                    className="tabular"
-                    autoFocus
-                  />
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCustomText(String(giving / 100));
-                    setCustomOpen(true);
-                  }}
-                  className="option"
-                >
-                  <span className="font-bold">{t('support.give.custom')}</span>
-                </button>
-              )}
-              <button
-                type="button"
-                disabled={giving < 100}
-                onClick={() => put({ key: 'support', type: 'support', cents: giving })}
-                className={clsx(
-                  'btn ml-auto disabled:opacity-50',
-                  supportInCart && 'btn-soft !text-mod'
-                )}
-              >
-                {supportInCart ? (
-                  <>
-                    <CheckIcon size={16} /> {t('support.inCart')}
-                  </>
-                ) : cartSupport ? (
-                  t('support.give.change', { amount: usd(giving) })
-                ) : (
-                  t('support.give.add', { amount: usd(giving) })
-                )}
-              </button>
-            </div>
-            <p className="text-ui text-primary-400 mt-3 min-h-5">
-              {freshAfterGiving.length > 0 &&
-                t('support.give.unlocks', { names: list(freshAfterGiving) })}
-            </p>
-          </Section>
-
-          <Section
-            id="patron"
-            step="2"
-            eyebrow={t('support.patron.eyebrow')}
-            title={t('support.patron.title')}
-          >
-            <div className="grid gap-3 sm:grid-cols-3 mb-5">
-              {[
-                {
-                  slug: 'patron',
-                  title: t('support.patron.perk1'),
-                  text: t('support.patron.perk1Text')
-                },
-                {
-                  slug: 'supporter',
-                  title: t('support.patron.perk2'),
-                  text: t('support.patron.perk2Text')
-                },
-                {
-                  slug: 'verified',
-                  title: t('support.patron.perk3'),
-                  text: t('support.patron.perk3Text')
-                }
-              ].map((perk) => (
-                <div
-                  key={perk.slug}
-                  className="rounded-lg border border-[var(--line)] p-4 flex gap-3"
-                >
-                  <BadgeTile
-                    slug={perk.slug}
-                    name={nameOf(perk.slug)}
-                    size={40}
-                    animated={preview}
-                  />
-                  <div>
-                    <p className="text-ui font-semibold">{perk.title}</p>
-                    <p className="text-meta text-primary-400">{perk.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-lg border border-[var(--line)] p-4 flex flex-col">
-                <p className="text-meta text-primary-400 mb-3">{t('support.patron.self')}</p>
-                {byRole ? (
-                  <p className="text-ui text-primary-300 mb-4">{t('support.patron.byRole')}</p>
-                ) : me?.renews && patron ? (
-                  <p className="text-ui text-primary-300 mb-4">
-                    {rich(
-                      'support.patron.subscribed',
-                      {
-                        link: (chunk) => (
-                          <a
-                            href={`${localePath(asLocale(locale), '/settings')}#patron`}
-                            className="underline underline-offset-2"
-                          >
-                            {chunk}
-                          </a>
-                        )
-                      },
-                      { date: day(me.patronUntil!) }
+                    {supportInCart ? (
+                      <>
+                        <CheckIcon size={16} /> {t('support.inCart')}
+                      </>
+                    ) : cartSupport ? (
+                      t('support.give.change', { amount: usd(giving) })
+                    ) : (
+                      t('support.give.add', { amount: usd(giving) })
                     )}
-                  </p>
-                ) : (
-                  <>
-                    <div className="grid grid-cols-2 gap-2 mb-4">
-                      {PLANS.map((one) => (
+                  </button>
+                </div>
+                <p className="text-ui text-primary-400 mt-3 min-h-5">
+                  {freshAfterGiving.length > 0 &&
+                    t('support.give.unlocks', { names: list(freshAfterGiving) })}
+                </p>
+              </Section>
+
+              <Section
+                id="patron"
+                step="2"
+                eyebrow={t('support.patron.eyebrow')}
+                title={t('support.patron.title')}
+              >
+                <div className="grid gap-3 sm:grid-cols-3 mb-5">
+                  {[
+                    {
+                      slug: 'patron',
+                      title: t('support.patron.perk1'),
+                      text: t('support.patron.perk1Text')
+                    },
+                    {
+                      slug: 'supporter',
+                      title: t('support.patron.perk2'),
+                      text: t('support.patron.perk2Text')
+                    },
+                    {
+                      slug: 'verified',
+                      title: t('support.patron.perk3'),
+                      text: t('support.patron.perk3Text')
+                    }
+                  ].map((perk) => (
+                    <div
+                      key={perk.slug}
+                      className="rounded-lg border border-[var(--line)] p-4 flex gap-3"
+                    >
+                      <BadgeTile
+                        slug={perk.slug}
+                        name={nameOf(perk.slug)}
+                        size={40}
+                        animated={preview}
+                      />
+                      <div>
+                        <p className="text-ui font-semibold">{perk.title}</p>
+                        <p className="text-meta text-primary-400">{perk.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="rounded-lg border border-[var(--line)] p-4 flex flex-col">
+                    <p className="text-meta text-primary-400 mb-3">{t('support.patron.self')}</p>
+                    {byRole ? (
+                      <p className="text-ui text-primary-300 mb-4">{t('support.patron.byRole')}</p>
+                    ) : me?.renews && patron ? (
+                      <p className="text-ui text-primary-300 mb-4">
+                        {rich(
+                          'support.patron.subscribed',
+                          {
+                            link: (chunk) => (
+                              <a
+                                href={`${localePath(asLocale(locale), '/settings')}#patron`}
+                                className="underline underline-offset-2"
+                              >
+                                {chunk}
+                              </a>
+                            )
+                          },
+                          { date: day(me.patronUntil!) }
+                        )}
+                      </p>
+                    ) : (
+                      <>
+                        <div className="grid grid-cols-2 gap-2 mb-4">
+                          {PLANS.map((one) => (
+                            <button
+                              key={one.key}
+                              type="button"
+                              onClick={() => setPlan(one.key)}
+                              className={clsx(
+                                'option !h-auto flex-col !items-start !gap-0 py-2.5',
+                                plan === one.key && 'is-active'
+                              )}
+                            >
+                              <span className="text-ui">
+                                {t(
+                                  one.key === 'year'
+                                    ? 'support.patron.yearly'
+                                    : 'support.patron.monthly'
+                                )}
+                              </span>
+                              <span className="text-h3 font-extrabold tabular text-primary-100">
+                                {usd(one.cents)}
+                              </span>
+                              <span className="text-micro text-mod font-bold h-4">
+                                {one.key === 'year' ? t('support.patron.free') : ''}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                        <div className="mt-auto">
+                          <button
+                            type="button"
+                            onClick={() => put({ key: 'plan', type: 'plan', plan })}
+                            className={clsx(
+                              'btn w-full',
+                              cartPlan?.type === 'plan' &&
+                                cartPlan.plan === plan &&
+                                'btn-soft !text-mod'
+                            )}
+                          >
+                            {cartPlan?.type === 'plan' && cartPlan.plan === plan ? (
+                              <>
+                                <CheckIcon size={16} /> {t('support.inCart')}
+                              </>
+                            ) : (
+                              t(
+                                plan === 'year'
+                                  ? 'support.patron.addYearly'
+                                  : 'support.patron.addMonthly'
+                              )
+                            )}
+                          </button>
+                          <p className="text-ui text-primary-400 mt-2.5 min-h-5">
+                            {patron && me?.patronUntil
+                              ? t('support.patron.startsAfter', { date: day(me.patronUntil) })
+                              : t('support.patron.cancel')}
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  <form
+                    onSubmit={gift}
+                    className="rounded-lg border border-[var(--line)] p-4 flex flex-col"
+                  >
+                    <p className="text-meta text-primary-400 mb-3">{t('support.gift.title')}</p>
+                    <label className="block mb-2">
+                      <span className="sr-only">{t('support.gift.login')}</span>
+                      <span className="search is-compact">
+                        <span aria-hidden="true" className="text-primary-400">
+                          @
+                        </span>
+                        <input
+                          value={giftTo}
+                          onChange={(event) => setGiftTo(event.target.value)}
+                          placeholder={t('support.gift.placeholder')}
+                          autoComplete="off"
+                          spellCheck={false}
+                          maxLength={26}
+                        />
+                      </span>
+                    </label>
+                    <div className="grid grid-cols-3 gap-2 mb-3">
+                      {GIFTS.map((one) => (
                         <button
-                          key={one.key}
+                          key={one.months}
                           type="button"
-                          onClick={() => setPlan(one.key)}
+                          onClick={() => setGiftMonths(one.months)}
                           className={clsx(
-                            'option !h-auto flex-col !items-start !gap-0 py-2.5',
-                            plan === one.key && 'is-active'
+                            'option !h-auto flex-col !gap-0 py-1.5',
+                            giftMonths === one.months && 'is-active'
                           )}
                         >
-                          <span className="text-ui">
-                            {t(
-                              one.key === 'year'
-                                ? 'support.patron.yearly'
-                                : 'support.patron.monthly'
-                            )}
+                          <span className="text-ui font-bold">
+                            {t('support.gift.months', { count: one.months })}
                           </span>
-                          <span className="text-h3 font-extrabold tabular text-primary-100">
+                          <span className="text-meta text-primary-400 tabular">
                             {usd(one.cents)}
-                          </span>
-                          <span className="text-micro text-mod font-bold h-4">
-                            {one.key === 'year' ? t('support.patron.free') : ''}
                           </span>
                         </button>
                       ))}
                     </div>
                     <div className="mt-auto">
-                      <button
-                        type="button"
-                        onClick={() => put({ key: 'plan', type: 'plan', plan })}
-                        className={clsx(
-                          'btn w-full',
-                          cartPlan?.type === 'plan' &&
-                            cartPlan.plan === plan &&
-                            'btn-soft !text-mod'
-                        )}
-                      >
-                        {cartPlan?.type === 'plan' && cartPlan.plan === plan ? (
-                          <>
-                            <CheckIcon size={16} /> {t('support.inCart')}
-                          </>
-                        ) : (
-                          t(
-                            plan === 'year'
-                              ? 'support.patron.addYearly'
-                              : 'support.patron.addMonthly'
-                          )
-                        )}
-                      </button>
-                      <p className="text-ui text-primary-400 mt-2.5 min-h-5">
-                        {patron && me?.patronUntil
-                          ? t('support.patron.startsAfter', { date: day(me.patronUntil) })
-                          : t('support.patron.cancel')}
-                      </p>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <form
-                onSubmit={gift}
-                className="rounded-lg border border-[var(--line)] p-4 flex flex-col"
-              >
-                <p className="text-meta text-primary-400 mb-3">{t('support.gift.title')}</p>
-                <label className="block mb-2">
-                  <span className="sr-only">{t('support.gift.login')}</span>
-                  <span className="search is-compact">
-                    <span aria-hidden="true" className="text-primary-400">
-                      @
-                    </span>
-                    <input
-                      value={giftTo}
-                      onChange={(event) => setGiftTo(event.target.value)}
-                      placeholder={t('support.gift.placeholder')}
-                      autoComplete="off"
-                      spellCheck={false}
-                      maxLength={26}
-                    />
-                  </span>
-                </label>
-                <div className="grid grid-cols-3 gap-2 mb-3">
-                  {GIFTS.map((one) => (
-                    <button
-                      key={one.months}
-                      type="button"
-                      onClick={() => setGiftMonths(one.months)}
-                      className={clsx(
-                        'option !h-auto flex-col !gap-0 py-1.5',
-                        giftMonths === one.months && 'is-active'
+                      {me ? (
+                        <button type="submit" disabled={lookup.pending} className="btn w-full">
+                          {t('support.gift.add')}
+                        </button>
+                      ) : (
+                        signInButton(true)
                       )}
+                      <div className="mt-2.5 flex items-center justify-between gap-3 min-h-5">
+                        <Switch on={anonymous} onChange={setAnonymous}>
+                          {t('support.gift.anonymous')}
+                        </Switch>
+                        <span className="text-meta text-primary-400">{t('support.gift.once')}</span>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </Section>
+
+              <section className="panel">
+                <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+                  <div>
+                    <p className="text-meta text-primary-400">{t('support.shop.eyebrow')}</p>
+                    <h2 className="text-h2 leading-tight">{t('support.shop.title')}</h2>
+                  </div>
+                  <LocaleLink href="/shop" className="btn btn-soft">
+                    {t('badgePage.toShop')}
+                  </LocaleLink>
+                </div>
+                <div className="grid gap-3 grid-cols-3 sm:grid-cols-6">
+                  {items.slice(0, TEASER).map((one) => (
+                    <LocaleLink
+                      key={one.slug}
+                      href={`/shop?item=${one.slug}`}
+                      className="rounded-lg border border-[var(--line)] p-2 flex flex-col items-center gap-1.5 hover:border-[var(--line-strong)] hover:bg-[var(--raised)]"
                     >
-                      <span className="text-ui font-bold">
-                        {t('support.gift.months', { count: one.months })}
+                      <BadgeTile slug={one.slug} name={one.name} size={48} animated={preview} />
+                      <span className="text-micro font-semibold truncate max-w-full">
+                        {one.name}
                       </span>
-                      <span className="text-meta text-primary-400 tabular">{usd(one.cents)}</span>
+                    </LocaleLink>
+                  ))}
+                </div>
+                <p className="text-ui text-primary-400 mt-3">
+                  {t('shopPage.teaser', { count: items.length })}
+                </p>
+              </section>
+            </>
+          )}
+
+          {view === 'shop' && (
+            <section id="shop" className="panel">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div
+                  className="flex flex-wrap gap-2"
+                  role="group"
+                  aria-label={t('shopPage.filterLabel')}
+                >
+                  {FILTERS.filter((one) => one !== 'owned' || me).map((one) => (
+                    <button
+                      key={one}
+                      type="button"
+                      aria-pressed={filter === one}
+                      onClick={() => setFilter(one)}
+                      className={clsx('option', filter === one && 'is-active')}
+                    >
+                      {t(`shopPage.filter.${one}`)}
                     </button>
                   ))}
                 </div>
-                <div className="mt-auto">
-                  {me ? (
-                    <button type="submit" disabled={lookup.pending} className="btn w-full">
-                      {t('support.gift.add')}
-                    </button>
-                  ) : (
-                    signInButton(true)
-                  )}
-                  <div className="mt-2.5 flex items-center justify-between gap-3 min-h-5">
-                    <Switch on={anonymous} onChange={setAnonymous}>
-                      {t('support.gift.anonymous')}
-                    </Switch>
-                    <span className="text-meta text-primary-400">{t('support.gift.once')}</span>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </Section>
-
-          <Section
-            id="shop"
-            step="3"
-            eyebrow={t('support.shop.eyebrow')}
-            title={t('support.shop.title')}
-          >
-            {giftingDesign && itemOf(giftingDesign) && (
-              <form
-                id="design-gift"
-                onSubmit={giftDesign}
-                className="mb-4 rounded-lg border border-mod/50 bg-mod/5 p-3 flex flex-wrap items-center gap-3"
-              >
-                <BadgeTile
-                  slug={giftingDesign}
-                  name={nameOf(giftingDesign)}
-                  size={32}
-                  animated={preview}
-                />
-                <p className="text-ui font-bold">
-                  {t('support.shop.giftTitle', { name: nameOf(giftingDesign) })}
-                </p>
-                <label className="flex-1 min-w-40">
-                  <span className="sr-only">{t('support.gift.login')}</span>
-                  <span className="search is-compact">
-                    <span aria-hidden="true" className="text-primary-400">
-                      @
-                    </span>
-                    <input
-                      value={designTo}
-                      onChange={(event) => setDesignTo(event.target.value)}
-                      placeholder={t('support.gift.placeholder')}
-                      autoComplete="off"
-                      spellCheck={false}
-                      maxLength={26}
-                      autoFocus
-                    />
-                  </span>
-                </label>
-                <Switch on={anonymous} onChange={setAnonymous}>
-                  {t('support.gift.anonymous')}
-                </Switch>
-                <button type="submit" disabled={lookup.pending} className="btn !h-9">
-                  {t('support.gift.add')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setGiftingDesign(null)}
-                  className="btn btn-soft !h-9"
-                >
-                  {t('support.shop.giftCancel')}
-                </button>
-              </form>
-            )}
-            <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 auto-rows-fr">
-              {items.map((item) => {
-                const have = owned.has(item.slug);
-                const inCart = cart.some((line) => line.key === `badge-${item.slug}`);
-                const wearing = worn?.slug === item.slug;
-                const isTrying = trying === item.slug;
-                const left = item.until ? daysLeft(item.until) : null;
-                return (
-                  <div
-                    key={item.slug}
-                    className={clsx(
-                      'rounded-lg border p-3 flex flex-col items-center text-center transition-colors',
-                      item.until ? 'border-vip/50 bg-vip/5' : 'border-[var(--line)]',
-                      (isTrying || inCart) && '!border-mod'
-                    )}
+                <label className="flex items-center gap-2 text-ui text-primary-400">
+                  {t('shopPage.sortLabel')}
+                  <select
+                    value={sort}
+                    onChange={(event) => setSort(event.target.value as Sort)}
+                    className="option !pr-2"
                   >
-                    <p
-                      className={clsx(
-                        'text-micro font-bold uppercase tracking-wide h-4 mb-2',
-                        isTrying ? 'text-mod' : 'text-vip'
-                      )}
-                    >
-                      {isTrying
-                        ? t('support.shop.previewing')
-                        : item.until
-                          ? left === null
-                            ? t('support.shop.limited')
-                            : t('support.shop.daysLeft', { count: left })
-                          : ''}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        have ? choose(item.slug) : setTrying(isTrying ? null : item.slug)
-                      }
-                      className="mb-2 rounded-lg"
-                      aria-label={
-                        have
-                          ? t('support.shop.wearLabel', { name: item.name })
-                          : t('support.shop.previewLabel', { name: item.name })
-                      }
-                    >
-                      <BadgeTile
-                        slug={item.slug}
-                        name={item.name}
-                        size={64}
-                        animated={have && patron ? moving : preview}
+                    {SORTS.map((one) => (
+                      <option key={one} value={one}>
+                        {t(`shopPage.sort.${one}`)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {giftingDesign && itemOf(giftingDesign) && (
+                <form
+                  id="design-gift"
+                  onSubmit={giftDesign}
+                  className="mb-4 rounded-lg border border-mod/50 bg-mod/5 p-3 flex flex-wrap items-center gap-3"
+                >
+                  <BadgeTile
+                    slug={giftingDesign}
+                    name={nameOf(giftingDesign)}
+                    size={32}
+                    animated={preview}
+                  />
+                  <p className="text-ui font-bold">
+                    {t('support.shop.giftTitle', { name: nameOf(giftingDesign) })}
+                  </p>
+                  <label className="flex-1 min-w-40">
+                    <span className="sr-only">{t('support.gift.login')}</span>
+                    <span className="search is-compact">
+                      <span aria-hidden="true" className="text-primary-400">
+                        @
+                      </span>
+                      <input
+                        value={designTo}
+                        onChange={(event) => setDesignTo(event.target.value)}
+                        placeholder={t('support.gift.placeholder')}
+                        autoComplete="off"
+                        spellCheck={false}
+                        maxLength={26}
+                        autoFocus
                       />
-                    </button>
-                    <p className="text-ui font-bold">{item.name}</p>
-                    <p className="text-meta text-primary-400 tabular mb-3">
-                      {have ? t('support.shop.owned') : usd(item.cents)}
-                    </p>
-                    <div className="flex gap-1.5 w-full mt-auto">
-                      {have ? (
-                        <button
-                          type="button"
-                          disabled={wearing}
-                          onClick={() => choose(item.slug)}
-                          className={clsx(
-                            'btn btn-soft !h-9 flex-1 min-w-0',
-                            wearing && 'opacity-60 cursor-default'
-                          )}
-                        >
-                          {wearing ? t('support.mine.inChat') : t('support.mine.wear')}
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            inCart
-                              ? drop(`badge-${item.slug}`)
-                              : put({ key: `badge-${item.slug}`, type: 'badge', slug: item.slug })
-                          }
-                          className={clsx(
-                            'btn !h-9 !px-2 flex-1 min-w-0 whitespace-nowrap',
-                            inCart && 'btn-soft !text-mod'
-                          )}
-                        >
-                          {inCart ? (
-                            <>
-                              <CheckIcon size={16} />
-                              {t('support.inCart')}
-                            </>
-                          ) : (
-                            t('support.shop.add')
-                          )}
-                        </button>
+                    </span>
+                  </label>
+                  <Switch on={anonymous} onChange={setAnonymous}>
+                    {t('support.gift.anonymous')}
+                  </Switch>
+                  <button type="submit" disabled={lookup.pending} className="btn !h-9">
+                    {t('support.gift.add')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGiftingDesign(null)}
+                    className="btn btn-soft !h-9"
+                  >
+                    {t('support.shop.giftCancel')}
+                  </button>
+                </form>
+              )}
+              <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 auto-rows-fr">
+                {shelf.map((item) => {
+                  const have = owned.has(item.slug);
+                  const inCart = cart.some((line) => line.key === `badge-${item.slug}`);
+                  const wearing = worn?.slug === item.slug;
+                  const isTrying = trying === item.slug;
+                  const left = item.until ? daysLeft(item.until) : null;
+                  return (
+                    <div
+                      key={item.slug}
+                      id={`item-${item.slug}`}
+                      className={clsx(
+                        'rounded-lg border p-3 flex flex-col items-center text-center transition-colors scroll-mt-24',
+                        item.until ? 'border-vip/50 bg-vip/5' : 'border-[var(--line)]',
+                        (isTrying || inCart) && '!border-mod'
                       )}
+                    >
+                      <p
+                        className={clsx(
+                          'text-micro font-bold uppercase tracking-wide h-4 mb-2',
+                          isTrying ? 'text-mod' : 'text-vip'
+                        )}
+                      >
+                        {isTrying
+                          ? t('support.shop.previewing')
+                          : item.until
+                            ? left === null
+                              ? t('support.shop.limited')
+                              : t('support.shop.daysLeft', { count: left })
+                            : item.fresh
+                              ? t('shopPage.filter.new')
+                              : ''}
+                      </p>
                       <button
                         type="button"
                         onClick={() =>
-                          me
-                            ? setGiftingDesign(item.slug)
-                            : signIn('twitch', signInOptions(pathname))
+                          have ? choose(item.slug) : setTrying(isTrying ? null : item.slug)
                         }
-                        className={clsx(
-                          'btn btn-soft !h-9 !w-9 !px-0 shrink-0',
-                          giftingDesign === item.slug && '!text-mod'
-                        )}
-                        aria-label={t('support.shop.giftLabel', { name: item.name })}
-                        title={t('support.shop.giftLabel', { name: item.name })}
+                        className="mb-2 rounded-lg"
+                        aria-label={
+                          have
+                            ? t('support.shop.wearLabel', { name: item.name })
+                            : t('support.shop.previewLabel', { name: item.name })
+                        }
                       >
-                        <GiftIcon size={16} />
+                        <BadgeTile
+                          slug={item.slug}
+                          name={item.name}
+                          size={64}
+                          animated={have && patron ? moving : preview}
+                        />
                       </button>
+                      <p className="text-ui font-bold">{item.name}</p>
+                      <p className="text-meta text-primary-400 tabular mb-3">
+                        {have ? t('support.shop.owned') : usd(item.cents)}
+                      </p>
+                      <div className="flex gap-1.5 w-full mt-auto">
+                        {have ? (
+                          <button
+                            type="button"
+                            disabled={wearing}
+                            onClick={() => choose(item.slug)}
+                            className={clsx(
+                              'btn btn-soft !h-9 flex-1 min-w-0',
+                              wearing && 'opacity-60 cursor-default'
+                            )}
+                          >
+                            {wearing ? t('support.mine.inChat') : t('support.mine.wear')}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              inCart
+                                ? drop(`badge-${item.slug}`)
+                                : put({ key: `badge-${item.slug}`, type: 'badge', slug: item.slug })
+                            }
+                            className={clsx(
+                              'btn !h-9 !px-2 flex-1 min-w-0 whitespace-nowrap',
+                              inCart && 'btn-soft !text-mod'
+                            )}
+                          >
+                            {inCart ? (
+                              <>
+                                <CheckIcon size={16} />
+                                {t('support.inCart')}
+                              </>
+                            ) : (
+                              t('support.shop.add')
+                            )}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            me
+                              ? setGiftingDesign(item.slug)
+                              : signIn('twitch', signInOptions(pathname))
+                          }
+                          className={clsx(
+                            'btn btn-soft !h-9 !w-9 !px-0 shrink-0',
+                            giftingDesign === item.slug && '!text-mod'
+                          )}
+                          aria-label={t('support.shop.giftLabel', { name: item.name })}
+                          title={t('support.shop.giftLabel', { name: item.name })}
+                        >
+                          <GiftIcon size={16} />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
 
-              {upcoming && (
-                <div className="rounded-lg border border-dashed border-[var(--line)] p-3 flex flex-col items-center text-center">
-                  <p className="text-micro font-bold uppercase tracking-wide h-4 mb-2 text-primary-400">
-                    {t('support.shop.coming')}
+                {shelf.length === 0 && (
+                  <p className="col-span-full text-ui text-primary-400 py-6 text-center">
+                    {t('shopPage.empty')}
                   </p>
-                  <BadgeTile
-                    slug={upcoming.slug}
-                    name={upcoming.name}
-                    size={64}
-                    locked
-                    className="mb-2"
-                  />
-                  <p className="text-ui font-bold">{upcoming.name}</p>
-                  <p className="text-meta text-primary-400 mb-3">
-                    {t('support.shop.from', { date: day(upcoming.from) })}
-                  </p>
-                  <button
-                    type="button"
-                    disabled
-                    className="btn btn-soft !h-9 w-full mt-auto opacity-50 cursor-default"
-                  >
-                    {t('support.shop.soon')}
-                  </button>
-                </div>
-              )}
-            </div>
-          </Section>
+                )}
+
+                {upcoming && filter === 'all' && (
+                  <div className="rounded-lg border border-dashed border-[var(--line)] p-3 flex flex-col items-center text-center">
+                    <p className="text-micro font-bold uppercase tracking-wide h-4 mb-2 text-primary-400">
+                      {t('support.shop.coming')}
+                    </p>
+                    <BadgeTile
+                      slug={upcoming.slug}
+                      name={upcoming.name}
+                      size={64}
+                      locked
+                      className="mb-2"
+                    />
+                    <p className="text-ui font-bold">{upcoming.name}</p>
+                    <p className="text-meta text-primary-400 mb-3">
+                      {t('support.shop.from', { date: day(upcoming.from) })}
+                    </p>
+                    <button
+                      type="button"
+                      disabled
+                      className="btn btn-soft !h-9 w-full mt-auto opacity-50 cursor-default"
+                    >
+                      {t('support.shop.soon')}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
         </div>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24">

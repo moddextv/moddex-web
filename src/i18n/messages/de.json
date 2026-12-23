@@ -765,7 +765,8 @@
     "status": "Status",
     "terms": "Nutzungsbedingungen",
     "support": "Unterstützen",
-    "badges": "Badges"
+    "badges": "Badges",
+    "shop": "Shop"
   },
   "past": {
     "toggle": "Früher",
@@ -1197,5 +1198,28 @@
       "partner": "Ein Twitch-Partner. Von Twitch gelesen.",
       "affiliate": "Ein Twitch-Affiliate. Von Twitch gelesen."
     }
+  },
+  "shopPage": {
+    "metaDescription": "Chat-Badges für {brandName}: Designs, die dir für immer gehören, animiert für Patrons, und jedes lässt sich verschenken.",
+    "heading": "Badge-Shop",
+    "lead": "Designs, die dir für immer gehören, mit oder ohne Patron. Klick eins an, um es neben deinem Namen zu sehen, oder verschenk es an jemanden auf Twitch.",
+    "teaser": {
+      "one": "{count} Design im Shop, jedes für immer deins.",
+      "other": "{count} Designs im Shop, jedes für immer deins."
+    },
+    "filterLabel": "Zeigen",
+    "filter": {
+      "all": "Alle",
+      "new": "Neu",
+      "limited": "Limitiert",
+      "owned": "Meine"
+    },
+    "sortLabel": "Reihenfolge",
+    "sort": {
+      "featured": "Empfohlen",
+      "priceUp": "Günstigste zuerst",
+      "priceDown": "Teuerste zuerst"
+    },
+    "empty": "Hier ist noch nichts."
   }
 }

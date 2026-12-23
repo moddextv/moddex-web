@@ -15,6 +15,7 @@ const PAGES = [
   '/leaderboard',
   '/badges',
   '/support',
+  '/shop',
   '/about',
   '/privacy',
   '/tos'

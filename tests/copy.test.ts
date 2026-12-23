@@ -36,6 +36,7 @@ const TECHNICAL = new Set([
   'size',
   'radius',
   'variant',
+  'view',
   'placement',
   'as',
   'sizes',
