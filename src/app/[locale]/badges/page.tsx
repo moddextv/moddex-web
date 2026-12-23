@@ -115,10 +115,10 @@ export default async function BadgesPage({ params }: PageProps) {
         </header>
 
         {BLOCKS.map((block, index) => {
-          const badges = shown
+          const listed = shown
             .filter((one) => order(one) >= block.from && order(one) <= block.to)
             .sort((a, b) => order(a) - order(b));
-          if (!badges.length) return null;
+          if (listed.length === 0) return null;
 
           return (
             <section
@@ -134,7 +134,7 @@ export default async function BadgesPage({ params }: PageProps) {
                 {t(`badgePage.blocks.${block.key}.body`)}
               </p>
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {badges.map((badge) => (
+                {listed.map((badge) => (
                   <Card key={badge.slug} badge={badge} />
                 ))}
               </ul>
