@@ -13,7 +13,7 @@ const PAGES = [
   '/channel',
   '/user',
   '/leaderboard',
-  '/badges',
+  '/badge-list',
   '/support',
   '/about',
   '/privacy',

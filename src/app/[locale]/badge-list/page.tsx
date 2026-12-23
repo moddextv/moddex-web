@@ -20,7 +20,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
   const t = getTranslator(locale);
 
   return {
-    ...pageMetadata('/badges', locale),
+    ...pageMetadata('/badge-list', locale),
     title: t('pages.badges'),
     description: t('badgePage.metaDescription')
   };
