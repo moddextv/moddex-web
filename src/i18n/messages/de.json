@@ -764,7 +764,8 @@
     "settings": "Einstellungen",
     "status": "Status",
     "terms": "Nutzungsbedingungen",
-    "support": "Unterstützen"
+    "support": "Unterstützen",
+    "badges": "Badges"
   },
   "past": {
     "toggle": "Früher",
@@ -983,7 +984,14 @@
       "top-supporter-onyx": "Onyx-Krone",
       "top-supporter-platinum": "Platin-Krone",
       "patron": "Patron",
-      "verified": "Verifiziert"
+      "verified": "Verifiziert",
+      "admin": "Admin",
+      "translator": "Übersetzer",
+      "bot": "Bot",
+      "booster": "Booster",
+      "staff": "Staff",
+      "partner": "Partner",
+      "affiliate": "Affiliate"
     },
     "mine": {
       "title": "Dein Badge im Chat",
@@ -1137,6 +1145,48 @@
       "already": "Diesen Code hast du schon eingelöst.",
       "alreadyPatron": "Du bist schon Patron, ein Test bringt dir nichts dazu.",
       "tooFast": "Ein Versuch alle paar Sekunden. Warte kurz und versuch es nochmal."
+    }
+  },
+  "badgePage": {
+    "metaDescription": "Alle moddex-Badges: was sie bedeuten, wie viele Accounts sie tragen und wie man sie bekommt.",
+    "lead": "Jedes Badge, das moddex neben einen Namen setzt, wie viele Accounts es tragen und wie man es bekommt.",
+    "nobody": "Noch niemand",
+    "from": "ab {amount}",
+    "toShop": "Zum Shop",
+    "blocks": {
+      "kind": {
+        "title": "Was für ein Account",
+        "body": "Sagt, was ein Account ist, noch vor allem, was er sich verdient hat."
+      },
+      "project": {
+        "title": "Das Projekt",
+        "body": "Die Leute, die moddex bauen und betreiben."
+      },
+      "earned": {
+        "title": "Hier verdient",
+        "body": "Was jemand auf moddex getan hat: unterstützt, angemeldet, geboostet."
+      },
+      "twitch": {
+        "title": "Von Twitch",
+        "body": "Was Twitch über einen Account sagt. moddex liest es nur."
+      },
+      "shop": {
+        "title": "Shop-Designs",
+        "body": "Einmal gekauft und für immer deins, mit oder ohne Patron."
+      }
+    },
+    "how": {
+      "bot": "Ein bekannter Chat-Bot. Das Team trägt sie von Hand ein, damit kein Bot als Mensch durchgeht.",
+      "admin": "Die Leute, die moddex betreiben.",
+      "translator": "Hat moddex in eine andere Sprache gebracht.",
+      "top-supporter": "Wer am meisten gegeben hat, immer nur ein Account. Es wandert, sobald dich jemand überholt.",
+      "supporter": "Hat irgendetwas gegeben. Mit steigendem Total schaltest du weitere Farben frei.",
+      "verified": "Hat sich mindestens einmal auf moddex angemeldet.",
+      "patron": "Unterstützt moddex monatlich oder jährlich. Das Badge eines Patrons bewegt sich im Chat.",
+      "booster": "Boostet den moddex-Discord-Server.",
+      "staff": "Arbeitet bei Twitch. Von Twitch gelesen, hier vergibt es niemand.",
+      "partner": "Ein Twitch-Partner. Von Twitch gelesen.",
+      "affiliate": "Ein Twitch-Affiliate. Von Twitch gelesen."
     }
   }
 }

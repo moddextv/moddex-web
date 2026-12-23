@@ -764,7 +764,8 @@
     "settings": "設定",
     "status": "狀態",
     "terms": "條款",
-    "support": "支持"
+    "support": "支持",
+    "badges": "徽章"
   },
   "past": {
     "toggle": "過去",
@@ -983,7 +984,14 @@
       "top-supporter-onyx": "黑瑪瑙皇冠",
       "top-supporter-platinum": "白金皇冠",
       "patron": "Patron",
-      "verified": "已驗證"
+      "verified": "已驗證",
+      "admin": "管理員",
+      "translator": "譯者",
+      "bot": "機器人",
+      "booster": "加成者",
+      "staff": "員工",
+      "partner": "合作夥伴",
+      "affiliate": "聯盟夥伴"
     },
     "mine": {
       "title": "你在聊天室的徽章",
@@ -1137,6 +1145,48 @@
       "already": "你已經兌換過這個了。",
       "alreadyPatron": "你已經是 Patron，試用不會增加任何東西。",
       "tooFast": "每幾秒只能嘗試一次。請稍候再試。"
+    }
+  },
+  "badgePage": {
+    "metaDescription": "所有 moddex 徽章：每個徽章的意義、有多少帳號持有，以及如何取得。",
+    "lead": "moddex 放在名字旁邊的每一個徽章、有多少帳號持有，以及如何取得。",
+    "nobody": "尚無人持有",
+    "from": "{amount} 起",
+    "toShop": "前往商店",
+    "blocks": {
+      "kind": {
+        "title": "帳號類型",
+        "body": "先說明帳號是什麼，再談它贏得了什麼。"
+      },
+      "project": {
+        "title": "專案",
+        "body": "打造並營運 moddex 的人。"
+      },
+      "earned": {
+        "title": "在這裡獲得",
+        "body": "有人在 moddex 上做的事：贊助、登入、加成。"
+      },
+      "twitch": {
+        "title": "來自 Twitch",
+        "body": "Twitch 對帳號的標示。moddex 只是讀取。"
+      },
+      "shop": {
+        "title": "商店設計",
+        "body": "買一次就永遠是你的，有沒有 Patron 都一樣。"
+      }
+    },
+    "how": {
+      "bot": "已知的聊天機器人。由團隊手動加入，讓機器人不會被當成真人。",
+      "admin": "營運 moddex 的人。",
+      "translator": "把 moddex 帶到另一種語言。",
+      "top-supporter": "贊助最多的人，同時只有一個帳號。有人超過你時就會轉移。",
+      "supporter": "贊助過任何金額。總額越高，解鎖越多顏色。",
+      "verified": "至少在 moddex 登入過一次。",
+      "patron": "每月或每年支持 moddex。Patron 的徽章在聊天室中會動。",
+      "booster": "為 moddex 的 Discord 伺服器加成。",
+      "staff": "在 Twitch 工作。從 Twitch 讀取，這裡沒有人能授予。",
+      "partner": "Twitch 合作夥伴。從 Twitch 讀取。",
+      "affiliate": "Twitch 聯盟夥伴。從 Twitch 讀取。"
     }
   }
 }

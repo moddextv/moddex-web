@@ -12,6 +12,7 @@
  */
 export const LOCALIZED_SEGMENTS = [
   'about',
+  'badges',
   'c',
   'channel',
   'compare',

@@ -8,7 +8,17 @@ import type { MetadataRoute } from 'next';
 // counting the browse pages needs the api, so this must not be prerendered
 export const dynamic = 'force-dynamic';
 
-const PAGES = ['/', '/channel', '/user', '/leaderboard', '/support', '/about', '/privacy', '/tos'];
+const PAGES = [
+  '/',
+  '/channel',
+  '/user',
+  '/leaderboard',
+  '/badges',
+  '/support',
+  '/about',
+  '/privacy',
+  '/tos'
+];
 
 const browsePaths = (axis: BrowseAxis, total: number): string[] => {
   const last = browsePageCount(total);
