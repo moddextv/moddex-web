@@ -44,9 +44,15 @@ export const isGiftMonths = (value: unknown): value is GiftMonths =>
 
 // a design is for sale with a price and, when it has one, inside its window
 export const onSale = (
-  entry: { priceCents: number | null; saleFrom: string | null; saleUntil: string | null },
+  entry: {
+    priceCents: number | null;
+    saleFrom: string | null;
+    saleUntil: string | null;
+    visibility?: string;
+  },
   now: number
 ): boolean =>
   entry.priceCents !== null &&
+  (entry.visibility ?? 'public') === 'public' &&
   (!entry.saleFrom || Date.parse(entry.saleFrom) <= now) &&
   (!entry.saleUntil || Date.parse(entry.saleUntil) > now);

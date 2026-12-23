@@ -471,6 +471,48 @@
         "other": "{login} verliert {count} Patron-Tage."
       },
       "takeBackFailed": "Die Zeit konnte nicht zurückgenommen werden."
+    },
+    "catalog": {
+      "tab": "Katalog",
+      "heading": "Badge-Katalog",
+      "blurb": "Alle Badges, die es gibt. Private bleiben bei ihren Besitzern, verschwinden aber aus dem Shop, von der Badge-Seite und aus dem öffentlichen Katalog. Ein Entwurf ist nur hier zu sehen. Ändern darf nur der Owner.",
+      "slug": "Slug",
+      "name": "Name",
+      "price": "Preis in USD",
+      "notForSale": "Nicht im Verkauf",
+      "order": "Reihenfolge",
+      "animated": "Mit animiertem Zwilling",
+      "create": "Entwurf anlegen",
+      "save": "Speichern",
+      "saleFrom": "Im Verkauf ab",
+      "saleUntil": "Im Verkauf bis",
+      "files": "Dateien",
+      "twinFiles": "Dateien des animierten Zwillings",
+      "filesHint": "icon.svg zeichnet die Website, 1x, 2x und 4x.webp sind das Chat-Zeichen in 18, 36 und 72 Pixeln. Eine hier hochgeladene Datei ersetzt nichts, was mit der Website kommt.",
+      "edit": "Bearbeiten",
+      "close": "Schliessen",
+      "delete": "Löschen",
+      "deleteTitle": "{name} löschen?",
+      "deleteBody": "Der Entwurf und seine Dateien sind endgültig weg.",
+      "unreadable": "Der Katalog lässt sich gerade nicht lesen.",
+      "owners": {
+        "one": "{count} Besitzer",
+        "other": "{count} Besitzer"
+      },
+      "wearers": {
+        "one": "{count} trägt es",
+        "other": "{count} tragen es"
+      },
+      "filter": {
+        "shop": "Shop",
+        "all": "Alle",
+        "draft": "Entwürfe"
+      },
+      "visibility": {
+        "public": "Öffentlich",
+        "private": "Privat",
+        "draft": "Entwurf"
+      }
     }
   },
   "dashboard": {

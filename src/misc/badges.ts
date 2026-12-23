@@ -39,6 +39,7 @@ export interface BadgeCatalogueEntry {
   priceCents: number | null;
   saleFrom: string | null;
   saleUntil: string | null;
+  visibility?: 'public' | 'private' | 'draft';
   holders: number | null;
   images: {
     icon: { svg: string; png: string };

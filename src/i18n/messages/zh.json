@@ -471,6 +471,48 @@
         "other": "{login} 會失去 {count} 天 Patron。"
       },
       "takeBackFailed": "無法收回時間。"
+    },
+    "catalog": {
+      "tab": "目錄",
+      "heading": "徽章目錄",
+      "blurb": "所有徽章。私人徽章仍歸擁有者所有，但會從商店、徽章頁和公開目錄中移除。草稿只在這裡可見。只有擁有者可以修改。",
+      "slug": "Slug",
+      "name": "名稱",
+      "price": "價格（USD）",
+      "notForSale": "不販售",
+      "order": "順序",
+      "animated": "附動態版本",
+      "create": "建立草稿",
+      "save": "儲存",
+      "saleFrom": "開賣時間",
+      "saleUntil": "停售時間",
+      "files": "檔案",
+      "twinFiles": "動態版本的檔案",
+      "filesHint": "icon.svg 由網站繪製，1x、2x 和 4x.webp 是 18、36 和 72 像素的聊天標記。這裡上傳的檔案不會取代網站自帶的任何檔案。",
+      "edit": "編輯",
+      "close": "關閉",
+      "delete": "刪除",
+      "deleteTitle": "刪除 {name}？",
+      "deleteBody": "草稿及其檔案將永久刪除。",
+      "unreadable": "目前無法讀取目錄。",
+      "owners": {
+        "one": "{count} 位擁有者",
+        "other": "{count} 位擁有者"
+      },
+      "wearers": {
+        "one": "{count} 人佩戴",
+        "other": "{count} 人佩戴"
+      },
+      "filter": {
+        "shop": "商店",
+        "all": "全部",
+        "draft": "草稿"
+      },
+      "visibility": {
+        "public": "公開",
+        "private": "私人",
+        "draft": "草稿"
+      }
     }
   },
   "dashboard": {

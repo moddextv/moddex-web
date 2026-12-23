@@ -471,6 +471,48 @@
         "other": "{login} loses {count} Patron days."
       },
       "takeBackFailed": "The time could not be taken back."
+    },
+    "catalog": {
+      "tab": "Catalogue",
+      "heading": "Badge catalogue",
+      "blurb": "Every badge there is. Private ones stay with whoever owns them but leave the shop, the badge page and the public catalogue. A draft is visible here only. Only the owner may change anything.",
+      "slug": "Slug",
+      "name": "Name",
+      "price": "Price in USD",
+      "notForSale": "Not for sale",
+      "order": "Position",
+      "animated": "With animated twin",
+      "create": "Create draft",
+      "save": "Save",
+      "saleFrom": "On sale from",
+      "saleUntil": "On sale until",
+      "files": "Files",
+      "twinFiles": "Files of the animated twin",
+      "filesHint": "icon.svg is what the website draws, 1x, 2x and 4x.webp are the chat mark at 18, 36 and 72 pixels. A file uploaded here replaces nothing that comes with the site.",
+      "edit": "Edit",
+      "close": "Close",
+      "delete": "Delete",
+      "deleteTitle": "Delete {name}?",
+      "deleteBody": "The draft and its files are gone for good.",
+      "unreadable": "The catalogue could not be read right now.",
+      "owners": {
+        "one": "{count} owner",
+        "other": "{count} owners"
+      },
+      "wearers": {
+        "one": "{count} wearing",
+        "other": "{count} wearing"
+      },
+      "filter": {
+        "shop": "Shop",
+        "all": "All",
+        "draft": "Drafts"
+      },
+      "visibility": {
+        "public": "Public",
+        "private": "Private",
+        "draft": "Draft"
+      }
     }
   },
   "dashboard": {

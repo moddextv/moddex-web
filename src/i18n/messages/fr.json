@@ -471,6 +471,48 @@
         "other": "{login} perd {count} jours Patron."
       },
       "takeBackFailed": "Le temps n'a pas pu être repris."
+    },
+    "catalog": {
+      "tab": "Catalogue",
+      "heading": "Catalogue des badges",
+      "blurb": "Tous les badges. Un badge privé reste à ceux qui le possèdent mais quitte la boutique, la page des badges et le catalogue public. Un brouillon n’est visible qu’ici. Seul le propriétaire peut modifier.",
+      "slug": "Slug",
+      "name": "Nom",
+      "price": "Prix en USD",
+      "notForSale": "Pas en vente",
+      "order": "Ordre",
+      "animated": "Avec jumeau animé",
+      "create": "Créer un brouillon",
+      "save": "Enregistrer",
+      "saleFrom": "En vente à partir du",
+      "saleUntil": "En vente jusqu’au",
+      "files": "Fichiers",
+      "twinFiles": "Fichiers du jumeau animé",
+      "filesHint": "icon.svg est dessiné par le site, 1x, 2x et 4x.webp sont la marque du chat en 18, 36 et 72 pixels. Un fichier envoyé ici ne remplace rien de ce qui vient avec le site.",
+      "edit": "Modifier",
+      "close": "Fermer",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer {name} ?",
+      "deleteBody": "Le brouillon et ses fichiers disparaissent définitivement.",
+      "unreadable": "Impossible de lire le catalogue pour l’instant.",
+      "owners": {
+        "one": "{count} propriétaire",
+        "other": "{count} propriétaires"
+      },
+      "wearers": {
+        "one": "{count} le porte",
+        "other": "{count} le portent"
+      },
+      "filter": {
+        "shop": "Boutique",
+        "all": "Tous",
+        "draft": "Brouillons"
+      },
+      "visibility": {
+        "public": "Public",
+        "private": "Privé",
+        "draft": "Brouillon"
+      }
     }
   },
   "dashboard": {

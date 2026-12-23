@@ -42,7 +42,9 @@ export default async function BadgesPage({ params }: PageProps) {
   const catalogue = await getBadges().catch(() => []);
   const names = badgeNames(catalogue, t);
 
-  const shown = catalogue.filter((one) => !one.staticOf && !one.variantOf);
+  const shown = catalogue.filter(
+    (one) => !one.staticOf && !one.variantOf && (one.visibility ?? 'public') === 'public'
+  );
   const variantsOf = (slug: string) => catalogue.filter((one) => one.variantOf === slug);
   const order = (one: BadgeCatalogueEntry) => one.order ?? 0;
 

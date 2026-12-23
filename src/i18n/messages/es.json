@@ -471,6 +471,48 @@
         "other": "{login} pierde {count} días de Patron."
       },
       "takeBackFailed": "No se pudo retirar el tiempo."
+    },
+    "catalog": {
+      "tab": "Catálogo",
+      "heading": "Catálogo de insignias",
+      "blurb": "Todas las insignias. Una privada sigue con quien la tiene, pero sale de la tienda, de la página de insignias y del catálogo público. Un borrador solo se ve aquí. Solo el propietario puede cambiar algo.",
+      "slug": "Slug",
+      "name": "Nombre",
+      "price": "Precio en USD",
+      "notForSale": "No está a la venta",
+      "order": "Orden",
+      "animated": "Con gemelo animado",
+      "create": "Crear borrador",
+      "save": "Guardar",
+      "saleFrom": "A la venta desde",
+      "saleUntil": "A la venta hasta",
+      "files": "Archivos",
+      "twinFiles": "Archivos del gemelo animado",
+      "filesHint": "icon.svg lo dibuja la web, 1x, 2x y 4x.webp son la marca del chat a 18, 36 y 72 píxeles. Un archivo subido aquí no reemplaza nada de lo que trae la web.",
+      "edit": "Editar",
+      "close": "Cerrar",
+      "delete": "Eliminar",
+      "deleteTitle": "¿Eliminar {name}?",
+      "deleteBody": "El borrador y sus archivos desaparecen para siempre.",
+      "unreadable": "Ahora no se puede leer el catálogo.",
+      "owners": {
+        "one": "{count} propietario",
+        "other": "{count} propietarios"
+      },
+      "wearers": {
+        "one": "{count} la lleva",
+        "other": "{count} la llevan"
+      },
+      "filter": {
+        "shop": "Tienda",
+        "all": "Todos",
+        "draft": "Borradores"
+      },
+      "visibility": {
+        "public": "Pública",
+        "private": "Privada",
+        "draft": "Borrador"
+      }
     }
   },
   "dashboard": {

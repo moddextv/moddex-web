@@ -63,12 +63,12 @@ export async function call<T>(path: string, options: Options = {}): Promise<T> {
     const res = await fetch(`${BASE}${path}`, {
       method,
       headers: {
-        ...(body ? { 'content-type': 'application/json' } : {}),
+        ...(body && !(body instanceof Uint8Array) ? { 'content-type': 'application/json' } : {}),
         ...(token() ? { authorization: `Bearer ${token()}` } : {}),
         ...(actor ? { 'x-moddex-actor': actor } : {}),
         ...extra
       },
-      body: body ? JSON.stringify(body) : undefined,
+      body: body instanceof Uint8Array ? body : body ? JSON.stringify(body) : undefined,
       signal: read ? AbortSignal.timeout(READ_TIMEOUT_MS) : undefined,
       next: revalidate === undefined ? { revalidate: 0 } : { revalidate }
     });

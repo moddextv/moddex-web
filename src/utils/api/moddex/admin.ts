@@ -373,3 +373,73 @@ export const revokePatronGrant = (actor: string, id: number) =>
     method: 'DELETE',
     actor
   });
+
+export type BadgeVisibility = 'public' | 'private' | 'draft';
+
+export interface AdminBadge {
+  id: number;
+  slug: string;
+  name: string;
+  wearable: boolean;
+  animated: boolean;
+  order: number | null;
+  priceCents: number | null;
+  saleFrom: string | null;
+  saleUntil: string | null;
+  visibility: BadgeVisibility;
+  variantOf: string | null;
+  twin: string | null;
+  owners: number;
+  wearers: number;
+  files: string[];
+}
+
+export interface BadgeChange {
+  name?: string;
+  priceCents?: number | null;
+  saleFrom?: string | null;
+  saleUntil?: string | null;
+  visibility?: BadgeVisibility;
+  order?: number;
+}
+
+export const getAdminBadges = (actor: string) =>
+  call<{ items: AdminBadge[] }>('/v1/admin/badges', { authenticated: true, actor });
+
+export const createAdminBadge = (
+  actor: string,
+  badge: { slug: string; name: string; priceCents: number | null; animated: boolean }
+) =>
+  call<AdminBadge>('/v1/admin/badges', {
+    authenticated: true,
+    method: 'POST',
+    actor,
+    body: badge
+  });
+
+export const updateAdminBadge = (actor: string, slug: string, change: BadgeChange) =>
+  call<AdminBadge>(`/v1/admin/badges/${encodeURIComponent(slug)}`, {
+    authenticated: true,
+    method: 'PATCH',
+    actor,
+    body: change
+  });
+
+export const deleteAdminBadge = (actor: string, slug: string) =>
+  call<{ deleted: boolean }>(`/v1/admin/badges/${encodeURIComponent(slug)}`, {
+    authenticated: true,
+    method: 'DELETE',
+    actor
+  });
+
+export const uploadAdminBadgeFile = (
+  actor: string,
+  slug: string,
+  file: string,
+  type: string,
+  bytes: Uint8Array
+) =>
+  call<{ uploaded: string; bytes: number }>(
+    `/v1/admin/badges/${encodeURIComponent(slug)}/files/${encodeURIComponent(file)}`,
+    { authenticated: true, method: 'PUT', actor, body: bytes, headers: { 'content-type': type } }
+  );

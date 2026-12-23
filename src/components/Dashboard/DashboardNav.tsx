@@ -9,6 +9,7 @@ import clsx from 'clsx';
 const TABS = [
   { href: '/dashboard', key: 'dash.overview', adminOnly: false },
   { href: '/dashboard/badges', key: 'dash.badges', adminOnly: true },
+  { href: '/dashboard/catalog', key: 'dash.catalog.tab', adminOnly: true },
   { href: '/dashboard/channels', key: 'dash.channels', adminOnly: true },
   { href: '/dashboard/donations', key: 'dash.donations', adminOnly: true },
   { href: '/dashboard/jobs', key: 'dash.jobs', adminOnly: true },

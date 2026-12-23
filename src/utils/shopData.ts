@@ -70,7 +70,11 @@ export const loadShop = async (locale: Locale) => {
     }));
   // sold out for good, listed only for those who own one
   const retired: ShopItem[] = forSale
-    .filter((entry) => entry.saleUntil && Date.parse(entry.saleUntil) <= now)
+    .filter(
+      (entry) =>
+        (entry.saleUntil && Date.parse(entry.saleUntil) <= now) ||
+        (entry.visibility ?? 'public') !== 'public'
+    )
     .map((entry) => ({
       slug: entry.slug,
       name: names[entry.slug]!,
@@ -81,7 +85,12 @@ export const loadShop = async (locale: Locale) => {
     }));
 
   const next = forSale
-    .filter((entry) => entry.saleFrom && Date.parse(entry.saleFrom) > now)
+    .filter(
+      (entry) =>
+        (entry.visibility ?? 'public') === 'public' &&
+        entry.saleFrom &&
+        Date.parse(entry.saleFrom) > now
+    )
     .sort((a, b) => Date.parse(a.saleFrom!) - Date.parse(b.saleFrom!))[0];
   const upcoming: Upcoming | null = next
     ? { slug: next.slug, name: names[next.slug]!, from: next.saleFrom!, until: next.saleUntil }

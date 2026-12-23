@@ -44,6 +44,8 @@ const nextConfig = {
   // carry all of node_modules
 
   output: 'standalone',
+  // badge uploads from the dashboard reach 1.5 MB
+  experimental: { serverActions: { bodySizeLimit: '2mb' } },
   compress: true,
   // no other site may frame these pages, or a click on the opt-out could be someone else's
   async headers() {
@@ -114,7 +116,15 @@ const nextConfig = {
 
   // beforeFiles, or /about would match the filesystem before it reaches the en tree
   async rewrites() {
-    return { beforeFiles: localeRewrites, afterFiles: [], fallback: [] };
+    // a badge uploaded in the dashboard has no file here, so the api serves it at the same address
+    const api = process.env.MODDEX_API_URL ?? 'https://api.moddex.tv';
+    const afterFiles = [
+      {
+        source: '/badges/:slug/:file(icon\\.svg|icon\\.png|1x\\.webp|2x\\.webp|4x\\.webp)',
+        destination: `${api}/v1/badges/:slug/files/:file`
+      }
+    ];
+    return { beforeFiles: localeRewrites, afterFiles, fallback: [] };
   }
 };
 
