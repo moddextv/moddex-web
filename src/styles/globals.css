@@ -939,7 +939,6 @@
 	.row.your-place,
 	.row.is-you {
 		background: rgb(var(--mod-rgb) / 0.07);
-		box-shadow: inset 2px 0 0 rgb(var(--mod-rgb) / 0.7);
 	}
 
 	.row.your-place:hover,

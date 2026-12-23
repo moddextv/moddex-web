@@ -109,35 +109,10 @@ export default async function SettingsPage({
           <p className="text-ui text-primary-400">{t('settings.signedInAs', { login })}</p>
         </header>
 
-        <section
-          className="enter pb-6"
-          style={{ '--i': 1 } as CSSProperties}
-          aria-labelledby="settings-privacy"
-        >
-          <div className="panel">
-            <div className="flex items-center gap-3 mb-5">
-              <span className="corner corner-tl text-mod" aria-hidden="true" />
-              <h2 id="settings-privacy" className="text-h2">
-                {t('settings.privacy')}
-              </h2>
-            </div>
-
-            <OptOut initialIsIgnored={isIgnored} />
-
-            <div className="mt-8 pt-6 border-t border-primary-700/70">
-              <h3 className="text-h3 mb-1">{t('settings.hidden.title')}</h3>
-              <p className="text-ui text-primary-400 mb-4 max-w-prose">
-                {t('settings.hidden.body')}
-              </p>
-              <HiddenChannels initial={hidden.items} />
-            </div>
-          </div>
-        </section>
-
         {wearable.length > 0 && (
           <section
             className="enter pb-6"
-            style={{ '--i': 2 } as CSSProperties}
+            style={{ '--i': 1 } as CSSProperties}
             aria-labelledby="settings-badge"
           >
             <div className="panel">
@@ -164,7 +139,7 @@ export default async function SettingsPage({
         <section
           id="patron"
           className="enter pb-6 scroll-mt-24"
-          style={{ '--i': 3 } as CSSProperties}
+          style={{ '--i': 2 } as CSSProperties}
           aria-labelledby="settings-patron"
         >
           <div className="panel">
@@ -177,7 +152,7 @@ export default async function SettingsPage({
 
         <section
           className="enter pb-4"
-          style={{ '--i': 3 } as CSSProperties}
+          style={{ '--i': 2 } as CSSProperties}
           aria-labelledby="settings-moderated"
         >
           <div className="panel">
@@ -220,7 +195,7 @@ export default async function SettingsPage({
 
         <section
           className="enter pb-4"
-          style={{ '--i': 4 } as CSSProperties}
+          style={{ '--i': 3 } as CSSProperties}
           aria-labelledby="settings-channel"
         >
           <div className="panel">
@@ -237,6 +212,31 @@ export default async function SettingsPage({
             {channelMessage && (
               <p className="mt-5 text-ui text-primary-300 max-w-prose">{channelMessage}</p>
             )}
+          </div>
+        </section>
+
+        <section
+          className="enter pb-6"
+          style={{ '--i': 4 } as CSSProperties}
+          aria-labelledby="settings-privacy"
+        >
+          <div className="panel">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="corner corner-tl text-mod" aria-hidden="true" />
+              <h2 id="settings-privacy" className="text-h2">
+                {t('settings.privacy')}
+              </h2>
+            </div>
+
+            <OptOut initialIsIgnored={isIgnored} />
+
+            <div className="mt-8 pt-6 border-t border-primary-700/70">
+              <h3 className="text-h3 mb-1">{t('settings.hidden.title')}</h3>
+              <p className="text-ui text-primary-400 mb-4 max-w-prose">
+                {t('settings.hidden.body')}
+              </p>
+              <HiddenChannels initial={hidden.items} />
+            </div>
           </div>
         </section>
 

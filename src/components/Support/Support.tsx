@@ -441,6 +441,10 @@ export const Support: FC<{
       return;
     }
     const to = result.data.login;
+    if (me && to === me.login.toLowerCase()) {
+      setToast(t('support.gift.self'));
+      return;
+    }
     const line: Line = { key: `gift-${to}`, type: 'gift', to, months: giftMonths, anonymous };
     put(line);
     added(line);
@@ -584,6 +588,9 @@ export const Support: FC<{
       setToast(t('support.gift.unknown', { login: why.slice('recipient:'.length) }));
     } else if (why.startsWith('owns:')) {
       setToast(t('support.shop.theyOwn', { login: why.slice('owns:'.length) }));
+    } else if (why === 'self:patron') {
+      setToast(t('support.gift.self'));
+      setCart((current) => current.filter((line) => line.type !== 'gift' || line.to !== me?.login));
     } else if (why === 'subscribed') {
       setToast(t('support.cart.subscribed'));
       drop('plan');

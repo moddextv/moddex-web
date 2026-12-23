@@ -666,7 +666,6 @@
       }
     },
     "tabsLabel": "Welche Rollen gewertet werden",
-    "you": "Du",
     "yourRank": "Rang {rank} von {of}, Bots mitgezählt"
   },
   "legal": {
@@ -1105,7 +1104,8 @@
       "once": "Einmal bezahlt, verlängert sich nie",
       "unknown": "Hier gibt es keinen Twitch-Account namens {login}.",
       "tooMany": "Höchstens {count} Geschenke pro Zahlung.",
-      "lookupFailed": "Der Name lässt sich gerade nicht prüfen. Versuch es gleich nochmal."
+      "lookupFailed": "Der Name lässt sich gerade nicht prüfen. Versuch es gleich nochmal.",
+      "self": "Patron für dich selbst ist das Abo oben, kein Geschenk."
     },
     "shop": {
       "eyebrow": "Für immer deins, mit oder ohne Patron",

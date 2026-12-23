@@ -33,14 +33,17 @@ export const productFor = async (key: string, name: string): Promise<string> => 
 
 const LIVE = ['active', 'trialing', 'past_due'];
 
-export const patronSubscription = async (userId: string): Promise<Stripe.Subscription | null> => {
+export const patronSubscriptions = async (userId: string): Promise<Stripe.Subscription[]> => {
   const found = await stripe.subscriptions.search({
     query: `metadata['twitchId']:'${userId.replace(/\D/g, '')}'`,
     limit: 10
   });
 
-  return found.data.find((sub) => LIVE.includes(sub.status)) ?? null;
+  return found.data.filter((sub) => LIVE.includes(sub.status));
 };
+
+export const patronSubscription = async (userId: string): Promise<Stripe.Subscription | null> =>
+  (await patronSubscriptions(userId))[0] ?? null;
 
 const periodEnd = (sub: Stripe.Subscription): string | null => {
   const end = Math.max(0, ...sub.items.data.map((item) => item.current_period_end ?? 0));

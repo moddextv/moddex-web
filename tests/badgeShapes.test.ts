@@ -18,31 +18,23 @@ const ROOT = join(__dirname, '..');
  * over, where a catalogue entry was pushed into a member's badge list and
  * rendered with `badge.svg`.
  */
+// copied from GET /v1/badges/top-supporter
 const CATALOGUE = {
-  id: 3,
   slug: 'top-supporter',
   name: 'top supporter',
-  chatName: 'moddex top supporter',
+  kind: 'supporter',
+  group: 'top-supporter',
   order: 30,
+  animated: false,
   wearable: true,
-  variantOf: null,
-  unlockCents: null,
-  staticOf: null,
-  priceCents: null,
-  saleFrom: null,
-  saleUntil: null,
-  holders: 1,
   images: {
-    icon: {
-      svg: 'https://moddex.tv/badges/top-supporter/icon.svg',
-      png: 'https://moddex.tv/badges/top-supporter/icon.png'
-    },
-    chat: {
-      1: 'https://moddex.tv/badges/top-supporter/1x.webp',
-      2: 'https://moddex.tv/badges/top-supporter/2x.webp',
-      4: 'https://moddex.tv/badges/top-supporter/4x.webp'
-    }
-  }
+    '1': 'https://moddex.tv/badges/top-supporter/1x.webp',
+    '2': 'https://moddex.tv/badges/top-supporter/2x.webp',
+    '4': 'https://moddex.tv/badges/top-supporter/4x.webp',
+    icon: 'https://moddex.tv/badges/top-supporter/icon.svg'
+  },
+  holders: 1,
+  wearers: 1
 };
 
 const LEAN = {

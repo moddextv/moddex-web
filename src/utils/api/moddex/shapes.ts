@@ -11,9 +11,18 @@ const roleUserShape = object({
 });
 const roleUsersShape = arrayOf(roleUserShape);
 
-// the catalogue in either form the api has served; public.ts reads both
 export const badgesShape = arrayOf(
-  object({ slug: str, name: str, wearable: bool, images: object({}) })
+  object({
+    slug: str,
+    name: str,
+    kind: str,
+    group: str,
+    order: num,
+    animated: bool,
+    wearable: bool,
+    holders: num,
+    images: object({ icon: str, 1: str, 2: str, 4: str })
+  })
 );
 
 export const topDonationShape = object({ totalCents: nullable(num) });

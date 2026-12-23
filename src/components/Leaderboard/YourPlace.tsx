@@ -24,7 +24,6 @@ export const YourPlace: FC<YourPlaceProps> = ({ you, scale, tone, locale }) => {
       style={{ gridTemplateColumns: 'minmax(0, 1fr) auto' }}
     >
       <span className="flex items-center gap-3.5 min-w-0">
-        <span className="chip text-meta font-bold shrink-0">{t('leaderboard.you')}</span>
         <Avatar src={you.avatar} name={you.name || you.login} size={36} className="w-9 h-9" />
         <span className="min-w-0">
           <span className="block row-name text-base font-bold truncate">

@@ -666,7 +666,6 @@
       }
     },
     "tabsLabel": "要排名哪些身分",
-    "you": "你",
     "yourRank": "排名第 {rank}，共 {of}（含機器人）"
   },
   "legal": {
@@ -1105,7 +1104,8 @@
       "once": "付一次，不會續訂",
       "unknown": "這裡沒有叫 {login} 的 Twitch 帳號。",
       "tooMany": "每次付款最多 {count} 份禮物。",
-      "lookupFailed": "目前無法確認這個名稱，請稍後再試。"
+      "lookupFailed": "目前無法確認這個名稱，請稍後再試。",
+      "self": "給自己的 Patron 請用上方的訂閱，不是禮物。"
     },
     "shop": {
       "eyebrow": "永久擁有，有沒有 Patron 都一樣",

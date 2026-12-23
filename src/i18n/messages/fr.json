@@ -666,7 +666,6 @@
       }
     },
     "tabsLabel": "Quels rôles classer",
-    "you": "Toi",
     "yourRank": "Rang {rank} sur {of}, bots compris"
   },
   "legal": {
@@ -1105,7 +1104,8 @@
       "once": "Payé une fois, jamais renouvelé",
       "unknown": "Il n'y a pas de compte Twitch nommé {login} ici.",
       "tooMany": "{count} cadeaux au plus par paiement.",
-      "lookupFailed": "Impossible de vérifier ce nom pour l’instant. Réessaie dans un moment."
+      "lookupFailed": "Impossible de vérifier ce nom pour l’instant. Réessaie dans un moment.",
+      "self": "Patron pour toi, c'est l'abonnement ci-dessus, pas un cadeau."
     },
     "shop": {
       "eyebrow": "À toi pour de bon, avec ou sans Patron",

@@ -95,10 +95,27 @@ export default async function TosPage({ params }: PageProps) {
           service runs.
         </Para>
         <Para>
+          While you&apos;re a Patron, the badges you wear can move in chat. When Patron ends they
+          stand still again, and everything you bought or unlocked stays yours. Some shop badges are
+          sold only for a while or are later taken out of the shop. If you bought one, you keep it.
+          A price change never touches a period you have already paid for.
+        </Para>
+        <Para>
+          A gift goes to the Twitch account that holds the login you entered when you paid, and
+          can&apos;t be moved to another account afterwards. Gifted Patron time is added after
+          whatever time the recipient already has, a running subscription included, and doesn&apos;t
+          renew on its own. If you give anonymously, the recipient isn&apos;t told who it was from.
+        </Para>
+        <Para>
+          A code can grant Patron time or a badge. Each one works once per account, can&apos;t be
+          exchanged for money, and may be withdrawn if it was obtained by fraud.
+        </Para>
+        <Para>
           Badges arrive right after the payment. By paying you ask for that to happen at once and
           accept that this ends the right of withdrawal for digital content under EU and similar
           consumer law. Within 60 days you can still ask for a refund through Link, and a refund
-          takes back what that payment bought. If something went wrong, write to us and we&apos;ll
+          takes back what that payment bought, from the recipient too when it was a gift. The same
+          happens when a payment is disputed. If something went wrong, write to us and we&apos;ll
           sort it out.
         </Para>
       </Clause>

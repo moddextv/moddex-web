@@ -228,9 +228,7 @@ type CatalogueEntry = {
   visibility?: 'public' | 'private' | 'draft';
 };
 
-// TODO drop the second form once api.moddex.tv serves only the first
-export const fromApi = (entry: CatalogueEntry | BadgeCatalogueEntry): BadgeCatalogueEntry => {
-  if (!('group' in entry)) return entry;
+export const fromApi = (entry: CatalogueEntry): BadgeCatalogueEntry => {
   const { icon, ...chat } = entry.images;
 
   return {
@@ -251,9 +249,7 @@ export const fromApi = (entry: CatalogueEntry | BadgeCatalogueEntry): BadgeCatal
 };
 
 export const getBadges = async () =>
-  (await call<(CatalogueEntry | BadgeCatalogueEntry)[]>('/v1/badges', { expect: badgesShape })).map(
-    fromApi
-  );
+  (await call<CatalogueEntry[]>('/v1/badges', { expect: badgesShape })).map(fromApi);
 
 export const getTopDonation = () =>
   call<{ totalCents: number | null }>('/v1/donations/top', {

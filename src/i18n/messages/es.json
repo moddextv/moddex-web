@@ -666,7 +666,6 @@
       }
     },
     "tabsLabel": "Qué roles clasificar",
-    "you": "Tú",
     "yourRank": "Puesto {rank} de {of}, bots incluidos"
   },
   "legal": {
@@ -1105,7 +1104,8 @@
       "once": "Se paga una vez, nunca se renueva",
       "unknown": "Aquí no hay ninguna cuenta de Twitch llamada {login}.",
       "tooMany": "Como máximo {count} regalos por pago.",
-      "lookupFailed": "Ahora no se puede comprobar ese nombre. Inténtalo de nuevo en un momento."
+      "lookupFailed": "Ahora no se puede comprobar ese nombre. Inténtalo de nuevo en un momento.",
+      "self": "Patron para ti es la suscripción de arriba, no un regalo."
     },
     "shop": {
       "eyebrow": "Tuyas para siempre, con o sin Patron",

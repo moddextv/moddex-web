@@ -10,9 +10,17 @@ import { requireUserId } from '@/utils/authz';
 import { getUser } from '@/utils/user';
 import { getBadges } from '@/utils/api/moddex/public';
 import { getUserChatBadges, redeemCodeFor } from '@/utils/api/moddex/me';
+import { refreshUser } from '@/utils/api/moddex/internal';
 import { ModdexApiError } from '@/utils/api/moddex/client';
 import { headers } from 'next/headers';
-import { patronSubscription, productFor, renewalOf, stripe, type Renewal } from '@/utils/stripe';
+import {
+  patronSubscription,
+  patronSubscriptions,
+  productFor,
+  renewalOf,
+  stripe,
+  type Renewal
+} from '@/utils/stripe';
 
 import {
   GIFTS,
@@ -34,9 +42,11 @@ const recipient = async (login: string) => {
   const clean = login.trim().replace(/^@/, '').toLowerCase();
   if (!LOGIN.test(clean)) return null;
 
+  // a login changes hands when somebody renames, so twitch says who holds it now
+  await refreshUser({ login: clean }).catch(() => null);
   const { user } = await getUser(clean);
 
-  return user ? { id: user.id, login: user.login } : null;
+  return user && user.login === clean ? { id: user.id, login: user.login } : null;
 };
 
 export async function findGiftRecipient(
@@ -134,6 +144,7 @@ export async function startCart(
 
         const to = await recipient(gift.login);
         if (!to) throw new RefusedError(`recipient:${gift.login}`);
+        if (to.id === userId) throw new RefusedError('self:patron');
 
         resolved.push({ to: to.id, months: gift.months, anonymous: Boolean(gift.anonymous) });
         const cents = GIFTS.find((one) => one.months === gift.months)!.cents;
@@ -244,10 +255,15 @@ export async function setPatronRenewal(renew: boolean): Promise<ActionResult<Ren
     if (typeof renew !== 'boolean') throw new TypeError('renew must be a boolean');
     const userId = await requireUserId();
 
-    const sub = await patronSubscription(userId);
-    if (!sub) return null;
+    // two tabs can end in two subscriptions, and stopping one must stop both
+    const subs = await patronSubscriptions(userId);
+    if (!subs.length) return null;
 
-    return renewalOf(await stripe.subscriptions.update(sub.id, { cancel_at_period_end: !renew }));
+    const updated = await Promise.all(
+      subs.map((sub) => stripe.subscriptions.update(sub.id, { cancel_at_period_end: !renew }))
+    );
+
+    return renewalOf(updated[0]!);
   });
 }
 
