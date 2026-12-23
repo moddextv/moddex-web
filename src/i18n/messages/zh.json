@@ -971,6 +971,8 @@
       "one": "有人送了你 {count} 個月的 Patron。",
       "other": "有人送了你 {count} 個月的 Patron。"
     },
+    "designReceived": "{from} 送了你 {name} 徽章，永久屬於你。",
+    "designReceivedAnonymous": "有人送了你 {name} 徽章，永久屬於你。",
     "signIn": "用 Twitch 登入",
     "inCart": "已加入",
     "names": {
@@ -1072,7 +1074,11 @@
       "add": "加入購物車",
       "coming": "即將推出",
       "from": "{date} 起",
-      "soon": "即將推出"
+      "soon": "即將推出",
+      "giftTitle": "將 {name} 送給",
+      "giftLabel": "贈送 {name}",
+      "giftCancel": "取消",
+      "theyOwn": "{login} 已經擁有這個徽章。"
     },
     "chat": {
       "title": "你的聊天室",
@@ -1124,7 +1130,10 @@
       "checkOut": "結帳",
       "failed": "沒有成功。請稍後再試一次。",
       "subscribed": "你已經有進行中的 Patron 訂閱，所以方案已從購物車移除。",
-      "stale": "購物車裡有東西已經停售或你已經擁有。請移除後再試一次。"
+      "stale": "購物車裡有東西已經停售或你已經擁有。請移除後再試一次。",
+      "designGiftFor": "{name} 給 {login}",
+      "designGiftNote": "商店徽章，禮物",
+      "designGiftNoteAnonymous": "商店徽章，禮物，匿名"
     },
     "code": {
       "title": "有兌換碼嗎？",

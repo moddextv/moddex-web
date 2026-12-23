@@ -971,6 +971,8 @@
       "one": "Jemand hat dir {count} Monat Patron geschenkt.",
       "other": "Jemand hat dir {count} Monate Patron geschenkt."
     },
+    "designReceived": "{from} hat dir das Badge {name} geschenkt. Es gehört dir für immer.",
+    "designReceivedAnonymous": "Jemand hat dir das Badge {name} geschenkt. Es gehört dir für immer.",
     "signIn": "Mit Twitch anmelden",
     "inCart": "Im Korb",
     "names": {
@@ -1072,7 +1074,11 @@
       "add": "In den Korb",
       "coming": "Bald",
       "from": "Ab {date}",
-      "soon": "Bald"
+      "soon": "Bald",
+      "giftTitle": "{name} verschenken an",
+      "giftLabel": "{name} verschenken",
+      "giftCancel": "Abbrechen",
+      "theyOwn": "{login} hat dieses Badge schon."
     },
     "chat": {
       "title": "Dein Chat",
@@ -1124,7 +1130,10 @@
       "checkOut": "Zur Kasse",
       "failed": "Das hat nicht geklappt. Versuch es gleich nochmal.",
       "subscribed": "Du hast schon ein laufendes Patron-Abo, darum ist der Plan aus dem Warenkorb raus.",
-      "stale": "Etwas im Warenkorb gibt es nicht mehr oder gehört dir schon. Nimm es raus und versuch es nochmal."
+      "stale": "Etwas im Warenkorb gibt es nicht mehr oder gehört dir schon. Nimm es raus und versuch es nochmal.",
+      "designGiftFor": "{name} für {login}",
+      "designGiftNote": "Shop-Badge, Geschenk",
+      "designGiftNoteAnonymous": "Shop-Badge, Geschenk, anonym"
     },
     "code": {
       "title": "Hast du einen Code?",

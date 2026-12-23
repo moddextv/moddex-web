@@ -19,11 +19,18 @@ export interface CartGift {
   anonymous: boolean;
 }
 
+export interface CartDesignGift {
+  login: string;
+  slug: string;
+  anonymous: boolean;
+}
+
 export interface CartRequest {
   supportCents: number;
   plan: PlanKey | null;
   gifts: CartGift[];
   designs: string[];
+  designGifts: CartDesignGift[];
 }
 
 export const MAX_GIFTS = 10;

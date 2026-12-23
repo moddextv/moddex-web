@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { signIn } from 'next-auth/react';
 import { usePathname, useRouter } from 'next/navigation';
 import { CSSProperties, FC, FormEvent, ReactNode, useEffect, useMemo, useState } from 'react';
-import { CheckIcon, TwitchIcon } from '@/components/Icons';
+import { CheckIcon, GiftIcon, TwitchIcon } from '@/components/Icons';
 import { useI18n } from '@/i18n/context';
 import { useAction } from '@/hooks/useAction';
 import { findGiftRecipient, redeemCode, startCart } from '@/actions/shop';
@@ -46,14 +46,15 @@ export interface Me {
   patronUntil: string | null;
   patronVia: 'admin' | null;
   renews: boolean;
-  gifts: { months: number; from: string | null }[];
+  gifts: { months: number; from: string | null; design?: string | null }[];
 }
 
 type Line =
   | { key: string; type: 'support'; cents: number }
   | { key: string; type: 'plan'; plan: PlanKey }
   | { key: string; type: 'gift'; to: string; months: GiftMonths; anonymous: boolean }
-  | { key: string; type: 'badge'; slug: string };
+  | { key: string; type: 'badge'; slug: string }
+  | { key: string; type: 'designGift'; slug: string; to: string; anonymous: boolean };
 
 const CART_KEY = 'moddex-cart';
 const AMOUNTS = [500, 1000, 1500, 2500];
@@ -235,6 +236,8 @@ export const Support: FC<{
   const [giftTo, setGiftTo] = useState('');
   const [giftMonths, setGiftMonths] = useState<GiftMonths>(3);
   const [anonymous, setAnonymous] = useState(false);
+  const [giftingDesign, setGiftingDesign] = useState<string | null>(null);
+  const [designTo, setDesignTo] = useState('');
   const [equipped, setEquipped] = useState<string | null>(me?.selected ?? null);
   const [animate, setAnimate] = useState(me?.animate ?? true);
   const [preview, setPreview] = useState(true);
@@ -310,7 +313,7 @@ export const Support: FC<{
   const itemOf = (slug: string) => items.find((item) => item.slug === slug);
   const lineCents = (line: Line) => {
     if (line.type === 'support') return line.cents;
-    if (line.type === 'badge') return itemOf(line.slug)?.cents ?? 0;
+    if (line.type === 'badge' || line.type === 'designGift') return itemOf(line.slug)?.cents ?? 0;
     if (line.type === 'plan') return PLANS.find((one) => one.key === line.plan)!.cents;
     return GIFTS.find((one) => one.months === line.months)!.cents;
   };
@@ -375,6 +378,34 @@ export const Support: FC<{
     setGiftTo('');
   };
 
+  const giftDesign = async (event: FormEvent) => {
+    event.preventDefault();
+    const typed = designTo.trim().replace(/^@/, '');
+    if (!typed || !giftingDesign) return;
+    if (
+      cart.filter((line) => line.type === 'gift' || line.type === 'designGift').length >= MAX_GIFTS
+    ) {
+      setToast(t('support.gift.tooMany', { count: MAX_GIFTS }));
+      return;
+    }
+    const result = await lookup.run(typed);
+    if (!result) return;
+    if (!result.ok || !result.data) {
+      setToast(t('support.gift.unknown', { login: typed }));
+      return;
+    }
+    const to = result.data.login;
+    put({
+      key: `dgift-${giftingDesign}-${to}`,
+      type: 'designGift',
+      slug: giftingDesign,
+      to,
+      anonymous
+    });
+    setDesignTo('');
+    setGiftingDesign(null);
+  };
+
   const submitCode = async (event: FormEvent) => {
     event.preventDefault();
     const result = await redeem.run(locale, codeText.trim());
@@ -433,7 +464,12 @@ export const Support: FC<{
           ? [{ login: line.to, months: line.months, anonymous: line.anonymous }]
           : []
       ),
-      designs: cart.flatMap((line) => (line.type === 'badge' ? [line.slug] : []))
+      designs: cart.flatMap((line) => (line.type === 'badge' ? [line.slug] : [])),
+      designGifts: cart.flatMap((line) =>
+        line.type === 'designGift'
+          ? [{ login: line.to, slug: line.slug, anonymous: line.anonymous }]
+          : []
+      )
     });
     if (!result?.ok) {
       if (result) setToast(t('support.cart.failed'));
@@ -446,6 +482,8 @@ export const Support: FC<{
     const why = result.data.refused;
     if (why.startsWith('recipient:')) {
       setToast(t('support.gift.unknown', { login: why.slice('recipient:'.length) }));
+    } else if (why.startsWith('owns:')) {
+      setToast(t('support.shop.theyOwn', { login: why.slice('owns:'.length) }));
     } else if (why === 'subscribed') {
       setToast(t('support.cart.subscribed'));
       drop('plan');
@@ -527,6 +565,14 @@ export const Support: FC<{
       };
     if (line.type === 'badge')
       return { slug: line.slug, title: nameOf(line.slug), note: t('support.cart.design') };
+    if (line.type === 'designGift')
+      return {
+        slug: line.slug,
+        title: t('support.cart.designGiftFor', { name: nameOf(line.slug), login: line.to }),
+        note: t(
+          line.anonymous ? 'support.cart.designGiftNoteAnonymous' : 'support.cart.designGiftNote'
+        )
+      };
     if (line.type === 'plan')
       return {
         slug: 'patron',
@@ -568,9 +614,13 @@ export const Support: FC<{
           key={index}
           className="mx-auto mb-4 max-w-3xl rounded-md border border-[var(--line)] bg-[var(--raised)] px-4 py-2.5 text-center text-ui text-primary-200"
         >
-          {notice.from
-            ? t('support.giftReceived', { count: notice.months, from: notice.from })
-            : t('support.giftReceivedAnonymous', { count: notice.months })}
+          {notice.design
+            ? notice.from
+              ? t('support.designReceived', { name: nameOf(notice.design), from: notice.from })
+              : t('support.designReceivedAnonymous', { name: nameOf(notice.design) })
+            : notice.from
+              ? t('support.giftReceived', { count: notice.months, from: notice.from })
+              : t('support.giftReceivedAnonymous', { count: notice.months })}
         </p>
       ))}
 
@@ -979,6 +1029,52 @@ export const Support: FC<{
             eyebrow={t('support.shop.eyebrow')}
             title={t('support.shop.title')}
           >
+            {giftingDesign && itemOf(giftingDesign) && (
+              <form
+                onSubmit={giftDesign}
+                className="mb-4 rounded-lg border border-mod/50 bg-mod/5 p-3 flex flex-wrap items-center gap-3"
+              >
+                <BadgeTile
+                  slug={giftingDesign}
+                  name={nameOf(giftingDesign)}
+                  size={32}
+                  animated={preview}
+                />
+                <p className="text-ui font-bold">
+                  {t('support.shop.giftTitle', { name: nameOf(giftingDesign) })}
+                </p>
+                <label className="flex-1 min-w-40">
+                  <span className="sr-only">{t('support.gift.login')}</span>
+                  <span className="search is-compact">
+                    <span aria-hidden="true" className="text-primary-400">
+                      @
+                    </span>
+                    <input
+                      value={designTo}
+                      onChange={(event) => setDesignTo(event.target.value)}
+                      placeholder={t('support.gift.placeholder')}
+                      autoComplete="off"
+                      spellCheck={false}
+                      maxLength={26}
+                      autoFocus
+                    />
+                  </span>
+                </label>
+                <Switch on={anonymous} onChange={setAnonymous}>
+                  {t('support.gift.anonymous')}
+                </Switch>
+                <button type="submit" disabled={lookup.pending} className="btn !h-9">
+                  {t('support.gift.add')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGiftingDesign(null)}
+                  className="btn btn-soft !h-9"
+                >
+                  {t('support.shop.giftCancel')}
+                </button>
+              </form>
+            )}
             <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 auto-rows-fr">
               {items.map((item) => {
                 const have = owned.has(item.slug);
@@ -1032,41 +1128,59 @@ export const Support: FC<{
                     <p className="text-meta text-primary-400 tabular mb-3">
                       {have ? t('support.shop.owned') : usd(item.cents)}
                     </p>
-                    {have ? (
-                      <button
-                        type="button"
-                        disabled={wearing}
-                        onClick={() => choose(item.slug)}
-                        className={clsx(
-                          'btn btn-soft !h-9 w-full mt-auto',
-                          wearing && 'opacity-60 cursor-default'
-                        )}
-                      >
-                        {wearing ? t('support.mine.inChat') : t('support.mine.wear')}
-                      </button>
-                    ) : (
+                    <div className="flex gap-1.5 w-full mt-auto">
+                      {have ? (
+                        <button
+                          type="button"
+                          disabled={wearing}
+                          onClick={() => choose(item.slug)}
+                          className={clsx(
+                            'btn btn-soft !h-9 flex-1 min-w-0',
+                            wearing && 'opacity-60 cursor-default'
+                          )}
+                        >
+                          {wearing ? t('support.mine.inChat') : t('support.mine.wear')}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            inCart
+                              ? drop(`badge-${item.slug}`)
+                              : put({ key: `badge-${item.slug}`, type: 'badge', slug: item.slug })
+                          }
+                          className={clsx(
+                            'btn !h-9 !px-2 flex-1 min-w-0 whitespace-nowrap',
+                            inCart && 'btn-soft !text-mod'
+                          )}
+                        >
+                          {inCart ? (
+                            <>
+                              <CheckIcon size={16} />
+                              {t('support.inCart')}
+                            </>
+                          ) : (
+                            t('support.shop.add')
+                          )}
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() =>
-                          inCart
-                            ? drop(`badge-${item.slug}`)
-                            : put({ key: `badge-${item.slug}`, type: 'badge', slug: item.slug })
+                          me
+                            ? setGiftingDesign(item.slug)
+                            : signIn('twitch', signInOptions(pathname))
                         }
                         className={clsx(
-                          'btn !h-9 !px-2 w-full mt-auto whitespace-nowrap',
-                          inCart && 'btn-soft !text-mod'
+                          'btn btn-soft !h-9 !w-9 !px-0 shrink-0',
+                          giftingDesign === item.slug && '!text-mod'
                         )}
+                        aria-label={t('support.shop.giftLabel', { name: item.name })}
+                        title={t('support.shop.giftLabel', { name: item.name })}
                       >
-                        {inCart ? (
-                          <>
-                            <CheckIcon size={16} />
-                            {t('support.inCart')}
-                          </>
-                        ) : (
-                          t('support.shop.add')
-                        )}
+                        <GiftIcon size={16} />
                       </button>
-                    )}
+                    </div>
                   </div>
                 );
               })}

@@ -971,6 +971,8 @@
       "one": "Alguien te regaló {count} mes de Patron.",
       "other": "Alguien te regaló {count} meses de Patron."
     },
+    "designReceived": "{from} te ha regalado la insignia {name}. Es tuya para siempre.",
+    "designReceivedAnonymous": "Alguien te ha regalado la insignia {name}. Es tuya para siempre.",
     "signIn": "Iniciar sesión con Twitch",
     "inCart": "Añadido",
     "names": {
@@ -1072,7 +1074,11 @@
       "add": "Al carrito",
       "coming": "Próximamente",
       "from": "Desde el {date}",
-      "soon": "Pronto"
+      "soon": "Pronto",
+      "giftTitle": "Regalar {name} a",
+      "giftLabel": "Regalar {name}",
+      "giftCancel": "Cancelar",
+      "theyOwn": "{login} ya tiene esta insignia."
     },
     "chat": {
       "title": "Tu chat",
@@ -1124,7 +1130,10 @@
       "checkOut": "Pagar",
       "failed": "No se pudo completar. Inténtalo de nuevo en un momento.",
       "subscribed": "Ya tienes una suscripción Patron activa, así que el plan salió del carrito.",
-      "stale": "Algo de tu carrito ya no está a la venta o ya es tuyo. Quítalo e inténtalo de nuevo."
+      "stale": "Algo de tu carrito ya no está a la venta o ya es tuyo. Quítalo e inténtalo de nuevo.",
+      "designGiftFor": "{name} para {login}",
+      "designGiftNote": "Insignia de la tienda, regalo",
+      "designGiftNoteAnonymous": "Insignia de la tienda, regalo, anónimo"
     },
     "code": {
       "title": "¿Tienes un código?",

@@ -91,7 +91,11 @@ export async function startCart(
 
       const designs = Array.isArray(cart?.designs) ? [...new Set(cart.designs)] : [];
 
-      if (!support && !plan && !gifts.length && !designs.length) throw new RefusedError('empty');
+      const designGifts = Array.isArray(cart?.designGifts) ? cart.designGifts : [];
+      if (gifts.length + designGifts.length > MAX_GIFTS) throw new RefusedError('gifts');
+
+      if (!support && !plan && !gifts.length && !designs.length && !designGifts.length)
+        throw new RefusedError('empty');
 
       const [catalogue, mine] = await Promise.all([
         getBadges(),
@@ -142,6 +146,42 @@ export async function startCart(
         );
       }
 
+      const givenDesigns = new Map<string, { to: string; slug: string; anonymous: boolean }>();
+      for (const gift of designGifts) {
+        const slug = gift?.slug;
+        const entry = catalogue.find((one) => one.slug === slug);
+        if (
+          typeof slug !== 'string' ||
+          typeof gift?.login !== 'string' ||
+          !entry ||
+          !onSale(entry, now)
+        )
+          throw new RefusedError('design');
+
+        const to = await recipient(gift.login);
+        if (!to) throw new RefusedError(`recipient:${gift.login}`);
+        if (givenDesigns.has(`${to.id}:${slug}`)) continue;
+
+        const theirs = await getUserChatBadges<{ slug: string }[]>(to.id);
+        if (theirs.available.some((badge) => badge.slug === slug))
+          throw new RefusedError(`owns:${to.login}`);
+
+        givenDesigns.set(`${to.id}:${slug}`, {
+          to: to.id,
+          slug,
+          anonymous: Boolean(gift.anonymous)
+        });
+        items.push(
+          line(
+            await productFor(
+              `design-gift-${slug}`,
+              `${entry.name.charAt(0).toUpperCase()}${entry.name.slice(1)} chat badge, gift`
+            ),
+            entry.priceCents!
+          )
+        );
+      }
+
       if (support)
         items.push(line(await productFor('support', 'moddex Supporter colours'), support));
 
@@ -164,6 +204,9 @@ export async function startCart(
         designs: designs.join(','),
         designCents: String(designCents),
         gifts: resolved.map((g) => `${g.to}:${g.months}:${g.anonymous ? 1 : 0}`).join('|'),
+        designGifts: [...givenDesigns.values()]
+          .map((g) => `${g.to}:${g.slug}:${g.anonymous ? 1 : 0}`)
+          .join('|'),
         plan: plan ?? '',
         twitchUsername: session?.user?.login ?? ''
       };

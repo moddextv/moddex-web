@@ -971,6 +971,8 @@
       "one": "Quelqu'un t'a offert {count} mois de Patron.",
       "other": "Quelqu'un t'a offert {count} mois de Patron."
     },
+    "designReceived": "{from} t’a offert le badge {name}. Il est à toi pour de bon.",
+    "designReceivedAnonymous": "Quelqu’un t’a offert le badge {name}. Il est à toi pour de bon.",
     "signIn": "Se connecter avec Twitch",
     "inCart": "Ajouté",
     "names": {
@@ -1072,7 +1074,11 @@
       "add": "Au panier",
       "coming": "Bientôt",
       "from": "À partir du {date}",
-      "soon": "Bientôt"
+      "soon": "Bientôt",
+      "giftTitle": "Offrir {name} à",
+      "giftLabel": "Offrir {name}",
+      "giftCancel": "Annuler",
+      "theyOwn": "{login} a déjà ce badge."
     },
     "chat": {
       "title": "Ton chat",
@@ -1124,7 +1130,10 @@
       "checkOut": "Payer",
       "failed": "Ça n'est pas passé. Réessaie dans un instant.",
       "subscribed": "Tu as déjà un abonnement Patron en cours, la formule a donc quitté ton panier.",
-      "stale": "Quelque chose dans ton panier n'est plus en vente ou t'appartient déjà. Retire-le et réessaie."
+      "stale": "Quelque chose dans ton panier n'est plus en vente ou t'appartient déjà. Retire-le et réessaie.",
+      "designGiftFor": "{name} pour {login}",
+      "designGiftNote": "Badge de la boutique, cadeau",
+      "designGiftNoteAnonymous": "Badge de la boutique, cadeau, anonyme"
     },
     "code": {
       "title": "Vous avez un code ?",

@@ -971,6 +971,8 @@
       "one": "Somebody gave you {count} month of Patron.",
       "other": "Somebody gave you {count} months of Patron."
     },
+    "designReceived": "{from} gave you the {name} badge. It is yours for good.",
+    "designReceivedAnonymous": "Somebody gave you the {name} badge. It is yours for good.",
     "signIn": "Sign in with Twitch",
     "inCart": "In cart",
     "names": {
@@ -1072,7 +1074,11 @@
       "add": "Add to cart",
       "coming": "Coming",
       "from": "From {date}",
-      "soon": "Soon"
+      "soon": "Soon",
+      "giftTitle": "Gift {name} to",
+      "giftLabel": "Gift {name}",
+      "giftCancel": "Cancel",
+      "theyOwn": "{login} already has this badge."
     },
     "chat": {
       "title": "Your chat",
@@ -1124,7 +1130,10 @@
       "checkOut": "Check out",
       "failed": "That did not go through. Try again in a moment.",
       "subscribed": "You already have a running Patron subscription, so the plan left your cart.",
-      "stale": "Something in your cart is no longer for sale or already yours. Remove it and try again."
+      "stale": "Something in your cart is no longer for sale or already yours. Remove it and try again.",
+      "designGiftFor": "{name} for {login}",
+      "designGiftNote": "Shop badge, gift",
+      "designGiftNoteAnonymous": "Shop badge, gift, anonymous"
     },
     "code": {
       "title": "Have a code?",

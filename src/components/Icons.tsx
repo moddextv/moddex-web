@@ -179,6 +179,23 @@ export const HeartIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
   </svg>
 );
 
+export const GiftIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className={color}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinejoin="round"
+    strokeLinecap="round"
+  >
+    <path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5S10.5 3.5 8 4c-2 .4-1.5 3.5 4 3.5ZM12 7.5s1.5-4 4-3.5c2 .4 1.5 3.5-4 3.5Z" />
+  </svg>
+);
+
 export const SearchIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
