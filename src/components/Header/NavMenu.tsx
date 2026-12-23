@@ -289,15 +289,6 @@ export const NavMenu: FC<NavMenuProps> = ({ session }) => {
                 </DropdownItem>
 
                 <DropdownItem
-                  key="shop"
-                  textValue={t('pages.shop')}
-                  href={path('/shop')}
-                  {...here(path('/shop'))}
-                >
-                  {t('pages.shop')}
-                </DropdownItem>
-
-                <DropdownItem
                   key="discord"
                   textValue={t('pages.discord')}
                   href={config.brand.discordUrl}

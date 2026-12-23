@@ -1064,7 +1064,7 @@
       "top": "Top",
       "custom": "Eigener Betrag",
       "customLabel": "Betrag in Dollar",
-      "add": "{amount} hinzufügen",
+      "add": "Mit {amount} unterstützen",
       "change": "Auf {amount} ändern",
       "unlocks": "Damit schaltest du {names} frei"
     },
@@ -1088,7 +1088,9 @@
       "subscribed": "Du bist Patron, und es verlängert sich am {date}. <link>In den Einstellungen verwalten.</link>",
       "byRole": "Du bist Patron über deine Rolle, solange du Admin bist. Hier gibt es nichts zu kaufen.",
       "ends": "Dein Patron endet am {date} und verlängert sich nicht.",
-      "resume": "Weiter verlängern"
+      "resume": "Weiter verlängern",
+      "forMe": "Für mich",
+      "forGift": "Verschenken"
     },
     "gift": {
       "title": "Patron an jemanden auf Twitch verschenken",
@@ -1180,7 +1182,8 @@
       "designGiftFor": "{name} für {login}",
       "designGiftNote": "Shop-Badge, Geschenk",
       "designGiftNoteAnonymous": "Shop-Badge, Geschenk, anonym",
-      "dropped": "Aus dem Warenkorb genommen, nicht mehr erhältlich oder schon deins: {names}."
+      "dropped": "Aus dem Warenkorb genommen, nicht mehr erhältlich oder schon deins: {names}.",
+      "added": "{name} liegt im Warenkorb."
     },
     "code": {
       "title": "Hast du einen Code?",
@@ -1201,6 +1204,23 @@
       "already": "Diesen Code hast du schon eingelöst.",
       "alreadyPatron": "Du bist schon Patron, ein Test bringt dir nichts dazu.",
       "tooFast": "Ein Versuch alle paar Sekunden. Warte kurz und versuch es nochmal."
+    },
+    "paths": {
+      "patron": {
+        "title": "Patron",
+        "price": "ab {amount} im Monat",
+        "text": "Ein animiertes Badge, all deine Farben bewegen sich, jederzeit kündbar."
+      },
+      "designs": {
+        "title": "Designs",
+        "price": "{amount} einmalig",
+        "text": "Such dir ein Badge für deinen Namen im Chat aus. Für immer deins."
+      },
+      "give": {
+        "title": "Spenden",
+        "price": "Beliebiger Betrag",
+        "text": "Jeder Dollar hält moddex am Laufen und schaltet Supporter-Farben frei."
+      }
     }
   },
   "badgePage": {

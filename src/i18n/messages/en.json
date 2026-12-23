@@ -1064,7 +1064,7 @@
       "top": "Top",
       "custom": "Custom",
       "customLabel": "Amount in dollars",
-      "add": "Add {amount}",
+      "add": "Give {amount}",
       "change": "Change to {amount}",
       "unlocks": "This unlocks {names}"
     },
@@ -1088,7 +1088,9 @@
       "subscribed": "You are a patron and it renews on {date}. <link>Manage it in your settings.</link>",
       "byRole": "You are a Patron by role, for as long as you are an admin. Nothing to buy here.",
       "ends": "Your Patron ends on {date} and will not renew.",
-      "resume": "Keep renewing"
+      "resume": "Keep renewing",
+      "forMe": "For me",
+      "forGift": "As a gift"
     },
     "gift": {
       "title": "Gift Patron to someone on Twitch",
@@ -1180,7 +1182,8 @@
       "designGiftFor": "{name} for {login}",
       "designGiftNote": "Shop badge, gift",
       "designGiftNoteAnonymous": "Shop badge, gift, anonymous",
-      "dropped": "Taken out of your cart, no longer for sale or already yours: {names}."
+      "dropped": "Taken out of your cart, no longer for sale or already yours: {names}.",
+      "added": "{name} is in your cart."
     },
     "code": {
       "title": "Have a code?",
@@ -1201,6 +1204,23 @@
       "already": "You have redeemed this one already.",
       "alreadyPatron": "You are a Patron already, so a trial has nothing to add.",
       "tooFast": "One try every few seconds. Wait a moment and try again."
+    },
+    "paths": {
+      "patron": {
+        "title": "Patron",
+        "price": "from {amount} a month",
+        "text": "An animated badge, every colour of yours moving, cancel any time."
+      },
+      "designs": {
+        "title": "Designs",
+        "price": "{amount} once",
+        "text": "Pick a badge for your name in chat. Yours for good."
+      },
+      "give": {
+        "title": "Donate",
+        "price": "Any amount",
+        "text": "Every dollar keeps moddex running and unlocks supporter colours."
+      }
     }
   },
   "badgePage": {

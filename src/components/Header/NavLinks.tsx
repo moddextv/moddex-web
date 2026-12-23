@@ -39,20 +39,12 @@ export const NavLinks: FC = () => {
         );
       })}
 
-      <Link
-        href={shop}
-        aria-current={at(shop) ? 'page' : undefined}
-        className={clsx('nav-link hidden md:inline-flex', at(shop) && 'is-active')}
-      >
-        {t('pages.shop')}
-      </Link>
-
       {/* a heart on a phone, where three words and the menu do not fit beside the mark */}
       <Link
         href={support}
-        aria-current={at(support) ? 'page' : undefined}
+        aria-current={at(support) || at(shop) ? 'page' : undefined}
         aria-label={t('pages.support')}
-        className={clsx('nav-link', at(support) && 'is-active')}
+        className={clsx('nav-link', (at(support) || at(shop)) && 'is-active')}
       >
         <HeartIcon size={16} color="sm:hidden text-vip" />
         <span className="hidden sm:inline">{t('pages.support')}</span>

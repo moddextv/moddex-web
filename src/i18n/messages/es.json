@@ -1064,7 +1064,7 @@
       "top": "Top",
       "custom": "Otra",
       "customLabel": "Cantidad en dólares",
-      "add": "Añadir {amount}",
+      "add": "Donar {amount}",
       "change": "Cambiar a {amount}",
       "unlocks": "Esto desbloquea {names}"
     },
@@ -1088,7 +1088,9 @@
       "subscribed": "Eres Patron y se renueva el {date}. <link>Gestiónalo en tus ajustes.</link>",
       "byRole": "Eres Patron por tu rol, mientras seas admin. Aquí no hay nada que comprar.",
       "ends": "Tu Patron termina el {date} y no se renovará.",
-      "resume": "Seguir renovando"
+      "resume": "Seguir renovando",
+      "forMe": "Para mí",
+      "forGift": "Regalar"
     },
     "gift": {
       "title": "Regalar Patron a alguien en Twitch",
@@ -1180,7 +1182,8 @@
       "designGiftFor": "{name} para {login}",
       "designGiftNote": "Insignia de la tienda, regalo",
       "designGiftNoteAnonymous": "Insignia de la tienda, regalo, anónimo",
-      "dropped": "Quitado del carrito, ya no está a la venta o ya es tuyo: {names}."
+      "dropped": "Quitado del carrito, ya no está a la venta o ya es tuyo: {names}.",
+      "added": "{name} está en tu carrito."
     },
     "code": {
       "title": "¿Tienes un código?",
@@ -1201,6 +1204,23 @@
       "already": "Ya canjeaste este.",
       "alreadyPatron": "Ya eres Patron, así que una prueba no añade nada.",
       "tooFast": "Un intento cada pocos segundos. Espera un momento y vuelve a intentarlo."
+    },
+    "paths": {
+      "patron": {
+        "title": "Patron",
+        "price": "desde {amount} al mes",
+        "text": "Una insignia animada, todos tus colores se mueven, cancela cuando quieras."
+      },
+      "designs": {
+        "title": "Diseños",
+        "price": "{amount} una vez",
+        "text": "Elige una insignia para tu nombre en el chat. Tuya para siempre."
+      },
+      "give": {
+        "title": "Donar",
+        "price": "Cualquier cantidad",
+        "text": "Cada dólar mantiene moddex en marcha y desbloquea colores de supporter."
+      }
     }
   },
   "badgePage": {

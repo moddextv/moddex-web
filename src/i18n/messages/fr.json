@@ -1064,7 +1064,7 @@
       "top": "Top",
       "custom": "Autre",
       "customLabel": "Montant en dollars",
-      "add": "Ajouter {amount}",
+      "add": "Donner {amount}",
       "change": "Passer à {amount}",
       "unlocks": "Ça débloque {names}"
     },
@@ -1088,7 +1088,9 @@
       "subscribed": "Tu es Patron et ça se renouvelle le {date}. <link>Gère-le dans tes paramètres.</link>",
       "byRole": "Vous êtes Patron par votre rôle, tant que vous êtes admin. Rien à acheter ici.",
       "ends": "Ton Patron se termine le {date} et ne sera pas renouvelé.",
-      "resume": "Continuer le renouvellement"
+      "resume": "Continuer le renouvellement",
+      "forMe": "Pour moi",
+      "forGift": "En cadeau"
     },
     "gift": {
       "title": "Offrir Patron à quelqu’un sur Twitch",
@@ -1180,7 +1182,8 @@
       "designGiftFor": "{name} pour {login}",
       "designGiftNote": "Badge de la boutique, cadeau",
       "designGiftNoteAnonymous": "Badge de la boutique, cadeau, anonyme",
-      "dropped": "Retiré du panier, plus en vente ou déjà à toi : {names}."
+      "dropped": "Retiré du panier, plus en vente ou déjà à toi : {names}.",
+      "added": "{name} est dans ton panier."
     },
     "code": {
       "title": "Vous avez un code ?",
@@ -1201,6 +1204,23 @@
       "already": "Vous avez déjà utilisé celui-ci.",
       "alreadyPatron": "Vous êtes déjà Patron, un essai n'ajoute rien.",
       "tooFast": "Un essai toutes les quelques secondes. Attends un instant et réessaie."
+    },
+    "paths": {
+      "patron": {
+        "title": "Patron",
+        "price": "dès {amount} par mois",
+        "text": "Un badge animé, toutes tes couleurs bougent, résiliable à tout moment."
+      },
+      "designs": {
+        "title": "Designs",
+        "price": "{amount} une fois",
+        "text": "Choisis un badge pour ton nom dans le chat. À toi pour toujours."
+      },
+      "give": {
+        "title": "Faire un don",
+        "price": "Montant libre",
+        "text": "Chaque dollar fait tourner moddex et débloque les couleurs de supporter."
+      }
     }
   },
   "badgePage": {
