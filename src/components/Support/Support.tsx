@@ -449,6 +449,13 @@ export const Support: FC<{
     router.refresh();
   };
 
+  useEffect(() => {
+    if (giftingDesign)
+      document
+        .getElementById('design-gift')
+        ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [giftingDesign]);
+
   // a /redeem link lands here with the code filled in
   useEffect(() => {
     if (code) document.getElementById('code')?.scrollIntoView({ block: 'center' });
@@ -1031,6 +1038,7 @@ export const Support: FC<{
           >
             {giftingDesign && itemOf(giftingDesign) && (
               <form
+                id="design-gift"
                 onSubmit={giftDesign}
                 className="mb-4 rounded-lg border border-mod/50 bg-mod/5 p-3 flex flex-wrap items-center gap-3"
               >
