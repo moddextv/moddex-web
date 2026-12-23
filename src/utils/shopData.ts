@@ -65,7 +65,19 @@ export const loadShop = async (locale: Locale) => {
       name: names[entry.slug]!,
       cents: entry.priceCents!,
       until: entry.saleUntil,
-      fresh: index < NEW_DESIGNS
+      fresh: index < NEW_DESIGNS,
+      retired: false
+    }));
+  // sold out for good, listed only for those who own one
+  const retired: ShopItem[] = forSale
+    .filter((entry) => entry.saleUntil && Date.parse(entry.saleUntil) <= now)
+    .map((entry) => ({
+      slug: entry.slug,
+      name: names[entry.slug]!,
+      cents: entry.priceCents!,
+      until: entry.saleUntil,
+      fresh: false,
+      retired: true
     }));
 
   const next = forSale
@@ -103,6 +115,7 @@ export const loadShop = async (locale: Locale) => {
         patronUntil: badges.patronUntil ?? null,
         patronVia: badges.patronVia ?? null,
         renews: Boolean(renewal?.renews),
+        cancelling: Boolean(renewal && !renewal.renews),
         gifts: notices.items
       };
     } catch (error) {
@@ -110,5 +123,13 @@ export const loadShop = async (locale: Locale) => {
     }
   }
 
-  return { topCents: top.totalCents ?? 0, steps, names, items, upcoming, twins, me };
+  return {
+    topCents: top.totalCents ?? 0,
+    steps,
+    names,
+    items: [...items, ...retired],
+    upcoming,
+    twins,
+    me
+  };
 };

@@ -1044,10 +1044,12 @@
       "cancel": "Résiliable à tout moment dans tes paramètres.",
       "startsAfter": "La facturation commence quand ton temps actuel se termine le {date}.",
       "subscribed": "Tu es Patron et ça se renouvelle le {date}. <link>Gère-le dans tes paramètres.</link>",
-      "byRole": "Vous êtes Patron par votre rôle, tant que vous êtes admin. Rien à acheter ici."
+      "byRole": "Vous êtes Patron par votre rôle, tant que vous êtes admin. Rien à acheter ici.",
+      "ends": "Ton Patron se termine le {date} et ne sera pas renouvelé.",
+      "resume": "Continuer le renouvellement"
     },
     "gift": {
-      "title": "Offrir à quelqu'un sur Twitch",
+      "title": "Offrir Patron à quelqu’un sur Twitch",
       "login": "Identifiant Twitch",
       "placeholder": "identifiant twitch",
       "months": {
@@ -1058,7 +1060,8 @@
       "anonymous": "Anonyme",
       "once": "Payé une fois, jamais renouvelé",
       "unknown": "Il n'y a pas de compte Twitch nommé {login} ici.",
-      "tooMany": "{count} cadeaux au plus par paiement."
+      "tooMany": "{count} cadeaux au plus par paiement.",
+      "lookupFailed": "Impossible de vérifier ce nom pour l’instant. Réessaie dans un moment."
     },
     "shop": {
       "eyebrow": "À toi pour de bon, avec ou sans Patron",
@@ -1079,7 +1082,8 @@
       "giftTitle": "Offrir {name} à",
       "giftLabel": "Offrir {name}",
       "giftCancel": "Annuler",
-      "theyOwn": "{login} a déjà ce badge."
+      "theyOwn": "{login} a déjà ce badge.",
+      "giftSelf": "C’est toi. Mets-le plutôt dans ton panier."
     },
     "chat": {
       "title": "Ton chat",
@@ -1131,10 +1135,10 @@
       "checkOut": "Payer",
       "failed": "Ça n'est pas passé. Réessaie dans un instant.",
       "subscribed": "Tu as déjà un abonnement Patron en cours, la formule a donc quitté ton panier.",
-      "stale": "Quelque chose dans ton panier n'est plus en vente ou t'appartient déjà. Retire-le et réessaie.",
       "designGiftFor": "{name} pour {login}",
       "designGiftNote": "Badge de la boutique, cadeau",
-      "designGiftNoteAnonymous": "Badge de la boutique, cadeau, anonyme"
+      "designGiftNoteAnonymous": "Badge de la boutique, cadeau, anonyme",
+      "dropped": "Retiré du panier, plus en vente ou déjà à toi : {names}."
     },
     "code": {
       "title": "Vous avez un code ?",
@@ -1197,7 +1201,8 @@
       "staff": "Travaille chez Twitch. Lu depuis Twitch, personne ici ne l’attribue.",
       "partner": "Un partenaire Twitch. Lu depuis Twitch.",
       "affiliate": "Un affilié Twitch. Lu depuis Twitch."
-    }
+    },
+    "retired": "Plus en vente"
   },
   "shopPage": {
     "metaDescription": "Badges de chat pour {brandName} : des designs à toi pour de bon, animés pour les Patrons, et chacun peut être offert.",

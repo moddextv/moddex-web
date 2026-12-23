@@ -111,9 +111,9 @@ export async function startCart(
 
       for (const slug of designs) {
         const entry = catalogue.find((one) => one.slug === slug);
-        if (typeof slug !== 'string' || !entry || !onSale(entry, now))
-          throw new RefusedError('design');
-        if (owned.has(slug)) throw new RefusedError('owned');
+        if (typeof slug !== 'string') throw new RefusedError('design');
+        if (!entry || !onSale(entry, now)) throw new RefusedError(`design:${slug}`);
+        if (owned.has(slug)) throw new RefusedError(`owned:${slug}`);
 
         designCents += entry.priceCents!;
         items.push(
@@ -152,16 +152,13 @@ export async function startCart(
       for (const gift of designGifts) {
         const slug = gift?.slug;
         const entry = catalogue.find((one) => one.slug === slug);
-        if (
-          typeof slug !== 'string' ||
-          typeof gift?.login !== 'string' ||
-          !entry ||
-          !onSale(entry, now)
-        )
+        if (typeof slug !== 'string' || typeof gift?.login !== 'string')
           throw new RefusedError('design');
+        if (!entry || !onSale(entry, now)) throw new RefusedError(`design:${slug}`);
 
         const to = await recipient(gift.login);
         if (!to) throw new RefusedError(`recipient:${gift.login}`);
+        if (to.id === userId) throw new RefusedError(`self:${slug}`);
         if (givenDesigns.has(`${to.id}:${slug}`)) continue;
 
         const theirs = await getUserChatBadges<{ slug: string }[]>(to.id);
@@ -218,6 +215,8 @@ export async function startCart(
         managed_payments: { enabled: true },
         line_items: items,
         metadata,
+        // stripe's minimum; an old tab must not buy what was checked half a day ago
+        expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
         ...(plan
           ? {
               subscription_data: {

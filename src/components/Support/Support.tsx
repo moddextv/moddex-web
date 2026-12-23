@@ -7,7 +7,7 @@ import { CSSProperties, FC, FormEvent, ReactNode, useEffect, useMemo, useState }
 import { CheckIcon, GiftIcon, TwitchIcon } from '@/components/Icons';
 import { useI18n } from '@/i18n/context';
 import { useAction } from '@/hooks/useAction';
-import { findGiftRecipient, redeemCode, startCart } from '@/actions/shop';
+import { findGiftRecipient, redeemCode, setPatronRenewal, startCart } from '@/actions/shop';
 import { setChatBadgeAnimate, setSelectedUserChatBadge } from '@/actions/settings';
 import { GIFTS, MAX_GIFTS, PLANS, type GiftMonths, type PlanKey } from '@/misc/shop';
 import { signInOptions } from '@/utils/signIn';
@@ -23,6 +23,7 @@ export interface ShopItem {
   cents: number;
   until: string | null;
   fresh: boolean;
+  retired: boolean;
 }
 
 export interface Upcoming {
@@ -48,6 +49,7 @@ export interface Me {
   patronUntil: string | null;
   patronVia: 'admin' | null;
   renews: boolean;
+  cancelling: boolean;
   gifts: { months: number; from: string | null; design?: string | null }[];
 }
 
@@ -251,6 +253,8 @@ export const Support: FC<{
   const day = (iso: string) => t.date(iso);
   const nameOf = (slug: string) => names[slug] ?? slug;
   const moves = (slug: string) => twins.includes(slug);
+  const list = (names: string[]) =>
+    new Intl.ListFormat(locale, { type: 'conjunction' }).format(names);
 
   const [now, setNow] = useState<number | null>(null);
   const [cart, setCart] = useState<Line[]>([]);
@@ -263,6 +267,8 @@ export const Support: FC<{
   const [giftTo, setGiftTo] = useState('');
   const [giftMonths, setGiftMonths] = useState<GiftMonths>(3);
   const [anonymous, setAnonymous] = useState(false);
+  const [designAnonymous, setDesignAnonymous] = useState(false);
+  const [thanks] = useState(paid);
   const [giftingDesign, setGiftingDesign] = useState<string | null>(null);
   const [designTo, setDesignTo] = useState('');
   const [equipped, setEquipped] = useState<string | null>(me?.selected ?? null);
@@ -280,14 +286,34 @@ export const Support: FC<{
   useEffect(() => {
     if (paid) {
       sessionStorage.removeItem(CART_KEY);
-      return;
+      const url = new URL(window.location.href);
+      url.searchParams.delete('paid');
+      window.history.replaceState(window.history.state, '', url);
+      // the webhook usually lands a moment after stripe sends the buyer back
+      const timers = [2500, 6000, 12000].map((ms) => setTimeout(() => router.refresh(), ms));
+      return () => timers.forEach(clearTimeout);
     }
     try {
-      const stored = JSON.parse(sessionStorage.getItem(CART_KEY) ?? '[]');
-      if (Array.isArray(stored)) setCart(stored);
+      const stored: Line[] = JSON.parse(sessionStorage.getItem(CART_KEY) ?? '[]');
+      if (!Array.isArray(stored)) return;
+      const mine = new Set(me?.wearable.map((badge) => badge.slug) ?? []);
+      const buyable = (slug: string) => items.some((one) => one.slug === slug && !one.retired);
+      const stale = stored.filter(
+        (line) =>
+          (line.type === 'badge' && (!buyable(line.slug) || mine.has(line.slug))) ||
+          (line.type === 'designGift' && !buyable(line.slug))
+      );
+      setCart(stored.filter((line) => !stale.includes(line)));
+      if (stale.length) {
+        const gone = stale.flatMap((line) =>
+          line.type === 'badge' || line.type === 'designGift' ? [nameOf(line.slug)] : []
+        );
+        setToast(t('support.cart.dropped', { names: list([...new Set(gone)]) }));
+      }
     } catch {
       sessionStorage.removeItem(CART_KEY);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paid]);
 
   useEffect(() => {
@@ -304,6 +330,7 @@ export const Support: FC<{
     onFailure: () => setEquipped(me?.selected ?? null)
   });
   const motion = useAction(setChatBadgeAnimate, { onFailure: () => setAnimate((on) => !on) });
+  const renewal = useAction(setPatronRenewal);
   const lookup = useAction(findGiftRecipient);
   const pay = useAction(startCart);
   const redeem = useAction(redeemCode);
@@ -357,8 +384,6 @@ export const Support: FC<{
     STEPS.filter((step) => before < step.cents && afterTotal >= step.cents).map((step) =>
       nameOf(step.slug)
     );
-  const list = (names: string[]) =>
-    new Intl.ListFormat(locale, { type: 'conjunction' }).format(names);
 
   const put = (line: Line) =>
     setCart((current) => {
@@ -390,13 +415,19 @@ export const Support: FC<{
     event.preventDefault();
     const typed = giftTo.trim().replace(/^@/, '');
     if (!typed) return;
-    if (cart.filter((line) => line.type === 'gift').length >= MAX_GIFTS) {
+    if (
+      cart.filter((line) => line.type === 'gift' || line.type === 'designGift').length >= MAX_GIFTS
+    ) {
       setToast(t('support.gift.tooMany', { count: MAX_GIFTS }));
       return;
     }
     const result = await lookup.run(typed);
     if (!result) return;
-    if (!result.ok || !result.data) {
+    if (!result.ok) {
+      setToast(t('support.gift.lookupFailed'));
+      return;
+    }
+    if (!result.data) {
       setToast(t('support.gift.unknown', { login: typed }));
       return;
     }
@@ -417,17 +448,25 @@ export const Support: FC<{
     }
     const result = await lookup.run(typed);
     if (!result) return;
-    if (!result.ok || !result.data) {
+    if (!result.ok) {
+      setToast(t('support.gift.lookupFailed'));
+      return;
+    }
+    if (!result.data) {
       setToast(t('support.gift.unknown', { login: typed }));
       return;
     }
     const to = result.data.login;
+    if (me && to === me.login.toLowerCase()) {
+      setToast(t('support.shop.giftSelf'));
+      return;
+    }
     put({
       key: `dgift-${giftingDesign}-${to}`,
       type: 'designGift',
       slug: giftingDesign,
       to,
-      anonymous
+      anonymous: designAnonymous
     });
     setDesignTo('');
     setGiftingDesign(null);
@@ -535,8 +574,18 @@ export const Support: FC<{
     } else if (why === 'subscribed') {
       setToast(t('support.cart.subscribed'));
       drop('plan');
-    } else if (why === 'owned' || why === 'design') {
-      setToast(t('support.cart.stale'));
+    } else if (/^(owned|design|self):/.test(why)) {
+      const slug = why.slice(why.indexOf(':') + 1);
+      setCart((current) =>
+        current.filter(
+          (line) =>
+            !(
+              (line.type === 'badge' && line.slug === slug && !why.startsWith('self:')) ||
+              (line.type === 'designGift' && line.slug === slug && why.startsWith('self:'))
+            ) && !(why.startsWith('design:') && line.type === 'designGift' && line.slug === slug)
+        )
+      );
+      setToast(t('support.cart.dropped', { names: nameOf(slug) }));
     } else {
       setToast(t('support.cart.failed'));
     }
@@ -647,7 +696,9 @@ export const Support: FC<{
     </button>
   );
 
+  const forSale = items.filter((one) => !one.retired);
   const shelf = items
+    .filter((one) => filter === 'owned' || !one.retired)
     .filter((one) =>
       filter === 'new'
         ? one.fresh
@@ -670,7 +721,7 @@ export const Support: FC<{
 
   return (
     <div className="pt-10 pb-28 lg:pb-16">
-      {paid && (
+      {thanks && (
         <p className="mx-auto mb-8 max-w-3xl rounded-md border border-mod/40 bg-mod/10 px-4 py-2.5 text-center text-ui text-primary-200">
           {rich('support.paid', { b: (chunk) => <b className="text-mod">{chunk}</b> })}
         </p>
@@ -965,6 +1016,24 @@ export const Support: FC<{
                     <p className="text-meta text-primary-400 mb-3">{t('support.patron.self')}</p>
                     {byRole ? (
                       <p className="text-ui text-primary-300 mb-4">{t('support.patron.byRole')}</p>
+                    ) : me?.cancelling && patron ? (
+                      <div className="mb-4">
+                        <p className="text-ui text-primary-300 mb-3">
+                          {t('support.patron.ends', { date: day(me.patronUntil!) })}
+                        </p>
+                        <button
+                          type="button"
+                          disabled={renewal.pending}
+                          onClick={async () => {
+                            const result = await renewal.run(true);
+                            if (result?.ok) router.refresh();
+                            else if (result) setToast(t('support.cart.failed'));
+                          }}
+                          className="btn w-full"
+                        >
+                          {t('support.patron.resume')}
+                        </button>
+                      </div>
                     ) : me?.renews && patron ? (
                       <p className="text-ui text-primary-300 mb-4">
                         {rich(
@@ -1115,7 +1184,7 @@ export const Support: FC<{
                   </LocaleLink>
                 </div>
                 <div className="grid gap-3 grid-cols-3 sm:grid-cols-6">
-                  {items.slice(0, TEASER).map((one) => (
+                  {forSale.slice(0, TEASER).map((one) => (
                     <LocaleLink
                       key={one.slug}
                       href={`/shop?item=${one.slug}`}
@@ -1129,7 +1198,7 @@ export const Support: FC<{
                   ))}
                 </div>
                 <p className="text-ui text-primary-400 mt-3">
-                  {t('shopPage.teaser', { count: items.length })}
+                  {t('shopPage.teaser', { count: forSale.length })}
                 </p>
               </section>
             </>
@@ -1202,7 +1271,7 @@ export const Support: FC<{
                       />
                     </span>
                   </label>
-                  <Switch on={anonymous} onChange={setAnonymous}>
+                  <Switch on={designAnonymous} onChange={setDesignAnonymous}>
                     {t('support.gift.anonymous')}
                   </Switch>
                   <button type="submit" disabled={lookup.pending} className="btn !h-9">
@@ -1252,9 +1321,14 @@ export const Support: FC<{
                       </p>
                       <button
                         type="button"
-                        onClick={() =>
-                          have ? choose(item.slug) : setTrying(isTrying ? null : item.slug)
-                        }
+                        onClick={() => {
+                          if (have) choose(item.slug);
+                          else setTrying(isTrying ? null : item.slug);
+                          if (!isTrying && window.innerWidth < 1024)
+                            document
+                              .getElementById('preview')
+                              ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                        }}
                         className="mb-2 rounded-lg"
                         aria-label={
                           have
@@ -1295,7 +1369,7 @@ export const Support: FC<{
                                 : put({ key: `badge-${item.slug}`, type: 'badge', slug: item.slug })
                             }
                             className={clsx(
-                              'btn !h-9 !px-2 flex-1 min-w-0 whitespace-nowrap',
+                              'btn !h-9 !px-2 flex-1 min-w-0 whitespace-nowrap max-sm:!text-meta',
                               inCart && 'btn-soft !text-mod'
                             )}
                           >
@@ -1367,7 +1441,7 @@ export const Support: FC<{
         </div>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
-          <div className="panel">
+          <div id="preview" className="panel scroll-mt-24">
             <div className="flex items-center justify-between mb-4">
               <p className="text-meta text-primary-400">{t('support.chat.title')}</p>
               <Switch on={preview} onChange={setPreview}>

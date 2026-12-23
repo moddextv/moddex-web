@@ -1020,7 +1020,7 @@
       "gets": "Mit {amount} bekommst du {name}",
       "any": "Beliebig",
       "top": "Top",
-      "custom": "Eigener",
+      "custom": "Eigener Betrag",
       "customLabel": "Betrag in Dollar",
       "add": "{amount} hinzufügen",
       "change": "Auf {amount} ändern",
@@ -1044,21 +1044,24 @@
       "cancel": "Jederzeit in deinen Einstellungen kündbar.",
       "startsAfter": "Abgerechnet wird erst, wenn deine aktuelle Zeit am {date} abläuft.",
       "subscribed": "Du bist Patron, und es verlängert sich am {date}. <link>In den Einstellungen verwalten.</link>",
-      "byRole": "Du bist Patron über deine Rolle, solange du Admin bist. Hier gibt es nichts zu kaufen."
+      "byRole": "Du bist Patron über deine Rolle, solange du Admin bist. Hier gibt es nichts zu kaufen.",
+      "ends": "Dein Patron endet am {date} und verlängert sich nicht.",
+      "resume": "Weiter verlängern"
     },
     "gift": {
-      "title": "Jemandem auf Twitch schenken",
+      "title": "Patron an jemanden auf Twitch verschenken",
       "login": "Twitch-Login",
       "placeholder": "twitch login",
       "months": {
-        "one": "{count} Mt.",
-        "other": "{count} Mt."
+        "one": "{count} Mon.",
+        "other": "{count} Mon."
       },
       "add": "Geschenk hinzufügen",
       "anonymous": "Anonym",
       "once": "Einmal bezahlt, verlängert sich nie",
       "unknown": "Hier gibt es keinen Twitch-Account namens {login}.",
-      "tooMany": "Höchstens {count} Geschenke pro Zahlung."
+      "tooMany": "Höchstens {count} Geschenke pro Zahlung.",
+      "lookupFailed": "Der Name lässt sich gerade nicht prüfen. Versuch es gleich nochmal."
     },
     "shop": {
       "eyebrow": "Für immer deins, mit oder ohne Patron",
@@ -1075,11 +1078,12 @@
       "add": "In den Korb",
       "coming": "Bald",
       "from": "Ab {date}",
-      "soon": "Bald",
+      "soon": "Noch nicht",
       "giftTitle": "{name} verschenken an",
       "giftLabel": "{name} verschenken",
       "giftCancel": "Abbrechen",
-      "theyOwn": "{login} hat dieses Badge schon."
+      "theyOwn": "{login} hat dieses Badge schon.",
+      "giftSelf": "Das bist du. Leg es stattdessen in den Warenkorb."
     },
     "chat": {
       "title": "Dein Chat",
@@ -1131,10 +1135,10 @@
       "checkOut": "Zur Kasse",
       "failed": "Das hat nicht geklappt. Versuch es gleich nochmal.",
       "subscribed": "Du hast schon ein laufendes Patron-Abo, darum ist der Plan aus dem Warenkorb raus.",
-      "stale": "Etwas im Warenkorb gibt es nicht mehr oder gehört dir schon. Nimm es raus und versuch es nochmal.",
       "designGiftFor": "{name} für {login}",
       "designGiftNote": "Shop-Badge, Geschenk",
-      "designGiftNoteAnonymous": "Shop-Badge, Geschenk, anonym"
+      "designGiftNoteAnonymous": "Shop-Badge, Geschenk, anonym",
+      "dropped": "Aus dem Warenkorb genommen, nicht mehr erhältlich oder schon deins: {names}."
     },
     "code": {
       "title": "Hast du einen Code?",
@@ -1197,7 +1201,8 @@
       "staff": "Arbeitet bei Twitch. Von Twitch gelesen, hier vergibt es niemand.",
       "partner": "Ein Twitch-Partner. Von Twitch gelesen.",
       "affiliate": "Ein Twitch-Affiliate. Von Twitch gelesen."
-    }
+    },
+    "retired": "Nicht mehr erhältlich"
   },
   "shopPage": {
     "metaDescription": "Chat-Badges für {brandName}: Designs, die dir für immer gehören, animiert für Patrons, und jedes lässt sich verschenken.",

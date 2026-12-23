@@ -4,6 +4,7 @@ import { pageMetadata } from '@/misc/metadata';
 import { badgeNames } from '@/misc/badgeNames';
 import { BadgeCatalogueEntry } from '@/misc/badges';
 import { getBadges } from '@/utils/api/moddex/public';
+import { onSale } from '@/misc/shop';
 import { Container } from '@/components/UI/Container';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Metadata } from 'next';
@@ -51,6 +52,9 @@ export default async function BadgesPage({ params }: PageProps) {
     const held = badge.holders ?? null;
     const variants = variantsOf(badge.slug);
     const price = badge.priceCents ?? null;
+    const now = Date.now();
+    const selling = price !== null && onSale(badge, now);
+    const upcoming = Boolean(badge.saleFrom && Date.parse(badge.saleFrom) > now);
 
     return (
       <li id={badge.slug} className="panel !p-4 flex gap-4 scroll-mt-24">
@@ -64,10 +68,22 @@ export default async function BadgesPage({ params }: PageProps) {
           className="h-12 w-12 shrink-0"
         />
         <div className="min-w-0 flex-1">
-          <h3 className="text-ui font-semibold leading-tight">{names[badge.slug]}</h3>
+          <h3 className="text-ui font-semibold leading-tight">
+            {selling ? (
+              <LocaleLink href={`/shop?item=${badge.slug}`} className="hover:underline">
+                {names[badge.slug]}
+              </LocaleLink>
+            ) : (
+              names[badge.slug]
+            )}
+          </h3>
           <p className="text-micro text-primary-400 mt-0.5 tabular">
             {price !== null
-              ? t.money(price, 'USD')
+              ? selling
+                ? t.money(price, 'USD')
+                : upcoming
+                  ? t('support.shop.from', { date: t.date(badge.saleFrom!) })
+                  : t('badgePage.retired')
               : held === null
                 ? null
                 : held === 0

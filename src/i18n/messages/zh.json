@@ -1044,10 +1044,12 @@
       "cancel": "隨時可以在設定中取消。",
       "startsAfter": "等你目前的時間在 {date} 結束後才開始收費。",
       "subscribed": "你是 Patron，將於 {date} 續訂。<link>到設定中管理。</link>",
-      "byRole": "只要你是管理員，你就因身分而是 Patron。這裡不需要購買。"
+      "byRole": "只要你是管理員，你就因身分而是 Patron。這裡不需要購買。",
+      "ends": "你的 Patron 將於 {date} 結束，不會續訂。",
+      "resume": "繼續續訂"
     },
     "gift": {
-      "title": "送給 Twitch 上的某人",
+      "title": "將 Patron 送給 Twitch 上的某人",
       "login": "Twitch 登入名稱",
       "placeholder": "twitch 帳號",
       "months": {
@@ -1058,7 +1060,8 @@
       "anonymous": "匿名",
       "once": "付一次，不會續訂",
       "unknown": "這裡沒有叫 {login} 的 Twitch 帳號。",
-      "tooMany": "每次付款最多 {count} 份禮物。"
+      "tooMany": "每次付款最多 {count} 份禮物。",
+      "lookupFailed": "目前無法確認這個名稱，請稍後再試。"
     },
     "shop": {
       "eyebrow": "永久擁有，有沒有 Patron 都一樣",
@@ -1079,7 +1082,8 @@
       "giftTitle": "將 {name} 送給",
       "giftLabel": "贈送 {name}",
       "giftCancel": "取消",
-      "theyOwn": "{login} 已經擁有這個徽章。"
+      "theyOwn": "{login} 已經擁有這個徽章。",
+      "giftSelf": "這是你自己，請直接加入購物車。"
     },
     "chat": {
       "title": "你的聊天室",
@@ -1131,10 +1135,10 @@
       "checkOut": "結帳",
       "failed": "沒有成功。請稍後再試一次。",
       "subscribed": "你已經有進行中的 Patron 訂閱，所以方案已從購物車移除。",
-      "stale": "購物車裡有東西已經停售或你已經擁有。請移除後再試一次。",
       "designGiftFor": "{name} 給 {login}",
       "designGiftNote": "商店徽章，禮物",
-      "designGiftNoteAnonymous": "商店徽章，禮物，匿名"
+      "designGiftNoteAnonymous": "商店徽章，禮物，匿名",
+      "dropped": "已從購物車移除，已停售或已擁有：{names}。"
     },
     "code": {
       "title": "有兌換碼嗎？",
@@ -1197,7 +1201,8 @@
       "staff": "在 Twitch 工作。從 Twitch 讀取，這裡沒有人能授予。",
       "partner": "Twitch 合作夥伴。從 Twitch 讀取。",
       "affiliate": "Twitch 聯盟夥伴。從 Twitch 讀取。"
-    }
+    },
+    "retired": "已停售"
   },
   "shopPage": {
     "metaDescription": "{brandName} 的聊天徽章：永久擁有的設計，Patron 可顯示動畫，每一個都能送人。",

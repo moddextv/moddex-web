@@ -1044,10 +1044,12 @@
       "cancel": "Cancel any time in your settings.",
       "startsAfter": "Billing starts when your current time runs out on {date}.",
       "subscribed": "You are a patron and it renews on {date}. <link>Manage it in your settings.</link>",
-      "byRole": "You are a Patron by role, for as long as you are an admin. Nothing to buy here."
+      "byRole": "You are a Patron by role, for as long as you are an admin. Nothing to buy here.",
+      "ends": "Your Patron ends on {date} and will not renew.",
+      "resume": "Keep renewing"
     },
     "gift": {
-      "title": "Gift to someone on Twitch",
+      "title": "Gift Patron to someone on Twitch",
       "login": "Twitch login",
       "placeholder": "twitch login",
       "months": {
@@ -1058,7 +1060,8 @@
       "anonymous": "Anonymous",
       "once": "Paid once, never renews",
       "unknown": "There is no Twitch account called {login} here.",
-      "tooMany": "Up to {count} gifts per payment."
+      "tooMany": "Up to {count} gifts per payment.",
+      "lookupFailed": "Could not check that name right now. Try again in a moment."
     },
     "shop": {
       "eyebrow": "Yours for good, with or without Patron",
@@ -1079,7 +1082,8 @@
       "giftTitle": "Gift {name} to",
       "giftLabel": "Gift {name}",
       "giftCancel": "Cancel",
-      "theyOwn": "{login} already has this badge."
+      "theyOwn": "{login} already has this badge.",
+      "giftSelf": "That is you. Put it in your cart instead."
     },
     "chat": {
       "title": "Your chat",
@@ -1131,10 +1135,10 @@
       "checkOut": "Check out",
       "failed": "That did not go through. Try again in a moment.",
       "subscribed": "You already have a running Patron subscription, so the plan left your cart.",
-      "stale": "Something in your cart is no longer for sale or already yours. Remove it and try again.",
       "designGiftFor": "{name} for {login}",
       "designGiftNote": "Shop badge, gift",
-      "designGiftNoteAnonymous": "Shop badge, gift, anonymous"
+      "designGiftNoteAnonymous": "Shop badge, gift, anonymous",
+      "dropped": "Taken out of your cart, no longer for sale or already yours: {names}."
     },
     "code": {
       "title": "Have a code?",
@@ -1197,7 +1201,8 @@
       "staff": "Works at Twitch. Read from Twitch, nobody here grants it.",
       "partner": "A Twitch partner. Read from Twitch.",
       "affiliate": "A Twitch affiliate. Read from Twitch."
-    }
+    },
+    "retired": "No longer sold"
   },
   "shopPage": {
     "metaDescription": "Chat badges for {brandName}: designs you keep for good, animated for Patrons, and every one of them can be gifted.",

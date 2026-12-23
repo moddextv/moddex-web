@@ -1044,10 +1044,12 @@
       "cancel": "Cancela cuando quieras en tus ajustes.",
       "startsAfter": "El cobro empieza cuando tu tiempo actual termine el {date}.",
       "subscribed": "Eres Patron y se renueva el {date}. <link>Gestiónalo en tus ajustes.</link>",
-      "byRole": "Eres Patron por tu rol, mientras seas admin. Aquí no hay nada que comprar."
+      "byRole": "Eres Patron por tu rol, mientras seas admin. Aquí no hay nada que comprar.",
+      "ends": "Tu Patron termina el {date} y no se renovará.",
+      "resume": "Seguir renovando"
     },
     "gift": {
-      "title": "Regalar a alguien en Twitch",
+      "title": "Regalar Patron a alguien en Twitch",
       "login": "Usuario de Twitch",
       "placeholder": "usuario de twitch",
       "months": {
@@ -1058,7 +1060,8 @@
       "anonymous": "Anónimo",
       "once": "Se paga una vez, nunca se renueva",
       "unknown": "Aquí no hay ninguna cuenta de Twitch llamada {login}.",
-      "tooMany": "Como máximo {count} regalos por pago."
+      "tooMany": "Como máximo {count} regalos por pago.",
+      "lookupFailed": "Ahora no se puede comprobar ese nombre. Inténtalo de nuevo en un momento."
     },
     "shop": {
       "eyebrow": "Tuyas para siempre, con o sin Patron",
@@ -1079,7 +1082,8 @@
       "giftTitle": "Regalar {name} a",
       "giftLabel": "Regalar {name}",
       "giftCancel": "Cancelar",
-      "theyOwn": "{login} ya tiene esta insignia."
+      "theyOwn": "{login} ya tiene esta insignia.",
+      "giftSelf": "Ese eres tú. Mejor ponlo en tu carrito."
     },
     "chat": {
       "title": "Tu chat",
@@ -1131,10 +1135,10 @@
       "checkOut": "Pagar",
       "failed": "No se pudo completar. Inténtalo de nuevo en un momento.",
       "subscribed": "Ya tienes una suscripción Patron activa, así que el plan salió del carrito.",
-      "stale": "Algo de tu carrito ya no está a la venta o ya es tuyo. Quítalo e inténtalo de nuevo.",
       "designGiftFor": "{name} para {login}",
       "designGiftNote": "Insignia de la tienda, regalo",
-      "designGiftNoteAnonymous": "Insignia de la tienda, regalo, anónimo"
+      "designGiftNoteAnonymous": "Insignia de la tienda, regalo, anónimo",
+      "dropped": "Quitado del carrito, ya no está a la venta o ya es tuyo: {names}."
     },
     "code": {
       "title": "¿Tienes un código?",
@@ -1197,7 +1201,8 @@
       "staff": "Trabaja en Twitch. Leído de Twitch, aquí nadie lo otorga.",
       "partner": "Un partner de Twitch. Leído de Twitch.",
       "affiliate": "Un afiliado de Twitch. Leído de Twitch."
-    }
+    },
+    "retired": "Ya no está a la venta"
   },
   "shopPage": {
     "metaDescription": "Insignias de chat para {brandName}: diseños tuyos para siempre, animados para Patrons, y cualquiera se puede regalar.",
