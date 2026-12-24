@@ -26,13 +26,11 @@
   "badges": {
     "alt": "La insignia de {name}",
     "donator": "colaborador",
-    "donatorBody": "Aparece junto a tu nombre en todas partes donde moddex lo muestra. Con cualquier pago que se complete, para siempre.",
     "holders": {
       "one": "{n} titular",
       "other": "{n} titulares"
     },
-    "topDonator": "mayor colaborador",
-    "topDonatorBody": "La lleva exactamente una cuenta cada vez, la que más ha dado. Cambia de manos cuando alguien te supera."
+    "topDonator": "mayor colaborador"
   },
   "browse": {
     "accounts": {
@@ -124,7 +122,6 @@
     "previous": "Anterior",
     "remove": "Quitar",
     "removing": "Quitando…",
-    "search": "Buscar",
     "tryAgain": "Reintentar"
   },
   "compare": {
@@ -1019,14 +1016,6 @@
     "title": "Pregunta por un par"
   },
   "roles": {
-    "founder": {
-      "one": "fundador",
-      "other": "fundadores"
-    },
-    "mod": {
-      "one": "moderador",
-      "other": "moderadores"
-    },
     "short": {
       "founder": "Fundador",
       "mod": "Mod",
@@ -1045,10 +1034,6 @@
         "mod": "Moderador en",
         "vip": "VIP en"
       }
-    },
-    "vip": {
-      "one": "VIP",
-      "other": "VIP"
     }
   },
   "settings": {
@@ -1232,7 +1217,6 @@
       "perk2Text": "El primer color se desbloquea el primer día y se queda contigo.",
       "perk3": "Todo lo que llevas se mueve",
       "perk3Text": "Verificado, tus colores y tus insignias de la tienda. Déjalo cuando quieras y simplemente vuelven a quedarse quietas.",
-      "self": "Para ti",
       "monthly": "Mensual",
       "yearly": "Anual",
       "free": "2 meses gratis",
@@ -1248,7 +1232,6 @@
       "forGift": "Regalar"
     },
     "gift": {
-      "title": "Regalar Patron a alguien en Twitch",
       "login": "Usuario de Twitch",
       "placeholder": "usuario de twitch",
       "months": {

@@ -26,13 +26,11 @@
   "badges": {
     "alt": "The {name} badge",
     "donator": "supporter",
-    "donatorBody": "Sits beside your name everywhere moddex shows it. Any payment that goes through, permanently.",
     "holders": {
       "one": "{n} holder",
       "other": "{n} holders"
     },
-    "topDonator": "top supporter",
-    "topDonatorBody": "Held by exactly one account at a time, whoever has given the most. It moves when somebody passes you."
+    "topDonator": "top supporter"
   },
   "browse": {
     "accounts": {
@@ -124,7 +122,6 @@
     "previous": "Previous",
     "remove": "Remove",
     "removing": "Removing…",
-    "search": "Search",
     "tryAgain": "Try again"
   },
   "compare": {
@@ -1019,14 +1016,6 @@
     "title": "Ask about one pair"
   },
   "roles": {
-    "founder": {
-      "one": "founder",
-      "other": "founders"
-    },
-    "mod": {
-      "one": "moderator",
-      "other": "moderators"
-    },
     "short": {
       "founder": "Founder",
       "mod": "Mod",
@@ -1045,10 +1034,6 @@
         "mod": "Moderating",
         "vip": "Holding VIP"
       }
-    },
-    "vip": {
-      "one": "VIP",
-      "other": "VIPs"
     }
   },
   "settings": {
@@ -1232,7 +1217,6 @@
       "perk2Text": "The first colour unlocks the day you start, and it stays yours.",
       "perk3": "Everything you wear moves",
       "perk3Text": "Verified, your colours and your shop badges. Stop any time and they stand still again.",
-      "self": "For yourself",
       "monthly": "Monthly",
       "yearly": "Yearly",
       "free": "2 months free",
@@ -1248,7 +1232,6 @@
       "forGift": "As a gift"
     },
     "gift": {
-      "title": "Gift Patron to someone on Twitch",
       "login": "Twitch login",
       "placeholder": "twitch login",
       "months": {

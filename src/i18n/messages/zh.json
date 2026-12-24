@@ -26,13 +26,11 @@
   "badges": {
     "alt": "{name} 徽章",
     "donator": "贊助者",
-    "donatorBody": "在 moddex 顯示你名字的每個地方，都會出現在名字旁邊。任何一筆完成的付款即可，永久有效。",
     "holders": {
       "one": "{n} 人持有",
       "other": "{n} 人持有"
     },
-    "topDonator": "頂級贊助者",
-    "topDonatorBody": "同一時間只有一個帳號持有：贊助最多的那一位。有人超過你時就會轉移。"
+    "topDonator": "頂級贊助者"
   },
   "browse": {
     "accounts": {
@@ -124,7 +122,6 @@
     "previous": "上一頁",
     "remove": "移除",
     "removing": "移除中…",
-    "search": "搜尋",
     "tryAgain": "再試一次"
   },
   "compare": {
@@ -1019,14 +1016,6 @@
     "title": "查一組配對"
   },
   "roles": {
-    "founder": {
-      "one": "創始人",
-      "other": "創始人"
-    },
-    "mod": {
-      "one": "版主",
-      "other": "版主"
-    },
     "short": {
       "founder": "創始人",
       "mod": "版主",
@@ -1045,10 +1034,6 @@
         "mod": "擔任版主",
         "vip": "擔任 VIP"
       }
-    },
-    "vip": {
-      "one": "VIP",
-      "other": "VIP"
     }
   },
   "settings": {
@@ -1232,7 +1217,6 @@
       "perk2Text": "第一個顏色從第一天就解鎖，而且永遠是你的。",
       "perk3": "你配戴的一切都會動",
       "perk3Text": "已驗證、你的顏色和商店徽章。隨時可以停止，它們就會恢復靜止。",
-      "self": "給自己",
       "monthly": "每月",
       "yearly": "每年",
       "free": "送 2 個月",
@@ -1248,7 +1232,6 @@
       "forGift": "送給別人"
     },
     "gift": {
-      "title": "將 Patron 送給 Twitch 上的某人",
       "login": "Twitch 登入名稱",
       "placeholder": "twitch 帳號",
       "months": {

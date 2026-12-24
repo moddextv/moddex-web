@@ -26,13 +26,11 @@
   "badges": {
     "alt": "Das Badge {name}",
     "donator": "Supporter",
-    "donatorBody": "Steht überall neben deinem Namen, wo moddex ihn zeigt. Mit jeder Zahlung, die durchgeht, dauerhaft.",
     "holders": {
       "one": "{n} Träger",
       "other": "{n} Träger"
     },
-    "topDonator": "Top-Supporter",
-    "topDonatorBody": "Trägt immer nur ein Account: wer am meisten gegeben hat. Es wandert weiter, sobald dich jemand überholt."
+    "topDonator": "Top-Supporter"
   },
   "browse": {
     "accounts": {
@@ -124,7 +122,6 @@
     "previous": "Zurück",
     "remove": "Entfernen",
     "removing": "Wird entfernt…",
-    "search": "Suchen",
     "tryAgain": "Erneut versuchen"
   },
   "compare": {
@@ -1019,14 +1016,6 @@
     "title": "Ein Paar prüfen"
   },
   "roles": {
-    "founder": {
-      "one": "Founder",
-      "other": "Founder"
-    },
-    "mod": {
-      "one": "Mod",
-      "other": "Mods"
-    },
     "short": {
       "founder": "Founder",
       "mod": "Mod",
@@ -1045,10 +1034,6 @@
         "mod": "Moderiert in",
         "vip": "VIP in"
       }
-    },
-    "vip": {
-      "one": "VIP",
-      "other": "VIPs"
     }
   },
   "settings": {
@@ -1232,7 +1217,6 @@
       "perk2Text": "Die erste Farbe ist ab dem ersten Tag frei und bleibt dir.",
       "perk3": "Alles, was du trägst, bewegt sich",
       "perk3Text": "Verifiziert, deine Farben und deine Shop-Badges. Hörst du auf, stehen sie einfach wieder still.",
-      "self": "Für dich",
       "monthly": "Monatlich",
       "yearly": "Jährlich",
       "free": "2 Monate gratis",
@@ -1248,7 +1232,6 @@
       "forGift": "Verschenken"
     },
     "gift": {
-      "title": "Patron an jemanden auf Twitch verschenken",
       "login": "Twitch-Login",
       "placeholder": "twitch login",
       "months": {
