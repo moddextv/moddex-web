@@ -98,11 +98,7 @@ const Revenue: FC<{ overview: AdminOverview; t: Translator }> = ({ overview, t }
 
 type Note = { tone: Tone; text: string; href: string };
 
-const attention = (
-  overview: AdminOverview | null,
-  health: JobHealth | null,
-  t: Translator
-): Note[] => {
+const attention = (health: JobHealth | null, t: Translator): Note[] => {
   const notes: Note[] = [];
 
   if (health) {
@@ -123,23 +119,6 @@ const attention = (
     }
   }
 
-  if (overview) {
-    if (overview.patrons.expiring > 0) {
-      notes.push({
-        tone: 'warn',
-        text: t('dash.ov.patronsExpiring', { count: overview.patrons.expiring }),
-        href: '/dashboard/patrons'
-      });
-    }
-    if (overview.counts.reversed30 > 0) {
-      notes.push({
-        tone: 'warn',
-        text: t('dash.ov.reversed', { count: overview.counts.reversed30 }),
-        href: '/dashboard/payments'
-      });
-    }
-  }
-
   return notes;
 };
 
@@ -153,7 +132,7 @@ export const Overview: FC<{
   locale: Locale;
 }> = ({ overview, health, payments, audit, locale }) => {
   const t = getTranslator(locale);
-  const notes = attention(overview, health, t);
+  const notes = attention(health, t);
 
   return (
     <>
@@ -190,31 +169,11 @@ export const Overview: FC<{
         </Card>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] pb-6">
-        {overview && <Revenue overview={overview} t={t} />}
-
-        <Card title={t('dash.ov.attention')}>
-          {notes.length === 0 ? (
-            <p className="flex items-center gap-2 text-ui text-mod">
-              <Pill tone="good">{t('dash.ov.allGood')}</Pill>
-            </p>
-          ) : (
-            <ul className="dash-list">
-              {notes.map((note) => (
-                <li key={note.text}>
-                  <LocaleLink
-                    href={note.href}
-                    className="flex items-center gap-2.5 text-ui hover:underline"
-                  >
-                    <Pill tone={note.tone}>{note.tone === 'bad' ? '!' : '·'}</Pill>
-                    <span>{note.text}</span>
-                  </LocaleLink>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-      </div>
+      {overview && (
+        <div className="pb-6">
+          <Revenue overview={overview} t={t} />
+        </div>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2 pb-6">
         <Card
@@ -281,9 +240,16 @@ export const Overview: FC<{
         <Card
           title={t('dash.ov.system')}
           action={
-            <LocaleLink href="/dashboard/jobs" className="btn btn-ghost">
-              {t('dash.nav.jobs')}
-            </LocaleLink>
+            <span className="flex flex-wrap items-center justify-end gap-2">
+              {notes.map((note) => (
+                <LocaleLink key={note.text} href={note.href}>
+                  <Pill tone={note.tone}>{note.text}</Pill>
+                </LocaleLink>
+              ))}
+              <LocaleLink href="/dashboard/jobs" className="btn btn-ghost">
+                {t('dash.nav.jobs')}
+              </LocaleLink>
+            </span>
           }
         >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

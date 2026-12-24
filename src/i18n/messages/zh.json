@@ -570,8 +570,6 @@
     },
     "ov": {
       "all": "全部",
-      "allGood": "沒有待辦事項",
-      "attention": "需要注意",
       "backupLate": "最近一次備份已逾時。",
       "connected": "目前已連結",
       "designs": "設計",
@@ -582,10 +580,6 @@
       "noComparison": "還沒有可比較的資料",
       "patron": "Patron",
       "patrons": "有效的 Patron",
-      "patronsExpiring": {
-        "one": "{count} 位 Patron 本週到期。",
-        "other": "{count} 位 Patron 本週到期。"
-      },
       "paying": {
         "one": "{count} 位付費",
         "other": "{count} 位付費"
@@ -596,10 +590,6 @@
       },
       "revenue30": "營收，30 天",
       "revenueTitle": "營收",
-      "reversed": {
-        "one": "30 天內有 {count} 筆付款被退款或提出爭議。",
-        "other": "30 天內有 {count} 筆付款被退款或提出爭議。"
-      },
       "signedInTotal": {
         "one": "總計 {count}",
         "other": "總計 {count}"

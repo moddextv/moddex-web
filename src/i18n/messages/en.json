@@ -570,8 +570,6 @@
     },
     "ov": {
       "all": "All",
-      "allGood": "Nothing needs you",
-      "attention": "Needs attention",
       "backupLate": "The last backup is late.",
       "connected": "connected right now",
       "designs": "Designs",
@@ -582,10 +580,6 @@
       "noComparison": "nothing to compare yet",
       "patron": "Patron",
       "patrons": "Active Patrons",
-      "patronsExpiring": {
-        "one": "{count} Patron runs out this week.",
-        "other": "{count} Patrons run out this week."
-      },
       "paying": {
         "one": "{count} paying",
         "other": "{count} paying"
@@ -596,10 +590,6 @@
       },
       "revenue30": "Revenue, 30 days",
       "revenueTitle": "Revenue",
-      "reversed": {
-        "one": "{count} payment was refunded or disputed in 30 days.",
-        "other": "{count} payments were refunded or disputed in 30 days."
-      },
       "signedInTotal": {
         "one": "{count} ever",
         "other": "{count} ever"

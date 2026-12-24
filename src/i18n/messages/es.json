@@ -570,8 +570,6 @@
     },
     "ov": {
       "all": "Todos",
-      "allGood": "Nada pendiente",
-      "attention": "Necesita atención",
       "backupLate": "La última copia de seguridad va con retraso.",
       "connected": "conectados ahora",
       "designs": "Diseños",
@@ -582,10 +580,6 @@
       "noComparison": "aún no hay con qué comparar",
       "patron": "Patron",
       "patrons": "Patrons activos",
-      "patronsExpiring": {
-        "one": "{count} Patron vence esta semana.",
-        "other": "{count} Patrons vencen esta semana."
-      },
       "paying": {
         "one": "{count} paga",
         "other": "{count} pagan"
@@ -596,10 +590,6 @@
       },
       "revenue30": "Ingresos, 30 días",
       "revenueTitle": "Ingresos",
-      "reversed": {
-        "one": "{count} pago fue reembolsado o disputado en 30 días.",
-        "other": "{count} pagos fueron reembolsados o disputados en 30 días."
-      },
       "signedInTotal": {
         "one": "{count} en total",
         "other": "{count} en total"
