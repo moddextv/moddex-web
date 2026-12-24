@@ -548,11 +548,19 @@
       },
       "profile": "公開個人頁",
       "signedIn": "曾經登入",
-      "unreadable": "無法載入這位成員。",
+      "unreadable": "無法讀取成員",
       "verified": "已驗證",
       "wearing": "在聊天室佩戴 {name}。",
       "wearingNone": "在聊天室沒有佩戴徽章。",
-      "patronByRole": "因管理員角色而成為 Patron。"
+      "patronByRole": "因管理員角色而成為 Patron。",
+      "viewRecent": "最近活躍",
+      "viewNew": "新加入",
+      "viewMost": "最常登入",
+      "none": "還沒有人登入",
+      "logins": {
+        "one": "{count} 次登入",
+        "other": "{count} 次登入"
+      }
     },
     "nav": {
       "audit": "稽核紀錄",
@@ -599,7 +607,7 @@
       "system": "系統",
       "unreadable": "無法載入總覽。",
       "vsBefore": "與前 30 天相比 {change}%",
-      "revenueTotal": "總計 {total}"
+      "revenueSplit": "近 12 個月 {year} · 累計 {total}"
     },
     "patrons": {
       "active": "有效",

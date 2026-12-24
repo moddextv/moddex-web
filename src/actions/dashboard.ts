@@ -18,11 +18,14 @@ import {
   type JobHealth,
   type DonorBoard,
   getAdminOverview,
+  getMembers,
   getPatrons,
   getPayments,
   getMember,
   type AdminOverview,
   type PatronEntry,
+  type MemberEntry,
+  type MemberSort,
   type PatronStatus,
   type PaymentKind,
   type PaymentPage,
@@ -179,6 +182,16 @@ export async function listPayments(
       ...(before ? { before } : {}),
       ...(kind ? { kind } : {})
     });
+  });
+}
+
+export async function listMembers(
+  sort: MemberSort = 'recent'
+): Promise<ActionResult<{ items: MemberEntry[] }>> {
+  return attempt('listMembers', async () => {
+    const { userId } = await admin();
+
+    return getMembers(userId, sort);
   });
 }
 

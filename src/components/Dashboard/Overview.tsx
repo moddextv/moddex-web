@@ -50,7 +50,13 @@ const Revenue: FC<{ overview: AdminOverview; t: Translator }> = ({ overview, t }
   return (
     <Card
       title={t('dash.ov.revenueTitle')}
-      blurb={t('dash.ov.revenueTotal', { total: usd(t, overview.revenue.totalCents) })}
+      blurb={t('dash.ov.revenueSplit', {
+        year: usd(
+          t,
+          months.reduce((sum, one) => sum + one.totalCents, 0)
+        ),
+        total: usd(t, overview.revenue.totalCents)
+      })}
       action={
         <span className="flex flex-wrap gap-3">
           {parts.map((part) => (

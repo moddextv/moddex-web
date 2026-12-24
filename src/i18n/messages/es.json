@@ -548,11 +548,19 @@
       },
       "profile": "Perfil público",
       "signedIn": "Alguna vez conectados",
-      "unreadable": "No se pudo cargar este miembro.",
+      "unreadable": "Miembros ilegibles",
       "verified": "Verificado",
       "wearing": "Lleva {name} en el chat.",
       "wearingNone": "No lleva ninguna insignia en el chat.",
-      "patronByRole": "Patron por el rol de admin."
+      "patronByRole": "Patron por el rol de admin.",
+      "viewRecent": "Activos recientemente",
+      "viewNew": "Más recientes",
+      "viewMost": "Más frecuentes",
+      "none": "Nadie ha iniciado sesión todavía",
+      "logins": {
+        "one": "{count} inicio de sesión",
+        "other": "{count} inicios de sesión"
+      }
     },
     "nav": {
       "audit": "Registro de auditoría",
@@ -599,7 +607,7 @@
       "system": "Sistema",
       "unreadable": "No se pudo cargar el resumen.",
       "vsBefore": "{change} % frente a los 30 días anteriores",
-      "revenueTotal": "{total} en total"
+      "revenueSplit": "{year} en 12 meses · {total} en total"
     },
     "patrons": {
       "active": "Activos",

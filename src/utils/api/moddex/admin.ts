@@ -573,3 +573,19 @@ export const getChatBadgeReads = (actor: string, days: number) =>
     authenticated: true,
     actor
   });
+
+export type MemberSort = 'recent' | 'new' | 'most';
+
+export interface MemberEntry extends AdminPerson {
+  firstAt: string | null;
+  lastAt: string | null;
+  logins: number;
+  patron: boolean;
+  paidCents: number;
+}
+
+export const getMembers = (actor: string, sort: MemberSort) =>
+  call<{ items: MemberEntry[] }>(`/v1/admin/members${query(asParams({ sort }))}`, {
+    authenticated: true,
+    actor
+  });

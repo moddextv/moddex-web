@@ -548,11 +548,19 @@
       },
       "profile": "Public profile",
       "signedIn": "Ever signed in",
-      "unreadable": "This member could not be loaded.",
+      "unreadable": "Members unreadable",
       "verified": "Verified",
       "wearing": "Wears {name} in chat.",
       "wearingNone": "Wears no badge in chat.",
-      "patronByRole": "Patron through the admin role."
+      "patronByRole": "Patron through the admin role.",
+      "viewRecent": "Recently active",
+      "viewNew": "Newest",
+      "viewMost": "Most often",
+      "none": "Nobody has signed in yet",
+      "logins": {
+        "one": "{count} sign-in",
+        "other": "{count} sign-ins"
+      }
     },
     "nav": {
       "audit": "Audit log",
@@ -599,7 +607,7 @@
       "system": "System",
       "unreadable": "The overview could not be loaded.",
       "vsBefore": "{change}% against the 30 days before",
-      "revenueTotal": "{total} in total"
+      "revenueSplit": "{year} in 12 months · {total} all time"
     },
     "patrons": {
       "active": "Active",

@@ -548,11 +548,19 @@
       },
       "profile": "Öffentliches Profil",
       "signedIn": "Je angemeldet",
-      "unreadable": "Dieses Mitglied konnte nicht geladen werden.",
+      "unreadable": "Mitglieder nicht lesbar",
       "verified": "Verifiziert",
       "wearing": "Trägt {name} im Chat.",
       "wearingNone": "Trägt kein Badge im Chat.",
-      "patronByRole": "Patron durch die Admin-Rolle."
+      "patronByRole": "Patron durch die Admin-Rolle.",
+      "viewRecent": "Zuletzt aktiv",
+      "viewNew": "Neueste",
+      "viewMost": "Am häufigsten",
+      "none": "Noch niemand angemeldet",
+      "logins": {
+        "one": "{count} Anmeldung",
+        "other": "{count} Anmeldungen"
+      }
     },
     "nav": {
       "audit": "Audit-Log",
@@ -599,7 +607,7 @@
       "system": "Betrieb",
       "unreadable": "Die Übersicht konnte nicht geladen werden.",
       "vsBefore": "{change} % gegenüber den 30 Tagen davor",
-      "revenueTotal": "{total} insgesamt"
+      "revenueSplit": "{year} in 12 Monaten · {total} insgesamt"
     },
     "patrons": {
       "active": "Aktiv",
