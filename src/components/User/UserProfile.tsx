@@ -8,6 +8,7 @@ import { Avatar } from '@/components/UI/Avatar';
 import { FC, useEffect } from 'react';
 import { DiscordIcon, ReloadIcon, TwitchIcon } from '@/components/Icons';
 import { CopyButton } from '@/components/UI/CopyButton';
+import { ShareCard } from '@/components/User/ShareCard';
 import { CompareButton } from '@/components/Compare/CompareButton';
 import { UserProfileLoading } from '@/components/User/UserProfileLoading';
 import { useUserProfileData } from '@/hooks/useUserProfileData';
@@ -191,6 +192,12 @@ export const UserProfile: FC<{ user: User; isUser?: boolean }> = ({ user, isUser
           <CopyButton
             label={t('profile.copyShortUrl')}
             value={`${config.brand.url}/${isUser ? 'u' : 'c'}/${login}`}
+          />
+
+          <ShareCard
+            login={login}
+            isUser={!!isUser}
+            url={`${config.brand.url}/${isUser ? 'u' : 'c'}/${login}`}
           />
 
           <button

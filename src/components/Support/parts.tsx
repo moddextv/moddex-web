@@ -130,25 +130,60 @@ export interface ChatLine {
   text: string;
 }
 
-export const Chat: FC<{ lines: ChatLine[] }> = ({ lines }) => (
-  <div className="rounded-md bg-[#0e0e10] px-3 py-2 text-[13px] leading-[2] text-[#efeff1]">
-    {lines.map((line, index) => (
-      <p key={index} className="min-w-0 break-words">
-        {line.badge && (
-          <BadgeTile
-            slug={line.badge.slug}
-            name={line.badge.name}
-            size={18}
-            animated={line.animated}
-            label={false}
-            className="inline-block align-[-4px] mr-1 rounded-[3px]"
-          />
-        )}
-        <b style={{ color: line.color }}>{line.name}</b>
-        <span>: </span>
-        <Message text={line.text} />
-      </p>
-    ))}
+export const LOOKS = ['dark', 'light', 'overlay'] as const;
+export type Look = (typeof LOOKS)[number];
+
+const LOOK_CLASS: Record<Look, string> = {
+  dark: 'bg-[#0e0e10] text-[#efeff1]',
+  light: 'bg-white text-[#0e0e10] ring-1 ring-black/10',
+  overlay:
+    'bg-[radial-gradient(120%_90%_at_20%_10%,#5b3a8c_0%,#1d2b4f_45%,#0b1a24_100%)] text-white font-semibold [text-shadow:0_1px_2px_rgba(0,0,0,.9)]'
+};
+
+export const Chat: FC<{
+  lines: ChatLine[];
+  look?: Look;
+  onLook?: (look: Look) => void;
+  labels?: Record<Look, string>;
+}> = ({ lines, look = 'dark', onLook, labels }) => (
+  <div>
+    {onLook && labels && (
+      <div className="flex gap-1 mb-2" role="group">
+        {LOOKS.map((key) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => onLook(key)}
+            aria-pressed={look === key}
+            className={clsx(
+              'option !py-0.5 !px-2 !min-h-0 text-micro',
+              look === key && 'is-active'
+            )}
+          >
+            {labels[key]}
+          </button>
+        ))}
+      </div>
+    )}
+    <div className={clsx('rounded-md px-3 py-2 text-[13px] leading-[2]', LOOK_CLASS[look])}>
+      {lines.map((line, index) => (
+        <p key={index} className="min-w-0 break-words">
+          {line.badge && (
+            <BadgeTile
+              slug={line.badge.slug}
+              name={line.badge.name}
+              size={18}
+              animated={line.animated}
+              label={false}
+              className="inline-block align-[-4px] mr-1 rounded-[3px]"
+            />
+          )}
+          <b style={{ color: line.color }}>{line.name}</b>
+          <span>: </span>
+          <Message text={line.text} />
+        </p>
+      ))}
+    </div>
   </div>
 );
 

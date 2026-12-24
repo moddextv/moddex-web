@@ -1013,7 +1013,8 @@
     "refresh": "Rafraîchir",
     "refreshChannel": "Relire cette chaîne depuis Twitch",
     "refreshProfile": "Relire ce profil depuis Twitch",
-    "rolesRead": "rôles lus"
+    "rolesRead": "rôles lus",
+    "shareCard": "Partager la carte du profil"
   },
   "roleCheck": {
     "accountLogin": "Identifiant du compte",
@@ -1297,7 +1298,12 @@
       "line2": "quel clutch EZ Clap",
       "line3": "gg peepoHappy",
       "line4": "le chat s'emballe WAYTOODANK",
-      "line6": "première fois ici AYAYA"
+      "line6": "première fois ici AYAYA",
+      "looks": {
+        "dark": "Sombre",
+        "light": "Clair",
+        "overlay": "Overlay"
+      }
     },
     "cart": {
       "title": "Panier",

@@ -1013,7 +1013,8 @@
     "refresh": "Aktualisieren",
     "refreshChannel": "Diesen Kanal erneut von Twitch lesen",
     "refreshProfile": "Dieses Profil erneut von Twitch lesen",
-    "rolesRead": "Rollen gelesen"
+    "rolesRead": "Rollen gelesen",
+    "shareCard": "Profilkarte teilen"
   },
   "roleCheck": {
     "accountLogin": "Account-Name",
@@ -1297,7 +1298,12 @@
       "line2": "was ein Clutch EZ Clap",
       "line3": "gg peepoHappy",
       "line4": "der Chat eskaliert WAYTOODANK",
-      "line6": "zum ersten Mal hier AYAYA"
+      "line6": "zum ersten Mal hier AYAYA",
+      "looks": {
+        "dark": "Dunkel",
+        "light": "Hell",
+        "overlay": "Overlay"
+      }
     },
     "cart": {
       "title": "Warenkorb",

@@ -43,8 +43,17 @@ export default async function BadgesPage({ params }: PageProps) {
   const catalogue = await getBadges().catch(() => []);
   const names = badgeNames(catalogue, t);
 
+  const now = Date.now();
+  const ahead = (one: BadgeCatalogueEntry) =>
+    one.saleFrom && Date.parse(one.saleFrom) > now ? Date.parse(one.saleFrom) : null;
+  // only the next drop is announced, later ones stay a surprise
+  const nextDrop = Math.min(...catalogue.map((one) => ahead(one) ?? Infinity));
   const shown = catalogue.filter(
-    (one) => !one.staticOf && !one.variantOf && (one.visibility ?? 'public') === 'public'
+    (one) =>
+      !one.staticOf &&
+      !one.variantOf &&
+      (one.visibility ?? 'public') === 'public' &&
+      (ahead(one) ?? 0) <= nextDrop
   );
   const variantsOf = (slug: string) => catalogue.filter((one) => one.variantOf === slug);
   const order = (one: BadgeCatalogueEntry) => one.order ?? 0;
@@ -55,7 +64,6 @@ export default async function BadgesPage({ params }: PageProps) {
     const held = badge.holders ?? null;
     const variants = variantsOf(badge.slug);
     const price = badge.priceCents ?? null;
-    const now = Date.now();
     const selling = price !== null && onSale(badge, now);
     const upcoming = Boolean(badge.saleFrom && Date.parse(badge.saleFrom) > now);
 

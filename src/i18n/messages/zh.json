@@ -1013,7 +1013,8 @@
     "refresh": "重新整理",
     "refreshChannel": "從 Twitch 重新讀取這個頻道",
     "refreshProfile": "從 Twitch 重新讀取這個個人頁",
-    "rolesRead": "身分讀取於"
+    "rolesRead": "身分讀取於",
+    "shareCard": "分享個人檔案卡片"
   },
   "roleCheck": {
     "accountLogin": "帳號登入名稱",
@@ -1297,7 +1298,12 @@
       "line2": "這波太神了 EZ Clap",
       "line3": "gg peepoHappy",
       "line4": "聊天室炸了 WAYTOODANK",
-      "line6": "第一次來 AYAYA"
+      "line6": "第一次來 AYAYA",
+      "looks": {
+        "dark": "深色",
+        "light": "淺色",
+        "overlay": "疊加層"
+      }
     },
     "cart": {
       "title": "購物車",

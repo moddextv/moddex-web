@@ -1013,7 +1013,8 @@
     "refresh": "Refresh",
     "refreshChannel": "Read this channel again from Twitch",
     "refreshProfile": "Read this profile again from Twitch",
-    "rolesRead": "roles read"
+    "rolesRead": "roles read",
+    "shareCard": "Share profile card"
   },
   "roleCheck": {
     "accountLogin": "Account login",
@@ -1297,7 +1298,12 @@
       "line2": "that clutch EZ Clap",
       "line3": "gg peepoHappy",
       "line4": "chat is cooking WAYTOODANK",
-      "line6": "first time here AYAYA"
+      "line6": "first time here AYAYA",
+      "looks": {
+        "dark": "Dark",
+        "light": "Light",
+        "overlay": "Overlay"
+      }
     },
     "cart": {
       "title": "Cart",

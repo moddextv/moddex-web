@@ -53,6 +53,7 @@ import {
   type Filter,
   type Sort,
   type ChatLine,
+  type Look,
   type Me
 } from './parts';
 
@@ -103,6 +104,7 @@ export const Support: FC<{
   );
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<Sort>('featured');
+  const [look, setLook] = useState<Look>('dark');
   const [plan, setPlan] = useState<PlanKey>('year');
   const [giftTo, setGiftTo] = useState('');
   const [giftMonths, setGiftMonths] = useState<GiftMonths>(3);
@@ -626,7 +628,16 @@ export const Support: FC<{
           </p>
         </div>
       </div>
-      <Chat lines={lines} />
+      <Chat
+        lines={lines}
+        look={look}
+        onLook={setLook}
+        labels={{
+          dark: t('support.chat.looks.dark'),
+          light: t('support.chat.looks.light'),
+          overlay: t('support.chat.looks.overlay')
+        }}
+      />
     </div>
   );
 

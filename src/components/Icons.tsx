@@ -331,3 +331,23 @@ export const EyeOffIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
     <line x1="1" y1="1" x2="23" y2="23" />
   </svg>
 );
+
+export const ShareIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className={color}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <g stroke="currentColor">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <circle cx="9" cy="10.5" r="1.75" />
+      <path d="M21 16l-5-5-8.5 8" />
+    </g>
+  </svg>
+);
