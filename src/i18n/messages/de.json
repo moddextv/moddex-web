@@ -1198,20 +1198,18 @@
     },
     "mine": {
       "title": "Dein Badge im Chat",
-      "signedIn": "Angemeldet als {login}",
       "signedOut": "Nicht angemeldet",
       "pitch": "Melde dich mit Twitch an und <b>Verifiziert</b> gehört dir, gratis. Alles, was du hier bekommst, landet auf diesem Account.",
-      "pick": "Der Chat zeigt ein Badge neben deinem Namen. Wähl es hier aus, oder gar keins.",
       "none": "Keins",
       "inChat": "Im Chat",
       "takeOff": "Ablegen",
       "wear": "Tragen",
       "renews": "Patron, verlängert sich am {date}",
       "until": "Patron bis {date}",
-      "byRole": "Patron als Admin"
+      "byRole": "Patron als Admin",
+      "pick": "Der Chat zeigt ein Badge neben deinem Namen. Wähl es hier aus, oder gar keins."
     },
     "give": {
-      "eyebrow": "Einmalig, beliebiger Betrag, es summiert sich",
       "title": "Unterstützen",
       "total": "Dein Total",
       "next": "<b>{name}</b> ab {at}, noch {missing}",
@@ -1227,14 +1225,10 @@
       "unlocks": "Damit schaltest du {names} frei"
     },
     "patron": {
-      "eyebrow": "Monatlich oder jährlich",
       "title": "Patron",
       "perk1": "Ein eigenes Badge",
-      "perk1Text": "Petrol-Neon, deins, solange du dabei bist.",
       "perk2": "Grün gibt es dazu",
-      "perk2Text": "Die erste Farbe ist ab dem ersten Tag frei und bleibt dir.",
       "perk3": "Alles, was du trägst, bewegt sich",
-      "perk3Text": "Verifiziert, deine Farben und deine Shop-Badges. Hörst du auf, stehen sie einfach wieder still.",
       "monthly": "Monatlich",
       "yearly": "Jährlich",
       "free": "2 Monate gratis",
@@ -1243,7 +1237,7 @@
       "cancel": "Jederzeit in deinen Einstellungen kündbar.",
       "startsAfter": "Abgerechnet wird erst, wenn deine aktuelle Zeit am {date} abläuft.",
       "subscribed": "Du bist Patron, und es verlängert sich am {date}. <link>In den Einstellungen verwalten.</link>",
-      "byRole": "Du bist Patron über deine Rolle, solange du Admin bist. Hier gibt es nichts zu kaufen.",
+      "byRole": "Patron über deine Admin-Rolle.",
       "ends": "Dein Patron endet am {date} und verlängert sich nicht.",
       "resume": "Weiter verlängern",
       "forMe": "Für mich",
@@ -1265,7 +1259,6 @@
       "self": "Patron für dich selbst ist das Abo oben, kein Geschenk."
     },
     "shop": {
-      "eyebrow": "Für immer deins, mit oder ohne Patron",
       "title": "Shop",
       "previewing": "Vorschau",
       "limited": "Limitiert",
@@ -1310,7 +1303,7 @@
     "cart": {
       "title": "Warenkorb",
       "empty": "Leeren",
-      "nothing": "Unterstützung, Patron, Geschenke und Badges landen alle hier, und du bezahlst einmal.",
+      "nothing": "Noch nichts drin",
       "support": "Unterstützen",
       "oneTime": "Einmalig",
       "design": "Shop-Badge, für immer deins",
@@ -1370,18 +1363,15 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "ab {amount} im Monat",
-        "text": "Ein animiertes Badge, all deine Farben bewegen sich, jederzeit kündbar."
+        "price": "ab {amount} im Monat"
       },
       "designs": {
         "title": "Designs",
-        "price": "{amount} einmalig",
-        "text": "Such dir ein Badge für deinen Namen im Chat aus. Für immer deins."
+        "price": "{amount} einmalig"
       },
       "give": {
         "title": "Spenden",
-        "price": "Beliebiger Betrag",
-        "text": "Jeder Dollar hält moddex am Laufen und schaltet Supporter-Farben frei."
+        "price": "Beliebiger Betrag"
       }
     }
   },

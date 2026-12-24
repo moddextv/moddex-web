@@ -1198,20 +1198,18 @@
     },
     "mine": {
       "title": "Ton badge dans le chat",
-      "signedIn": "Connecté en tant que {login}",
       "signedOut": "Non connecté",
       "pitch": "Connecte-toi avec Twitch et <b>Vérifié</b> est à toi, gratuitement. Tout ce que tu obtiens ici arrive sur ce compte.",
-      "pick": "Le chat affiche un badge à côté de ton nom. Choisis-le ici, ou aucun.",
       "none": "Aucun",
       "inChat": "Dans le chat",
       "takeOff": "Retirer",
       "wear": "Porter",
       "renews": "Patron, renouvelé le {date}",
       "until": "Patron jusqu'au {date}",
-      "byRole": "Patron en tant qu’admin"
+      "byRole": "Patron en tant qu’admin",
+      "pick": "Le chat affiche un badge à côté de ton nom. Choisis-le ici, ou aucun."
     },
     "give": {
-      "eyebrow": "Une fois, n'importe quel montant, ça s'additionne",
       "title": "Soutenir",
       "total": "Ton total",
       "next": "<b>{name}</b> à {at}, encore {missing}",
@@ -1227,14 +1225,10 @@
       "unlocks": "Ça débloque {names}"
     },
     "patron": {
-      "eyebrow": "Mensuel ou annuel",
       "title": "Patron",
       "perk1": "Un badge à part",
-      "perk1Text": "Néon turquoise, à toi tant que tu restes.",
       "perk2": "Le vert est inclus",
-      "perk2Text": "La première couleur se débloque dès le premier jour et reste à toi.",
       "perk3": "Tout ce que tu portes s'anime",
-      "perk3Text": "Vérifié, tes couleurs et tes badges de la boutique. Arrête quand tu veux, ils redeviennent simplement fixes.",
       "monthly": "Mensuel",
       "yearly": "Annuel",
       "free": "2 mois offerts",
@@ -1243,7 +1237,7 @@
       "cancel": "Résiliable à tout moment dans tes paramètres.",
       "startsAfter": "La facturation commence quand ton temps actuel se termine le {date}.",
       "subscribed": "Tu es Patron et ça se renouvelle le {date}. <link>Gère-le dans tes paramètres.</link>",
-      "byRole": "Vous êtes Patron par votre rôle, tant que vous êtes admin. Rien à acheter ici.",
+      "byRole": "Patron grâce à ton rôle d'admin.",
       "ends": "Ton Patron se termine le {date} et ne sera pas renouvelé.",
       "resume": "Continuer le renouvellement",
       "forMe": "Pour moi",
@@ -1265,7 +1259,6 @@
       "self": "Patron pour toi, c'est l'abonnement ci-dessus, pas un cadeau."
     },
     "shop": {
-      "eyebrow": "À toi pour de bon, avec ou sans Patron",
       "title": "Boutique",
       "previewing": "Aperçu",
       "limited": "Limité",
@@ -1310,7 +1303,7 @@
     "cart": {
       "title": "Panier",
       "empty": "Vider",
-      "nothing": "Soutien, Patron, cadeaux et badges arrivent tous ici, et tu paies une seule fois.",
+      "nothing": "Rien pour l'instant",
       "support": "Soutenir",
       "oneTime": "Une fois",
       "design": "Badge de la boutique, à toi pour de bon",
@@ -1370,18 +1363,15 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "dès {amount} par mois",
-        "text": "Un badge animé, toutes tes couleurs bougent, résiliable à tout moment."
+        "price": "dès {amount} par mois"
       },
       "designs": {
         "title": "Designs",
-        "price": "{amount} une fois",
-        "text": "Choisis un badge pour ton nom dans le chat. À toi pour toujours."
+        "price": "{amount} une fois"
       },
       "give": {
         "title": "Faire un don",
-        "price": "Montant libre",
-        "text": "Chaque dollar fait tourner moddex et débloque les couleurs de supporter."
+        "price": "Montant libre"
       }
     }
   },

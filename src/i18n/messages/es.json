@@ -1198,20 +1198,18 @@
     },
     "mine": {
       "title": "Tu insignia en el chat",
-      "signedIn": "Sesión iniciada como {login}",
       "signedOut": "Sin sesión",
       "pitch": "Inicia sesión con Twitch y <b>Verificado</b> es tuyo, gratis. Todo lo que consigas aquí llega a esa cuenta.",
-      "pick": "El chat muestra una insignia junto a tu nombre. Elígela aquí, o ninguna.",
       "none": "Ninguna",
       "inChat": "En el chat",
       "takeOff": "Quitar",
       "wear": "Usar",
       "renews": "Patron, se renueva el {date}",
       "until": "Patron hasta el {date}",
-      "byRole": "Patron como admin"
+      "byRole": "Patron como admin",
+      "pick": "El chat muestra una insignia junto a tu nombre. Elígela aquí, o ninguna."
     },
     "give": {
-      "eyebrow": "Una vez, cualquier cantidad, se va sumando",
       "title": "Apoyar",
       "total": "Tu total",
       "next": "<b>{name}</b> con {at}, faltan {missing}",
@@ -1227,14 +1225,10 @@
       "unlocks": "Esto desbloquea {names}"
     },
     "patron": {
-      "eyebrow": "Mensual o anual",
       "title": "Patron",
       "perk1": "Una insignia propia",
-      "perk1Text": "Neón verde azulado, tuyo mientras sigas.",
       "perk2": "El verde viene incluido",
-      "perk2Text": "El primer color se desbloquea el primer día y se queda contigo.",
       "perk3": "Todo lo que llevas se mueve",
-      "perk3Text": "Verificado, tus colores y tus insignias de la tienda. Déjalo cuando quieras y simplemente vuelven a quedarse quietas.",
       "monthly": "Mensual",
       "yearly": "Anual",
       "free": "2 meses gratis",
@@ -1243,7 +1237,7 @@
       "cancel": "Cancela cuando quieras en tus ajustes.",
       "startsAfter": "El cobro empieza cuando tu tiempo actual termine el {date}.",
       "subscribed": "Eres Patron y se renueva el {date}. <link>Gestiónalo en tus ajustes.</link>",
-      "byRole": "Eres Patron por tu rol, mientras seas admin. Aquí no hay nada que comprar.",
+      "byRole": "Patron por tu rol de admin.",
       "ends": "Tu Patron termina el {date} y no se renovará.",
       "resume": "Seguir renovando",
       "forMe": "Para mí",
@@ -1265,7 +1259,6 @@
       "self": "Patron para ti es la suscripción de arriba, no un regalo."
     },
     "shop": {
-      "eyebrow": "Tuyas para siempre, con o sin Patron",
       "title": "Tienda",
       "previewing": "Vista previa",
       "limited": "Limitada",
@@ -1310,7 +1303,7 @@
     "cart": {
       "title": "Carrito",
       "empty": "Vaciar",
-      "nothing": "Apoyo, Patron, regalos e insignias llegan todos aquí, y pagas una sola vez.",
+      "nothing": "Nada todavía",
       "support": "Apoyar",
       "oneTime": "Una vez",
       "design": "Insignia de la tienda, tuya para siempre",
@@ -1370,18 +1363,15 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "desde {amount} al mes",
-        "text": "Una insignia animada, todos tus colores se mueven, cancela cuando quieras."
+        "price": "desde {amount} al mes"
       },
       "designs": {
         "title": "Diseños",
-        "price": "{amount} una vez",
-        "text": "Elige una insignia para tu nombre en el chat. Tuya para siempre."
+        "price": "{amount} una vez"
       },
       "give": {
         "title": "Donar",
-        "price": "Cualquier cantidad",
-        "text": "Cada dólar mantiene moddex en marcha y desbloquea colores de supporter."
+        "price": "Cualquier cantidad"
       }
     }
   },

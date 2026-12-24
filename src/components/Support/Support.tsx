@@ -766,22 +766,19 @@ export const Support: FC<{
       id: 'patron',
       slug: 'patron',
       title: t('support.paths.patron.title'),
-      price: t('support.paths.patron.price', { amount: usd(PLANS[0].cents) }),
-      text: t('support.paths.patron.text')
+      price: t('support.paths.patron.price', { amount: usd(PLANS[0].cents) })
     },
     {
       id: 'designs',
       slug: cheapest?.slug ?? 'patron',
       title: t('support.paths.designs.title'),
-      price: t('support.paths.designs.price', { amount: usd(cheapest?.cents ?? 399) }),
-      text: t('support.paths.designs.text')
+      price: t('support.paths.designs.price', { amount: usd(cheapest?.cents ?? 399) })
     },
     {
       id: 'support',
       slug: 'supporter',
       title: t('support.paths.give.title'),
-      price: t('support.paths.give.price'),
-      text: t('support.paths.give.text')
+      price: t('support.paths.give.price')
     }
   ];
 
@@ -807,7 +804,6 @@ export const Support: FC<{
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="text-ui font-bold">{path.title}</span>
                   <span className="text-meta font-semibold text-primary-100">{path.price}</span>
-                  <span className="text-meta text-primary-400">{path.text}</span>
                 </span>
               </a>
             ))}
@@ -824,13 +820,8 @@ export const Support: FC<{
         <div className="lg:hidden">{previewPanelOf(undefined)}</div>
         {me && (
           <section className="panel">
-            <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <p className="text-meta text-primary-400">
-                  {me
-                    ? t('support.mine.signedIn', { login: me.login })
-                    : t('support.mine.signedOut')}
-                </p>
                 <h2 className="text-h2 leading-tight">{t('support.mine.title')}</h2>
               </div>
               {byRole && <p className="text-ui text-primary-400">{t('support.mine.byRole')}</p>}
@@ -851,7 +842,6 @@ export const Support: FC<{
               </div>
             ) : (
               <>
-                <p className="text-ui text-primary-400 mb-3">{t('support.mine.pick')}</p>
                 <ChatBadgePicker
                   badges={me.wearable}
                   worn={worn?.slug ?? null}
@@ -868,37 +858,29 @@ export const Support: FC<{
             )}
           </section>
         )}
-        <Section
-          id="patron"
-          eyebrow={t('support.patron.eyebrow')}
-          title={t('support.patron.title')}
-        >
-          <div className="grid gap-3 sm:grid-cols-3 mb-5">
+        <Section id="patron" title={t('support.patron.title')}>
+          <div className="grid gap-3 sm:grid-cols-3 mb-4">
             {[
               {
                 slug: 'patron',
-                title: t('support.patron.perk1'),
-                text: t('support.patron.perk1Text')
+                title: t('support.patron.perk1')
               },
               {
                 slug: 'supporter',
-                title: t('support.patron.perk2'),
-                text: t('support.patron.perk2Text')
+                title: t('support.patron.perk2')
               },
               {
                 slug: 'verified',
-                title: t('support.patron.perk3'),
-                text: t('support.patron.perk3Text')
+                title: t('support.patron.perk3')
               }
             ].map((perk) => (
               <div
                 key={perk.slug}
-                className="rounded-lg border border-[var(--line)] p-4 flex gap-3"
+                className="rounded-lg border border-[var(--line)] p-4 flex items-center gap-3"
               >
                 <BadgeTile slug={perk.slug} name={nameOf(perk.slug)} size={40} animated={preview} />
                 <div>
                   <p className="text-ui font-semibold">{perk.title}</p>
-                  <p className="text-meta text-primary-400">{perk.text}</p>
                 </div>
               </div>
             ))}
@@ -1077,9 +1059,8 @@ export const Support: FC<{
           </div>
         </Section>
         <section id="designs" className="panel scroll-mt-24">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <p className="text-meta text-primary-400">{t('support.shop.eyebrow')}</p>
               <h2 className="text-h2 leading-tight">{t('support.shop.title')}</h2>
             </div>
             <LocaleLink href="/shop" className="btn btn-soft">
@@ -1102,7 +1083,7 @@ export const Support: FC<{
             {t('shopPage.teaser', { count: forSale.length })}
           </p>
         </section>
-        <Section id="support" eyebrow={t('support.give.eyebrow')} title={t('support.give.title')}>
+        <Section id="support" title={t('support.give.title')}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <p className="text-ui text-primary-400">
               {t('support.give.total')}{' '}

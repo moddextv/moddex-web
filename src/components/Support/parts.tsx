@@ -59,17 +59,11 @@ export const roundUp = (cents: number) => Math.max(100, Math.ceil(cents / 100) *
 
 export const Section: FC<{
   id: string;
-  eyebrow: string;
   title: string;
   children: ReactNode;
-}> = ({ id, eyebrow, title, children }) => (
+}> = ({ id, title, children }) => (
   <section id={id} className="panel scroll-mt-24">
-    <div className="mb-5">
-      <div>
-        <p className="text-meta text-primary-400">{eyebrow}</p>
-        <h2 className="text-h2 leading-tight">{title}</h2>
-      </div>
-    </div>
+    <h2 className="text-h2 leading-tight mb-4">{title}</h2>
     {children}
   </section>
 );

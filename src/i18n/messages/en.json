@@ -1198,20 +1198,18 @@
     },
     "mine": {
       "title": "Your badge in chat",
-      "signedIn": "Signed in as {login}",
       "signedOut": "Not signed in",
       "pitch": "Sign in with Twitch and <b>Verified</b> is yours, free. Everything you get here lands on that account.",
-      "pick": "Chat shows one badge next to your name. Pick it here, or none at all.",
       "none": "None",
       "inChat": "In chat",
       "takeOff": "Take off",
       "wear": "Wear",
       "renews": "Patron, renews {date}",
       "until": "Patron until {date}",
-      "byRole": "Patron as an admin"
+      "byRole": "Patron as an admin",
+      "pick": "Chat shows one badge next to your name. Pick it here, or none at all."
     },
     "give": {
-      "eyebrow": "One-time, any amount, it adds up",
       "title": "Support",
       "total": "Your total",
       "next": "<b>{name}</b> at {at}, {missing} to go",
@@ -1227,14 +1225,10 @@
       "unlocks": "This unlocks {names}"
     },
     "patron": {
-      "eyebrow": "Monthly or yearly",
       "title": "Patron",
       "perk1": "A badge of its own",
-      "perk1Text": "Teal neon, yours to wear for as long as you stay.",
       "perk2": "Green comes with it",
-      "perk2Text": "The first colour unlocks the day you start, and it stays yours.",
       "perk3": "Everything you wear moves",
-      "perk3Text": "Verified, your colours and your shop badges. Stop any time and they stand still again.",
       "monthly": "Monthly",
       "yearly": "Yearly",
       "free": "2 months free",
@@ -1243,7 +1237,7 @@
       "cancel": "Cancel any time in your settings.",
       "startsAfter": "Billing starts when your current time runs out on {date}.",
       "subscribed": "You are a patron and it renews on {date}. <link>Manage it in your settings.</link>",
-      "byRole": "You are a Patron by role, for as long as you are an admin. Nothing to buy here.",
+      "byRole": "Patron through your admin role.",
       "ends": "Your Patron ends on {date} and will not renew.",
       "resume": "Keep renewing",
       "forMe": "For me",
@@ -1265,7 +1259,6 @@
       "self": "Patron for yourself is the subscription above, not a gift."
     },
     "shop": {
-      "eyebrow": "Yours for good, with or without Patron",
       "title": "Shop",
       "previewing": "Previewing",
       "limited": "Limited",
@@ -1310,7 +1303,7 @@
     "cart": {
       "title": "Cart",
       "empty": "Empty",
-      "nothing": "Support, Patron, gifts and badges all land here, and you pay once.",
+      "nothing": "Nothing in it yet",
       "support": "Support",
       "oneTime": "One-time",
       "design": "Shop badge, yours for good",
@@ -1370,18 +1363,15 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "from {amount} a month",
-        "text": "An animated badge, every colour of yours moving, cancel any time."
+        "price": "from {amount} a month"
       },
       "designs": {
         "title": "Designs",
-        "price": "{amount} once",
-        "text": "Pick a badge for your name in chat. Yours for good."
+        "price": "{amount} once"
       },
       "give": {
         "title": "Donate",
-        "price": "Any amount",
-        "text": "Every dollar keeps moddex running and unlocks supporter colours."
+        "price": "Any amount"
       }
     }
   },

@@ -1198,20 +1198,18 @@
     },
     "mine": {
       "title": "你在聊天室的徽章",
-      "signedIn": "已登入為 {login}",
       "signedOut": "未登入",
       "pitch": "用 Twitch 登入，<b>已驗證</b>就是你的，免費。你在這裡得到的一切都會放到這個帳號。",
-      "pick": "聊天室會在你的名字旁顯示一個徽章。在這裡選，或者都不要。",
       "none": "無",
       "inChat": "顯示中",
       "takeOff": "取下",
       "wear": "配戴",
       "renews": "Patron，{date} 續訂",
       "until": "Patron 到 {date}",
-      "byRole": "管理員身分的 Patron"
+      "byRole": "管理員身分的 Patron",
+      "pick": "聊天室會在你的名字旁顯示一個徽章。在這裡選，或者都不要。"
     },
     "give": {
-      "eyebrow": "單次、任意金額、會累積",
       "title": "支持",
       "total": "你的累計",
       "next": "<b>{name}</b> 需要 {at}，還差 {missing}",
@@ -1227,14 +1225,10 @@
       "unlocks": "這會解鎖 {names}"
     },
     "patron": {
-      "eyebrow": "每月或每年",
       "title": "Patron",
       "perk1": "專屬徽章",
-      "perk1Text": "青色霓虹，只要你還在就能配戴。",
       "perk2": "附贈綠色",
-      "perk2Text": "第一個顏色從第一天就解鎖，而且永遠是你的。",
       "perk3": "你配戴的一切都會動",
-      "perk3Text": "已驗證、你的顏色和商店徽章。隨時可以停止，它們就會恢復靜止。",
       "monthly": "每月",
       "yearly": "每年",
       "free": "送 2 個月",
@@ -1243,7 +1237,7 @@
       "cancel": "隨時可以在設定中取消。",
       "startsAfter": "等你目前的時間在 {date} 結束後才開始收費。",
       "subscribed": "你是 Patron，將於 {date} 續訂。<link>到設定中管理。</link>",
-      "byRole": "只要你是管理員，你就因身分而是 Patron。這裡不需要購買。",
+      "byRole": "透過管理員身分成為 Patron。",
       "ends": "你的 Patron 將於 {date} 結束，不會續訂。",
       "resume": "繼續續訂",
       "forMe": "給自己",
@@ -1265,7 +1259,6 @@
       "self": "給自己的 Patron 請用上方的訂閱，不是禮物。"
     },
     "shop": {
-      "eyebrow": "永久擁有，有沒有 Patron 都一樣",
       "title": "商店",
       "previewing": "預覽中",
       "limited": "限定",
@@ -1310,7 +1303,7 @@
     "cart": {
       "title": "購物車",
       "empty": "清空",
-      "nothing": "支持、Patron、禮物和徽章都會放在這裡，一次付清。",
+      "nothing": "還沒有東西",
       "support": "支持",
       "oneTime": "單次",
       "design": "商店徽章，永久擁有",
@@ -1370,18 +1363,15 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "每月 {amount} 起",
-        "text": "動態徽章，你的所有顏色都會動，隨時可取消。"
+        "price": "每月 {amount} 起"
       },
       "designs": {
         "title": "設計",
-        "price": "一次 {amount}",
-        "text": "為你在聊天室的名字挑一個徽章，永久屬於你。"
+        "price": "一次 {amount}"
       },
       "give": {
         "title": "捐款",
-        "price": "任意金額",
-        "text": "每一美元都讓 moddex 持續運作，並解鎖 supporter 顏色。"
+        "price": "任意金額"
       }
     }
   },
