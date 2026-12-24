@@ -1,9 +1,9 @@
 'use client';
 
 import { useI18n } from '@/i18n/context';
-import { FC, ReactNode } from 'react';
+import { FC, FormEvent, ReactNode, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import clsx from 'clsx';
 
 const Glyph: FC<{ children: ReactNode }> = ({ children }) => (
@@ -97,9 +97,44 @@ export const DashboardNav: FC<{ isAdmin: boolean }> = ({ isAdmin }) => {
   const pathname = usePathname();
   const { t, path } = useI18n();
   const groups = isAdmin ? GROUPS : GROUPS.slice(0, 1);
+  const router = useRouter();
+  const box = useRef<HTMLInputElement>(null);
+
+  // slash jumps to the member lookup from anywhere in the dashboard
+  useEffect(() => {
+    const key = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (event.key !== '/' || target.closest('input, textarea, select, [contenteditable]')) return;
+      event.preventDefault();
+      box.current?.focus();
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, []);
+
+  const jump = (event: FormEvent) => {
+    event.preventDefault();
+    const login = box.current?.value.trim().replace(/^@/, '').toLowerCase();
+    if (!login) return;
+    box.current!.value = '';
+    box.current!.blur();
+    router.push(path(`/dashboard/members/${encodeURIComponent(login)}`));
+  };
 
   return (
     <nav aria-label={t('dash.sections')} className="dash-nav enter">
+      {isAdmin && (
+        <form onSubmit={jump} className="dash-jump">
+          <input
+            ref={box}
+            placeholder={t('dash.twitchLogin')}
+            aria-label={t('dash.twitchLogin')}
+            autoComplete="off"
+            spellCheck={false}
+          />
+          <kbd aria-hidden="true">/</kbd>
+        </form>
+      )}
       {groups.map((group) => (
         <div key={group[0]} className="dash-nav-group">
           {group.map((id) => {

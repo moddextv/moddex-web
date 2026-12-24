@@ -103,140 +103,182 @@ export default async function MemberPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        <Card title={t('dash.nav.patrons')} blurb={patronLine(member, t)}>
-          <PatronTime
-            grants={grants.ok ? grants.data.items : []}
-            login={user.login}
-            userId={user.id}
-          />
-        </Card>
+      <div className="member-split">
+        <div className="grid gap-6 min-w-0">
+          <Card
+            title={t('dash.nav.badges')}
+            blurb={
+              member.chatBadge
+                ? t('dash.members.wearing', { name: member.chatBadge.name })
+                : t('dash.members.wearingNone')
+            }
+          >
+            {catalogue.ok ? (
+              <BadgeSwitches
+                catalogue={catalogue.data}
+                ownerId={ownerId}
+                userId={user.id}
+                badges={member.badges}
+              />
+            ) : (
+              <p className="text-ui text-primary-400">{t('dash.catalogueUnreadable')}</p>
+            )}
+          </Card>
 
-        <Card
-          title={t('dash.nav.badges')}
-          blurb={
-            member.chatBadge
-              ? t('dash.members.wearing', { name: member.chatBadge.name })
-              : t('dash.members.wearingNone')
-          }
-        >
-          {catalogue.ok ? (
-            <BadgeSwitches
-              catalogue={catalogue.data}
-              ownerId={ownerId}
+          <Card title={t('dash.nav.patrons')} blurb={patronLine(member, t)}>
+            <PatronTime
+              grants={grants.ok ? grants.data.items : []}
+              login={user.login}
               userId={user.id}
-              badges={member.badges}
             />
-          ) : (
-            <p className="text-ui text-primary-400">{t('dash.catalogueUnreadable')}</p>
-          )}
-        </Card>
+          </Card>
 
-        <Card title={t('dash.members.money')}>
-          <Fact label={t('dash.members.donated')}>
-            {t.money(member.donations.totalCents, 'USD')} ·{' '}
-            {t('dash.members.paymentsCount', { count: member.donations.payments })}
-          </Fact>
-          <Fact label={t('dash.members.giftsSent')}>{t.number(member.giftsSent)}</Fact>
-          {member.payments.length === 0 ? (
-            <Empty>{t('dash.pay.none')}</Empty>
-          ) : (
-            <ul className="dash-list pt-3">
-              {member.payments.map((payment) => (
-                <li key={payment.id} className="flex items-center justify-between gap-3">
-                  <span className="text-ui">
-                    {t(`dash.pay.kind.${payment.kind}`)}
-                    <span className="text-micro text-primary-400"> · {t.date(payment.paidAt)}</span>
-                  </span>
-                  <span
-                    className={clsx(
-                      'tabular text-ui',
-                      payment.reversedAt ? 'line-through text-primary-400' : 'font-bold'
-                    )}
-                  >
-                    {t.money(payment.totalCents, 'USD')}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-
-        <Card title={t('dash.members.designs')}>
-          {member.designs.length === 0 ? (
-            <Empty>{t('dash.members.noDesigns')}</Empty>
-          ) : (
-            <ul className="dash-list">
-              {member.designs.map((design) => (
-                <li key={design.slug} className="flex items-center justify-between gap-3">
-                  <span className="flex items-center gap-2.5 min-w-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/badges/${design.slug}/icon.svg`}
-                      alt=""
-                      aria-hidden="true"
-                      width={22}
-                      height={22}
-                      className="h-[22px] w-[22px]"
-                    />
-                    <span className="text-ui font-bold truncate capitalize">{design.name}</span>
-                  </span>
-                  <span className="text-micro text-primary-400">
-                    {design.paid ? t('dash.members.bought') : t('dash.members.fromCode')} ·{' '}
-                    {t.date(design.acquiredAt)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-
-        <Card title={t('dash.members.giftsAndCodes')}>
-          {member.giftsReceived.length === 0 && member.redemptions.length === 0 ? (
-            <Empty>{t('dash.members.noGifts')}</Empty>
-          ) : (
-            <ul className="dash-list">
-              {member.giftsReceived.map((gift, index) => (
-                <li key={`g${index}`} className="flex items-center justify-between gap-3">
-                  <span className="text-ui">
-                    {gift.badge
-                      ? t('dash.members.giftDesign', { name: gift.badge })
-                      : t('dash.members.giftMonths', { count: gift.months })}
-                    <span className="text-micro text-primary-400">
-                      {' · '}
-                      {gift.from
-                        ? t('dash.members.from', { login: gift.from })
-                        : t('dash.members.anonymous')}
-                    </span>
-                  </span>
-                  <span className="text-micro text-primary-400">{t.date(gift.createdAt)}</span>
-                </li>
-              ))}
-              {member.redemptions.map((code) => (
-                <li
-                  key={`c${code.batchId}`}
-                  className={clsx(
-                    'flex items-center justify-between gap-3',
-                    code.revokedAt && 'opacity-50'
-                  )}
-                >
-                  <span className="text-ui">
-                    {t('dash.members.code', { name: code.name })}
-                    {code.revokedAt && (
+          <Card title={t('dash.members.money')}>
+            <Fact label={t('dash.members.donated')}>
+              {t.money(member.donations.totalCents, 'USD')} ·{' '}
+              {t('dash.members.paymentsCount', { count: member.donations.payments })}
+            </Fact>
+            <Fact label={t('dash.members.giftsSent')}>{t.number(member.giftsSent)}</Fact>
+            {member.payments.length === 0 ? (
+              <Empty>{t('dash.pay.none')}</Empty>
+            ) : (
+              <ul className="dash-list pt-3">
+                {member.payments.map((payment) => (
+                  <li key={payment.id} className="flex items-center justify-between gap-3">
+                    <span className="text-ui">
+                      {t(`dash.pay.kind.${payment.kind}`)}
                       <span className="text-micro text-primary-400">
                         {' '}
-                        · {t('dash.patron.revoked')}
+                        · {t.date(payment.paidAt)}
                       </span>
-                    )}
-                  </span>
-                  <span className="text-micro text-primary-400">{t.date(code.redeemedAt)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
+                    </span>
+                    <span
+                      className={clsx(
+                        'tabular text-ui',
+                        payment.reversedAt ? 'line-through text-primary-400' : 'font-bold'
+                      )}
+                    >
+                      {t.money(payment.totalCents, 'USD')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
 
-        <Card title={t('dash.members.account')}>
+          <Card title={t('dash.members.designs')}>
+            {member.designs.length === 0 ? (
+              <Empty>{t('dash.members.noDesigns')}</Empty>
+            ) : (
+              <ul className="dash-list">
+                {member.designs.map((design) => (
+                  <li key={design.slug} className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/badges/${design.slug}/icon.svg`}
+                        alt=""
+                        aria-hidden="true"
+                        width={22}
+                        height={22}
+                        className="h-[22px] w-[22px]"
+                      />
+                      <span className="text-ui font-bold truncate capitalize">{design.name}</span>
+                    </span>
+                    <span className="text-micro text-primary-400">
+                      {design.paid ? t('dash.members.bought') : t('dash.members.fromCode')} ·{' '}
+                      {t.date(design.acquiredAt)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+
+          <Card title={t('dash.members.giftsAndCodes')}>
+            {member.giftsReceived.length === 0 && member.redemptions.length === 0 ? (
+              <Empty>{t('dash.members.noGifts')}</Empty>
+            ) : (
+              <ul className="dash-list">
+                {member.giftsReceived.map((gift, index) => (
+                  <li key={`g${index}`} className="flex items-center justify-between gap-3">
+                    <span className="text-ui">
+                      {gift.badge
+                        ? t('dash.members.giftDesign', { name: gift.badge })
+                        : t('dash.members.giftMonths', { count: gift.months })}
+                      <span className="text-micro text-primary-400">
+                        {' · '}
+                        {gift.from
+                          ? t('dash.members.from', { login: gift.from })
+                          : t('dash.members.anonymous')}
+                      </span>
+                    </span>
+                    <span className="text-micro text-primary-400">{t.date(gift.createdAt)}</span>
+                  </li>
+                ))}
+                {member.redemptions.map((code) => (
+                  <li
+                    key={`c${code.batchId}`}
+                    className={clsx(
+                      'flex items-center justify-between gap-3',
+                      code.revokedAt && 'opacity-50'
+                    )}
+                  >
+                    <span className="text-ui">
+                      {t('dash.members.code', { name: code.name })}
+                      {code.revokedAt && (
+                        <span className="text-micro text-primary-400">
+                          {' '}
+                          · {t('dash.patron.revoked')}
+                        </span>
+                      )}
+                    </span>
+                    <span className="text-micro text-primary-400">{t.date(code.redeemedAt)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+
+          <Card
+            title={t('dash.members.history')}
+            action={
+              <LocaleLink href={`/dashboard/audit?user=${user.id}`} className="btn btn-ghost">
+                {t('dash.ov.all')}
+              </LocaleLink>
+            }
+          >
+            {member.audit.length === 0 ? (
+              <Empty>{t('dash.auditEmpty')}</Empty>
+            ) : (
+              <ul className="dash-list">
+                {member.audit.map((entry) => (
+                  <li
+                    key={entry.id}
+                    className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5"
+                  >
+                    <span className="text-ui min-w-0">
+                      {readableAudit({
+                        ...entry,
+                        subject: {
+                          id: user.id,
+                          login: user.login,
+                          name: user.displayName,
+                          avatar: user.avatar ?? ''
+                        }
+                      })}
+                    </span>
+                    <span className="text-micro text-primary-400 shrink-0">
+                      {entry.type} · {t.dateTime(entry.createdAt)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
+
+        <Card title={t('dash.members.account')} className="member-aside">
           <Fact label={t('dash.members.firstSeen')}>
             {member.logins ? t.date(member.logins.firstAt) : t('dash.members.neverSignedIn')}
           </Fact>
@@ -265,44 +307,6 @@ export default async function MemberPage({ params }: Props) {
           )}
           {user.createdAt && (
             <Fact label={t('dash.members.created')}>{t.date(user.createdAt)}</Fact>
-          )}
-        </Card>
-
-        <Card
-          title={t('dash.members.history')}
-          className="xl:col-span-2"
-          action={
-            <LocaleLink href={`/dashboard/audit?user=${user.id}`} className="btn btn-ghost">
-              {t('dash.ov.all')}
-            </LocaleLink>
-          }
-        >
-          {member.audit.length === 0 ? (
-            <Empty>{t('dash.auditEmpty')}</Empty>
-          ) : (
-            <ul className="dash-list">
-              {member.audit.map((entry) => (
-                <li
-                  key={entry.id}
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5"
-                >
-                  <span className="text-ui min-w-0">
-                    {readableAudit({
-                      ...entry,
-                      subject: {
-                        id: user.id,
-                        login: user.login,
-                        name: user.displayName,
-                        avatar: user.avatar ?? ''
-                      }
-                    })}
-                  </span>
-                  <span className="text-micro text-primary-400 shrink-0">
-                    {entry.type} · {t.dateTime(entry.createdAt)}
-                  </span>
-                </li>
-              ))}
-            </ul>
           )}
         </Card>
       </div>
