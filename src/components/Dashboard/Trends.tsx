@@ -77,7 +77,7 @@ export const Trends: FC<{
   return (
     <div className="panel-flush">
       <div className="flex items-baseline gap-3 flex-wrap px-4 pb-5">
-        <h2 className="text-h2">{t('dash.trendsTitle')}</h2>
+        <h2 className="text-h3 font-bold">{t('dash.trendsTitle')}</h2>
         <span className="text-ui text-primary-400">{t('dash.lastDays', { count: days })}</span>
       </div>
 

@@ -6,17 +6,15 @@ import clsx from 'clsx';
 import { ConfirmDialog } from '@/components/UI/ConfirmDialog';
 import { CopyButton } from '@/components/UI/CopyButton';
 import {
-  grantPatronTime,
   listCodeBatches,
-  listPatronGrants,
   makeCodeBatch,
   stopCodeBatch,
-  takeBackPatronGrant,
   listRedemptions,
   takeBackRedemption
 } from '@/actions/codes';
 import { useI18n } from '@/i18n/context';
-import type { CodeBatch, PatronGrant, Redemption } from '@/utils/api/moddex/admin';
+import { Pill } from '@/components/Dashboard/kit';
+import type { CodeBatch, Redemption } from '@/utils/api/moddex/admin';
 
 interface Design {
   slug: string;
@@ -25,15 +23,12 @@ interface Design {
 
 interface CodesProps {
   batches: CodeBatch[];
-  grants: PatronGrant[];
   designs: Design[];
   origin: string;
 }
 
 type Asked =
-  | { kind: 'batch'; batch: CodeBatch }
-  | { kind: 'grant'; grant: PatronGrant }
-  | { kind: 'redemption'; batch: CodeBatch; one: Redemption };
+  { kind: 'batch'; batch: CodeBatch } | { kind: 'redemption'; batch: CodeBatch; one: Redemption };
 
 const status = (batch: CodeBatch, now: number) => {
   if (batch.disabledAt) return 'disabled';
@@ -45,10 +40,9 @@ const status = (batch: CodeBatch, now: number) => {
 
 const csv = (codes: string[]) => `code\n${codes.join('\n')}\n`;
 
-export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, designs, origin }) => {
+export const Codes: FC<CodesProps> = ({ batches: first, designs, origin }) => {
   const { t } = useI18n();
   const [batches, setBatches] = useState(first);
-  const [grants, setGrants] = useState(firstGrants);
   const [pending, start] = useTransition();
   const [problem, setProblem] = useState('');
   const [minted, setMinted] = useState<{ name: string; codes: string[] } | null>(null);
@@ -78,20 +72,14 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
   const [uses, setUses] = useState('1');
   const [startsAt, setStartsAt] = useState('');
   const [expiresAt, setExpiresAt] = useState('');
-
-  const [login, setLogin] = useState('');
-  const [grantDays, setGrantDays] = useState('30');
-  const [reason, setReason] = useState('');
-  const [granted, setGranted] = useState('');
-  const [grantProblem, setGrantProblem] = useState('');
+  const [creating, setCreating] = useState(false);
 
   const now = Date.now();
   const nameOf = (slug: string) => designs.find((one) => one.slug === slug)?.name ?? slug;
 
   const reload = async () => {
-    const [nextBatches, nextGrants] = await Promise.all([listCodeBatches(), listPatronGrants()]);
+    const nextBatches = await listCodeBatches();
     if (nextBatches.ok) setBatches(nextBatches.data.items);
-    if (nextGrants.ok) setGrants(nextGrants.data.items);
   };
 
   const create = (event: FormEvent) => {
@@ -120,25 +108,7 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
       setName('');
       setCustom('');
       setPicked([]);
-      await reload();
-    });
-  };
-
-  const grant = (event: FormEvent) => {
-    event.preventDefault();
-    start(async () => {
-      setGrantProblem('');
-      setGranted('');
-      const who = login.trim().replace(/^@/, '');
-      const result = await grantPatronTime(who, Number(grantDays), reason.trim());
-
-      if (!result.ok) return setGrantProblem(t('dash.patron.failed'));
-      if ('unknown' in result.data)
-        return setGrantProblem(t('dash.noAccountCalled', { login: who }));
-
-      setGranted(t('dash.patron.granted', { login: who, date: t.date(result.data.until) }));
-      setLogin('');
-      setReason('');
+      setCreating(false);
       await reload();
     });
   };
@@ -150,15 +120,12 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
       const result =
         asked.kind === 'batch'
           ? await stopCodeBatch(asked.batch.id)
-          : asked.kind === 'redemption'
-            ? await takeBackRedemption(asked.batch.id, asked.one.userId)
-            : await takeBackPatronGrant(asked.grant.id);
+          : await takeBackRedemption(asked.batch.id, asked.one.userId);
       setAsked(null);
 
       if (!result.ok) {
         if (asked.kind === 'batch') return setProblem(t('dash.codes.disableFailed'));
-        if (asked.kind === 'redemption') return setProblem(t('dash.codes.takeBackFailed'));
-        return setGrantProblem(t('dash.patron.takeBackFailed'));
+        return setProblem(t('dash.codes.takeBackFailed'));
       }
 
       if (asked.kind === 'redemption') await loadRedeemed(asked.batch.id);
@@ -177,142 +144,197 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
   const field = 'search search-md w-full';
   const shortLink = (code: string) => [origin, 'redeem', code].join('/');
 
+  const section = 'flex flex-col gap-3 rounded-lg border border-primary-700/70 p-4';
+  const label = 'text-meta text-primary-400';
+
   return (
     <div className="flex flex-col gap-6">
       <div className="panel">
-        <h2 className="text-h2 mb-2">{t('dash.codes.heading')}</h2>
-        <p className="text-read text-primary-300 max-w-prose mb-6">{t('dash.codes.blurb')}</p>
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 className="text-h3 font-bold">{t('dash.codes.heading')}</h2>
+          </div>
+          <button
+            type="button"
+            className={clsx('btn', creating && 'btn-soft')}
+            aria-expanded={creating}
+            onClick={() => setCreating(!creating)}
+          >
+            {creating ? t('dash.catalog.close') : t('dash.codes.newCode')}
+          </button>
+        </div>
 
-        <form onSubmit={create} className="grid gap-4 sm:grid-cols-2 mb-6">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-meta text-primary-400">{t('dash.codes.name')}</span>
-            <span className={field}>
-              <input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
-            </span>
-          </label>
+        {creating && (
+          <form onSubmit={create} className="enter flex flex-col gap-4 mb-6">
+            <fieldset className={section}>
+              <legend className="text-ui font-bold px-1">{t('dash.codes.whatTitle')}</legend>
+              <div className="flex flex-col gap-1.5">
+                <span className={label}>{t('dash.codes.daysLabel')}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {['0', '7', '30', '90'].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setDays(preset === '0' ? '' : preset)}
+                      className={clsx(
+                        'option',
+                        (preset === '0' ? !days : days === preset) && 'is-active'
+                      )}
+                    >
+                      {preset === '0'
+                        ? t('dash.codes.noDays')
+                        : t('dash.codes.daysCount', { count: Number(preset) })}
+                    </button>
+                  ))}
+                  <span className="search search-md w-24">
+                    <input
+                      value={days}
+                      inputMode="numeric"
+                      aria-label={t('dash.codes.daysLabel')}
+                      onChange={(e) => setDays(e.target.value.replace(/\D/g, ''))}
+                    />
+                  </span>
+                </div>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <span className={label}>{t('dash.codes.badges')}</span>
+                <div className="grid gap-2 grid-cols-2 sm:grid-cols-4 lg:grid-cols-6">
+                  {designs.map((design) => {
+                    const on = picked.includes(design.slug);
 
-          <div className="flex flex-col gap-1.5">
-            <span className="text-meta text-primary-400">{t('dash.codes.kind')}</span>
-            <div className="flex gap-2">
-              {(['gift', 'trial'] as const).map((one) => (
-                <button
-                  key={one}
-                  type="button"
-                  onClick={() => setKind(one)}
-                  className={clsx('option', kind === one && 'is-active')}
-                >
-                  {t(`dash.codes.${one}`)}
-                </button>
-              ))}
+                    return (
+                      <button
+                        key={design.slug}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() =>
+                          setPicked((list) =>
+                            on
+                              ? list.filter((slug) => slug !== design.slug)
+                              : [...list, design.slug]
+                          )
+                        }
+                        className={clsx('dash-pick', on && 'is-active')}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={`/badges/${design.slug}/icon.svg`}
+                          alt=""
+                          aria-hidden="true"
+                          width={22}
+                          height={22}
+                          className="h-[22px] w-[22px]"
+                        />
+                        <span className="truncate">{design.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset className={section}>
+              <legend className="text-ui font-bold px-1">{t('dash.codes.howTitle')}</legend>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-1.5">
+                  <span className={label}>{t('dash.codes.name')}</span>
+                  <span className={field}>
+                    <input
+                      value={name}
+                      maxLength={80}
+                      required
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                  </span>
+                </label>
+                <div className="flex flex-col gap-1.5">
+                  <span className={label}>{t('dash.codes.kind')}</span>
+                  <div className="flex gap-2">
+                    {(['gift', 'trial'] as const).map((one) => (
+                      <button
+                        key={one}
+                        type="button"
+                        onClick={() => setKind(one)}
+                        className={clsx('option', kind === one && 'is-active')}
+                      >
+                        {t(`dash.codes.${one}`)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <label className="flex flex-col gap-1.5">
+                  <span className={label}>{t('dash.codes.count')}</span>
+                  <span className={field}>
+                    <input
+                      value={custom.trim() ? '1' : count}
+                      disabled={Boolean(custom.trim())}
+                      inputMode="numeric"
+                      onChange={(e) => setCount(e.target.value.replace(/\D/g, ''))}
+                    />
+                  </span>
+                </label>
+                <label className="flex flex-col gap-1.5">
+                  <span className={label}>{t('dash.codes.uses')}</span>
+                  <span className={field}>
+                    <input
+                      value={uses}
+                      inputMode="numeric"
+                      onChange={(e) => setUses(e.target.value.replace(/\D/g, ''))}
+                    />
+                  </span>
+                </label>
+                <label className="flex flex-col gap-1.5 sm:col-span-2">
+                  <span className={label}>{t('dash.codes.custom')}</span>
+                  <span className={field}>
+                    <input
+                      value={custom}
+                      maxLength={32}
+                      onChange={(e) => setCustom(e.target.value.toUpperCase())}
+                    />
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <details className={section}>
+              <summary className="text-ui font-bold cursor-pointer">
+                {t('dash.codes.whenTitle')}
+              </summary>
+              <div className="grid gap-4 sm:grid-cols-2 pt-2">
+                <label className="flex flex-col gap-1.5">
+                  <span className={label}>{t('dash.codes.starts')}</span>
+                  <span className={field}>
+                    <input
+                      type="datetime-local"
+                      value={startsAt}
+                      onChange={(e) => setStartsAt(e.target.value)}
+                    />
+                  </span>
+                </label>
+                <label className="flex flex-col gap-1.5">
+                  <span className={label}>{t('dash.codes.expires')}</span>
+                  <span className={field}>
+                    <input
+                      type="datetime-local"
+                      value={expiresAt}
+                      onChange={(e) => setExpiresAt(e.target.value)}
+                    />
+                  </span>
+                </label>
+              </div>
+            </details>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                className="btn"
+                disabled={pending || !name.trim() || (!days.trim() && picked.length === 0)}
+              >
+                {t('dash.codes.create')}
+              </button>
+              {problem ? <p className="text-ui text-donator">{problem}</p> : null}
             </div>
-            <span className="text-micro text-primary-400">
-              {t(kind === 'gift' ? 'dash.codes.giftHint' : 'dash.codes.trialHint')}
-            </span>
-          </div>
-
-          <label className="flex flex-col gap-1.5">
-            <span className="text-meta text-primary-400">{t('dash.codes.daysLabel')}</span>
-            <span className={field}>
-              <input
-                value={days}
-                inputMode="numeric"
-                onChange={(e) => setDays(e.target.value.replace(/\D/g, ''))}
-              />
-            </span>
-          </label>
-
-          <label className="flex flex-col gap-1.5">
-            <span className="text-meta text-primary-400">{t('dash.codes.uses')}</span>
-            <span className={field}>
-              <input
-                value={uses}
-                inputMode="numeric"
-                onChange={(e) => setUses(e.target.value.replace(/\D/g, ''))}
-              />
-            </span>
-          </label>
-
-          <label className="flex flex-col gap-1.5">
-            <span className="text-meta text-primary-400">{t('dash.codes.count')}</span>
-            <span className={field}>
-              <input
-                value={custom.trim() ? '1' : count}
-                disabled={Boolean(custom.trim())}
-                inputMode="numeric"
-                onChange={(e) => setCount(e.target.value.replace(/\D/g, ''))}
-              />
-            </span>
-          </label>
-
-          <label className="flex flex-col gap-1.5">
-            <span className="text-meta text-primary-400">{t('dash.codes.custom')}</span>
-            <span className={field}>
-              <input
-                value={custom}
-                maxLength={32}
-                onChange={(e) => setCustom(e.target.value.toUpperCase())}
-              />
-            </span>
-            <span className="text-micro text-primary-400">{t('dash.codes.customHint')}</span>
-          </label>
-
-          <label className="flex flex-col gap-1.5">
-            <span className="text-meta text-primary-400">{t('dash.codes.starts')}</span>
-            <span className={field}>
-              <input
-                type="datetime-local"
-                value={startsAt}
-                onChange={(e) => setStartsAt(e.target.value)}
-              />
-            </span>
-          </label>
-
-          <label className="flex flex-col gap-1.5">
-            <span className="text-meta text-primary-400">{t('dash.codes.expires')}</span>
-            <span className={field}>
-              <input
-                type="datetime-local"
-                value={expiresAt}
-                onChange={(e) => setExpiresAt(e.target.value)}
-              />
-            </span>
-          </label>
-
-          <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <span className="text-meta text-primary-400">{t('dash.codes.badges')}</span>
-            <div className="flex flex-wrap gap-2">
-              {designs.map((design) => {
-                const on = picked.includes(design.slug);
-
-                return (
-                  <button
-                    key={design.slug}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() =>
-                      setPicked((list) =>
-                        on ? list.filter((slug) => slug !== design.slug) : [...list, design.slug]
-                      )
-                    }
-                    className={clsx('option', on && 'is-active')}
-                  >
-                    {design.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="sm:col-span-2">
-            <button
-              className="btn"
-              disabled={pending || !name.trim() || (!days.trim() && picked.length === 0)}
-            >
-              {t('dash.codes.create')}
-            </button>
-            {problem ? <p className="text-ui text-donator mt-3">{problem}</p> : null}
-          </div>
-        </form>
+          </form>
+        )}
 
         {minted ? (
           <div className="rounded-lg border border-mod/40 bg-mod/5 p-4 mb-6">
@@ -353,11 +375,15 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
                   className="flex flex-wrap items-center justify-between gap-3 border-t border-primary-700/70 py-3"
                 >
                   <span className="flex flex-col min-w-0">
-                    <span className="text-base font-bold truncate">
-                      {batch.name}{' '}
-                      <span className="text-meta text-primary-400 font-normal">
+                    <span className="flex items-center gap-2 min-w-0">
+                      <span className="text-base font-bold truncate">{batch.name}</span>
+                      <Pill
+                        tone={
+                          state === 'active' ? 'good' : state === 'scheduled' ? 'warn' : 'quiet'
+                        }
+                      >
                         {t(`dash.codes.status.${state}`)}
-                      </span>
+                      </Pill>
                     </span>
                     <span className="text-ui text-primary-400">
                       {[
@@ -460,110 +486,20 @@ export const Codes: FC<CodesProps> = ({ batches: first, grants: firstGrants, des
         )}
       </div>
 
-      <div className="panel">
-        <h2 className="text-h2 mb-2">{t('dash.patron.heading')}</h2>
-        <p className="text-read text-primary-300 max-w-prose mb-6">{t('dash.patron.blurb')}</p>
-
-        <form onSubmit={grant} className="flex flex-col sm:flex-row sm:items-end gap-3 mb-3">
-          <label className="flex flex-col gap-1.5 sm:w-48">
-            <span className="text-meta text-primary-400">{t('dash.twitchLogin')}</span>
-            <span className={field}>
-              <input value={login} maxLength={26} onChange={(e) => setLogin(e.target.value)} />
-            </span>
-          </label>
-          <label className="flex flex-col gap-1.5 sm:w-24">
-            <span className="text-meta text-primary-400">{t('dash.patron.days')}</span>
-            <span className={field}>
-              <input
-                value={grantDays}
-                inputMode="numeric"
-                onChange={(e) => setGrantDays(e.target.value.replace(/\D/g, ''))}
-              />
-            </span>
-          </label>
-          <label className="flex flex-col gap-1.5 sm:flex-1">
-            <span className="text-meta text-primary-400">{t('dash.patron.reason')}</span>
-            <span className={field}>
-              <input value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} />
-            </span>
-          </label>
-          <button
-            className="btn"
-            disabled={pending || !login.trim() || !Number(grantDays) || !reason.trim()}
-          >
-            {t('dash.patron.grant')}
-          </button>
-        </form>
-        <p className={clsx('text-ui mb-4 min-h-5', grantProblem ? 'text-donator' : 'text-mod')}>
-          {grantProblem || granted}
-        </p>
-
-        {grants.length === 0 ? (
-          <p className="text-read text-primary-300">{t('dash.patron.none')}</p>
-        ) : (
-          <ul className="flex flex-col">
-            {grants.map((one) => (
-              <li
-                key={one.id}
-                className={clsx(
-                  'flex flex-wrap items-center justify-between gap-3 border-t border-primary-700/70 py-3',
-                  one.revokedAt && 'opacity-50'
-                )}
-              >
-                <span className="flex flex-col min-w-0">
-                  <span className="text-base font-bold truncate">
-                    {one.displayName ?? one.login ?? one.userId}{' '}
-                    <span className="text-meta text-primary-400 font-normal">
-                      {t('dash.codes.daysCount', { count: one.days })}
-                    </span>
-                  </span>
-                  <span className="text-ui text-primary-400">
-                    {[
-                      one.source === 'code' ? t('dash.patron.viaCode') : one.reason,
-                      one.createdAt ? t.date(one.createdAt) : '',
-                      one.revokedAt ? t('dash.patron.revoked') : ''
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </span>
-                </span>
-
-                {!one.revokedAt && one.source !== 'code' && (
-                  <button
-                    className="btn btn-ghost shrink-0"
-                    disabled={pending}
-                    onClick={() => setAsked({ kind: 'grant', grant: one })}
-                  >
-                    {t('dash.patron.takeBack')}
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
       <ConfirmDialog
         open={asked !== null}
         pending={pending}
         title={
-          asked?.kind === 'grant'
-            ? t('dash.patron.takeBackTitle')
-            : asked?.kind === 'redemption'
-              ? t('dash.codes.takeBackTitle')
-              : t('dash.codes.disableTitle')
+          asked?.kind === 'redemption'
+            ? t('dash.codes.takeBackTitle')
+            : t('dash.codes.disableTitle')
         }
         body={
-          asked?.kind === 'grant'
-            ? t('dash.patron.takeBackBody', {
-                login: asked.grant.login ?? asked.grant.userId,
-                count: asked.grant.days
+          asked?.kind === 'redemption'
+            ? t('dash.codes.takeBackBody', {
+                login: asked.one.displayName ?? asked.one.login ?? asked.one.userId
               })
-            : asked?.kind === 'redemption'
-              ? t('dash.codes.takeBackBody', {
-                  login: asked.one.displayName ?? asked.one.login ?? asked.one.userId
-                })
-              : t('dash.codes.disableBody', { name: asked?.batch.name ?? '' })
+            : t('dash.codes.disableBody', { name: asked?.batch.name ?? '' })
         }
         confirm={asked?.kind === 'batch' ? t('dash.codes.disable') : t('dash.patron.takeBack')}
         cancel={t('common.cancel')}

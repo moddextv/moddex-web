@@ -212,19 +212,15 @@
     }
   },
   "dash": {
-    "account": "帳號",
     "accountsIndexed": "已索引帳號",
-    "allRan": "全部執行",
     "amount": "金額",
     "asOf": "截至 {date}",
-    "audit": "稽核",
     "auditAbout": "這件事涉及的帳號",
     "auditActions": "操作",
     "auditDidIt": "操作者",
     "auditEmpty": "這個篩選下還沒有紀錄。",
     "auditEverything": "全部",
     "auditFilter": "稽核紀錄篩選",
-    "auditLog": "稽核紀錄",
     "auditLogins": "登入",
     "auditShown": "顯示 {shown} 筆",
     "auditShownOf": "顯示 {shown} 筆，共 {total} 筆",
@@ -237,63 +233,47 @@
     "backlogsNotCounted": "積壓未計數",
     "backup": "備份",
     "badge": {
-      "alsoWrittenBy": "{name} 也由 {source} 寫入，所以手動授予會維持到它下次執行並另作決定為止。",
-      "byHand": "手動設定",
       "filter": "篩選 {name} 清單",
-      "lead": "誰持有什麼，誰可以授予",
-      "neverFetched": "從未取得",
-      "nobodyHolds": "還沒有人持有 <name>{name}</name>。",
-      "optedOut": "已退出",
       "owner": "擁有者",
-      "protected": "受保護",
       "showAll": "顯示全部 {count} 個",
       "signInFlag": "<name>{name}</name> 會在帳號的持有者首次在這裡登入時設定：<name>{count}</name> 個帳號。這裡無法發放它，因為登入就是它所表達的全部。",
-      "signedIn": "已登入",
       "twitchOwned": "<name>{name}</name> 來自 Twitch，由掃描寫入，所以它是一個數字而不是名單：<name>{count}</name> 個帳號。沒有人能在這裡授予它，列出上百萬個也回答不了任何問題。",
-      "unknownCount": "數量不明的"
+      "add": "給予"
     },
-    "badges": "徽章",
-    "badgesPerAccount": "每個帳號的徽章",
     "catalogueUnreadable": "無法讀取目錄。",
     "change": "變更",
     "channel": "頻道",
-    "channels": "頻道",
     "conduitNoShard": "沒有分片的管道會丟棄事件",
     "conn": {
       "never": "從未",
       "neverHandedOver": "從未交付，只有重新連結才能修正",
       "nobodyConnected": "還沒有人連結頻道。這裡是空的時候 EventSub 分片仍可能正常，兩者回答的是不同問題。",
       "none": "無",
-      "nothingSubscribed": "已連結，沒有訂閱",
       "optedOut": "已退出",
-      "withdrew": "已撤回",
-      "yes": "是"
+      "capped": "{total} 個中最新的 {shown} 個。",
+      "nobodyWithdrew": "沒有人中斷連結。",
+      "until": "至 {date}",
+      "liveRoles": "即時",
+      "liveCount": "已連結",
+      "withdrawnCount": "已中斷",
+      "sharedCount": "已分享管理員名單",
+      "unknown": "未知",
+      "viewLive": "已連結",
+      "viewWithdrawn": "已中斷",
+      "eventsub": "EventSub"
     },
     "connected": "已連結",
-    "connectedChannels": "已連結的頻道",
     "connectionsUnreadable": "無法讀取連結。",
     "discover": "探索",
     "don": {
-      "anonymous": "匿名",
-      "byDonor": "依人",
-      "byPayment": "逐筆",
-      "donorsSummary": {
-        "one": "{count} 位有帳號的人",
-        "other": "{count} 位有帳號的人"
-      },
       "latest": "最近",
-      "noAccountLinked": "這筆贊助沒有連結任何 Twitch 帳號",
-      "payments": "筆數",
+      "payments": "付款",
       "place": "#",
-      "summary": "顯示 {shown} 筆 · 計數 {total} 筆",
       "unlinked": "未綁定帳號：{count} 筆共 {total}，不列入排行。",
-      "view": "檢視",
       "who": "誰"
     },
-    "donations": "贊助",
     "dueAnotherLook": "讀取過、該再看一次的頻道",
     "eventSub": "EventSub",
-    "givenBy": "授予者",
     "jh": {
       "backupNote": "每晚傾印，已驗證並保留 14 天",
       "roleCountsNote": "瀏覽排名，在 {slot} 重建",
@@ -301,9 +281,7 @@
     },
     "job": "工作",
     "jobHealthUnreadable": "無法讀取工作狀態。",
-    "jobs": "工作",
     "keys": {
-      "blurb": "金鑰讓機器人脫離共用的每位址速率限制，並可以要求重新索引一個頻道。它買到的是流量和那一個請求，從來不是信任：有金鑰的機器人看到的和公眾完全一樣。",
       "copy": "複製金鑰",
       "create": "建立金鑰",
       "createFailed": "無法建立金鑰。",
@@ -322,8 +300,14 @@
       "rotateFailed": "無法輪替金鑰。",
       "rotateTitle": "輪替這把金鑰？",
       "shownOnce": "現在就複製。它只顯示一次，無法讀回。",
-      "tab": "金鑰",
-      "unreadable": "無法讀取金鑰。"
+      "unreadable": "無法讀取金鑰。",
+      "newTitle": "新金鑰",
+      "created": "建立於 {date}",
+      "used24": "過去 24 小時內使用過",
+      "usageTitle": "機器人如何使用",
+      "active": "有效金鑰",
+      "usedDay": "今天使用過",
+      "never": "從未使用"
     },
     "last": "上次",
     "lastBackup": "上次備份",
@@ -341,22 +325,18 @@
     },
     "modList": "版主清單",
     "never": "從未",
-    "nightlyJobs": "每晚工作",
     "noAccountCalled": "沒有叫做 {login} 的帳號。",
     "noSnapshotYet": "還沒有快照",
     "nothingRanIn": "{slot} 時段沒有執行任何工作",
     "nothingWritten": "還沒有寫入任何東西",
     "oldestNotRevisited": "最久沒有重新造訪的頻道",
     "oneRunSoFar": "目前執行過一次",
-    "overview": "總覽",
     "queue": "佇列",
-    "ranOf": "{ran} / {total}",
     "rate": "速率",
     "readAgo": "{ago}讀取",
     "roleCounts": "身分計數",
     "runs": {
       "avg": "平均 {avg}",
-      "lead": "與自己的七天平均相比。值得看的是趨勢，因為單次時長看不出一個工作正在超出它的時段。",
       "nothingRecorded": "還沒有紀錄。每晚工作執行後會出現第一列。",
       "rows": {
         "one": "{rows} 列",
@@ -370,8 +350,6 @@
     "sections": "儀表板分區",
     "snapshot": "快照",
     "stale": "過期",
-    "status": "狀態",
-    "subscribed": "已訂閱",
     "sw": {
       "discoverNote": "任何掃描都沒碰過的帳號，索引就是靠這個成長",
       "inScope": "{count} 個在範圍內",
@@ -451,17 +429,20 @@
       "takeBackTitle": "撤回這次兌換？",
       "takeBackBody": "{login} 將失去此代碼給予的 Patron 天數和徽章。代碼仍算已使用。",
       "takeBackFailed": "無法撤回這次兌換。",
-      "loadFailed": "無法載入清單。"
+      "loadFailed": "無法載入清單。",
+      "newCode": "新兌換碼",
+      "whatTitle": "內容",
+      "howTitle": "發放方式",
+      "whenTitle": "有效期間（選填）",
+      "noDays": "不含 Patron 天數"
     },
     "patron": {
       "heading": "Patron 時間",
-      "blurb": "免費送給某人 Patron 天數，並附上理由。管理員因身分即為 Patron，不需要。贈送的時間會讓聊天中的徽章動起來，但不會讓任何人變綠。",
       "days": "天數",
       "reason": "理由",
       "grant": "給予",
       "granted": "{login} 的 Patron 到 {date}。",
       "failed": "無法給予時間。",
-      "none": "尚未給予任何時間。",
       "viaCode": "來自代碼，在「代碼」中撤回",
       "revoked": "已收回",
       "takeBack": "收回",
@@ -473,9 +454,6 @@
       "takeBackFailed": "無法收回時間。"
     },
     "catalog": {
-      "tab": "目錄",
-      "heading": "徽章目錄",
-      "blurb": "所有徽章。私人徽章仍歸擁有者所有，但會從商店、徽章頁和公開目錄中移除。草稿只在這裡可見。只有擁有者可以修改。",
       "slug": "Slug",
       "name": "名稱",
       "price": "價格（USD）",
@@ -488,8 +466,6 @@
       "saleUntil": "停售時間",
       "files": "檔案",
       "twinFiles": "動態版本的檔案",
-      "filesHint": "icon.svg 由網站繪製，1x、2x 和 4x.webp 是 18、36 和 72 像素的聊天標記。這裡上傳的檔案不會取代網站自帶的任何檔案。",
-      "edit": "編輯",
       "close": "關閉",
       "delete": "刪除",
       "deleteTitle": "刪除 {name}？",
@@ -512,7 +488,186 @@
         "public": "公開",
         "private": "私人",
         "draft": "草稿"
-      }
+      },
+      "newDesign": "新設計",
+      "visibilityLabel": "可見性",
+      "sizes": "尺寸",
+      "chatSample": "在聊天室裡的樣子",
+      "saleWindow": "販售期間",
+      "find": "搜尋徽章",
+      "nothing": "沒有符合的結果。"
+    },
+    "auditOnly": "只看 {name}",
+    "members": {
+      "account": "帳號",
+      "active7": "7 天內活躍",
+      "anonymous": "匿名",
+      "back": "回到成員",
+      "banned": "已被 Twitch 封鎖",
+      "bot": "機器人",
+      "bought": "已購買",
+      "channel": "頻道",
+      "channelConnected": "自 {date} 起連結",
+      "channelWithdrawn": "於 {date} 撤回",
+      "code": "兌換碼 {name}",
+      "created": "Twitch 帳號建立於",
+      "designs": "設計",
+      "donated": "捐款",
+      "firstSeen": "首次登入",
+      "followers": "追隨者",
+      "from": "來自 {login}",
+      "fromCode": "來自兌換碼",
+      "fullHistory": "完整紀錄",
+      "giftDesign": "設計 {name}",
+      "giftMonths": {
+        "one": "{count} 個月 Patron",
+        "other": "{count} 個月 Patron"
+      },
+      "giftsAndCodes": "禮物和兌換碼",
+      "giftsSent": "送出的禮物",
+      "gone": "帳號已刪除",
+      "history": "紀錄",
+      "lastSeen": "最近登入",
+      "linked": "已連結",
+      "loginsCount": {
+        "one": "{count} 次登入",
+        "other": "{count} 次登入"
+      },
+      "money": "金額",
+      "neverPatron": "從未成為 Patron。",
+      "neverSignedIn": "從未登入",
+      "new30": "30 天內新增",
+      "new7": "7 天內新增",
+      "noDesigns": "還沒有設計。",
+      "noGifts": "還沒有禮物或兌換碼。",
+      "notALogin": "這不是 Twitch 登入名稱。",
+      "notPaying": "未付費",
+      "open": "開啟",
+      "optedOut": "已退出",
+      "paymentsCount": {
+        "one": "{count} 筆付款",
+        "other": "{count} 筆付款"
+      },
+      "profile": "公開個人頁",
+      "signedIn": "曾經登入",
+      "unreadable": "無法載入這位成員。",
+      "verified": "已驗證",
+      "wearing": "在聊天室佩戴 {name}。",
+      "wearingNone": "在聊天室沒有佩戴徽章。",
+      "patronByRole": "因管理員角色而成為 Patron。"
+    },
+    "nav": {
+      "audit": "稽核紀錄",
+      "badges": "徽章",
+      "channels": "頻道",
+      "codes": "商店與兌換碼",
+      "jobs": "工作",
+      "keys": "機器人金鑰",
+      "members": "成員",
+      "overview": "總覽",
+      "patrons": "Patron",
+      "payments": "付款",
+      "money": "金額"
+    },
+    "ov": {
+      "all": "全部",
+      "allGood": "沒有待辦事項",
+      "attention": "需要注意",
+      "backupLate": "最近一次備份已逾時。",
+      "connected": "目前已連結",
+      "designs": "設計",
+      "designsSold": "售出設計，30 天",
+      "latestActions": "最近的動作",
+      "latestPayments": "最近的付款",
+      "newPeople": "新登入，7 天",
+      "noComparison": "還沒有可比較的資料",
+      "patron": "Patron",
+      "patrons": "有效的 Patron",
+      "patronsExpiring": {
+        "one": "{count} 位 Patron 本週到期。",
+        "other": "{count} 位 Patron 本週到期。"
+      },
+      "paying": {
+        "one": "{count} 位付費",
+        "other": "{count} 位付費"
+      },
+      "redeemed": {
+        "one": "已兌換 {count} 個兌換碼",
+        "other": "已兌換 {count} 個兌換碼"
+      },
+      "revenue30": "營收，30 天",
+      "revenueTitle": "營收",
+      "reversed": {
+        "one": "30 天內有 {count} 筆付款被退款或提出爭議。",
+        "other": "30 天內有 {count} 筆付款被退款或提出爭議。"
+      },
+      "signedInTotal": {
+        "one": "總計 {count}",
+        "other": "總計 {count}"
+      },
+      "snapshotLate": "夜間快照錯過了時段。",
+      "support": "贊助",
+      "system": "系統",
+      "unreadable": "無法載入總覽。",
+      "vsBefore": "與前 30 天相比 {change}%",
+      "revenueTotal": "總計 {total}"
+    },
+    "patrons": {
+      "active": "有效",
+      "ended": "於 {date} 結束",
+      "expiring": "即將到期",
+      "giftedMonths": {
+        "one": "獲贈 {count} 個月",
+        "other": "獲贈 {count} 個月"
+      },
+      "lapsed": "已到期",
+      "none": "這裡沒有人。",
+      "paid": "已付 {amount}",
+      "paying": "付費中",
+      "source": {
+        "gift": "禮物",
+        "grant": "免費時間",
+        "other": "其他",
+        "subscription": "訂閱"
+      },
+      "unreadable": "無法載入 Patron。",
+      "until": "至 {date}",
+      "viewActive": "有效",
+      "viewAll": "全部",
+      "viewExpired": "已到期"
+    },
+    "pay": {
+      "all": "全部",
+      "anonymous": "無帳號",
+      "kind": {
+        "cart": "購物車",
+        "donation": "捐款",
+        "renewal": "續訂"
+      },
+      "month": "30 天",
+      "none": "還沒有付款。",
+      "reversed": "已退款",
+      "today": "今天",
+      "total": "全部時間",
+      "totalNote": {
+        "one": "{payers} 人的 {count} 筆付款",
+        "other": "{payers} 人的 {count} 筆付款"
+      },
+      "unreadable": "無法載入付款。",
+      "viewPayments": "付款",
+      "viewSupporters": "支持者",
+      "week": "7 天"
+    },
+    "shop": {
+      "designs": "設計",
+      "gifts": "禮物",
+      "redeemed": "已兌換的兌換碼",
+      "sold": "售出設計",
+      "sold30": {
+        "one": "30 天內 {count}",
+        "other": "30 天內 {count}"
+      },
+      "viaCode": "來自兌換碼的設計"
     }
   },
   "dashboard": {

@@ -13,12 +13,11 @@ const Row: FC<{ label: string; note: string; children: React.ReactNode }> = ({
   note,
   children
 }) => (
-  <div className="row cols-jobs">
-    <span className="text-base font-bold">{label}</span>
-    <span className="text-ui text-primary-300">{children}</span>
-    <span className="text-micro text-primary-400 truncate" title={note}>
-      {note}
+  <div className="row cols-jobs-2">
+    <span className="text-base font-bold" title={note}>
+      {label}
     </span>
+    <span className="text-ui text-primary-300">{children}</span>
   </div>
 );
 
@@ -34,17 +33,16 @@ export const Sweeps: FC<{
   return (
     <div className="panel-flush">
       <div className="flex items-center gap-3 flex-wrap px-4 pb-5">
-        <h2 className="text-h2">{t('dash.sweeps')}</h2>
+        <h2 className="text-h3 font-bold">{t('dash.sweeps')}</h2>
         <span className="w-full sm:w-auto sm:ml-auto text-ui text-primary-400">
           {sweeps.depthCounted ? t('dash.backlogsCounted') : t('dash.backlogsNotCounted')}
         </span>
       </div>
 
       <div className="rows">
-        <div className="row-head cols-jobs">
+        <div className="row-head cols-jobs-2">
           <span>{t('dash.sweep')}</span>
           <span>{t('dash.rate')}</span>
-          <span />
         </div>
 
         <Row label={t('dash.sw.live')} note={t('dash.sw.liveNote')}>

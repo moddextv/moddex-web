@@ -5,11 +5,9 @@ import { Metadata } from 'next';
 
 import { auth } from '@/auth';
 import { Overview } from '@/components/Dashboard/Overview';
-import { Trends } from '@/components/Dashboard/Trends';
-import { fetchJobHealth } from '@/actions/dashboard';
+import { PageHead } from '@/components/Dashboard/kit';
+import { fetchJobHealth, fetchOverview, listAudit, listPayments } from '@/actions/dashboard';
 import { permissions } from '@/utils/permissions';
-
-const TREND_DAYS = 30;
 
 interface MetaProps {
   params: Promise<{ locale: string }>;
@@ -41,16 +39,25 @@ export default async function DashboardPage({ params }: MetaProps) {
     );
   }
 
-  const healthResult = await fetchJobHealth(false, TREND_DAYS);
-  const health = healthResult.ok ? healthResult.data : null;
+  const [overview, health, payments, audit] = await Promise.all([
+    fetchOverview(),
+    fetchJobHealth(),
+    listPayments(),
+    listAudit('actions')
+  ]);
 
   return (
     <>
-      <Overview health={health} locale={locale} />
-
-      <section className="enter pb-6">
-        <Trends series={health?.series ?? null} days={TREND_DAYS} locale={locale} />
-      </section>
+      <PageHead
+        title={t('dash.nav.overview')}
+      />
+      <Overview
+        overview={overview.ok ? overview.data : null}
+        health={health.ok ? health.data : null}
+        payments={payments.ok ? payments.data.items.slice(0, 6) : []}
+        audit={audit.ok ? audit.data.items.slice(0, 6) : []}
+        locale={locale}
+      />
     </>
   );
 }

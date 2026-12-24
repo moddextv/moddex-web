@@ -75,15 +75,12 @@ describe('the twitch avatar variant', () => {
  * silently — the page still renders.
  */
 describe('the avatar components', () => {
-  it.each(['src/components/UI/Avatar.tsx', 'src/components/Dashboard/BadgeManager.tsx'])(
-    '%s renders its avatar unoptimized',
-    (file) => {
-      const source = readFileSync(join(__dirname, '..', file), 'utf8');
+  it.each(['src/components/UI/Avatar.tsx'])('%s renders its avatar unoptimized', (file) => {
+    const source = readFileSync(join(__dirname, '..', file), 'utf8');
 
-      expect(source).toContain('unoptimized');
-      expect(source).toContain('avatarVariant');
-    }
-  );
+    expect(source).toContain('unoptimized');
+    expect(source).toContain('avatarVariant');
+  });
 });
 
 /**

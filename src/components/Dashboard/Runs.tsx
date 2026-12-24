@@ -47,8 +47,7 @@ export const Runs: FC<{ runs: Record<string, JobRun>; locale: Locale }> = ({ run
   return (
     <div className="panel-flush">
       <div className="px-4 pb-5">
-        <h2 className="text-h2">{t('dash.runsTitle')}</h2>
-        <p className="text-read text-primary-300 max-w-prose pt-1">{t('dash.runs.lead')}</p>
+        <h2 className="text-h3 font-bold">{t('dash.runsTitle')}</h2>
       </div>
 
       <div className="rows">

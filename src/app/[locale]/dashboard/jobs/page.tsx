@@ -2,6 +2,8 @@ import { asLocale, Locale } from '@/i18n/locales';
 import { getTranslator } from '@/i18n/dictionary';
 import { alternatesFor } from '@/misc/metadata';
 import { Metadata } from 'next';
+import { PageHead } from '@/components/Dashboard/kit';
+import { Trends } from '@/components/Dashboard/Trends';
 import { FC, Suspense } from 'react';
 
 import { JobHealth } from '@/components/Dashboard/JobHealth';
@@ -21,7 +23,7 @@ export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata>
   return {
     alternates: alternatesFor('/dashboard/jobs', locale),
     robots: { index: false, follow: false },
-    title: 'Jobs · Dashboard'
+    title: `${getTranslator(locale)('dash.nav.jobs')} · Dashboard`
   };
 };
 
@@ -47,7 +49,7 @@ export default async function JobsPage({ params }: MetaProps) {
   const locale = asLocale((await params).locale);
   const t = getTranslator(locale);
   const [healthResult, eventsubResult] = await Promise.all([
-    fetchJobHealth(),
+    fetchJobHealth(false, 30),
     fetchEventsubHealth()
   ]);
 
@@ -66,6 +68,7 @@ export default async function JobsPage({ params }: MetaProps) {
 
   return (
     <>
+      <PageHead title={t('dash.nav.jobs')} />
       <section className="enter pb-6">
         <JobHealth health={health} locale={locale} />
       </section>
@@ -74,6 +77,10 @@ export default async function JobsPage({ params }: MetaProps) {
         <Suspense fallback={<Sweeps sweeps={health.sweeps} eventsub={eventsub} locale={locale} />}>
           <Backlogs fallback={health.sweeps} eventsub={eventsub} locale={locale} />
         </Suspense>
+      </section>
+
+      <section className="enter pb-6">
+        <Trends series={health.series ?? null} days={30} locale={locale} />
       </section>
 
       <section className="enter pb-6">

@@ -5,24 +5,20 @@ import { FC, useState, useTransition } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import clsx from 'clsx';
 
+import { readableAudit as readable } from '@/utils/auditText';
 import { listAudit, type AuditView } from '@/actions/dashboard';
 import type { AuditEntry, AuditPage, AuditParty } from '@/utils/api/moddex/admin';
 
 const VIEWS: { id: AuditView; key: string }[] = [
   { id: 'everything', key: 'dash.auditEverything' },
   { id: 'actions', key: 'dash.auditActions' },
+  { id: 'money', key: 'dash.nav.money' },
+  { id: 'badges', key: 'dash.nav.badges' },
+  { id: 'patron', key: 'dash.nav.patrons' },
+  { id: 'codes', key: 'dash.codes.heading' },
+  { id: 'keys', key: 'dash.nav.keys' },
   { id: 'logins', key: 'dash.auditLogins' }
 ];
-
-// the stored message keeps the raw ids; on screen they read as the names the row already carries
-const readable = (row: AuditEntry): string =>
-  [row.actor, row.subject].reduce(
-    (text, party) =>
-      party?.login && party.id
-        ? text.replace(new RegExp(`\\b${party.id}\\b`, 'g'), party.name || party.login)
-        : text,
-    row.message
-  );
 
 const Who: FC<{ row: AuditEntry }> = ({ row }) => {
   const t = useT();
@@ -42,7 +38,7 @@ const Who: FC<{ row: AuditEntry }> = ({ row }) => {
 
   return (
     <LocaleLink
-      href={`/user/${party.login}`}
+      href={`/dashboard/members/${party.login}`}
       title={about ? t('dash.auditAbout') : t('dash.auditDidIt')}
       className={clsx('row-name text-ui', !about && 'font-bold')}
     >
@@ -52,7 +48,10 @@ const Who: FC<{ row: AuditEntry }> = ({ row }) => {
   );
 };
 
-export const AuditLog: FC<{ initial: AuditPage }> = ({ initial }) => {
+export const AuditLog: FC<{ initial: AuditPage; user?: { id: string; name: string } }> = ({
+  initial,
+  user
+}) => {
   const t = useT();
   const [view, setView] = useState<AuditView>('everything');
   const [page, setPage] = useState(initial);
@@ -64,7 +63,7 @@ export const AuditLog: FC<{ initial: AuditPage }> = ({ initial }) => {
     if (next === view) return;
 
     startTransition(async () => {
-      const result = await listAudit(next);
+      const result = await listAudit(next, undefined, user?.id);
       if (!result.ok) return;
 
       setView(next);
@@ -77,7 +76,7 @@ export const AuditLog: FC<{ initial: AuditPage }> = ({ initial }) => {
     if (!page.cursor) return;
 
     setBusy(true);
-    const next = await listAudit(view, page.cursor);
+    const next = await listAudit(view, page.cursor, user?.id);
     setBusy(false);
 
     if (!next.ok) return;
@@ -88,10 +87,29 @@ export const AuditLog: FC<{ initial: AuditPage }> = ({ initial }) => {
 
   return (
     <div className="panel-flush">
-      <div className="flex items-center gap-3 flex-wrap px-4 pb-5">
-        <h2 className="text-h2">{t('dash.auditLog')}</h2>
+      <div className="flex items-center gap-2 flex-wrap px-4 pb-5">
+        {user && (
+          <LocaleLink href="/dashboard/audit" className="option is-active">
+            {t('dash.auditOnly', { name: user.name })} ×
+          </LocaleLink>
+        )}
 
-        <span className="w-full sm:w-auto sm:ml-auto text-ui text-primary-400">
+        <nav aria-label={t('dash.auditFilter')} className="contents">
+          {VIEWS.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={view === option.id}
+              disabled={pending}
+              className={clsx('option', view === option.id && 'is-active')}
+              onClick={() => show(option.id)}
+            >
+              {t(option.key)}
+            </button>
+          ))}
+        </nav>
+
+        <span className="w-full lg:w-auto lg:ml-auto text-ui text-primary-400">
           {page.total === null
             ? t('dash.auditShown', { shown: t.number(rows.length) })
             : t('dash.auditShownOf', {
@@ -100,21 +118,6 @@ export const AuditLog: FC<{ initial: AuditPage }> = ({ initial }) => {
               })}
         </span>
       </div>
-
-      <nav aria-label={t('dash.auditFilter')} className="flex flex-wrap gap-2 px-4 pb-5">
-        {VIEWS.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            aria-pressed={view === option.id}
-            disabled={pending}
-            className={clsx('option', view === option.id && 'is-active')}
-            onClick={() => show(option.id)}
-          >
-            {t(option.key)}
-          </button>
-        ))}
-      </nav>
 
       <div className="rows">
         <div className="row-head cols-audit">
@@ -136,7 +139,9 @@ export const AuditLog: FC<{ initial: AuditPage }> = ({ initial }) => {
               <Who row={row} />
             </span>
 
-            <span className="text-ui text-primary-300 tabular">{t.dateTime(row.createdAt)}</span>
+            <span className="text-ui text-primary-300 tabular whitespace-nowrap">
+              {t.dateTime(row.createdAt)}
+            </span>
           </div>
         ))}
 
@@ -149,7 +154,12 @@ export const AuditLog: FC<{ initial: AuditPage }> = ({ initial }) => {
 
       {page.hasMore ? (
         <div className="px-4 py-4">
-          <button type="button" className="button" onClick={() => void more()} disabled={busy}>
+          <button
+            type="button"
+            className="btn btn-soft"
+            onClick={() => void more()}
+            disabled={busy}
+          >
             {busy ? t('dash.loading') : t('dash.loadMore')}
           </button>
         </div>

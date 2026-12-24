@@ -39,7 +39,9 @@ const REDIRECTS = [
   '/donate',
   '/donate/success',
   '/redeem',
-  '/redeem/[code]'
+  '/redeem/[code]',
+  '/dashboard/catalog',
+  '/dashboard/donations'
 ];
 
 // the tab urls re-export the profile page, metadata included

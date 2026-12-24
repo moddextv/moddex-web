@@ -84,33 +84,6 @@ export interface BadgeCounts {
 export const getBadgeCounts = (actor: string) =>
   call<BadgeCounts>('/v1/admin/badges/counts', { authenticated: true, actor });
 
-export interface LedgerEntry {
-  id: string;
-  userId: string | null;
-  login: string | null;
-  displayName: string | null;
-  donorName: string | null;
-  amountCents: number;
-  time: string | null;
-  status: string;
-}
-
-export interface Ledger {
-  items: LedgerEntry[];
-  limit: number;
-  hasMore: boolean;
-  cursor: string | null;
-}
-
-export const getDonationLedger = (
-  actor: string,
-  params: { limit?: number; cursor?: string } = {}
-) =>
-  call<Ledger>(`/v1/admin/donations${query(asParams(params))}`, {
-    authenticated: true,
-    actor
-  });
-
 export interface AuditParty {
   id: string;
   login: string;
@@ -138,7 +111,7 @@ export interface AuditPage {
 
 export const getAuditLog = (
   actor: string,
-  params: { limit?: number; cursor?: string; type?: string } = {}
+  params: { limit?: number; cursor?: string; type?: string; user?: string } = {}
 ) =>
   call<AuditPage>(`/v1/admin/audit${query(asParams(params))}`, {
     authenticated: true,
@@ -443,3 +416,140 @@ export const uploadAdminBadgeFile = (
     `/v1/admin/badges/${encodeURIComponent(slug)}/files/${encodeURIComponent(file)}`,
     { authenticated: true, method: 'PUT', actor, body: bytes, headers: { 'content-type': type } }
   );
+
+export interface AdminPerson {
+  id: string | null;
+  login: string | null;
+  displayName: string | null;
+  avatar: string | null;
+}
+
+export interface AdminOverview {
+  revenue: {
+    currency: string;
+    todayCents: number;
+    weekCents: number;
+    monthCents: number;
+    previousMonthCents: number;
+    totalCents: number;
+    payments: number;
+    payers: number;
+    byMonth: {
+      month: string;
+      totalCents: number;
+      supportCents: number;
+      designCents: number;
+      patronCents: number;
+    }[];
+  };
+  patrons: { active: number; paying: number; expiring: number; lapsed: number };
+  shop: { sold: number; sold30: number; unpaid: number; redeemed30: number; gifts30: number };
+  people: { signedIn: number; new7: number; new30: number; active7: number };
+  donations: { count30: number; cents30: number };
+  counts: { reversed30: number; channels: number; keys: number };
+}
+
+export const getAdminOverview = (actor: string) =>
+  call<AdminOverview>('/v1/admin/overview', { authenticated: true, actor });
+
+export interface PatronEntry extends AdminPerson {
+  until: string;
+  paidUntil: string | null;
+  source: 'subscription' | 'gift' | 'grant' | 'other';
+  paidCents: number;
+  firstPaidAt: string | null;
+  giftedMonths: number;
+  grantedDays: number;
+}
+
+export type PatronStatus = 'active' | 'expired' | 'all';
+
+export const getPatrons = (actor: string, status: PatronStatus) =>
+  call<{ items: PatronEntry[] }>(`/v1/admin/patrons${query(asParams({ status }))}`, {
+    authenticated: true,
+    actor
+  });
+
+export type PaymentKind = 'donation' | 'cart' | 'renewal';
+
+export interface PaymentEntry {
+  id: string;
+  kind: PaymentKind;
+  totalCents: number;
+  supportCents: number;
+  designCents: number;
+  patronCents: number;
+  currency: string;
+  paidAt: string | null;
+  reversedAt: string | null;
+  user: AdminPerson | null;
+}
+
+export interface PaymentPage {
+  items: PaymentEntry[];
+  hasMore: boolean;
+  before: string | null;
+}
+
+export const getPayments = (
+  actor: string,
+  params: { limit?: number; before?: string; kind?: PaymentKind } = {}
+) =>
+  call<PaymentPage>(`/v1/admin/payments${query(asParams(params))}`, {
+    authenticated: true,
+    actor
+  });
+
+export interface Member {
+  user: {
+    id: string;
+    login: string;
+    displayName: string;
+    avatar: string | null;
+    followers: number | null;
+    optedOut: boolean;
+    gone: boolean;
+    bot: boolean;
+    verified: boolean;
+    banned: { reason: string } | null;
+    createdAt: string | null;
+    rolesReadAt: string | null;
+  };
+  badges: Badge[];
+  chatBadge: { slug: string; name: string; animate: boolean } | null;
+  patron: { until: string; active: boolean; paidUntil: string | null; paid: boolean } | null;
+  grants: {
+    id: number;
+    days: number;
+    source: string;
+    reason: string | null;
+    by: string | null;
+    createdAt: string;
+    revokedAt: string | null;
+  }[];
+  giftsReceived: { months: number; badge: string | null; from: string | null; createdAt: string }[];
+  giftsSent: number;
+  designs: { slug: string; name: string; acquiredAt: string; paid: boolean }[];
+  donations: { totalCents: number; payments: number };
+  payments: {
+    id: string;
+    kind: PaymentKind;
+    totalCents: number;
+    paidAt: string;
+    reversedAt: string | null;
+  }[];
+  logins: { firstAt: string; lastAt: string; count: number } | null;
+  socials: { network: string; linkedAt: string }[];
+  connection: { connectedAt: string; revokedAt: string | null; syncedAt: string | null } | null;
+  redemptions: {
+    batchId: number;
+    name: string;
+    kind: string;
+    redeemedAt: string;
+    revokedAt: string | null;
+  }[];
+  audit: { id: string; type: string; message: string; createdAt: string }[];
+}
+
+export const getMember = (actor: string, login: string) =>
+  call<Member>(`/v1/admin/members/${encodeURIComponent(login)}`, { authenticated: true, actor });

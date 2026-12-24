@@ -212,19 +212,15 @@
     }
   },
   "dash": {
-    "account": "Compte",
     "accountsIndexed": "Comptes indexés",
-    "allRan": "tous exécutés",
     "amount": "Montant",
     "asOf": "au {date}",
-    "audit": "Audit",
     "auditAbout": "le compte concerné",
     "auditActions": "Actions",
     "auditDidIt": "qui l'a fait",
     "auditEmpty": "Rien d'enregistré sous ce filtre pour l'instant.",
     "auditEverything": "Tout",
     "auditFilter": "Filtre du journal d'audit",
-    "auditLog": "Journal d'audit",
     "auditLogins": "Connexions",
     "auditShown": "{shown} affichés",
     "auditShownOf": "{shown} affichés sur {total}",
@@ -237,63 +233,47 @@
     "backlogsNotCounted": "retards non comptés",
     "backup": "Sauvegarde",
     "badge": {
-      "alsoWrittenBy": "{name} est aussi écrit par {source} : une attribution manuelle tient jusqu'à la prochaine exécution, qui peut en décider autrement.",
-      "byHand": "posé à la main",
       "filter": "Filtrer la liste {name}",
-      "lead": "qui détient quoi, et qui peut l'attribuer",
-      "neverFetched": "jamais récupéré",
-      "nobodyHolds": "Personne ne détient <name>{name}</name> pour l'instant.",
-      "optedOut": "retiré de l'index",
       "owner": "propriétaire",
-      "protected": "protégé",
       "showAll": "Afficher les {count}",
       "signInFlag": "<name>{name}</name> est posé la première fois que le titulaire d'un compte se connecte ici : <name>{count}</name> comptes. On ne peut pas l'attribuer ici, car se connecter est tout ce qu'il affirme.",
-      "signedIn": "connecté",
       "twitchOwned": "<name>{name}</name> vient de twitch et est écrit par le balayage : c'est donc un décompte plutôt qu'une liste, <name>{count}</name> comptes. Personne ne peut l'attribuer ici, et en lister un million ne répondrait à rien.",
-      "unknownCount": "un nombre inconnu de"
+      "add": "Donner"
     },
-    "badges": "Badges",
-    "badgesPerAccount": "Badges par compte",
     "catalogueUnreadable": "Impossible de lire le catalogue.",
     "change": "Variation",
     "channel": "Chaîne",
-    "channels": "Chaînes",
     "conduitNoShard": "un conduit sans shard jette les évènements",
     "conn": {
       "never": "jamais",
       "neverHandedOver": "jamais transmise, et seule une reconnexion y remédie",
       "nobodyConnected": "Personne n'a encore connecté de chaîne. Les shards eventsub peuvent être en bonne santé pendant que ceci est vide. Ils répondent à des questions différentes.",
       "none": "aucune",
-      "nothingSubscribed": "connectée, rien d'abonné",
       "optedOut": "retiré de l'index",
-      "withdrew": "retirée",
-      "yes": "oui"
+      "capped": "Les {shown} plus récentes sur {total}.",
+      "nobodyWithdrew": "Personne ne s’est déconnecté.",
+      "until": "jusqu'au {date}",
+      "liveRoles": "en direct",
+      "liveCount": "Connectée",
+      "withdrawnCount": "Déconnectées",
+      "sharedCount": "Liste de mods partagée",
+      "unknown": "inconnu",
+      "viewLive": "Connectée",
+      "viewWithdrawn": "Déconnectées",
+      "eventsub": "EventSub"
     },
     "connected": "Connectée",
-    "connectedChannels": "Chaînes connectées",
     "connectionsUnreadable": "Impossible de lire les connexions.",
     "discover": "Découverte",
     "don": {
-      "anonymous": "anonyme",
-      "byDonor": "Par personne",
-      "byPayment": "Chaque don",
-      "donorsSummary": {
-        "one": "{count} personne avec un compte",
-        "other": "{count} personnes avec un compte"
-      },
       "latest": "Dernier",
-      "noAccountLinked": "aucun compte twitch n'était lié à ce don",
-      "payments": "Dons",
+      "payments": "Paiements",
       "place": "#",
-      "summary": "{shown} affichés · {total} comptés",
       "unlinked": "Sans compte lié : {total} sur {count} dons, hors classement.",
-      "view": "Vue",
       "who": "Qui"
     },
-    "donations": "Dons",
     "dueAnotherLook": "chaînes déjà lues, à revoir",
     "eventSub": "EventSub",
-    "givenBy": "Donné par",
     "jh": {
       "backupNote": "dump nocturne, vérifié et conservé 14 jours",
       "roleCountsNote": "les classements de navigation, reconstruits à {slot}",
@@ -301,9 +281,7 @@
     },
     "job": "Tâche",
     "jobHealthUnreadable": "Impossible de lire l'état des tâches.",
-    "jobs": "Tâches",
     "keys": {
-      "blurb": "Une clé sort un bot de la limite partagée par adresse et lui permet de demander la réindexation d une chaîne. Elle achète du débit et cette seule requête, jamais de la confiance : un bot avec clé voit exactement ce que voit le public.",
       "copy": "Copier la clé",
       "create": "Créer la clé",
       "createFailed": "La clé n a pas pu être créée.",
@@ -322,8 +300,14 @@
       "rotateFailed": "La clé n a pas pu être renouvelée.",
       "rotateTitle": "Renouveler cette clé ?",
       "shownOnce": "Copiez-la maintenant. Elle est affichée une seule fois et ne peut plus être relue.",
-      "tab": "Clés",
-      "unreadable": "Les clés n ont pas pu être lues."
+      "unreadable": "Les clés n ont pas pu être lues.",
+      "newTitle": "Nouvelle clé",
+      "created": "créée le {date}",
+      "used24": "utilisée ces dernières 24 heures",
+      "usageTitle": "Comment un bot l’utilise",
+      "active": "Clés actives",
+      "usedDay": "Utilisées aujourd’hui",
+      "never": "Jamais utilisées"
     },
     "last": "Dernier",
     "lastBackup": "Dernière sauvegarde",
@@ -341,22 +325,18 @@
     },
     "modList": "Liste des mods",
     "never": "jamais",
-    "nightlyJobs": "Tâches nocturnes",
     "noAccountCalled": "Aucun compte nommé {login}.",
     "noSnapshotYet": "pas encore d'instantané",
     "nothingRanIn": "rien n'a été exécuté dans le créneau {slot}",
     "nothingWritten": "rien n'a été écrit",
     "oldestNotRevisited": "chaîne la plus ancienne pas encore revisitée",
     "oneRunSoFar": "une exécution jusqu'ici",
-    "overview": "Vue d'ensemble",
     "queue": "File",
-    "ranOf": "{ran} sur {total}",
     "rate": "Débit",
     "readAgo": "lu {ago}",
     "roleCounts": "Décomptes de rôles",
     "runs": {
       "avg": "{avg} en moyenne",
-      "lead": "Comparé à sa propre moyenne sur sept jours. C'est la tendance qui vaut la lecture, car une durée isolée ne peut pas montrer une tâche qui déborde de sa fenêtre.",
       "nothingRecorded": "Rien d'enregistré pour l'instant. La première ligne arrive une fois que les tâches nocturnes ont tourné.",
       "rows": {
         "one": "{rows} ligne",
@@ -370,8 +350,6 @@
     "sections": "Sections du tableau de bord",
     "snapshot": "Instantané",
     "stale": "Périmé",
-    "status": "Statut",
-    "subscribed": "Abonné",
     "sw": {
       "discoverNote": "comptes qu'aucun balayage n'a jamais touchés, et c'est ce qui fait grandir l'index",
       "inScope": "{count} concernés",
@@ -451,17 +429,20 @@
       "takeBackTitle": "Annuler cette utilisation ?",
       "takeBackBody": "{login} perd les jours Patron et les badges donnés par ce code. Le code reste utilisé.",
       "takeBackFailed": "L’utilisation n’a pas pu être annulée.",
-      "loadFailed": "La liste n’a pas pu être chargée."
+      "loadFailed": "La liste n’a pas pu être chargée.",
+      "newCode": "Nouveau code",
+      "whatTitle": "Ce qu’il donne",
+      "howTitle": "Comment il est distribué",
+      "whenTitle": "Période de validité (facultatif)",
+      "noDays": "Aucun jour Patron"
     },
     "patron": {
       "heading": "Temps Patron",
-      "blurb": "Offrez des jours Patron à quelqu'un, avec une raison. Les admins sont Patron par leur rôle et n'en ont pas besoin. Le temps offert anime les badges dans le chat mais ne rend personne vert.",
       "days": "Jours",
       "reason": "Raison",
       "grant": "Accorder",
       "granted": "{login} est Patron jusqu'au {date}.",
       "failed": "Le temps n'a pas pu être accordé.",
-      "none": "Rien accordé pour le moment.",
       "viaCode": "par un code, à annuler sous Codes",
       "revoked": "repris",
       "takeBack": "Reprendre",
@@ -473,9 +454,6 @@
       "takeBackFailed": "Le temps n'a pas pu être repris."
     },
     "catalog": {
-      "tab": "Catalogue",
-      "heading": "Catalogue des badges",
-      "blurb": "Tous les badges. Un badge privé reste à ceux qui le possèdent mais quitte la boutique, la page des badges et le catalogue public. Un brouillon n’est visible qu’ici. Seul le propriétaire peut modifier.",
       "slug": "Slug",
       "name": "Nom",
       "price": "Prix en USD",
@@ -488,8 +466,6 @@
       "saleUntil": "En vente jusqu’au",
       "files": "Fichiers",
       "twinFiles": "Fichiers du jumeau animé",
-      "filesHint": "icon.svg est dessiné par le site, 1x, 2x et 4x.webp sont la marque du chat en 18, 36 et 72 pixels. Un fichier envoyé ici ne remplace rien de ce qui vient avec le site.",
-      "edit": "Modifier",
       "close": "Fermer",
       "delete": "Supprimer",
       "deleteTitle": "Supprimer {name} ?",
@@ -512,7 +488,186 @@
         "public": "Public",
         "private": "Privé",
         "draft": "Brouillon"
-      }
+      },
+      "newDesign": "Nouveau design",
+      "visibilityLabel": "Visibilité",
+      "sizes": "Tailles",
+      "chatSample": "voilà à quoi il ressemble dans le chat",
+      "saleWindow": "Période de vente",
+      "find": "Chercher un badge",
+      "nothing": "Aucun résultat."
+    },
+    "auditOnly": "Seulement {name}",
+    "members": {
+      "account": "Compte",
+      "active7": "Actifs sur 7 jours",
+      "anonymous": "anonyme",
+      "back": "Retour aux membres",
+      "banned": "Banni de Twitch",
+      "bot": "Bot",
+      "bought": "acheté",
+      "channel": "Chaîne",
+      "channelConnected": "connectée depuis le {date}",
+      "channelWithdrawn": "retirée le {date}",
+      "code": "Code {name}",
+      "created": "Compte Twitch depuis",
+      "designs": "Designs",
+      "donated": "Dons",
+      "firstSeen": "Première connexion",
+      "followers": "Followers",
+      "from": "de {login}",
+      "fromCode": "via un code",
+      "fullHistory": "Tout l'historique",
+      "giftDesign": "Design {name}",
+      "giftMonths": {
+        "one": "{count} mois Patron",
+        "other": "{count} mois Patron"
+      },
+      "giftsAndCodes": "Cadeaux et codes",
+      "giftsSent": "Cadeaux offerts",
+      "gone": "Compte supprimé",
+      "history": "Historique",
+      "lastSeen": "Dernière connexion",
+      "linked": "Liés",
+      "loginsCount": {
+        "one": "{count} connexion",
+        "other": "{count} connexions"
+      },
+      "money": "Argent",
+      "neverPatron": "Jamais Patron.",
+      "neverSignedIn": "jamais connecté",
+      "new30": "Nouveaux sur 30 jours",
+      "new7": "Nouveaux sur 7 jours",
+      "noDesigns": "Pas encore de designs.",
+      "noGifts": "Pas encore de cadeaux ni de codes.",
+      "notALogin": "Ce n'est pas un login Twitch.",
+      "notPaying": "ne paie pas",
+      "open": "Ouvrir",
+      "optedOut": "Désinscrit",
+      "paymentsCount": {
+        "one": "{count} paiement",
+        "other": "{count} paiements"
+      },
+      "profile": "Profil public",
+      "signedIn": "Déjà connectés",
+      "unreadable": "Impossible de charger ce membre.",
+      "verified": "Vérifié",
+      "wearing": "Porte {name} dans le chat.",
+      "wearingNone": "Ne porte aucun badge dans le chat.",
+      "patronByRole": "Patron grâce au rôle admin."
+    },
+    "nav": {
+      "audit": "Journal d'audit",
+      "badges": "Badges",
+      "channels": "Chaînes",
+      "codes": "Boutique et codes",
+      "jobs": "Tâches",
+      "keys": "Clés de bot",
+      "members": "Membres",
+      "overview": "Vue d'ensemble",
+      "patrons": "Patrons",
+      "payments": "Paiements",
+      "money": "Argent"
+    },
+    "ov": {
+      "all": "Tous",
+      "allGood": "Rien à faire",
+      "attention": "À regarder",
+      "backupLate": "La dernière sauvegarde est en retard.",
+      "connected": "connectées en ce moment",
+      "designs": "Designs",
+      "designsSold": "Designs vendus, 30 jours",
+      "latestActions": "Dernières actions",
+      "latestPayments": "Derniers paiements",
+      "newPeople": "Nouvelles connexions, 7 jours",
+      "noComparison": "rien à comparer pour l'instant",
+      "patron": "Patron",
+      "patrons": "Patrons actifs",
+      "patronsExpiring": {
+        "one": "{count} Patron expire cette semaine.",
+        "other": "{count} Patrons expirent cette semaine."
+      },
+      "paying": {
+        "one": "{count} payant",
+        "other": "{count} payants"
+      },
+      "redeemed": {
+        "one": "{count} code utilisé",
+        "other": "{count} codes utilisés"
+      },
+      "revenue30": "Revenus, 30 jours",
+      "revenueTitle": "Revenus",
+      "reversed": {
+        "one": "{count} paiement remboursé ou contesté en 30 jours.",
+        "other": "{count} paiements remboursés ou contestés en 30 jours."
+      },
+      "signedInTotal": {
+        "one": "{count} au total",
+        "other": "{count} au total"
+      },
+      "snapshotLate": "L'instantané de nuit a manqué son créneau.",
+      "support": "Dons",
+      "system": "Système",
+      "unreadable": "Impossible de charger la vue d'ensemble.",
+      "vsBefore": "{change} % par rapport aux 30 jours précédents",
+      "revenueTotal": "{total} au total"
+    },
+    "patrons": {
+      "active": "Actifs",
+      "ended": "terminé le {date}",
+      "expiring": "Expirent bientôt",
+      "giftedMonths": {
+        "one": "{count} mois offert",
+        "other": "{count} mois offerts"
+      },
+      "lapsed": "Expirés",
+      "none": "Personne ici.",
+      "paid": "{amount} payés",
+      "paying": "Payants",
+      "source": {
+        "gift": "Cadeau",
+        "grant": "Temps offert",
+        "other": "Autre",
+        "subscription": "Abonnement"
+      },
+      "unreadable": "Impossible de charger les Patrons.",
+      "until": "jusqu'au {date}",
+      "viewActive": "Actifs",
+      "viewAll": "Tous",
+      "viewExpired": "Expirés"
+    },
+    "pay": {
+      "all": "Tous",
+      "anonymous": "Sans compte",
+      "kind": {
+        "cart": "Panier",
+        "donation": "Don",
+        "renewal": "Renouvellement"
+      },
+      "month": "30 jours",
+      "none": "Pas encore de paiements.",
+      "reversed": "Remboursé",
+      "today": "Aujourd'hui",
+      "total": "Depuis le début",
+      "totalNote": {
+        "one": "{count} paiement de {payers} personnes",
+        "other": "{count} paiements de {payers} personnes"
+      },
+      "unreadable": "Impossible de charger les paiements.",
+      "viewPayments": "Paiements",
+      "viewSupporters": "Supporters",
+      "week": "7 jours"
+    },
+    "shop": {
+      "designs": "Designs",
+      "gifts": "Cadeaux",
+      "redeemed": "Codes utilisés",
+      "sold": "Designs vendus",
+      "sold30": {
+        "one": "{count} en 30 jours",
+        "other": "{count} en 30 jours"
+      },
+      "viaCode": "Designs via codes"
     }
   },
   "dashboard": {

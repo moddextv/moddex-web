@@ -14,6 +14,7 @@ import { signInOptions } from '@/utils/signIn';
 import { asLocale, localePath } from '@/i18n/locales';
 import { BadgeTile, ChatBadgePicker, Wearable } from '@/components/ChatBadgePicker';
 import { LocaleLink } from '@/components/UI/LocaleLink';
+import { Select } from '@/components/UI/Select';
 
 export type { Wearable };
 
@@ -1478,20 +1479,19 @@ export const Support: FC<{
                         </button>
                       ))}
                     </div>
-                    <label className="flex items-center gap-2 text-ui text-primary-400">
-                      {t('shopPage.sortLabel')}
-                      <select
+                    <div className="flex items-center gap-2 text-ui text-primary-400">
+                      <span aria-hidden="true">{t('shopPage.sortLabel')}</span>
+                      <Select
                         value={sort}
-                        onChange={(event) => setSort(event.target.value as Sort)}
-                        className="option !pr-2"
-                      >
-                        {SORTS.map((one) => (
-                          <option key={one} value={one}>
-                            {t(`shopPage.sort.${one}`)}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
+                        label={t('shopPage.sortLabel')}
+                        align="end"
+                        options={SORTS.map((one) => ({
+                          value: one,
+                          label: t(`shopPage.sort.${one}`)
+                        }))}
+                        onChange={setSort}
+                      />
+                    </div>
                   </div>
                   {giftingDesign && itemOf(giftingDesign) && (
                     <form

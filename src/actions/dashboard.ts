@@ -9,15 +9,24 @@ import {
   type ClientKeyEntry,
   getAuditLog,
   getConnections,
-  getDonationLedger,
   getDonorBoard,
   getJobHealth,
   type AuditPage,
   type ChannelConnections,
   type JobHealth,
-  type Ledger,
-  type DonorBoard
+  type DonorBoard,
+  getAdminOverview,
+  getPatrons,
+  getPayments,
+  getMember,
+  type AdminOverview,
+  type PatronEntry,
+  type PatronStatus,
+  type PaymentKind,
+  type PaymentPage,
+  type Member
 } from '@/utils/api/moddex/admin';
+import { ModdexApiError } from '@/utils/api/moddex/client';
 import { requirePermission } from '@/utils/authz';
 import { attempt } from '@/actions/attempt';
 import type { ActionResult } from '@/actions/result';
@@ -47,14 +56,6 @@ export async function fetchEventsubHealth(): Promise<ActionResult<EventsubHealth
   });
 }
 
-export async function listDonations(cursor?: string): Promise<ActionResult<Ledger>> {
-  return attempt('listDonations', async () => {
-    const { userId } = await admin();
-
-    return getDonationLedger(userId, { limit: 50, ...(cursor ? { cursor } : {}) });
-  });
-}
-
 export async function listDonors(): Promise<ActionResult<DonorBoard>> {
   return attempt('listDonors', async () => {
     const { userId } = await admin();
@@ -63,19 +64,33 @@ export async function listDonors(): Promise<ActionResult<DonorBoard>> {
   });
 }
 
-export type AuditView = 'actions' | 'logins' | 'everything';
+export type AuditView =
+  | 'actions'
+  | 'logins'
+  | 'everything'
+  | 'money'
+  | 'badges'
+  | 'patron'
+  | 'codes'
+  | 'keys';
 
 // the view decides the filter here rather than in the client, so an action id
 // cannot ask for a page the dashboard never offers
 const FILTERS: Record<AuditView, { type?: string; exclude?: string }> = {
   actions: { exclude: 'login' },
   logins: { type: 'login' },
-  everything: {}
+  everything: {},
+  money: { type: 'donation' },
+  badges: { type: 'badge,booster' },
+  patron: { type: 'patron' },
+  codes: { type: 'code' },
+  keys: { type: 'client-key' }
 };
 
 export async function listAudit(
   view: AuditView = 'actions',
-  cursor?: string
+  cursor?: string,
+  user?: string
 ): Promise<ActionResult<AuditPage>> {
   return attempt('listAudit', async () => {
     const { userId } = await admin();
@@ -83,7 +98,8 @@ export async function listAudit(
     return getAuditLog(userId, {
       limit: 50,
       ...(FILTERS[view] ?? FILTERS.actions),
-      ...(cursor ? { cursor } : {})
+      ...(cursor ? { cursor } : {}),
+      ...(user && /^\d{1,20}$/.test(user) ? { user } : {})
     });
   });
 }
@@ -129,5 +145,51 @@ export async function killClientKey(id: number): Promise<ActionResult<{ revoked:
     const { userId } = await admin();
 
     return revokeClientKey(userId, id);
+  });
+}
+
+export async function fetchOverview(): Promise<ActionResult<AdminOverview>> {
+  return attempt('fetchOverview', async () => {
+    const { userId } = await admin();
+
+    return getAdminOverview(userId);
+  });
+}
+
+export async function listPatrons(
+  status: PatronStatus = 'active'
+): Promise<ActionResult<{ items: PatronEntry[] }>> {
+  return attempt('listPatrons', async () => {
+    const { userId } = await admin();
+
+    return getPatrons(userId, status);
+  });
+}
+
+export async function listPayments(
+  before?: string,
+  kind?: PaymentKind
+): Promise<ActionResult<PaymentPage>> {
+  return attempt('listPayments', async () => {
+    const { userId } = await admin();
+
+    return getPayments(userId, {
+      limit: 50,
+      ...(before ? { before } : {}),
+      ...(kind ? { kind } : {})
+    });
+  });
+}
+
+export async function fetchMember(login: string): Promise<ActionResult<Member | null>> {
+  return attempt('fetchMember', async () => {
+    const { userId } = await admin();
+
+    try {
+      return await getMember(userId, login.trim().replace(/^@/, '').toLowerCase());
+    } catch (error) {
+      if (error instanceof ModdexApiError && error.status === 404) return null;
+      throw error;
+    }
   });
 }

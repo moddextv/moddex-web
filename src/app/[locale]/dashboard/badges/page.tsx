@@ -1,60 +1,56 @@
-import { asLocale } from '@/i18n/locales';
+import { asLocale, localePath } from '@/i18n/locales';
+import { redirect } from 'next/navigation';
 import { getTranslator } from '@/i18n/dictionary';
 import { alternatesFor } from '@/misc/metadata';
 import { Metadata } from 'next';
 
 import { BadgeManager } from '@/components/Dashboard/BadgeManager';
-import { MemberBadges } from '@/components/Dashboard/MemberBadges';
-import { listBadgeCatalogue, listBadgeCounts, listBadgeHolders } from '@/actions/badges';
+import { Card, PageHead } from '@/components/Dashboard/kit';
+import { listBadgeCatalogue, listBadgeCounts } from '@/actions/badges';
 
-interface MetaProps {
+interface Props {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ view?: string }>;
 }
 
-export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata> => {
+export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
   const locale = asLocale((await params).locale);
 
   return {
     alternates: alternatesFor('/dashboard/badges', locale),
     robots: { index: false, follow: false },
-    title: 'Badges · Dashboard'
+    title: `${getTranslator(locale)('dash.nav.badges')} · Dashboard`
   };
 };
 
-export default async function BadgesPage({ params }: MetaProps) {
-  const t = getTranslator(asLocale((await params).locale));
-  const [catalogueResult, countsResult, adminsResult] = await Promise.all([
+export default async function BadgesPage({ params, searchParams }: Props) {
+  const locale = asLocale((await params).locale);
+  const t = getTranslator(locale);
+  if ((await searchParams).view === 'catalog') redirect(localePath(locale, '/dashboard/codes'));
+
+  const head = <PageHead title={t('dash.nav.badges')} />;
+
+  const [catalogueResult, countsResult] = await Promise.all([
     listBadgeCatalogue(),
-    listBadgeCounts(),
-    // the only place the owner flag is published
-    listBadgeHolders('admin')
+    listBadgeCounts()
   ]);
-
   const catalogue = catalogueResult.ok ? catalogueResult.data : [];
-  const counts = countsResult.ok ? countsResult.data.counts : {};
-  const ownerId = adminsResult.ok
-    ? (adminsResult.data.find((holder) => holder.owner)?.id ?? undefined)
-    : undefined;
-
-  if (!catalogue.length) {
-    return (
-      <section className="enter pb-6">
-        <div className="panel">
-          <p className="text-read text-primary-300">{t('dash.catalogueUnreadable')}</p>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <>
-      <section className="enter pb-6">
-        <MemberBadges catalogue={catalogue} ownerId={ownerId} />
-      </section>
-
-      <section className="enter pb-6">
-        <BadgeManager catalogue={catalogue} counts={counts} />
-      </section>
+      {head}
+      {catalogue.length ? (
+        <div className="enter">
+          <BadgeManager
+            catalogue={catalogue}
+            counts={countsResult.ok ? countsResult.data.counts : {}}
+          />
+        </div>
+      ) : (
+        <Card>
+          <p className="text-ui text-primary-400">{t('dash.catalogueUnreadable')}</p>
+        </Card>
+      )}
     </>
   );
 }

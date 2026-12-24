@@ -46,13 +46,10 @@ export default async function DashboardLayout({ children, params }: LayoutProps)
   return (
     <main id="main" className="flex-grow">
       <Container>
-        <header className="enter pt-8 pb-4 sm:pt-12 sm:pb-6">
-          <h1 className="text-h1">{t('pages.dashboard')}</h1>
-        </header>
-
-        <DashboardNav isAdmin={session.user.perms >= permissions.admin} />
-
-        {children}
+        <div className="dash-shell pt-6 pb-12 sm:pt-10">
+          <DashboardNav isAdmin={session.user.perms >= permissions.admin} />
+          <div className="min-w-0">{children}</div>
+        </div>
       </Container>
     </main>
   );

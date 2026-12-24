@@ -4,10 +4,12 @@ import { alternatesFor } from '@/misc/metadata';
 import { Metadata } from 'next';
 
 import { AuditLog } from '@/components/Dashboard/AuditLog';
+import { PageHead, Card } from '@/components/Dashboard/kit';
 import { listAudit } from '@/actions/dashboard';
 
 interface MetaProps {
   params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ user?: string }>;
 }
 
 export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata> => {
@@ -16,27 +18,36 @@ export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata>
   return {
     alternates: alternatesFor('/dashboard/audit', locale),
     robots: { index: false, follow: false },
-    title: 'Audit log · Dashboard'
+    title: `${getTranslator(locale)('dash.nav.audit')} · Dashboard`
   };
 };
 
-export default async function AuditPage({ params }: MetaProps) {
+export default async function AuditPage({ params, searchParams }: MetaProps) {
   const t = getTranslator(asLocale((await params).locale));
-  const result = await listAudit('everything');
+  const asked = (await searchParams)?.user;
+  const user = asked && /^\d{1,20}$/.test(asked) ? asked : undefined;
+  const result = await listAudit('everything', undefined, user);
 
-  if (!result.ok) {
-    return (
-      <section className="enter pb-6">
-        <div className="panel">
-          <p className="text-read text-primary-300">{t('dash.auditUnreadable')}</p>
-        </div>
-      </section>
-    );
-  }
+  const party =
+    user && result.ok
+      ? result.data.items.flatMap((row) => [row.actor, row.subject]).find((one) => one?.id === user)
+      : undefined;
 
   return (
-    <section className="enter pb-6">
-      <AuditLog initial={result.data} />
-    </section>
+    <>
+      <PageHead title={t('dash.nav.audit')} />
+      {result.ok ? (
+        <div className="enter">
+          <AuditLog
+            initial={result.data}
+            user={user ? { id: user, name: party?.name || party?.login || user } : undefined}
+          />
+        </div>
+      ) : (
+        <Card>
+          <p className="text-ui text-primary-400">{t('dash.auditUnreadable')}</p>
+        </Card>
+      )}
+    </>
   );
 }

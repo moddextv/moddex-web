@@ -3,18 +3,12 @@
 import { Translator } from '@/i18n/translate';
 import { useT } from '@/i18n/context';
 import { FC, useState } from 'react';
-import { LocaleLink } from '@/components/UI/LocaleLink';
 
-import { Badges } from '@/components/User/Badges';
 import { Image } from '@/components/UI/Image';
-import { Avatar } from '@/components/UI/Avatar';
-import { SearchIcon } from '@/components/Icons';
-import { findAccount, flagAccountAsBot, unflagAccountAsBot } from '@/actions/bots';
+import { flagAccountAsBot, unflagAccountAsBot } from '@/actions/bots';
 import { makeAdmin, removeAdmin } from '@/actions/admins';
 import { grantUserBadge, revokeUserBadge } from '@/actions/badges';
-import { useAction } from '@/hooks/useAction';
-import type { BadgeCatalogueEntry } from '@/misc/badges';
-import type { User } from '@/misc/account';
+import type { Badge, BadgeCatalogueEntry } from '@/misc/badges';
 import { SOURCES, kindOf, wears } from './badgeRouting';
 
 // admin and bot are not the generic endpoint's to write
@@ -93,134 +87,66 @@ const Switch: FC<{
   </label>
 );
 
-export const MemberBadges: FC<{ catalogue: BadgeCatalogueEntry[]; ownerId?: string }> = ({
-  catalogue,
-  ownerId
-}) => {
+export const BadgeSwitches: FC<{
+  catalogue: BadgeCatalogueEntry[];
+  ownerId?: string;
+  userId: string;
+  badges: Badge[];
+}> = ({ catalogue, ownerId, userId, badges: first }) => {
   const t = useT();
-  const [login, setLogin] = useState('');
-  const [member, setMember] = useState<User | null>(null);
-  const [looked, setLooked] = useState(false);
+  const [badges, setBadges] = useState(first);
   const [busy, setBusy] = useState('');
 
-  const lookup = useAction(findAccount, {
-    onSuccess: (account) => {
-      setMember(account);
-      setLooked(true);
-    }
-  });
-
-  const search = (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!login.trim()) return;
-
-    setLooked(false);
-    void lookup.run(login.trim());
-  };
-
   const toggle = async (badge: string, on: boolean) => {
-    if (!member) return;
-
     setBusy(badge);
 
-    const result = await write(badge, member.id, on);
+    const result = await write(badge, userId, on);
 
     if (result.ok) {
       const granted = catalogue.find((one) => one.name === badge);
-      const next =
+      setBadges(
         on && granted
           ? [
-              ...(member.badges ?? []),
-              {
-                id: 0,
-                slug: granted.slug,
-                name: granted.name,
-                svg: granted.images.icon.svg
-              }
+              ...badges,
+              { id: 0, slug: granted.slug, name: granted.name, svg: granted.images.icon.svg }
             ]
-          : (member.badges ?? []).filter((one) => one.name !== badge);
-
-      setMember({ ...member, badges: next });
+          : badges.filter((one) => one.name !== badge)
+      );
     }
 
     setBusy('');
   };
 
   return (
-    <div className="panel-flush">
-      <div className="px-4 pb-4">
-        <h2 className="text-h2">{t('dash.badgesPerAccount')}</h2>
-      </div>
+    <div className="grid gap-2 sm:grid-cols-2">
+      {catalogue.map((badge) => {
+        const kind = kindOf(badge.name);
+        const on = wears(badges, badge.name);
 
-      <form onSubmit={search} className="flex items-center gap-3 flex-wrap px-4 pb-4">
-        <label className="search search-md w-full sm:w-72">
-          <SearchIcon size={16} color="text-primary-400" />
-          <input
-            value={login}
-            onChange={(event) => setLogin(event.target.value)}
-            placeholder={t('dash.twitchLogin')}
-            aria-label={t('dash.twitchLogin')}
-            autoComplete="off"
+        if (kind === 'flag')
+          return (
+            <Owned
+              key={badge.slug}
+              badge={badge}
+              on={on}
+              note={SOURCES[badge.name] ?? null}
+              t={t}
+            />
+          );
+
+        return (
+          <Switch
+            key={badge.slug}
+            badge={badge}
+            on={on}
+            locked={kind === 'admins' && !!ownerId && userId === ownerId}
+            note={SOURCES[badge.name] ?? null}
+            busy={busy === badge.name}
+            t={t}
+            onChange={(next: boolean) => void toggle(badge.name, next)}
           />
-        </label>
-
-        <button type="submit" className="btn btn-soft" disabled={lookup.pending || !login.trim()}>
-          {t('common.search')}
-        </button>
-      </form>
-
-      {looked && !member ? (
-        <p className="text-read text-primary-300 px-4 pb-5">
-          {t('dash.noAccountCalled', { login })}
-        </p>
-      ) : null}
-
-      {member ? (
-        <>
-          <div className="flex items-center gap-3 px-4 pb-4">
-            {member.avatar ? (
-              <Avatar src={member.avatar} name={member.login} size={36} className="w-9 h-9" />
-            ) : null}
-
-            <LocaleLink href={`/user/${member.login}`} className="text-base font-bold">
-              {member.name || member.login}
-            </LocaleLink>
-
-            <Badges badges={member.badges ?? []} size={18} className="shrink-0" />
-          </div>
-
-          <div className="grid gap-2 px-4 pb-5 sm:grid-cols-2">
-            {catalogue.map((badge) => {
-              const kind = kindOf(badge.name);
-              const on = wears(member.badges, badge.name);
-
-              if (kind === 'flag')
-                return (
-                  <Owned
-                    key={badge.slug}
-                    badge={badge}
-                    on={on}
-                    note={SOURCES[badge.name] ?? null}
-                    t={t}
-                  />
-                );
-
-              return (
-                <Switch
-                  key={badge.slug}
-                  badge={badge}
-                  on={on}
-                  locked={kind === 'admins' && !!ownerId && member.id === ownerId}
-                  note={SOURCES[badge.name] ?? null}
-                  busy={busy === badge.name}
-                  t={t}
-                  onChange={(next: boolean) => void toggle(badge.name, next)}
-                />
-              );
-            })}
-          </div>
-        </>
-      ) : null}
+        );
+      })}
     </div>
   );
 };
