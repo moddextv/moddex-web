@@ -1321,7 +1321,12 @@ export const Support: FC<{
                       role="group"
                       aria-label={t('shopPage.filterLabel')}
                     >
-                      {FILTERS.filter((one) => one !== 'owned' || me).map((one) => (
+                      {FILTERS.filter(
+                        (one) =>
+                          (one !== 'owned' || me) &&
+                          (one !== 'limited' || forSale.some((item) => item.until)) &&
+                          (one !== 'new' || forSale.some((item) => item.fresh))
+                      ).map((one) => (
                         <button
                           key={one}
                           type="button"

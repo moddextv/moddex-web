@@ -769,7 +769,9 @@
       "docs": "Les rangs et tout le reste que répond l'API sont dans la <link>documentation</link>.",
       "modof": "chaînes qu'un nom modère",
       "mods": "mods dans une chaîne",
-      "title": "Pour ton bot de chat"
+      "title": "Pour ton bot de chat",
+      "vips": "VIP d'une chaîne",
+      "modrank": "rang d'un pseudo selon les chaînes modérées"
     },
     "fills": {
       "action": "Indexer une chaîne",

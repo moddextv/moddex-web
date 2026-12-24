@@ -769,7 +769,9 @@
       "docs": "Ränge und alles andere, was die API beantwortet, stehen in den <link>Docs</link>.",
       "modof": "Kanäle, die ein Name moderiert",
       "mods": "Mods in einem Kanal",
-      "title": "Für deinen Chat-Bot"
+      "title": "Für deinen Chat-Bot",
+      "vips": "VIPs in einem Kanal",
+      "modrank": "Rang eines Namens nach moderierten Kanälen"
     },
     "fills": {
       "action": "Kanal indexieren",

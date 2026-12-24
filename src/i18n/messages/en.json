@@ -769,7 +769,9 @@
       "docs": "Ranks and everything else the api answers are in the <link>docs</link>.",
       "modof": "channels a name moderates",
       "mods": "mods in a channel",
-      "title": "For your chat bot"
+      "title": "For your chat bot",
+      "vips": "VIPs in a channel",
+      "modrank": "a name's rank by channels modded"
     },
     "fills": {
       "action": "Index a channel",
