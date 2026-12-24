@@ -190,8 +190,7 @@ export interface Membership {
   founder: { grantedAt: string | null } | null;
 }
 
-// the internal token is what makes an opted-out account say so, rather than
-// reading as a name that does not exist
+// the internal token lets an opt-out say so instead of 404
 export const getMembership = (login: string, channel: string) =>
   call<Membership>(`/v1/users/${encodeURIComponent(login)}/roles/${encodeURIComponent(channel)}`, {
     authenticated: true

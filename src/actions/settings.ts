@@ -15,8 +15,7 @@ import { attempt } from '@/actions/attempt';
 import type { ActionResult } from '@/actions/result';
 import { NETWORKS, type Network } from '@/misc/networks';
 
-// What the signed-in user may change about themselves. Every export here takes
-// its user from requireUserId and never from an argument.
+// every export takes its user from requireUserId, never an argument
 
 export async function setIgnoredUser(ignoreUser: boolean): Promise<ActionResult> {
   return attempt('setIgnoredUser', async () => {
@@ -44,8 +43,7 @@ export async function setChatBadgeAnimate(animate: boolean): Promise<ActionResul
   });
 }
 
-// One action for every social network, because `user_socials` is keyed by one.
-// The type is erased over the wire, so the list is checked at runtime too.
+// one action for all networks, the list checked at runtime
 export async function disconnect(network: Network): Promise<ActionResult> {
   return attempt('disconnect', async () => {
     if (!NETWORKS.includes(network)) {

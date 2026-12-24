@@ -21,8 +21,7 @@ export async function fetchSuggestions(term: string): Promise<Suggestion[]> {
       followers: user.followers ?? null
     }));
   } catch (error) {
-    // an api that has not shipped the endpoint yet answers 404, and a search
-    // bar that still routes on Enter is better than one that throws
+    // a 404 from an older api still lets Enter route
     if (error instanceof ModdexApiError) return [];
 
     throw error;

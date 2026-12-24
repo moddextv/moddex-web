@@ -18,8 +18,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 
   return {
     ...pageMetadata('/about', locale),
-    // absolute: the name already carries the brand, and the layout's
-    // template would otherwise print it twice
+    // absolute: the template would print the brand twice
     title: { absolute: t('pages.about', { brandName: config.brand.name }) },
     description: t('about.metaDescription', { domain: config.brand.domain })
   };

@@ -62,8 +62,7 @@ const SortHeader: FC<{
   );
 };
 
-// inside the role tabs the tab already carries the corner, the name and the
-// count, so repeating them here made three bands say the same thing
+// inside role tabs the tab already carries corner, name, count
 const PanelHeading: FC<{
   roleKey: RoleKey;
   title: string;
@@ -85,8 +84,7 @@ const PanelHeading: FC<{
   </div>
 );
 
-// three whole sentences rather than four fragments glued together, because
-// the pieces do not survive a translation in that order
+// whole sentences, fragments do not survive translation
 const hiddenByKey = (searching: boolean, filtering: boolean): string => {
   if (searching && filtering) return 'misc.hiddenBySearchAndFilters';
 

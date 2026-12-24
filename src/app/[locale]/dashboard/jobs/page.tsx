@@ -27,8 +27,7 @@ export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata>
   };
 };
 
-// measured against production: 0.16 s without the backlogs, 5.6 s with them,
-// because counting them is two scans of a 10.4M row table
+// 0.16 s without backlogs, 5.6 s with: two scans of roles
 const Backlogs: FC<{
   fallback: SweepHealth;
   eventsub: EventsubHealth | null;

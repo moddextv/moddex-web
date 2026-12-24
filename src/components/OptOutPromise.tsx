@@ -3,8 +3,7 @@
 import { useI18n } from '@/i18n/context';
 import { FC } from 'react';
 
-// a client component so the server pages that state this promise can still
-// render it without threading a locale through every one of them
+// client component so server pages need not pass a locale
 export const OptOutEffect: FC = () => {
   const { rich } = useI18n();
 

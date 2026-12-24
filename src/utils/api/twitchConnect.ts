@@ -144,9 +144,7 @@ export const fetchModeratedChannels = async (
 
     if (entries.length < size) return { channels, complete: true };
 
-    // a full page without a cursor either ends on an exact multiple of the page
-    // size or is a short read. one remainder cannot fill two different sizes, so
-    // walk the same position again one narrower rather than call it complete
+    // a full page without cursor may be short: retry one narrower
     if (reread) return { channels, complete: false };
 
     reread = true;

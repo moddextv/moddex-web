@@ -5,8 +5,7 @@ export const clock = (iso: string, t: Formatters, now: Date = new Date()): strin
 
 export const size = (bytes: number): string => `${Math.round(bytes / 1_048_576)} MB`;
 
-// floor, not round: rounding the minutes while the seconds are a remainder
-// printed 3339s as "56m 39s", which is a minute more than it took
+// floor, not round, or 3339s prints as 56m 39s
 export const duration = (value: number): string =>
   value >= 60 ? `${Math.floor(value / 60)}m ${value % 60}s` : `${value}s`;
 
@@ -18,8 +17,7 @@ export const backupLate = staleAfter;
 
 const DAILY_SECONDS = 86_400;
 
-// how many of the nightly jobs made their last slot, on the same grace as a
-// backup: a job running long is not an alert, a job not running at all is
+// a nightly job is late only when it missed its slot plus grace
 export const nightlyRuns = (
   runs: Record<string, { at: string }>,
   now: number = Date.now()

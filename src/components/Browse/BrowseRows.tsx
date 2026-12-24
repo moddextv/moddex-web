@@ -10,8 +10,7 @@ import clsx from 'clsx';
 
 type BrowseKind = 'channel' | 'account';
 
-// rendered from both a server page and a client list, so it takes the locale
-// rather than reaching for either half of the pair
+// takes the locale, rendered from server and client alike
 const HEADS: Record<BrowseKind, [string, string, string, string?]> = {
   channel: ['browse.heads.channel', 'browse.heads.mods', 'browse.heads.vips', 'browse.heads.read'],
   account: [

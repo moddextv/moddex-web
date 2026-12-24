@@ -30,9 +30,7 @@ export default async function LoginFailedPage({ params, searchParams }: PageProp
   const { error } = await searchParams;
   const session = await auth();
 
-  // a session means the sign-in worked, whatever the error parameter says: a
-  // replayed callback finds the one-time check already spent and reports a
-  // failure that has already succeeded
+  // a session means the sign-in worked, whatever the error says
   if (session?.user?.id) {
     redirect(localePath(locale, '/settings'));
   }

@@ -16,8 +16,7 @@ import clsx from 'clsx';
 
 export const dynamic = 'force-dynamic';
 
-// picking a role here is the same act as picking one on a profile, so it wears
-// the same chip rather than a second tab pattern
+// the same chip as a profile role picker
 const SCALES: { key: LeaderScale; corner: string | null; tone: string }[] = [
   { key: 'mod', corner: 'corner-tl', tone: 'text-mod' },
   { key: 'vip', corner: 'corner-br', tone: 'text-vip' },
@@ -53,8 +52,7 @@ export default async function LeaderboardPage({ params: routeParams, searchParam
   const t = getTranslator(locale);
   const params = await searchParams;
   const scale = params.scale && isScale(params.scale) ? params.scale : 'mod';
-  // people first: the mod and vip scales are almost entirely chat bots, and the
-  // api keeps `include` as its own default so a bot's rank stays what it is
+  // people first here, the api keeps include as its default
   const bots = params.bots === 'include' ? 'include' : 'exclude';
   const activeLabel = t(`leaderboard.scales.${scale}.label`);
 

@@ -70,8 +70,7 @@ export const useUserListView = (
   const filtering = !paged && isFiltering(filters);
   const filtered = !paged && (searching || filtering);
 
-  // filtered asks whether THIS component is hiding rows, canClear whether the
-  // person has anything to undo — a paged list is filtered by the server
+  // filtered: this component hides rows; canClear: something to undo
   const canClear = searching || isFiltering(filters);
 
   useEffect(() => {

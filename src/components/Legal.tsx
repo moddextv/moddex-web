@@ -75,8 +75,7 @@ const Sidebar: FC<{ sections: readonly Section[] }> = ({ sections }) => (
   </nav>
 );
 
-// /privacy and /tos are the same page with different clauses. Keeping the frame
-// here is what stops them drifting apart, which they had done in wording before.
+// one frame for /privacy and /tos so they cannot drift
 export const LegalPage: FC<{
   title: string;
   sections: readonly Section[];

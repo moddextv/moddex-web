@@ -10,8 +10,7 @@ import { FilterChoice, FilterGroup, FilterMenu } from '@/components/UI/FilterMen
 
 const PAGE = 25;
 
-// the label is a key, resolved where it is drawn — a constant table cannot
-// know the reader's language
+// labels are keys, resolved in the reader's language
 const CHANNEL_SORTS: { key: ChannelSort; label: string }[] = [
   { key: 'read', label: 'browse.sort.read' },
   { key: 'roles', label: 'browse.sort.roles' },

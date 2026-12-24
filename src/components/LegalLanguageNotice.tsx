@@ -2,8 +2,7 @@ import { DEFAULT_LOCALE, Locale } from '@/i18n/locales';
 import { getTranslator } from '@/i18n/dictionary';
 import { FC } from 'react';
 
-// the contract stays in one language, so every other locale says so rather than
-// leaving the reader to assume the page simply was not translated yet
+// the contract stays in one language and says so
 export const LegalLanguageNotice: FC<{ locale: Locale }> = ({ locale }) => {
   if (locale === DEFAULT_LOCALE) return null;
 

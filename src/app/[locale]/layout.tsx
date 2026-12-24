@@ -92,9 +92,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
 
   const known = isLocale(requested);
 
-  // withholding children is load-bearing: every page below reads its locale
-  // through asLocale, which falls back silently, so /nonsense/user/maersux
-  // would otherwise serve a real profile under a nonsense prefix
+  // withholding children is load-bearing, asLocale falls back silently
   const locale = known ? requested : DEFAULT_LOCALE;
 
   return (

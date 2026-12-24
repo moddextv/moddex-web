@@ -86,8 +86,7 @@ const MOTION = [
   ['reduced motion', 'all of it stops']
 ];
 
-// the shape the dashboard reads, with the trend that prompted the panel: role_counts
-// took 2171s over 8.2M rows and 3339s over 10.4M
+// role_counts took 2171s at 8.2M rows, 3339s at 10.4M
 const TRENDS = {
   role_counts: [2171, 2290, 2408, 2515, 2684, 2887, 3010, 3339],
   snapshot: [612, 604, 618, 609, 615, 601, 610, 607]

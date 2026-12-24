@@ -39,8 +39,7 @@ export const seedRoleLists = cache(
 export const isEmpty = (seed: Seed): boolean =>
   Object.values(seed).every((page) => page !== undefined && page.items.length === 0);
 
-// a seeded page carries `total` only when the api paginated it, so a short list
-// counts its own rows and a long one reports what the api said
+// total only when the api paged it, else count the rows
 export const roleTabs = (
   seed: Seed,
   tabs: readonly { key: RoleKey; label: string; role: RoleType }[],

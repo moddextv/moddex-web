@@ -32,8 +32,7 @@ import { attempt } from '@/actions/attempt';
 import type { ActionResult } from '@/actions/result';
 import { permissions } from '@/utils/permissions';
 
-// The reads behind /dashboard. Bots and admins are writes and keep their own
-// files; these two only look.
+// the reads behind /dashboard; writes keep their own files
 
 const admin = () => requirePermission(permissions.admin);
 
@@ -67,8 +66,7 @@ export async function listDonors(): Promise<ActionResult<DonorBoard>> {
 export type AuditView =
   'actions' | 'logins' | 'everything' | 'money' | 'badges' | 'patron' | 'codes' | 'keys';
 
-// the view decides the filter here rather than in the client, so an action id
-// cannot ask for a page the dashboard never offers
+// the view picks the filter here, so an action id cannot widen it
 const FILTERS: Record<AuditView, { type?: string; exclude?: string }> = {
   actions: { exclude: 'login' },
   logins: { type: 'login' },

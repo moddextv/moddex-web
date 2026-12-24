@@ -86,8 +86,7 @@ export async function call<T>(path: string, options: Options = {}): Promise<T> {
 
 async function settle<T>(res: Response, path: string, expect?: Check<unknown>): Promise<T> {
   if (!res.ok) {
-    // `code` is the api's stable slug and `message` is rewordable prose — branch
-    // on the slug, never on the sentence
+    // branch on the stable code, never on the message
     const body = await res
       .json()
       .then((j) => ({ message: j?.message ?? j?.error ?? res.statusText, code: j?.error ?? '' }))
