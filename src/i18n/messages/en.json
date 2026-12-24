@@ -550,8 +550,6 @@
       "signedIn": "Ever signed in",
       "unreadable": "Members unreadable",
       "verified": "Verified",
-      "wearing": "Wears {name} in chat.",
-      "wearingNone": "Wears no badge in chat.",
       "patronByRole": "Patron through the admin role.",
       "viewRecent": "Recently active",
       "viewNew": "Newest",
@@ -560,7 +558,10 @@
       "logins": {
         "one": "{count} sign-in",
         "other": "{count} sign-ins"
-      }
+      },
+      "chatBadge": "Chat badge",
+      "chatBadgeFailed": "Could not set the badge",
+      "nothingWearable": "Holds nothing wearable in chat"
     },
     "nav": {
       "audit": "Audit log",

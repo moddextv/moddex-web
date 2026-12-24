@@ -589,3 +589,29 @@ export const getMembers = (actor: string, sort: MemberSort) =>
     authenticated: true,
     actor
   });
+
+export interface MemberChatBadges {
+  available: { slug: string }[];
+  selected: string | null;
+  animate?: boolean;
+  patronUntil?: string | null;
+  patronVia?: 'admin' | null;
+}
+
+export const getMemberChatBadges = (actor: string, id: string) =>
+  call<MemberChatBadges>(`/v1/admin/members/by-id/${id}/chat-badges`, {
+    authenticated: true,
+    actor
+  });
+
+export const setMemberChatBadge = (
+  actor: string,
+  id: string,
+  body: { badge: string } | { animate: boolean }
+) =>
+  call<unknown>(`/v1/admin/members/by-id/${id}/chat-badge`, {
+    authenticated: true,
+    method: 'PUT',
+    actor,
+    body
+  });

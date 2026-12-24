@@ -19,12 +19,15 @@ import {
   type DonorBoard,
   getAdminOverview,
   getMembers,
+  getMemberChatBadges,
+  setMemberChatBadge as putMemberChatBadge,
   getPatrons,
   getPayments,
   getMember,
   type AdminOverview,
   type PatronEntry,
   type MemberEntry,
+  type MemberChatBadges,
   type MemberSort,
   type PatronStatus,
   type PaymentKind,
@@ -205,5 +208,37 @@ export async function fetchMember(login: string): Promise<ActionResult<Member | 
       if (error instanceof ModdexApiError && error.status === 404) return null;
       throw error;
     }
+  });
+}
+
+const TWITCH_ID = /^\d{1,20}$/;
+
+export async function fetchMemberChatBadges(id: string): Promise<ActionResult<MemberChatBadges>> {
+  return attempt('fetchMemberChatBadges', async () => {
+    const { userId } = await admin();
+    if (!TWITCH_ID.test(id)) throw new RangeError('not a twitch id');
+
+    return getMemberChatBadges(userId, id);
+  });
+}
+
+export async function setMemberChatBadge(id: string, badge: string): Promise<ActionResult> {
+  return attempt('setMemberChatBadge', async () => {
+    const { userId } = await admin();
+    if (!TWITCH_ID.test(id) || typeof badge !== 'string') throw new RangeError('bad input');
+
+    await putMemberChatBadge(userId, id, { badge });
+  });
+}
+
+export async function setMemberChatBadgeAnimate(
+  id: string,
+  animate: boolean
+): Promise<ActionResult> {
+  return attempt('setMemberChatBadgeAnimate', async () => {
+    const { userId } = await admin();
+    if (!TWITCH_ID.test(id) || typeof animate !== 'boolean') throw new RangeError('bad input');
+
+    await putMemberChatBadge(userId, id, { animate });
   });
 }

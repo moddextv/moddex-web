@@ -550,8 +550,6 @@
       "signedIn": "Déjà connectés",
       "unreadable": "Membres illisibles",
       "verified": "Vérifié",
-      "wearing": "Porte {name} dans le chat.",
-      "wearingNone": "Ne porte aucun badge dans le chat.",
       "patronByRole": "Patron grâce au rôle admin.",
       "viewRecent": "Actifs récemment",
       "viewNew": "Plus récents",
@@ -560,7 +558,10 @@
       "logins": {
         "one": "{count} connexion",
         "other": "{count} connexions"
-      }
+      },
+      "chatBadge": "Badge de chat",
+      "chatBadgeFailed": "Impossible de changer le badge",
+      "nothingWearable": "Rien à porter dans le chat"
     },
     "nav": {
       "audit": "Journal d'audit",

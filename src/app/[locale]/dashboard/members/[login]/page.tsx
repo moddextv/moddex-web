@@ -10,7 +10,10 @@ import { PatronTime } from '@/components/Dashboard/PatronTime';
 import { BadgeSwitches } from '@/components/Dashboard/MemberBadges';
 import { Avatar } from '@/components/UI/Avatar';
 import { LocaleLink } from '@/components/UI/LocaleLink';
-import { fetchMember } from '@/actions/dashboard';
+import { fetchMember, fetchMemberChatBadges } from '@/actions/dashboard';
+import { MemberChatBadge } from '@/components/Dashboard/MemberChatBadge';
+import { getBadges } from '@/utils/api/moddex/public';
+import { badgeNames } from '@/misc/badgeNames';
 import { listPatronGrants } from '@/actions/codes';
 import { listBadgeCatalogue, listBadgeHolders } from '@/actions/badges';
 import { readableAudit } from '@/utils/auditText';
@@ -72,6 +75,22 @@ export default async function MemberPage({ params }: Props) {
   const member = result.data;
   const { user } = member;
   const ownerId = admins.ok ? admins.data.find((holder) => holder.owner)?.id : undefined;
+  const [chat, publicCatalogue] = await Promise.all([
+    fetchMemberChatBadges(user.id),
+    getBadges().catch(() => [])
+  ]);
+  const names = badgeNames(publicCatalogue, t);
+  const twins = publicCatalogue.flatMap((entry) => (entry.staticOf ? [entry.staticOf] : []));
+  const wearable = chat.ok
+    ? chat.data.available.map((badge) => ({
+        slug: badge.slug,
+        name: names[badge.slug] ?? badge.slug
+      }))
+    : [];
+  const chatPatron = chat.ok
+    ? chat.data.patronVia === 'admin' ||
+      Boolean(chat.data.patronUntil && Date.parse(chat.data.patronUntil) > Date.now())
+    : false;
 
   return (
     <>
@@ -105,14 +124,24 @@ export default async function MemberPage({ params }: Props) {
 
       <div className="member-split">
         <div className="grid gap-6 min-w-0">
-          <Card
-            title={t('dash.nav.badges')}
-            blurb={
-              member.chatBadge
-                ? t('dash.members.wearing', { name: member.chatBadge.name })
-                : t('dash.members.wearingNone')
-            }
-          >
+          <Card title={t('dash.members.chatBadge')}>
+            {!chat.ok ? (
+              <p className="text-ui text-primary-400">{t('dash.members.unreadable')}</p>
+            ) : wearable.length === 0 ? (
+              <Empty>{t('dash.members.nothingWearable')}</Empty>
+            ) : (
+              <MemberChatBadge
+                userId={user.id}
+                badges={wearable}
+                selected={chat.data.selected}
+                animate={chat.data.animate ?? true}
+                patron={chatPatron}
+                twins={twins}
+              />
+            )}
+          </Card>
+
+          <Card title={t('dash.nav.badges')}>
             {catalogue.ok ? (
               <BadgeSwitches
                 catalogue={catalogue.data}

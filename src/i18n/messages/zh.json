@@ -550,8 +550,6 @@
       "signedIn": "曾經登入",
       "unreadable": "無法讀取成員",
       "verified": "已驗證",
-      "wearing": "在聊天室佩戴 {name}。",
-      "wearingNone": "在聊天室沒有佩戴徽章。",
       "patronByRole": "因管理員角色而成為 Patron。",
       "viewRecent": "最近活躍",
       "viewNew": "新加入",
@@ -560,7 +558,10 @@
       "logins": {
         "one": "{count} 次登入",
         "other": "{count} 次登入"
-      }
+      },
+      "chatBadge": "聊天徽章",
+      "chatBadgeFailed": "無法設定徽章",
+      "nothingWearable": "沒有可在聊天室配戴的徽章"
     },
     "nav": {
       "audit": "稽核紀錄",
