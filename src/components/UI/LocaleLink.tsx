@@ -28,10 +28,28 @@ export const LocaleLink: FC<LocaleLinkProps> = ({
   const internal = href.startsWith('/') && !href.startsWith('//');
   // a profile is a full server render, and a list shows hundreds of them
   const profile = /^\/(user|channel|u|c|compare)\//.test(href);
+  const url = internal ? path(href) : href;
+  // the router caches a rewritten english page by its /en path, so a query change renders stale
+  const hard = internal && url.includes('?') && !/^\/[a-z]{2}(\/|\?|$)/.test(url);
+
+  if (hard) {
+    return (
+      <a
+        href={url}
+        className={className}
+        target={target}
+        rel={rel}
+        title={title}
+        aria-current={pressed ? 'page' : undefined}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return (
     <Link
-      href={internal ? path(href) : href}
+      href={url}
       prefetch={profile ? false : undefined}
       className={className}
       target={target}
