@@ -230,7 +230,16 @@ export const BadgeManager: FC<{
 
           {listed &&
             (rows === null ? (
-              <p className="text-ui text-primary-400 py-8">{t('dash.loading')}</p>
+              <ul className="bm-rows" aria-busy="true" aria-label={t('dash.loading')}>
+                {Array.from({ length: 6 }, (_, index) => (
+                  <li key={index} className="bm-row">
+                    <span className="flex items-center gap-2.5">
+                      <span className="skeleton w-7 h-7 rounded-full" />
+                      <span className="skeleton h-3.5 w-28" />
+                    </span>
+                  </li>
+                ))}
+              </ul>
             ) : all.length === 0 ? (
               <p className="text-ui text-primary-400 py-8">{t('dash.patrons.none')}</p>
             ) : (

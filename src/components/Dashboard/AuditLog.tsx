@@ -53,7 +53,7 @@ export const AuditLog: FC<{ initial: AuditPage; user?: { id: string; name: strin
   user
 }) => {
   const t = useT();
-  const [view, setView] = useState<AuditView>('everything');
+  const [view, setView] = useState<AuditView>(user ? 'everything' : 'actions');
   const [page, setPage] = useState(initial);
   const [rows, setRows] = useState(initial.items);
   const [busy, setBusy] = useState(false);

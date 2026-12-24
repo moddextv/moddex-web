@@ -26,7 +26,7 @@ export default async function AuditPage({ params, searchParams }: MetaProps) {
   const t = getTranslator(asLocale((await params).locale));
   const asked = (await searchParams)?.user;
   const user = asked && /^\d{1,20}$/.test(asked) ? asked : undefined;
-  const result = await listAudit('everything', undefined, user);
+  const result = await listAudit(user ? 'everything' : 'actions', undefined, user);
 
   const party =
     user && result.ok
