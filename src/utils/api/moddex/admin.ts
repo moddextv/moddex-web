@@ -553,3 +553,23 @@ export interface Member {
 
 export const getMember = (actor: string, login: string) =>
   call<Member>(`/v1/admin/members/${encodeURIComponent(login)}`, { authenticated: true, actor });
+
+export interface ChatBadgeReadClient {
+  client: string;
+  hits: number;
+  peakAddresses: number;
+  lastDay: string;
+  series: number[];
+}
+
+export interface ChatBadgeReads {
+  days: number;
+  clients: ChatBadgeReadClient[];
+  daily: { day: string; hits: number; addresses: number }[];
+}
+
+export const getChatBadgeReads = (actor: string, days: number) =>
+  call<ChatBadgeReads>(`/v1/admin/chat-badges/reads${query({ days: String(days) })}`, {
+    authenticated: true,
+    actor
+  });

@@ -565,7 +565,8 @@
       "overview": "Vue d'ensemble",
       "patrons": "Patrons",
       "payments": "Paiements",
-      "money": "Argent"
+      "money": "Argent",
+      "reach": "Portée"
     },
     "ov": {
       "all": "Tous",
@@ -666,6 +667,20 @@
         "other": "{count} en 30 jours"
       },
       "viaCode": "Designs via codes"
+    },
+    "reach": {
+      "hitsToday": "Lectures aujourd'hui",
+      "clientsToday": "Clients aujourd'hui",
+      "addressesToday": "Adresses aujourd'hui",
+      "hitsTotal": "Lectures",
+      "perDay": "Lectures par jour",
+      "client": "Client",
+      "hits": "Lectures",
+      "peak": "Adresses, max.",
+      "lastSeen": "Dernière fois",
+      "today": "aujourd'hui",
+      "empty": "Aucune lecture comptée pour le moment.",
+      "unreadable": "Les lectures ne sont pas lisibles pour le moment."
     }
   },
   "dashboard": {
@@ -1403,7 +1418,29 @@
       "partner": "Un partenaire Twitch. Lu depuis Twitch.",
       "affiliate": "Un affilié Twitch. Lu depuis Twitch."
     },
-    "retired": "Plus en vente"
+    "retired": "Plus en vente",
+    "where": {
+      "title": "Où on les voit",
+      "body": "Les badges moddex ne sont pas que sur ce site. Ces chats et outils les affichent aussi.",
+      "live": "Disponible",
+      "soon": "Bientôt",
+      "kinds": {
+        "client": "Client de chat",
+        "overlay": "Overlay",
+        "extension": "Extension",
+        "tool": "Outil",
+        "community": "Communauté"
+      },
+      "about": {
+        "flosschat": "Overlay de chat pour OBS et le navigateur.",
+        "jilchat": "Client de chat pour ordinateur et web.",
+        "cyex": "Extension et deck pour Twitch.",
+        "vanity": "Essaie badges et paints sur ton propre pseudo.",
+        "discord": "Tes badges en rôles sur le serveur moddex.",
+        "bchat": "Overlay de chat pour les streams.",
+        "ffz": "L'add-on moddex pour FrankerFaceZ."
+      }
+    }
   },
   "shopPage": {
     "metaDescription": "Badges de chat pour {brandName} : des designs à toi pour de bon, animés pour les Patrons, et chacun peut être offert.",

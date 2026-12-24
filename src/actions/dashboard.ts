@@ -8,6 +8,8 @@ import {
   rotateClientKey,
   type ClientKeyEntry,
   getAuditLog,
+  getChatBadgeReads,
+  type ChatBadgeReads,
   getConnections,
   getDonorBoard,
   getJobHealth,
@@ -44,6 +46,14 @@ export async function fetchJobHealth(
     const { userId } = await admin();
 
     return getJobHealth(userId, withDepth, historyDays);
+  });
+}
+
+export async function fetchChatBadgeReads(days: number): Promise<ActionResult<ChatBadgeReads>> {
+  return attempt('fetchChatBadgeReads', async () => {
+    const { userId } = await admin();
+
+    return getChatBadgeReads(userId, days);
   });
 }
 

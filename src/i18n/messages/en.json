@@ -565,7 +565,8 @@
       "overview": "Overview",
       "patrons": "Patrons",
       "payments": "Payments",
-      "money": "Money"
+      "money": "Money",
+      "reach": "Reach"
     },
     "ov": {
       "all": "All",
@@ -666,6 +667,20 @@
         "other": "{count} in 30 days"
       },
       "viaCode": "Designs from codes"
+    },
+    "reach": {
+      "hitsToday": "Reads today",
+      "clientsToday": "Clients today",
+      "addressesToday": "Addresses today",
+      "hitsTotal": "Reads",
+      "perDay": "Reads per day",
+      "client": "Client",
+      "hits": "Reads",
+      "peak": "Addresses, peak",
+      "lastSeen": "Last seen",
+      "today": "today",
+      "empty": "No reads counted yet.",
+      "unreadable": "The reads cannot be read right now."
     }
   },
   "dashboard": {
@@ -1403,7 +1418,29 @@
       "partner": "A Twitch partner. Read from Twitch.",
       "affiliate": "A Twitch affiliate. Read from Twitch."
     },
-    "retired": "No longer sold"
+    "retired": "No longer sold",
+    "where": {
+      "title": "Where they show up",
+      "body": "moddex badges are not only on this site. These chats and tools show them too.",
+      "live": "Available",
+      "soon": "Coming",
+      "kinds": {
+        "client": "Chat client",
+        "overlay": "Overlay",
+        "extension": "Extension",
+        "tool": "Tool",
+        "community": "Community"
+      },
+      "about": {
+        "flosschat": "Chat overlay for OBS and the browser.",
+        "jilchat": "Chat client for desktop and web.",
+        "cyex": "Extension and deck for Twitch.",
+        "vanity": "Try badges and paints on your own name.",
+        "discord": "Your badges as roles on the moddex server.",
+        "bchat": "Chat overlay for streams.",
+        "ffz": "The moddex add-on for FrankerFaceZ."
+      }
+    }
   },
   "shopPage": {
     "metaDescription": "Chat badges for {brandName}: designs you keep for good, animated for Patrons, and every one of them can be gifted.",

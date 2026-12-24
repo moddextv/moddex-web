@@ -45,6 +45,12 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M8.5 12l2.5 2.5 4.5-5" />
     </>
   ),
+  reach: (
+    <>
+      <circle cx="12" cy="12" r="2" />
+      <path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5" />
+    </>
+  ),
   payments: (
     <>
       <rect x="2" y="5" width="20" height="14" rx="2" />
@@ -86,7 +92,7 @@ const ICONS: Record<string, ReactNode> = {
 
 const GROUPS = [
   ['overview'],
-  ['members', 'badges'],
+  ['members', 'badges', 'reach'],
   ['payments', 'patrons', 'codes'],
   ['channels', 'jobs', 'keys', 'audit']
 ];

@@ -5,6 +5,7 @@ import { badgeNames } from '@/misc/badgeNames';
 import { BadgeCatalogueEntry } from '@/misc/badges';
 import { getBadges } from '@/utils/api/moddex/public';
 import { onSale } from '@/misc/shop';
+import { CHAT_CLIENTS } from '@/misc/chatClients';
 import { Container } from '@/components/UI/Container';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Metadata } from 'next';
@@ -131,6 +132,51 @@ export default async function BadgesPage({ params }: PageProps) {
           <h1 className="text-h1 mb-3">{t('pages.badges')}</h1>
           <p className="text-lead text-primary-300 max-w-prose">{t('badgePage.lead')}</p>
         </header>
+
+        <section className="enter pb-8" aria-labelledby="block-where">
+          <h2 id="block-where" className="text-h2">
+            {t('badgePage.where.title')}
+          </h2>
+          <p className="text-read text-primary-300 max-w-prose mt-1 mb-4">
+            {t('badgePage.where.body')}
+          </p>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {CHAT_CLIENTS.map((client) => {
+              const inner = (
+                <>
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="text-ui font-semibold leading-tight">{client.name}</span>
+                    <span
+                      className={
+                        client.live ? 'text-micro text-mod' : 'text-micro text-primary-400'
+                      }
+                    >
+                      {t(client.live ? 'badgePage.where.live' : 'badgePage.where.soon')}
+                    </span>
+                  </span>
+                  <span className="text-micro text-primary-400 block mt-0.5">
+                    {t(`badgePage.where.kinds.${client.kind}`)}
+                  </span>
+                  <span className="text-ui text-primary-300 block mt-2">
+                    {t(`badgePage.where.about.${client.key}`)}
+                  </span>
+                </>
+              );
+
+              return (
+                <li key={client.key} className="panel !p-4">
+                  {client.url ? (
+                    <a href={client.url} target="_blank" rel="noopener" className="block group">
+                      {inner}
+                    </a>
+                  ) : (
+                    inner
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
 
         {BLOCKS.map((block, index) => {
           const listed = shown

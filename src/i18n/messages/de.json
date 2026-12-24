@@ -565,7 +565,8 @@
       "overview": "Übersicht",
       "patrons": "Patrons",
       "payments": "Zahlungen",
-      "money": "Geld"
+      "money": "Geld",
+      "reach": "Reichweite"
     },
     "ov": {
       "all": "Alle",
@@ -666,6 +667,20 @@
         "other": "{count} in 30 Tagen"
       },
       "viaCode": "Designs aus Codes"
+    },
+    "reach": {
+      "hitsToday": "Abrufe heute",
+      "clientsToday": "Clients heute",
+      "addressesToday": "Adressen heute",
+      "hitsTotal": "Abrufe",
+      "perDay": "Abrufe pro Tag",
+      "client": "Client",
+      "hits": "Abrufe",
+      "peak": "Adressen, max.",
+      "lastSeen": "Zuletzt",
+      "today": "heute",
+      "empty": "Noch keine Abrufe gezählt.",
+      "unreadable": "Die Abrufe sind gerade nicht lesbar."
     }
   },
   "dashboard": {
@@ -1403,7 +1418,29 @@
       "partner": "Ein Twitch-Partner. Von Twitch gelesen.",
       "affiliate": "Ein Twitch-Affiliate. Von Twitch gelesen."
     },
-    "retired": "Nicht mehr erhältlich"
+    "retired": "Nicht mehr erhältlich",
+    "where": {
+      "title": "Wo man sie sieht",
+      "body": "moddex-Badges gibt es nicht nur hier. Diese Chats und Tools zeigen sie auch.",
+      "live": "Verfügbar",
+      "soon": "Bald",
+      "kinds": {
+        "client": "Chat-Client",
+        "overlay": "Overlay",
+        "extension": "Erweiterung",
+        "tool": "Tool",
+        "community": "Community"
+      },
+      "about": {
+        "flosschat": "Chat-Overlay für OBS und den Browser.",
+        "jilchat": "Chat-Client für Desktop und Web.",
+        "cyex": "Erweiterung und Deck für Twitch.",
+        "vanity": "Badges und Paints am eigenen Namen ausprobieren.",
+        "discord": "Deine Badges als Rollen auf dem moddex-Server.",
+        "bchat": "Chat-Overlay für Streams.",
+        "ffz": "Das moddex-Add-on für FrankerFaceZ."
+      }
+    }
   },
   "shopPage": {
     "metaDescription": "Chat-Badges für {brandName}: Designs, die dir für immer gehören, animiert für Patrons, und jedes lässt sich verschenken.",

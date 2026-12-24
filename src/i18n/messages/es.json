@@ -565,7 +565,8 @@
       "overview": "Resumen",
       "patrons": "Patrons",
       "payments": "Pagos",
-      "money": "Dinero"
+      "money": "Dinero",
+      "reach": "Alcance"
     },
     "ov": {
       "all": "Todos",
@@ -666,6 +667,20 @@
         "other": "{count} en 30 días"
       },
       "viaCode": "Diseños de códigos"
+    },
+    "reach": {
+      "hitsToday": "Lecturas hoy",
+      "clientsToday": "Clientes hoy",
+      "addressesToday": "Direcciones hoy",
+      "hitsTotal": "Lecturas",
+      "perDay": "Lecturas por día",
+      "client": "Cliente",
+      "hits": "Lecturas",
+      "peak": "Direcciones, máx.",
+      "lastSeen": "Última vez",
+      "today": "hoy",
+      "empty": "Todavía no hay lecturas contadas.",
+      "unreadable": "Las lecturas no se pueden leer ahora."
     }
   },
   "dashboard": {
@@ -1403,7 +1418,29 @@
       "partner": "Un partner de Twitch. Leído de Twitch.",
       "affiliate": "Un afiliado de Twitch. Leído de Twitch."
     },
-    "retired": "Ya no está a la venta"
+    "retired": "Ya no está a la venta",
+    "where": {
+      "title": "Dónde se ven",
+      "body": "Las insignias de moddex no están solo en este sitio. Estos chats y herramientas también las muestran.",
+      "live": "Disponible",
+      "soon": "Próximamente",
+      "kinds": {
+        "client": "Cliente de chat",
+        "overlay": "Overlay",
+        "extension": "Extensión",
+        "tool": "Herramienta",
+        "community": "Comunidad"
+      },
+      "about": {
+        "flosschat": "Overlay de chat para OBS y el navegador.",
+        "jilchat": "Cliente de chat para escritorio y web.",
+        "cyex": "Extensión y deck para Twitch.",
+        "vanity": "Prueba insignias y paints en tu propio nombre.",
+        "discord": "Tus insignias como roles en el servidor de moddex.",
+        "bchat": "Overlay de chat para streams.",
+        "ffz": "El complemento de moddex para FrankerFaceZ."
+      }
+    }
   },
   "shopPage": {
     "metaDescription": "Insignias de chat para {brandName}: diseños tuyos para siempre, animados para Patrons, y cualquiera se puede regalar.",

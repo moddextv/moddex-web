@@ -1092,6 +1092,11 @@
 		align-items: center;
 	}
 
+	.cols-reach {
+		grid-template-columns: minmax(0, 1fr) 90px 110px minmax(0, 200px) 100px;
+		align-items: center;
+	}
+
 	.cols-donors {
 		grid-template-columns: 44px minmax(0, 1fr) 80px 120px 110px;
 	}
@@ -1106,6 +1111,14 @@
 		}
 
 		.cols-trends > :nth-child(4) {
+			display: none;
+		}
+
+		.cols-reach {
+			grid-template-columns: minmax(0, 1fr) 80px 90px;
+		}
+
+		.cols-reach > :nth-child(n + 4) {
 			display: none;
 		}
 

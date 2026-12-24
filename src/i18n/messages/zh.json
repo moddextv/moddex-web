@@ -565,7 +565,8 @@
       "overview": "總覽",
       "patrons": "Patron",
       "payments": "付款",
-      "money": "金額"
+      "money": "金額",
+      "reach": "觸及"
     },
     "ov": {
       "all": "全部",
@@ -666,6 +667,20 @@
         "other": "30 天內 {count}"
       },
       "viaCode": "來自兌換碼的設計"
+    },
+    "reach": {
+      "hitsToday": "今日讀取",
+      "clientsToday": "今日客戶端",
+      "addressesToday": "今日位址",
+      "hitsTotal": "讀取",
+      "perDay": "每日讀取",
+      "client": "客戶端",
+      "hits": "讀取",
+      "peak": "位址峰值",
+      "lastSeen": "最後出現",
+      "today": "今天",
+      "empty": "尚未計算到任何讀取。",
+      "unreadable": "目前無法讀取這些資料。"
     }
   },
   "dashboard": {
@@ -1403,7 +1418,29 @@
       "partner": "Twitch 合作夥伴。從 Twitch 讀取。",
       "affiliate": "Twitch 聯盟夥伴。從 Twitch 讀取。"
     },
-    "retired": "已停售"
+    "retired": "已停售",
+    "where": {
+      "title": "在哪裡看得到",
+      "body": "moddex 徽章不只出現在這個網站。這些聊天室和工具也會顯示它們。",
+      "live": "已支援",
+      "soon": "即將推出",
+      "kinds": {
+        "client": "聊天客戶端",
+        "overlay": "疊加層",
+        "extension": "擴充功能",
+        "tool": "工具",
+        "community": "社群"
+      },
+      "about": {
+        "flosschat": "適用於 OBS 和瀏覽器的聊天疊加層。",
+        "jilchat": "桌面版與網頁版聊天客戶端。",
+        "cyex": "Twitch 的擴充功能與面板。",
+        "vanity": "在自己的名字上試用徽章和 Paint。",
+        "discord": "你的徽章會成為 moddex 伺服器上的身分組。",
+        "bchat": "直播用的聊天疊加層。",
+        "ffz": "FrankerFaceZ 的 moddex 附加元件。"
+      }
+    }
   },
   "shopPage": {
     "metaDescription": "{brandName} 的聊天徽章：永久擁有的設計，Patron 可顯示動畫，每一個都能送人。",
