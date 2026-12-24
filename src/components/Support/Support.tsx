@@ -34,7 +34,7 @@ export interface Upcoming {
   until: string | null;
 }
 
-export interface Step {
+interface Step {
   slug: string;
   cents: number;
 }

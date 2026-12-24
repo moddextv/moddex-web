@@ -58,7 +58,7 @@ export const optional = (t: Translator, key: string | undefined | null): string 
   return text === key ? null : text;
 };
 
-export type Token = { text: string } | { tag: string; text: string };
+type Token = { text: string } | { tag: string; text: string };
 
 // one level, no nesting — a translator moves the linked words inside the sentence
 export const tokenize = (text: string): Token[] => {

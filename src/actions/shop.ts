@@ -279,7 +279,7 @@ const REFUSALS = new Set([
   'alreadyPatron'
 ]);
 
-export type CodeResult =
+type CodeResult =
   { gift: { days: number | null; badges: string[] } } | { url: string } | { refused: string };
 
 export async function redeemCode(

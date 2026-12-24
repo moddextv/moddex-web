@@ -147,7 +147,7 @@ export const takeGiftNotices = (userId: string) =>
     }
   );
 
-export type Redeemed =
+type Redeemed =
   | { ok: true; kind: 'gift'; days: number | null; badges: string[] }
   | { ok: true; kind: 'trial'; days: number; badges: string[]; codeId: number };
 

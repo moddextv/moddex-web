@@ -251,7 +251,7 @@ export const getTopDonation = () =>
     revalidate: 300
   });
 
-export interface SharedRole {
+interface SharedRole {
   only: number;
   shared: number;
   otherOnly: number;

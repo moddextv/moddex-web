@@ -1,5 +1,5 @@
 // FrankerFaceZ densities: 18, 36 and 72 px
-export type ChatUrls = { 1: string; 2: string; 4: string };
+type ChatUrls = { 1: string; 2: string; 4: string };
 
 // match on slug, name is display text
 export interface Badge {

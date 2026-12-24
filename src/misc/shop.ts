@@ -13,13 +13,13 @@ export const GIFTS = [
 export type PlanKey = (typeof PLANS)[number]['key'];
 export type GiftMonths = (typeof GIFTS)[number]['months'];
 
-export interface CartGift {
+interface CartGift {
   login: string;
   months: GiftMonths;
   anonymous: boolean;
 }
 
-export interface CartDesignGift {
+interface CartDesignGift {
   login: string;
   slug: string;
   anonymous: boolean;

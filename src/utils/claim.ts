@@ -1,4 +1,4 @@
-export type ClaimState = 'signIn' | 'connect' | null;
+type ClaimState = 'signIn' | 'connect' | null;
 
 // somebody else's profile gets no invitation, and a connected owner needs none
 export const claimState = (

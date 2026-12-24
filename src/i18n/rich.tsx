@@ -1,7 +1,7 @@
 import { Fragment, ReactNode } from 'react';
 import { tokenize, Translator, Vars } from './translate';
 
-export type Tags = Record<string, (chunk: string) => ReactNode>;
+type Tags = Record<string, (chunk: string) => ReactNode>;
 
 export interface RichTranslator {
   (key: string, tags: Tags, vars?: Vars): ReactNode;

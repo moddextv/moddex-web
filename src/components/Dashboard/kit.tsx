@@ -7,7 +7,7 @@ import type { AdminPerson } from '@/utils/api/moddex/admin';
 
 export type Tone = 'good' | 'warn' | 'bad' | 'quiet';
 
-export const toneText: Record<Tone, string> = {
+const toneText: Record<Tone, string> = {
   good: 'text-mod',
   warn: 'text-founder',
   bad: 'text-vip',

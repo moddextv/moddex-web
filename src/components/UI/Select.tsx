@@ -5,7 +5,7 @@ import clsx from 'clsx';
 
 import { ChevronDownIcon } from '@/components/Icons';
 
-export interface SelectOption<T extends string> {
+interface SelectOption<T extends string> {
   value: T;
   label: string;
   hint?: string;

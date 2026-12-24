@@ -7,7 +7,7 @@ import Link from 'next/link';
 import clsx from 'clsx';
 import { CSSProperties, FC } from 'react';
 
-export interface CareerStep {
+interface CareerStep {
   role: Role;
   at: string;
   channel: RoleUser;

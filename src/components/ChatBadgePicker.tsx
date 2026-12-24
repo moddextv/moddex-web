@@ -11,7 +11,7 @@ export interface Wearable {
 }
 
 // the chat marks that ship, at the density closest to the drawn size
-export const badgeSrc = (slug: string, animated: boolean, size: number) =>
+const badgeSrc = (slug: string, animated: boolean, size: number) =>
   `/badges/${slug}${animated ? '-animated' : ''}/${size <= 18 ? 1 : size <= 36 ? 2 : 4}x.webp`;
 
 export const BadgeTile: FC<{
