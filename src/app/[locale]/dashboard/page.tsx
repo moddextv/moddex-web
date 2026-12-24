@@ -6,7 +6,13 @@ import { Metadata } from 'next';
 import { auth } from '@/auth';
 import { Overview } from '@/components/Dashboard/Overview';
 import { PageHead } from '@/components/Dashboard/kit';
-import { fetchJobHealth, fetchOverview, listAudit, listPayments } from '@/actions/dashboard';
+import {
+  fetchJobHealth,
+  fetchOverview,
+  listAudit,
+  listMembers,
+  listPayments
+} from '@/actions/dashboard';
 import { permissions } from '@/utils/permissions';
 
 interface MetaProps {
@@ -39,11 +45,12 @@ export default async function DashboardPage({ params }: MetaProps) {
     );
   }
 
-  const [overview, health, payments, audit] = await Promise.all([
+  const [overview, health, payments, audit, members] = await Promise.all([
     fetchOverview(),
     fetchJobHealth(),
     listPayments(),
-    listAudit('actions')
+    listAudit('actions'),
+    listMembers('new')
   ]);
 
   return (
@@ -54,6 +61,7 @@ export default async function DashboardPage({ params }: MetaProps) {
         health={health.ok ? health.data : null}
         payments={payments.ok ? payments.data.items.slice(0, 6) : []}
         audit={audit.ok ? audit.data.items.slice(0, 6) : []}
+        members={members.ok ? members.data.items.slice(0, 6) : []}
         locale={locale}
       />
     </>

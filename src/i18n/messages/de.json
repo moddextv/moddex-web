@@ -561,7 +561,8 @@
       },
       "chatBadge": "Chat-Badge",
       "chatBadgeFailed": "Konnte das Badge nicht setzen",
-      "nothingWearable": "Hat nichts, was man im Chat tragen kann"
+      "nothingWearable": "Hat nichts, was man im Chat tragen kann",
+      "noMatch": "Niemand passt, Enter öffnet den Login trotzdem"
     },
     "nav": {
       "audit": "Audit-Log",
@@ -608,7 +609,8 @@
       "system": "Betrieb",
       "unreadable": "Die Übersicht konnte nicht geladen werden.",
       "vsBefore": "{change} % gegenüber den 30 Tagen davor",
-      "revenueSplit": "{year} in 12 Monaten · {total} insgesamt"
+      "revenueSplit": "{year} in 12 Monaten · {total} insgesamt",
+      "newMembers": "Neu dabei"
     },
     "patrons": {
       "active": "Aktiv",

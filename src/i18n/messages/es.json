@@ -561,7 +561,8 @@
       },
       "chatBadge": "Insignia de chat",
       "chatBadgeFailed": "No se pudo cambiar el badge",
-      "nothingWearable": "No tiene nada para llevar en el chat"
+      "nothingWearable": "No tiene nada para llevar en el chat",
+      "noMatch": "Nadie coincide, Enter abre el login igualmente"
     },
     "nav": {
       "audit": "Registro de auditoría",
@@ -608,7 +609,8 @@
       "system": "Sistema",
       "unreadable": "No se pudo cargar el resumen.",
       "vsBefore": "{change} % frente a los 30 días anteriores",
-      "revenueSplit": "{year} en 12 meses · {total} en total"
+      "revenueSplit": "{year} en 12 meses · {total} en total",
+      "newMembers": "Recién llegados"
     },
     "patrons": {
       "active": "Activos",

@@ -7,7 +7,13 @@ import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Card, Empty, Person, Pill, Stat, Stats, type Tone } from '@/components/Dashboard/kit';
 import { readableAudit } from '@/utils/auditText';
 import { backupLate, nightlyRuns, size } from '@/utils/jobHealth';
-import type { AdminOverview, AuditEntry, JobHealth, PaymentEntry } from '@/utils/api/moddex/admin';
+import type {
+  AdminOverview,
+  AuditEntry,
+  JobHealth,
+  PaymentEntry,
+  MemberEntry
+} from '@/utils/api/moddex/admin';
 
 const usd = (t: Translator, cents: number) => t.money(cents, 'USD');
 
@@ -143,8 +149,9 @@ export const Overview: FC<{
   health: JobHealth | null;
   payments: PaymentEntry[];
   audit: AuditEntry[];
+  members: MemberEntry[];
   locale: Locale;
-}> = ({ overview, health, payments, audit, locale }) => {
+}> = ({ overview, health, payments, audit, members, locale }) => {
   const t = getTranslator(locale);
   const notes = attention(health, t);
 
@@ -189,7 +196,7 @@ export const Overview: FC<{
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2 pb-6">
+      <div className="grid gap-6 lg:grid-cols-2 2xl:grid-cols-3 pb-6">
         <Card
           title={t('dash.ov.latestPayments')}
           action={
@@ -242,6 +249,30 @@ export const Overview: FC<{
                   <span className="text-ui line-clamp-2">{readableAudit(entry)}</span>
                   <span className="text-micro text-primary-400">
                     {entry.type} · {entry.createdAt ? t.ago(entry.createdAt) : ''}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
+        <Card
+          title={t('dash.ov.newMembers')}
+          action={
+            <LocaleLink href="/dashboard/members?view=new" className="btn btn-ghost">
+              {t('dash.ov.all')}
+            </LocaleLink>
+          }
+        >
+          {members.length === 0 ? (
+            <Empty>{t('dash.members.none')}</Empty>
+          ) : (
+            <ul className="dash-list">
+              {members.map((member) => (
+                <li key={member.id} className="flex items-center justify-between gap-3">
+                  <Person person={member} />
+                  <span className="text-micro text-primary-400 shrink-0">
+                    {t.ago(member.firstAt)}
                   </span>
                 </li>
               ))}

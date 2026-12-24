@@ -561,7 +561,8 @@
       },
       "chatBadge": "Badge de chat",
       "chatBadgeFailed": "Impossible de changer le badge",
-      "nothingWearable": "Rien à porter dans le chat"
+      "nothingWearable": "Rien à porter dans le chat",
+      "noMatch": "Personne ne correspond, Entrée ouvre quand même le pseudo"
     },
     "nav": {
       "audit": "Journal d'audit",
@@ -608,7 +609,8 @@
       "system": "Système",
       "unreadable": "Impossible de charger la vue d'ensemble.",
       "vsBefore": "{change} % par rapport aux 30 jours précédents",
-      "revenueSplit": "{year} sur 12 mois · {total} au total"
+      "revenueSplit": "{year} sur 12 mois · {total} au total",
+      "newMembers": "Nouveaux venus"
     },
     "patrons": {
       "active": "Actifs",

@@ -561,7 +561,8 @@
       },
       "chatBadge": "聊天徽章",
       "chatBadgeFailed": "無法設定徽章",
-      "nothingWearable": "沒有可在聊天室配戴的徽章"
+      "nothingWearable": "沒有可在聊天室配戴的徽章",
+      "noMatch": "沒有符合的成員，按 Enter 仍會開啟該帳號"
     },
     "nav": {
       "audit": "稽核紀錄",
@@ -608,7 +609,8 @@
       "system": "系統",
       "unreadable": "無法載入總覽。",
       "vsBefore": "與前 30 天相比 {change}%",
-      "revenueSplit": "近 12 個月 {year} · 累計 {total}"
+      "revenueSplit": "近 12 個月 {year} · 累計 {total}",
+      "newMembers": "新加入成員"
     },
     "patrons": {
       "active": "有效",
