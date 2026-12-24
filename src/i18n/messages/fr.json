@@ -1384,26 +1384,11 @@
     "from": "dès {amount}",
     "toShop": "Vers la boutique",
     "blocks": {
-      "kind": {
-        "title": "Quel genre de compte",
-        "body": "Dit ce qu’est un compte, avant tout ce qu’il a gagné."
-      },
-      "project": {
-        "title": "Le projet",
-        "body": "Les personnes qui construisent et font tourner moddex."
-      },
-      "earned": {
-        "title": "Gagnés ici",
-        "body": "Ce que quelqu’un a fait sur moddex : donner, se connecter, booster."
-      },
-      "twitch": {
-        "title": "De Twitch",
-        "body": "Ce que Twitch dit d’un compte. moddex ne fait que le lire."
-      },
-      "shop": {
-        "title": "Designs de la boutique",
-        "body": "Achetés une fois et à toi pour de bon, avec ou sans Patron."
-      }
+      "kind": "Quel genre de compte",
+      "project": "Le projet",
+      "earned": "Gagnés ici",
+      "twitch": "De Twitch",
+      "shop": "Designs de la boutique"
     },
     "how": {
       "bot": "Un bot de chat connu. L’équipe les ajoute à la main, pour qu’un bot ne passe jamais pour une personne.",
@@ -1421,24 +1406,13 @@
     "retired": "Plus en vente",
     "where": {
       "title": "Où on les voit",
-      "body": "Les badges moddex ne sont pas que sur ce site. Ces chats et outils les affichent aussi.",
       "live": "Disponible",
       "soon": "Bientôt",
       "kinds": {
         "client": "Client de chat",
         "overlay": "Overlay",
         "extension": "Extension",
-        "tool": "Outil",
-        "community": "Communauté"
-      },
-      "about": {
-        "flosschat": "Overlay de chat pour OBS et le navigateur.",
-        "jilchat": "Client de chat pour ordinateur et web.",
-        "cyex": "Extension et deck pour Twitch.",
-        "vanity": "Essaie badges et paints sur ton propre pseudo.",
-        "discord": "Tes badges en rôles sur le serveur moddex.",
-        "bchat": "Overlay de chat pour les streams.",
-        "ffz": "L'add-on moddex pour FrankerFaceZ."
+        "tool": "Outil"
       }
     }
   },

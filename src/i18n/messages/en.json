@@ -1384,26 +1384,11 @@
     "from": "from {amount}",
     "toShop": "To the shop",
     "blocks": {
-      "kind": {
-        "title": "What kind of account",
-        "body": "Says what an account is, before anything it earned."
-      },
-      "project": {
-        "title": "The project",
-        "body": "The people who build and run moddex."
-      },
-      "earned": {
-        "title": "Earned here",
-        "body": "Things somebody did on moddex: giving, signing in, boosting."
-      },
-      "twitch": {
-        "title": "From Twitch",
-        "body": "What Twitch says about an account. moddex only reads it."
-      },
-      "shop": {
-        "title": "Shop designs",
-        "body": "Bought once and yours for good, with or without Patron."
-      }
+      "kind": "What kind of account",
+      "project": "The project",
+      "earned": "Earned here",
+      "twitch": "From Twitch",
+      "shop": "Shop designs"
     },
     "how": {
       "bot": "A known chat bot. The team adds them by hand, so a bot never passes for a person.",
@@ -1421,24 +1406,13 @@
     "retired": "No longer sold",
     "where": {
       "title": "Where they show up",
-      "body": "moddex badges are not only on this site. These chats and tools show them too.",
       "live": "Available",
       "soon": "Coming",
       "kinds": {
         "client": "Chat client",
         "overlay": "Overlay",
         "extension": "Extension",
-        "tool": "Tool",
-        "community": "Community"
-      },
-      "about": {
-        "flosschat": "Chat overlay for OBS and the browser.",
-        "jilchat": "Chat client for desktop and web.",
-        "cyex": "Extension and deck for Twitch.",
-        "vanity": "Try badges and paints on your own name.",
-        "discord": "Your badges as roles on the moddex server.",
-        "bchat": "Chat overlay for streams.",
-        "ffz": "The moddex add-on for FrankerFaceZ."
+        "tool": "Tool"
       }
     }
   },

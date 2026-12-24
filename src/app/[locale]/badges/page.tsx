@@ -5,7 +5,7 @@ import { badgeNames } from '@/misc/badgeNames';
 import { BadgeCatalogueEntry } from '@/misc/badges';
 import { getBadges } from '@/utils/api/moddex/public';
 import { onSale } from '@/misc/shop';
-import { CHAT_CLIENTS } from '@/misc/chatClients';
+import { CHAT_CLIENTS, CLIENT_KINDS } from '@/misc/chatClients';
 import { Container } from '@/components/UI/Container';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Metadata } from 'next';
@@ -134,47 +134,52 @@ export default async function BadgesPage({ params }: PageProps) {
         </header>
 
         <section className="enter pb-8" aria-labelledby="block-where">
-          <h2 id="block-where" className="text-h2">
+          <h2 id="block-where" className="text-h2 mb-4">
             {t('badgePage.where.title')}
           </h2>
-          <p className="text-read text-primary-300 max-w-prose mt-1 mb-4">
-            {t('badgePage.where.body')}
-          </p>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {CHAT_CLIENTS.map((client) => {
-              const inner = (
-                <>
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="text-ui font-semibold leading-tight">{client.name}</span>
+            {CLIENT_KINDS.flatMap((kind) => CHAT_CLIENTS.filter((one) => one.kind === kind)).map(
+              (client) => {
+                const inner = (
+                  <>
+                    <span className="min-w-0">
+                      <span className="text-ui font-semibold block truncate">{client.name}</span>
+                      <span className="text-micro text-primary-400 block">
+                        {t(`badgePage.where.kinds.${client.kind}`)}
+                      </span>
+                    </span>
                     <span
                       className={
-                        client.live ? 'text-micro text-mod' : 'text-micro text-primary-400'
+                        client.live
+                          ? 'text-micro text-mod shrink-0'
+                          : 'text-micro text-primary-400 shrink-0'
                       }
                     >
                       {t(client.live ? 'badgePage.where.live' : 'badgePage.where.soon')}
                     </span>
-                  </span>
-                  <span className="text-micro text-primary-400 block mt-0.5">
-                    {t(`badgePage.where.kinds.${client.kind}`)}
-                  </span>
-                  <span className="text-ui text-primary-300 block mt-2">
-                    {t(`badgePage.where.about.${client.key}`)}
-                  </span>
-                </>
-              );
+                  </>
+                );
 
-              return (
-                <li key={client.key} className="panel !p-4">
-                  {client.url ? (
-                    <a href={client.url} target="_blank" rel="noopener" className="block group">
-                      {inner}
-                    </a>
-                  ) : (
-                    inner
-                  )}
-                </li>
-              );
-            })}
+                return (
+                  <li key={client.key}>
+                    {client.url ? (
+                      <a
+                        href={client.url}
+                        target="_blank"
+                        rel="noopener"
+                        className="panel !p-4 flex items-center justify-between gap-3 transition-colors hover:border-[var(--line-strong)]"
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <span className="panel !p-4 flex items-center justify-between gap-3">
+                        {inner}
+                      </span>
+                    )}
+                  </li>
+                );
+              }
+            )}
           </ul>
         </section>
 
@@ -191,12 +196,9 @@ export default async function BadgesPage({ params }: PageProps) {
               style={{ '--i': index + 1 } as CSSProperties}
               aria-labelledby={`block-${block.key}`}
             >
-              <h2 id={`block-${block.key}`} className="text-h2">
-                {t(`badgePage.blocks.${block.key}.title`)}
+              <h2 id={`block-${block.key}`} className="text-h2 mb-4">
+                {t(`badgePage.blocks.${block.key}`)}
               </h2>
-              <p className="text-read text-primary-300 max-w-prose mt-1 mb-4">
-                {t(`badgePage.blocks.${block.key}.body`)}
-              </p>
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {listed.map((badge) => (
                   <Card key={badge.slug} badge={badge} />

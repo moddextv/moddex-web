@@ -1,5 +1,6 @@
 // where moddex badges show; reads are the client keys /v1/admin/chat-badges/reads reports
-export type ClientKind = 'client' | 'overlay' | 'extension' | 'tool' | 'community';
+export const CLIENT_KINDS = ['client', 'overlay', 'tool', 'extension'] as const;
+export type ClientKind = (typeof CLIENT_KINDS)[number];
 
 export interface ChatClient {
   key: string;
@@ -12,14 +13,6 @@ export interface ChatClient {
 
 export const CHAT_CLIENTS: ChatClient[] = [
   {
-    key: 'flosschat',
-    name: 'FlossChat',
-    kind: 'overlay',
-    url: 'https://flosschat.app',
-    live: true,
-    reads: ['flosschat.app', 'gxufy.com']
-  },
-  {
     key: 'jilchat',
     name: 'JilChat',
     kind: 'client',
@@ -30,11 +23,20 @@ export const CHAT_CLIENTS: ChatClient[] = [
   {
     key: 'cyex',
     name: 'cyex',
-    kind: 'extension',
+    kind: 'client',
     url: 'https://cyex.tv',
     live: true,
     reads: ['cyex-deck', 'cyex.tv']
   },
+  {
+    key: 'flosschat',
+    name: 'FlossChat',
+    kind: 'overlay',
+    url: 'https://flosschat.app',
+    live: true,
+    reads: ['flosschat.app', 'gxufy.com']
+  },
+  { key: 'bchat', name: 'bChat', kind: 'overlay', live: false, reads: ['bchat-4uz.pages.dev'] },
   {
     key: 'vanity',
     name: 'Vanity Tester',
@@ -43,15 +45,6 @@ export const CHAT_CLIENTS: ChatClient[] = [
     live: true,
     reads: ['vanity tester', 'vanity.zonian.dev']
   },
-  {
-    key: 'discord',
-    name: 'Discord',
-    kind: 'community',
-    url: 'https://discord.gg/qhJEfAwRJ9',
-    live: true,
-    reads: []
-  },
-  { key: 'bchat', name: 'bChat', kind: 'overlay', live: false, reads: ['bchat-4uz.pages.dev'] },
   { key: 'ffz', name: 'FrankerFaceZ', kind: 'extension', live: false, reads: [] }
 ];
 

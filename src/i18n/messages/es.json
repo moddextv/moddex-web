@@ -1384,26 +1384,11 @@
     "from": "desde {amount}",
     "toShop": "A la tienda",
     "blocks": {
-      "kind": {
-        "title": "Qué tipo de cuenta",
-        "body": "Dice qué es una cuenta, antes de todo lo que ha ganado."
-      },
-      "project": {
-        "title": "El proyecto",
-        "body": "Las personas que construyen y mantienen moddex."
-      },
-      "earned": {
-        "title": "Ganadas aquí",
-        "body": "Lo que alguien hizo en moddex: aportar, iniciar sesión, boostear."
-      },
-      "twitch": {
-        "title": "De Twitch",
-        "body": "Lo que Twitch dice de una cuenta. moddex solo lo lee."
-      },
-      "shop": {
-        "title": "Diseños de la tienda",
-        "body": "Se compran una vez y son tuyos para siempre, con o sin Patron."
-      }
+      "kind": "Qué tipo de cuenta",
+      "project": "El proyecto",
+      "earned": "Ganadas aquí",
+      "twitch": "De Twitch",
+      "shop": "Diseños de la tienda"
     },
     "how": {
       "bot": "Un bot de chat conocido. El equipo los añade a mano, para que un bot nunca pase por una persona.",
@@ -1421,24 +1406,13 @@
     "retired": "Ya no está a la venta",
     "where": {
       "title": "Dónde se ven",
-      "body": "Las insignias de moddex no están solo en este sitio. Estos chats y herramientas también las muestran.",
       "live": "Disponible",
       "soon": "Próximamente",
       "kinds": {
         "client": "Cliente de chat",
         "overlay": "Overlay",
         "extension": "Extensión",
-        "tool": "Herramienta",
-        "community": "Comunidad"
-      },
-      "about": {
-        "flosschat": "Overlay de chat para OBS y el navegador.",
-        "jilchat": "Cliente de chat para escritorio y web.",
-        "cyex": "Extensión y deck para Twitch.",
-        "vanity": "Prueba insignias y paints en tu propio nombre.",
-        "discord": "Tus insignias como roles en el servidor de moddex.",
-        "bchat": "Overlay de chat para streams.",
-        "ffz": "El complemento de moddex para FrankerFaceZ."
+        "tool": "Herramienta"
       }
     }
   },

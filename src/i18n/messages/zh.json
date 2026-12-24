@@ -1384,26 +1384,11 @@
     "from": "{amount} 起",
     "toShop": "前往商店",
     "blocks": {
-      "kind": {
-        "title": "帳號類型",
-        "body": "先說明帳號是什麼，再談它贏得了什麼。"
-      },
-      "project": {
-        "title": "專案",
-        "body": "打造並營運 moddex 的人。"
-      },
-      "earned": {
-        "title": "在這裡獲得",
-        "body": "有人在 moddex 上做的事：贊助、登入、加成。"
-      },
-      "twitch": {
-        "title": "來自 Twitch",
-        "body": "Twitch 對帳號的標示。moddex 只是讀取。"
-      },
-      "shop": {
-        "title": "商店設計",
-        "body": "買一次就永遠是你的，有沒有 Patron 都一樣。"
-      }
+      "kind": "帳號類型",
+      "project": "專案",
+      "earned": "在這裡獲得",
+      "twitch": "來自 Twitch",
+      "shop": "商店設計"
     },
     "how": {
       "bot": "已知的聊天機器人。由團隊手動加入，讓機器人不會被當成真人。",
@@ -1421,24 +1406,13 @@
     "retired": "已停售",
     "where": {
       "title": "在哪裡看得到",
-      "body": "moddex 徽章不只出現在這個網站。這些聊天室和工具也會顯示它們。",
       "live": "已支援",
       "soon": "即將推出",
       "kinds": {
         "client": "聊天客戶端",
         "overlay": "疊加層",
         "extension": "擴充功能",
-        "tool": "工具",
-        "community": "社群"
-      },
-      "about": {
-        "flosschat": "適用於 OBS 和瀏覽器的聊天疊加層。",
-        "jilchat": "桌面版與網頁版聊天客戶端。",
-        "cyex": "Twitch 的擴充功能與面板。",
-        "vanity": "在自己的名字上試用徽章和 Paint。",
-        "discord": "你的徽章會成為 moddex 伺服器上的身分組。",
-        "bchat": "直播用的聊天疊加層。",
-        "ffz": "FrankerFaceZ 的 moddex 附加元件。"
+        "tool": "工具"
       }
     }
   },

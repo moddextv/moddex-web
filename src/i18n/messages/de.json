@@ -1384,26 +1384,11 @@
     "from": "ab {amount}",
     "toShop": "Zum Shop",
     "blocks": {
-      "kind": {
-        "title": "Was für ein Account",
-        "body": "Sagt, was ein Account ist, noch vor allem, was er sich verdient hat."
-      },
-      "project": {
-        "title": "Das Projekt",
-        "body": "Die Leute, die moddex bauen und betreiben."
-      },
-      "earned": {
-        "title": "Hier verdient",
-        "body": "Was jemand auf moddex getan hat: unterstützt, angemeldet, geboostet."
-      },
-      "twitch": {
-        "title": "Von Twitch",
-        "body": "Was Twitch über einen Account sagt. moddex liest es nur."
-      },
-      "shop": {
-        "title": "Shop-Designs",
-        "body": "Einmal gekauft und für immer deins, mit oder ohne Patron."
-      }
+      "kind": "Was für ein Account",
+      "project": "Das Projekt",
+      "earned": "Hier verdient",
+      "twitch": "Von Twitch",
+      "shop": "Shop-Designs"
     },
     "how": {
       "bot": "Ein bekannter Chat-Bot. Das Team trägt sie von Hand ein, damit kein Bot als Mensch durchgeht.",
@@ -1421,24 +1406,13 @@
     "retired": "Nicht mehr erhältlich",
     "where": {
       "title": "Wo man sie sieht",
-      "body": "moddex-Badges gibt es nicht nur hier. Diese Chats und Tools zeigen sie auch.",
       "live": "Verfügbar",
       "soon": "Bald",
       "kinds": {
         "client": "Chat-Client",
         "overlay": "Overlay",
         "extension": "Erweiterung",
-        "tool": "Tool",
-        "community": "Community"
-      },
-      "about": {
-        "flosschat": "Chat-Overlay für OBS und den Browser.",
-        "jilchat": "Chat-Client für Desktop und Web.",
-        "cyex": "Erweiterung und Deck für Twitch.",
-        "vanity": "Badges und Paints am eigenen Namen ausprobieren.",
-        "discord": "Deine Badges als Rollen auf dem moddex-Server.",
-        "bchat": "Chat-Overlay für Streams.",
-        "ffz": "Das moddex-Add-on für FrankerFaceZ."
+        "tool": "Tool"
       }
     }
   },
