@@ -429,75 +429,6 @@
 		padding: 0 14px;
 	}
 
-	.tip-deck {
-		--spread: 1;
-		position: relative;
-		display: grid;
-		place-items: center;
-		width: 320px;
-		height: 180px;
-	}
-
-	.tip-deck > * {
-		grid-area: 1 / 1;
-	}
-
-	.tip-deck:not(.is-locked):hover {
-		--spread: 1.14;
-	}
-
-	.tip-glow {
-		width: 150px;
-		height: 150px;
-		filter: blur(44px) saturate(1.6);
-		opacity: 0.42;
-		transform: translateX(calc(var(--mid) * var(--step) * -1));
-		animation: tip-fade 700ms var(--ease-deck) both;
-	}
-
-	.tip-card {
-		border-radius: var(--radius-lg);
-		transform: translateX(calc((var(--p) - var(--mid)) * var(--step) * var(--spread)))
-			translateY(calc(var(--p) * -3px)) scale(calc(1 - var(--p) * 0.05));
-		opacity: max(0.6, calc(1 - var(--p) * 0.06));
-		filter: drop-shadow(0 16px 24px rgb(0 0 0 / 0.45)) brightness(calc(1 - var(--p) * 0.08));
-		transition:
-			transform 620ms var(--ease-deck),
-			translate 220ms var(--ease-deck),
-			scale 160ms var(--ease-deck),
-			opacity 420ms var(--ease-deck),
-			filter 420ms var(--ease-deck);
-		animation: tip-deal 560ms var(--ease-deck) backwards;
-		animation-delay: calc(var(--p) * 40ms);
-	}
-
-	.tip-card:not(:disabled) {
-		cursor: pointer;
-	}
-
-	.tip-card:not(:disabled):hover {
-		translate: 0 -6px;
-	}
-
-	.tip-card:not(:disabled):active {
-		scale: 0.97;
-	}
-
-	.tip-deck.is-locked .tip-card,
-	.tip-deck.is-locked .tip-glow {
-		filter: grayscale(1);
-		opacity: 0.35;
-	}
-
-	.tip-pulse {
-		animation: tip-pulse 800ms var(--ease-deck);
-	}
-
-	.tip-swap,
-	.tip-amount {
-		animation: tip-rise 360ms var(--ease-deck) both;
-	}
-
 	.rank-move {
 		animation: rank-in 560ms var(--ease-deck) both;
 		animation-delay: min(calc(200ms + var(--i, 0) * 28ms), 800ms);
@@ -516,6 +447,19 @@
 		animation-delay: min(calc(320ms + var(--i, 0) * 28ms), 920ms);
 	}
 
+	@keyframes tip-rise {
+		from {
+			opacity: 0;
+			transform: translateY(5px);
+		}
+	}
+
+	@keyframes tip-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
 	@keyframes rank-in {
 		from {
 			opacity: 0;
@@ -530,8 +474,7 @@
 	}
 
 	/* ↑↑↓↓←→←→BA */
-	html.konami .badges img,
-	html.konami .tip-card img {
+	html.konami .badges img {
 		animation: konami 1.1s var(--ease-deck) infinite;
 	}
 
@@ -749,33 +692,6 @@
 		from {
 			opacity: 0;
 			transform: translateX(10px);
-		}
-	}
-
-	@keyframes tip-deal {
-		from {
-			opacity: 0;
-			transform: translateX(calc((var(--p) - var(--mid)) * var(--step) + 48px))
-				translateY(calc(var(--p) * -3px)) scale(0.86);
-		}
-	}
-
-	@keyframes tip-fade {
-		from {
-			opacity: 0;
-		}
-	}
-
-	@keyframes tip-pulse {
-		25% {
-			color: var(--text);
-		}
-	}
-
-	@keyframes tip-rise {
-		from {
-			opacity: 0;
-			transform: translateY(5px);
 		}
 	}
 
@@ -1052,16 +968,8 @@
 		grid-template-columns: minmax(0, 1fr) 90px 90px 110px;
 	}
 
-	.cols-badges {
-		grid-template-columns: minmax(0, 1fr) 130px 110px 86px;
-	}
-
 	.cols-leaders {
 		grid-template-columns: 56px minmax(0, 1fr) 76px 120px;
-	}
-
-	.row-head.cols-badges {
-		padding-top: 14px;
 	}
 
 	.found {
@@ -1184,14 +1092,6 @@
 		align-items: center;
 	}
 
-	.cols-connections {
-		grid-template-columns: minmax(0, 1fr) 120px 150px 100px;
-	}
-
-	.cols-donations {
-		grid-template-columns: minmax(0, 1fr) 120px 110px 110px;
-	}
-
 	.cols-donors {
 		grid-template-columns: 44px minmax(0, 1fr) 80px 120px 110px;
 	}
@@ -1201,14 +1101,6 @@
 	}
 
 	@media (max-width: 900px) {
-		.cols-badges {
-			grid-template-columns: minmax(0, 1fr) 86px;
-		}
-
-		.cols-badges > :nth-child(n + 2):not(:last-child) {
-			display: none;
-		}
-
 		.cols-trends {
 			grid-template-columns: 120px 80px minmax(0, 1fr);
 		}
@@ -1222,22 +1114,6 @@
 		}
 
 		.cols-jobs > :nth-child(3) {
-			display: none;
-		}
-
-		.cols-connections {
-			grid-template-columns: minmax(0, 1fr) 100px 120px;
-		}
-
-		.cols-connections > :nth-child(4) {
-			display: none;
-		}
-
-		.cols-donations {
-			grid-template-columns: minmax(0, 1fr) 100px 100px;
-		}
-
-		.cols-donations > :nth-child(3) {
 			display: none;
 		}
 
@@ -1260,22 +1136,6 @@
 	}
 
 	@media (max-width: 640px) {
-		.cols-connections {
-			grid-template-columns: minmax(0, 1fr) 100px;
-		}
-
-		.cols-connections > :nth-child(n + 3) {
-			display: none;
-		}
-
-		.cols-donations {
-			grid-template-columns: minmax(0, 1fr) 100px;
-		}
-
-		.cols-donations > :nth-child(n + 3) {
-			display: none;
-		}
-
 		.cols-people,
 		.cols-holders,
 		.cols-channels {
@@ -1745,12 +1605,6 @@
 	.dash-dot.is-draft {
 		background: transparent;
 		border: 1.5px dashed var(--text-alt);
-	}
-
-	.dash-nav-count {
-		font-size: 0.75rem;
-		font-weight: 700;
-		color: rgb(var(--vip-rgb));
 	}
 
 	.dash-strip {
@@ -2408,12 +2262,6 @@
 	.skeleton::after {
 		animation: none;
 	}
-
-	.tip-glow,
-	.tip-card,
-	.tip-pulse,
-	.tip-swap,
-	.tip-amount,
 	.rank-move,
 	.rank-move svg,
 	.profile-head .profile-avatar,
