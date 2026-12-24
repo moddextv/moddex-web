@@ -59,12 +59,7 @@ const roleParams = ({ role, ...rest }: RoleQuery): Record<string, string | undef
   );
 };
 
-/**
- * A stale channel read queues a scrape, and the queue's depth is what tells the
- * sweeps that people are waiting. A crawler walking every profile fills it with
- * demand nobody is waiting on, so the api is told to serve the read and queue
- * nothing. Only moddex-web knows the visitor's agent; the api cannot see it.
- */
+// a crawler read must not queue a refresh, only web sees the agent
 const crawlerHeaders = async (): Promise<Record<string, string>> => {
   try {
     const agent = (await headers()).get('user-agent') ?? '';

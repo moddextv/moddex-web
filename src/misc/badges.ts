@@ -1,10 +1,7 @@
-/** The chat mark at FrankerFaceZ's three densities: 18, 36 and 72 pixels. */
+// FrankerFaceZ densities: 18, 36 and 72 px
 export type ChatUrls = { 1: string; 2: string; 4: string };
 
-/**
- * A badge as it hangs off an account. `slug` is the stable key and `name` is
- * display text somebody may reword, so anything that matches, matches on slug.
- */
+// match on slug, name is display text
 export interface Badge {
   id: number;
   slug: string;
@@ -18,14 +15,7 @@ export interface BadgesProps {
   className?: string;
 }
 
-/**
- * What `GET /v1/badges` answers, which is NOT the badge that rides on a user.
- * The catalogue carries both drawings and no top-level `svg`; the lean one
- * carries `svg` and nothing else. Confusing the two is what broke `/dashboard`.
- *
- * The admin endpoints key on `name` — `WHERE name = ?` — so a grant, a revoke
- * and a count all speak `name` while the artwork comes from `slug`.
- */
+// the catalogue entry, not the lean badge on a user; admin keys on name
 export interface BadgeCatalogueEntry {
   slug: string;
   name: string;

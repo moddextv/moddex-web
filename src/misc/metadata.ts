@@ -22,13 +22,7 @@ export const openGraphFor = (
   url: localePath(locale, url)
 });
 
-/**
- * A page's canonical has to carry its locale, or every translation declares
- * itself a duplicate of the english one and none of them is ever indexed.
- *
- * `languages` is what tells a crawler the set is a translation rather than
- * repeated content, and `x-default` points at the unprefixed default.
- */
+// canonical plus hreflang, or translations read as duplicates
 export const alternatesFor = (
   url: string,
   locale: Locale = DEFAULT_LOCALE

@@ -9,13 +9,7 @@ const PRIVATE = ['/insights', '/dashboard', '/settings', '/design', '/api/'];
 // /u and /c redirect into the same profiles, so a list naming one needs both
 const PROFILES = ['/user', '/channel', '/u', '/c'];
 
-/**
- * Crawlers that walk the profile graph rather than reading the site. Profiles
- * are in no sitemap and a profile without roles is already noindex, so what
- * they collect is nothing this site asked to publish. Measured 2026-09-15:
- * ClaudeBot and Applebot together made 99 % of all traffic, ~17k requests an
- * hour, each url visited once, which is a full server render per request.
- */
+// crawlers that walk the profile graph, 99 % of traffic in 2026-09
 const PROFILE_CRAWLERS = [
   'ClaudeBot',
   'Applebot',
@@ -30,13 +24,7 @@ const PROFILE_CRAWLERS = [
 // an seo crawler brings no visitor, so it gets nothing at all
 const BLOCKED_CRAWLERS = ['AhrefsBot'];
 
-/**
- * The same page under three languages is three urls, and a crawler told about
- * one of them learns nothing about the other two. Only paths that actually
- * carry a locale are expanded: /insights and /api are served by something other
- * than a page, and naming a locale beside them is exactly what the allowlist in
- * routes.mjs exists to prevent.
- */
+// only paths that carry a locale are expanded, see routes.mjs
 const localized = (path: string): string[] => {
   const segment = path.split('/')[1] ?? '';
 

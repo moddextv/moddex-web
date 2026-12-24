@@ -14,13 +14,7 @@ interface LocaleLinkProps {
   children: ReactNode;
 }
 
-/**
- * An internal link that keeps the reader in the language they are reading.
- *
- * A client component on purpose: server components cannot reach the context,
- * and threading the locale into every call site is what this exists to avoid.
- * An absolute or external href is passed through untouched.
- */
+// keeps the reader in their locale; absolute hrefs pass through
 export const LocaleLink: FC<LocaleLinkProps> = ({
   href,
   className,

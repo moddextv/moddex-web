@@ -198,7 +198,7 @@ export interface ClientKeyEntry {
 export const getClientKeys = (actor: string) =>
   call<{ items: ClientKeyEntry[] }>('/v1/admin/client-keys', { authenticated: true, actor });
 
-/** The reply carries `key` and it is the only time it exists — it is not stored. */
+// the key exists only in this reply
 export const createClientKey = (actor: string, label: string) =>
   call<{ id: number; prefix: string; label: string; key: string }>('/v1/admin/client-keys', {
     authenticated: true,
@@ -207,7 +207,7 @@ export const createClientKey = (actor: string, label: string) =>
     body: { label }
   });
 
-/** Same row, new secret. The old one stops working the moment this returns. */
+// same row, new secret, the old one dies on return
 export const rotateClientKey = (actor: string, id: number) =>
   call<{ id: number; prefix: string; label: string; key: string }>(
     `/v1/admin/client-keys/${id}/rotate`,
@@ -276,7 +276,7 @@ export interface NewCodeBatch {
 export const getCodeBatches = (actor: string) =>
   call<{ items: CodeBatch[] }>('/v1/admin/codes', { authenticated: true, actor });
 
-/** The reply carries the codes in clear, and it is the only time they exist. */
+// the codes exist in clear only in this reply
 export const createCodeBatch = (actor: string, batch: NewCodeBatch) =>
   call<{ id: number; codes: string[] }>('/v1/admin/codes', {
     authenticated: true,

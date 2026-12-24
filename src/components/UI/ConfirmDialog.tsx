@@ -13,7 +13,7 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-/** Carries no words of its own: every label is passed in, so it stays translatable. */
+// every label is passed in so it stays translatable
 export const ConfirmDialog: FC<ConfirmDialogProps> = ({
   open,
   title,

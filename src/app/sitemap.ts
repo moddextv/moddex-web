@@ -33,16 +33,7 @@ const browsePaths = (axis: BrowseAxis, total: number): string[] => {
 const absolute = (locale: string, path: string) =>
   `${config.brand.url}${localePath(locale as never, path)}`;
 
-/**
- * Google wants every language version listed as its own entry, each carrying the
- * whole set of alternates including itself. Listing only the english url with
- * the others hanging off it is the shape that reads as complete and is not: it
- * announces the translations without offering them a place in the index.
- *
- * Until 2026-08-26 this file emitted the english tree alone, so `/de/rangliste`
- * could only be found by crawling an english page and following the hreflang in
- * its head. That works, and it is slower than saying so here.
- */
+// every language as its own entry carrying the full alternate set
 const entries = (path: string): MetadataRoute.Sitemap => {
   const languages = {
     ...Object.fromEntries(LOCALES.map((locale) => [locale, absolute(locale, path)])),

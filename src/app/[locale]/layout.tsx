@@ -40,11 +40,7 @@ const localeHints = () =>
     })
   ) as Record<Locale, LocaleHintCopy>;
 
-/**
- * A layout may not export a static `metadata` here: the title, the description
- * and og:locale all depend on which language is being served, and a constant
- * would put english ones on every german page.
- */
+// metadata depends on the locale, so no static export here
 export const generateMetadata = async ({ params }: LayoutProps): Promise<Metadata> => {
   const requested = (await params).locale;
   const locale = asLocale(requested);

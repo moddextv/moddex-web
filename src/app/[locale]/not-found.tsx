@@ -10,15 +10,7 @@ export const metadata: Metadata = {
   title: 'not found'
 };
 
-/**
- * For a `notFound()` thrown by a page below. It renders OUTSIDE the layout that
- * threw, so it mounts its own provider and shell or it renders nothing at all —
- * which is what the blank 404 used to be.
- *
- * It must stay SYNCHRONOUS. An async not-found renders an empty document here,
- * with no error and nothing in the log, so `Header` cannot be used: it awaits
- * the session. `TRAPS.md` 237.
- */
+// renders outside the layout and must stay synchronous, TRAPS.md 237
 export default function NotFoundPage() {
   const dictionary = dictionaryOf(DEFAULT_LOCALE);
 

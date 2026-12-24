@@ -2,13 +2,7 @@ import type { Badge } from '@/misc/badges';
 
 type Kind = 'admins' | 'bots' | 'badge' | 'flag';
 
-/**
- * A flag badge is a column on the account rather than a `user_badges` row, so it
- * is read and never granted: the api answers a grant with 409 and the holders
- * list with a count and no roster. Routing one to the ordinary panel is what put
- * "nobody holds verified" under a chip reading 31, and a toggle beside it that
- * could only ever fail.
- */
+// a flag badge is a column, read and never granted
 const KINDS: Record<string, Kind> = {
   admin: 'admins',
   bot: 'bots',
