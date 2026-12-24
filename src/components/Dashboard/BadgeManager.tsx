@@ -5,6 +5,7 @@ import { FC, FormEvent, useCallback, useEffect, useMemo, useState, useTransition
 import clsx from 'clsx';
 
 import { Person } from '@/components/Dashboard/kit';
+import { ConfirmButton } from '@/components/Dashboard/Confirm';
 import { SearchIcon } from '@/components/Icons';
 import { flagAccountAsBot, listBots, unflagAccountAsBot } from '@/actions/bots';
 import { makeAdmin, removeAdmin } from '@/actions/admins';
@@ -26,11 +27,14 @@ const managed = (badge: BadgeCatalogueEntry) =>
 export const BadgeManager: FC<{
   catalogue: BadgeCatalogueEntry[];
   counts: Record<string, number | null>;
-}> = ({ catalogue, counts: initialCounts }) => {
+  initial?: string;
+}> = ({ catalogue, counts: initialCounts, initial }) => {
   const { t } = useI18n();
   const badges = useMemo(() => catalogue.filter(managed), [catalogue]);
   const [counts, setCounts] = useState(initialCounts);
-  const [selected, setSelected] = useState(badges[0]?.name ?? '');
+  const [selected, setSelected] = useState(
+    badges.find((one) => one.slug === initial)?.name ?? badges[0]?.name ?? ''
+  );
   const [rows, setRows] = useState<Row[] | null>(null);
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -111,11 +115,32 @@ export const BadgeManager: FC<{
     );
 
   const pick = (name: string) => {
+    const slug = badges.find((one) => one.name === name)?.slug;
+    if (slug) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('badge', slug);
+      window.history.replaceState(null, '', url);
+    }
     setSelected(name);
     setRows(null);
     setQuery('');
     setShowAll(false);
     setProblem('');
+  };
+
+  const exportCsv = () => {
+    const cell = (value: string | null) => `"${(value ?? '').replace(/"/g, '""')}"`;
+    const lines = [
+      ['id', 'login', 'name', 'by', 'at'].join(','),
+      ...all.map((row) =>
+        [row.userId, row.login, row.name, row.byLogin, row.at].map(cell).join(',')
+      )
+    ];
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    link.download = `${badge?.slug ?? 'badge'}-holders.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
   };
 
   const term = query.trim().toLowerCase();
@@ -165,6 +190,11 @@ export const BadgeManager: FC<{
             </div>
 
             <div className="bm-tools">
+              {listed && all.length > 0 && (
+                <button type="button" className="btn btn-ghost" onClick={exportCsv}>
+                  {t('dash.badge.csv')}
+                </button>
+              )}
               {listed && all.length > 10 && (
                 <label className="search search-md w-48">
                   <SearchIcon size={16} color="text-primary-400" />
@@ -226,14 +256,13 @@ export const BadgeManager: FC<{
                       {readOnly ? null : row.owner ? (
                         <span className="text-micro text-mod">{t('dash.badge.owner')}</span>
                       ) : (
-                        <button
-                          type="button"
-                          className="btn btn-ghost !h-8 !px-2"
+                        <ConfirmButton
+                          className="!h-8 !px-2"
                           disabled={pending}
-                          onClick={() => take(row.userId)}
+                          onConfirm={() => take(row.userId)}
                         >
                           {t('common.remove')}
-                        </button>
+                        </ConfirmButton>
                       )}
                     </span>
                   </li>

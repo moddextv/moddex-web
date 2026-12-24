@@ -46,10 +46,7 @@ export default async function KeysPage({ params }: MetaProps) {
     <>
       <PageHead title={t('dash.nav.keys')} />
       <Stats>
-        <Stat
-          label={t('dash.keys.active')}
-          value={t.number(keys.length)}
-        />
+        <Stat label={t('dash.keys.active')} value={t.number(keys.length)} />
         <Stat
           label={t('dash.keys.usedDay')}
           value={t.number(usedToday)}

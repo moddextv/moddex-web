@@ -13,7 +13,7 @@ import { serverConfig } from '@/serverConfig';
 
 interface MetaProps {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ view?: string }>;
+  searchParams?: Promise<{ view?: string; design?: string }>;
 }
 
 export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata> => {
@@ -29,7 +29,8 @@ export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata>
 const capital = (name: string) => `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
 
 export default async function CodesPage({ params, searchParams }: MetaProps) {
-  const view = (await searchParams)?.view === 'codes' ? 'codes' : 'designs';
+  const query = (await searchParams) ?? {};
+  const view = query.view === 'codes' ? 'codes' : 'designs';
   const locale = asLocale((await params).locale);
   const t = getTranslator(locale);
   const [batches, badges, overview] = await Promise.all([
@@ -56,18 +57,9 @@ export default async function CodesPage({ params, searchParams }: MetaProps) {
             value={t.number(shop.sold)}
             note={t('dash.shop.sold30', { count: shop.sold30 })}
           />
-          <Stat
-            label={t('dash.shop.viaCode')}
-            value={t.number(shop.unpaid)}
-          />
-          <Stat
-            label={t('dash.shop.redeemed')}
-            value={t.number(shop.redeemed30)}
-          />
-          <Stat
-            label={t('dash.shop.gifts')}
-            value={t.number(shop.gifts30)}
-          />
+          <Stat label={t('dash.shop.viaCode')} value={t.number(shop.unpaid)} />
+          <Stat label={t('dash.shop.redeemed')} value={t.number(shop.redeemed30)} />
+          <Stat label={t('dash.shop.gifts')} value={t.number(shop.gifts30)} />
         </Stats>
       )}
 
@@ -87,7 +79,7 @@ export default async function CodesPage({ params, searchParams }: MetaProps) {
       {view === 'designs' ? (
         badges.ok ? (
           <div className="enter">
-            <BadgeCatalog badges={badges.data.items} />
+            <BadgeCatalog badges={badges.data.items} initial={query.design} />
           </div>
         ) : (
           <Card>

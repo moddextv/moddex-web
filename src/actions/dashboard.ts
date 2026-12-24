@@ -65,14 +65,7 @@ export async function listDonors(): Promise<ActionResult<DonorBoard>> {
 }
 
 export type AuditView =
-  | 'actions'
-  | 'logins'
-  | 'everything'
-  | 'money'
-  | 'badges'
-  | 'patron'
-  | 'codes'
-  | 'keys';
+  'actions' | 'logins' | 'everything' | 'money' | 'badges' | 'patron' | 'codes' | 'keys';
 
 // the view decides the filter here rather than in the client, so an action id
 // cannot ask for a page the dashboard never offers

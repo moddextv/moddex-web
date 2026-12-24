@@ -14,14 +14,20 @@ export const toneText: Record<Tone, string> = {
   quiet: 'text-primary-400'
 };
 
-export const PageHead: FC<{ title: string; blurb?: string; actions?: ReactNode }> = ({
-  title,
-  blurb,
-  actions
-}) => (
+export const PageHead: FC<{
+  title: string;
+  blurb?: string;
+  count?: ReactNode;
+  actions?: ReactNode;
+}> = ({ title, blurb, count, actions }) => (
   <header className="enter flex flex-wrap items-end justify-between gap-4 pb-6">
     <div className="min-w-0">
-      <h1 className="text-h1">{title}</h1>
+      <h1 className="text-h1 flex items-baseline gap-3">
+        {title}
+        {count !== undefined && count !== null && (
+          <span className="text-ui font-normal text-primary-400 tabular">{count}</span>
+        )}
+      </h1>
       {blurb && <p className="text-ui text-primary-400 pt-1 max-w-prose">{blurb}</p>}
     </div>
     {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -50,16 +56,16 @@ export const Stat: FC<{
   );
 
   return href ? (
-    <LocaleLink href={href} className="panel dash-stat is-link">
+    <LocaleLink href={href} className="dash-stat is-link">
       {body}
     </LocaleLink>
   ) : (
-    <div className="panel dash-stat">{body}</div>
+    <div className="dash-stat">{body}</div>
   );
 };
 
 export const Stats: FC<{ children: ReactNode }> = ({ children }) => (
-  <div className="enter grid grid-cols-2 lg:grid-cols-4 gap-3 pb-6">{children}</div>
+  <div className="enter dash-strip">{children}</div>
 );
 
 export const Card: FC<{

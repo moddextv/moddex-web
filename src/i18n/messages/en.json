@@ -238,7 +238,8 @@
       "showAll": "Show all {count}",
       "signInFlag": "<name>{name}</name> is set the first time an account's owner signs in here: <name>{count}</name> accounts. Nobody can hand it out here, because signing in is the whole claim it makes.",
       "twitchOwned": "<name>{name}</name> comes from twitch and is written by the sweep, so it is a count rather than a roster: <name>{count}</name> accounts. Nobody can hand it out here, and listing a million of them would answer nothing.",
-      "add": "Give"
+      "add": "Give",
+      "csv": "CSV"
     },
     "catalogueUnreadable": "Could not read the catalogue.",
     "change": "Change",

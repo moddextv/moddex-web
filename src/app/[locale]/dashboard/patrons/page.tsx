@@ -63,20 +63,13 @@ export default async function PatronsPage({ params, searchParams }: Props) {
       {counts && (
         <Stats>
           <Stat label={t('dash.patrons.active')} value={t.number(counts.active)} />
-          <Stat
-            label={t('dash.patrons.paying')}
-            value={t.number(counts.paying)}
-            tone="good"
-          />
+          <Stat label={t('dash.patrons.paying')} value={t.number(counts.paying)} tone="good" />
           <Stat
             label={t('dash.patrons.expiring')}
             value={t.number(counts.expiring)}
             tone={counts.expiring ? 'warn' : undefined}
           />
-          <Stat
-            label={t('dash.patrons.lapsed')}
-            value={t.number(counts.lapsed)}
-          />
+          <Stat label={t('dash.patrons.lapsed')} value={t.number(counts.lapsed)} />
         </Stats>
       )}
 

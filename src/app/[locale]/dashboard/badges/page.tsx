@@ -10,7 +10,7 @@ import { listBadgeCatalogue, listBadgeCounts } from '@/actions/badges';
 
 interface Props {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ view?: string }>;
+  searchParams: Promise<{ view?: string; badge?: string }>;
 }
 
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
@@ -26,7 +26,8 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 export default async function BadgesPage({ params, searchParams }: Props) {
   const locale = asLocale((await params).locale);
   const t = getTranslator(locale);
-  if ((await searchParams).view === 'catalog') redirect(localePath(locale, '/dashboard/codes'));
+  const query = await searchParams;
+  if (query.view === 'catalog') redirect(localePath(locale, '/dashboard/codes'));
 
   const head = <PageHead title={t('dash.nav.badges')} />;
 
@@ -44,6 +45,7 @@ export default async function BadgesPage({ params, searchParams }: Props) {
           <BadgeManager
             catalogue={catalogue}
             counts={countsResult.ok ? countsResult.data.counts : {}}
+            initial={query.badge}
           />
         </div>
       ) : (

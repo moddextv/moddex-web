@@ -238,7 +238,8 @@
       "showAll": "Mostrar los {count}",
       "signInFlag": "<name>{name}</name> se pone la primera vez que el propietario de una cuenta inicia sesión aquí: <name>{count}</name> cuentas. Nadie puede concederlo aquí, porque iniciar sesión es todo lo que afirma.",
       "twitchOwned": "<name>{name}</name> viene de twitch y lo escribe el barrido, así que es un recuento y no una lista: <name>{count}</name> cuentas. Nadie puede concederlo aquí, y listar un millón de ellas no respondería nada.",
-      "add": "Dar"
+      "add": "Dar",
+      "csv": "CSV"
     },
     "catalogueUnreadable": "No se ha podido leer el catálogo.",
     "change": "Cambio",

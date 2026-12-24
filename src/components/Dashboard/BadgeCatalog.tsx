@@ -394,15 +394,29 @@ const Creator: FC<{
 const matches = (badge: AdminBadge, one: Filter) =>
   one === 'all' ? true : one === 'shop' ? badge.priceCents !== null : badge.visibility === one;
 
-export const BadgeCatalog: FC<{ badges: AdminBadge[]; initialFilter?: Filter }> = ({
-  badges: first,
-  initialFilter = 'shop'
-}) => {
+const remember = (slug: string | null) => {
+  const url = new URL(window.location.href);
+  if (slug) url.searchParams.set('design', slug);
+  else url.searchParams.delete('design');
+  window.history.replaceState(null, '', url);
+};
+
+export const BadgeCatalog: FC<{
+  badges: AdminBadge[];
+  initialFilter?: Filter;
+  initial?: string;
+}> = ({ badges: first, initialFilter = 'shop', initial }) => {
   const { t } = useI18n();
   const [badges, setBadges] = useState(first);
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [query, setQuery] = useState('');
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPickedState] = useState<string | null>(
+    initial && first.some((badge) => badge.slug === initial) ? initial : null
+  );
+  const setPicked = (slug: string | null) => {
+    setPickedState(slug);
+    remember(slug);
+  };
   const [creating, setCreating] = useState(false);
   const [problem, setProblem] = useState('');
   const [asked, setAsked] = useState<AdminBadge | null>(null);

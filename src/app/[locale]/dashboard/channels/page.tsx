@@ -53,10 +53,7 @@ export default async function ChannelsPage({ params, searchParams }: MetaProps) 
       <Stats>
         <Stat label={t('dash.conn.liveCount')} value={t.number(live.length)} tone="good" />
         <Stat label={t('dash.conn.withdrawnCount')} value={t.number(items.length - live.length)} />
-        <Stat
-          label={t('dash.conn.sharedCount')}
-          value={t.number(shared)}
-        />
+        <Stat label={t('dash.conn.sharedCount')} value={t.number(shared)} />
         <Stat
           label={t('dash.conn.eventsub')}
           value={

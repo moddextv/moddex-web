@@ -48,9 +48,7 @@ export default async function DashboardPage({ params }: MetaProps) {
 
   return (
     <>
-      <PageHead
-        title={t('dash.nav.overview')}
-      />
+      <PageHead title={t('dash.nav.overview')} />
       <Overview
         overview={overview.ok ? overview.data : null}
         health={health.ok ? health.data : null}
