@@ -1353,15 +1353,18 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "dès {amount} par mois"
+        "price": "dès {amount} par mois",
+        "text": "Un abonnement. Tout ce que tu portes s'anime."
       },
       "designs": {
         "title": "Designs",
-        "price": "{amount} une fois"
+        "price": "{amount} une fois",
+        "text": "Tu paies une fois, le badge reste."
       },
       "give": {
         "title": "Faire un don",
-        "price": "Montant libre"
+        "price": "Montant libre",
+        "text": "S'additionne et débloque des couleurs."
       }
     }
   },

@@ -766,19 +766,22 @@ export const Support: FC<{
       id: 'patron',
       slug: 'patron',
       title: t('support.paths.patron.title'),
-      price: t('support.paths.patron.price', { amount: usd(PLANS[0].cents) })
+      price: t('support.paths.patron.price', { amount: usd(PLANS[0].cents) }),
+      text: t('support.paths.patron.text')
     },
     {
       id: 'designs',
       slug: cheapest?.slug ?? 'patron',
       title: t('support.paths.designs.title'),
-      price: t('support.paths.designs.price', { amount: usd(cheapest?.cents ?? 399) })
+      price: t('support.paths.designs.price', { amount: usd(cheapest?.cents ?? 399) }),
+      text: t('support.paths.designs.text')
     },
     {
       id: 'support',
       slug: 'supporter',
       title: t('support.paths.give.title'),
-      price: t('support.paths.give.price')
+      price: t('support.paths.give.price'),
+      text: t('support.paths.give.text')
     }
   ];
 
@@ -804,6 +807,7 @@ export const Support: FC<{
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="text-ui font-bold">{path.title}</span>
                   <span className="text-meta font-semibold text-primary-100">{path.price}</span>
+                  <span className="text-meta text-primary-400">{path.text}</span>
                 </span>
               </a>
             ))}

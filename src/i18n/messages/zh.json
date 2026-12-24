@@ -1353,15 +1353,18 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "每月 {amount} 起"
+        "price": "每月 {amount} 起",
+        "text": "訂閱制，你配戴的一切都會動。"
       },
       "designs": {
         "title": "設計",
-        "price": "一次 {amount}"
+        "price": "一次 {amount}",
+        "text": "付一次，徽章永遠屬於你。"
       },
       "give": {
         "title": "捐款",
-        "price": "任意金額"
+        "price": "任意金額",
+        "text": "金額會累計，並解鎖顏色。"
       }
     }
   },

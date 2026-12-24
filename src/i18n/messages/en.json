@@ -1353,15 +1353,18 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "from {amount} a month"
+        "price": "from {amount} a month",
+        "text": "A subscription. Everything you wear moves."
       },
       "designs": {
         "title": "Designs",
-        "price": "{amount} once"
+        "price": "{amount} once",
+        "text": "Pay once, keep the badge."
       },
       "give": {
         "title": "Donate",
-        "price": "Any amount"
+        "price": "Any amount",
+        "text": "Adds up and unlocks colors."
       }
     }
   },

@@ -1353,15 +1353,18 @@
     "paths": {
       "patron": {
         "title": "Patron",
-        "price": "ab {amount} im Monat"
+        "price": "ab {amount} im Monat",
+        "text": "Abo. Alles, was du trägst, bewegt sich."
       },
       "designs": {
         "title": "Designs",
-        "price": "{amount} einmalig"
+        "price": "{amount} einmalig",
+        "text": "Einmal zahlen, das Badge bleibt."
       },
       "give": {
         "title": "Spenden",
-        "price": "Beliebiger Betrag"
+        "price": "Beliebiger Betrag",
+        "text": "Summiert sich und schaltet Farben frei."
       }
     }
   },

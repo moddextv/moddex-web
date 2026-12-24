@@ -69,18 +69,26 @@ const Revenue: FC<{ overview: AdminOverview; t: Translator }> = ({ overview, t }
             className="dash-bar"
             title={`${t.monthYear(month.at.toISOString())}: ${usd(t, month.totalCents)}`}
           >
-            {month.totalCents === 0 ? (
-              <span style={{ height: 2, background: 'var(--line)' }} />
-            ) : (
-              parts.map((part) => (
+            {month.totalCents > 0 && (
+              <>
+                <span className="dash-bar-value text-micro text-primary-400 tabular">
+                  {usd(t, month.totalCents)}
+                </span>
                 <span
-                  key={part.key}
-                  style={{
-                    height: `${(month[part.key] / top) * 100}%`,
-                    background: part.color
-                  }}
-                />
-              ))
+                  className="dash-bar-stack"
+                  style={{ height: `${(month.totalCents / top) * 100}%` }}
+                >
+                  {parts.map((part) => (
+                    <span
+                      key={part.key}
+                      style={{
+                        flexGrow: month[part.key],
+                        background: part.color
+                      }}
+                    />
+                  ))}
+                </span>
+              </>
             )}
           </div>
         ))}
