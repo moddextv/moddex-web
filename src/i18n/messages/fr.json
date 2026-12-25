@@ -563,7 +563,9 @@
       "chatBadge": "Badge de chat",
       "chatBadgeFailed": "Impossible de changer le badge",
       "nothingWearable": "Rien à porter dans le chat",
-      "noMatch": "Personne ne correspond, Entrée ouvre quand même le pseudo"
+      "noMatch": "Personne ne correspond, Entrée ouvre quand même le pseudo",
+      "joined": "Première connexion",
+      "gotDesign": "Design {name}, {how}"
     },
     "nav": {
       "audit": "Journal d'audit",

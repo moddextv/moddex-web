@@ -563,7 +563,9 @@
       "chatBadge": "Chat-Badge",
       "chatBadgeFailed": "Konnte das Badge nicht setzen",
       "nothingWearable": "Hat nichts, was man im Chat tragen kann",
-      "noMatch": "Niemand passt, Enter öffnet den Login trotzdem"
+      "noMatch": "Niemand passt, Enter öffnet den Login trotzdem",
+      "joined": "Zum ersten Mal angemeldet",
+      "gotDesign": "Design {name}, {how}"
     },
     "nav": {
       "audit": "Audit-Log",

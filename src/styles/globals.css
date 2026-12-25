@@ -2414,3 +2414,54 @@
 	background: var(--mod);
 	color: var(--base);
 }
+
+.timeline {
+	display: flex;
+	flex-direction: column;
+}
+
+.timeline-item {
+	position: relative;
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	padding: 7px 0 7px 20px;
+}
+
+.timeline-item::before {
+	content: '';
+	position: absolute;
+	left: 3px;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	background: rgb(var(--primary-700) / 0.6);
+}
+
+.timeline-item:first-child::before {
+	top: 14px;
+}
+
+.timeline-item:last-child::before {
+	bottom: calc(100% - 14px);
+}
+
+.timeline-dot {
+	position: absolute;
+	left: 0;
+	top: 11px;
+	width: 7px;
+	height: 7px;
+	border-radius: 999px;
+	background: currentColor;
+}
+
+.timeline-text {
+	flex: 1;
+}
+
+.timeline-date {
+	min-width: 6.5rem;
+	text-align: right;
+	white-space: nowrap;
+}
