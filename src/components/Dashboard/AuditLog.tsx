@@ -131,9 +131,7 @@ export const AuditLog: FC<{ initial: AuditPage; user?: { id: string; name: strin
           <div key={row.id} className="row cols-audit">
             <span className="text-ui text-primary-400 truncate">{auditType(t, row.type)}</span>
 
-            <span className="text-ui min-w-0 break-words">
-              {auditText(t, row)}
-            </span>
+            <span className="text-ui min-w-0 break-words">{auditText(t, row)}</span>
 
             <span className="min-w-0 truncate">
               <Who row={row} />
