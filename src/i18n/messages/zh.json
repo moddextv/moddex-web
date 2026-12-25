@@ -683,6 +683,89 @@
       "today": "今天",
       "empty": "尚未計算到任何讀取。",
       "unreadable": "目前無法讀取這些資料。"
+    },
+    "auditEvent": {
+      "signedIn": "已登入",
+      "designCreated": "建立了草稿 {design}",
+      "designChanged": "修改了 {design}：{fields}",
+      "designDeleted": "刪除了草稿 {design}",
+      "designUploaded": "為 {design} 上傳了 {file}",
+      "boostersSynced": "加成者已同步：給予 {granted}，移除 {revoked}",
+      "keyCreated": "建立了機器人金鑰 {prefix}…（{label}）",
+      "keyRotated": "以 {prefix}… 取代機器人金鑰 {from}…（{label}）",
+      "keyRevoked": "撤銷了機器人金鑰 {prefix}…（{label}）",
+      "batchCreated": "建立了兌換碼批次 {name}：{codes}，{kind}",
+      "batchDisabled": "停用了兌換碼批次 {batch}",
+      "codeTakenBack": "從 {who} 收回兌換碼批次 {batch}：{what}",
+      "codeRedeemed": "兌換了一組代碼：{what}",
+      "patronGranted": "送給 {who} {days}：{reason}",
+      "patronTakenBack": "從 {who} 收回 {days}",
+      "cartPaid": "已付款：{what}",
+      "giftReversed": "因退款收回 {months} 贈送的 Patron",
+      "renewalReversed": "續訂發生{kind}，收回 {months} Patron",
+      "planReversed": "因退款結束訂閱，收回 {months} Patron",
+      "badgeGranted": "把 {badge} 給了 {who}",
+      "badgeRevoked": "從 {who} 移除 {badge}",
+      "chatBadgeSet": "{who} 的聊天徽章：{to}",
+      "topSupporter": "新的頂級支持者，金額 {amount}",
+      "topSupporterMoved": "{kind}後頂級支持者易主，{amount}",
+      "paymentReversed": "已記錄{kind}",
+      "supporterRevoked": "已移除支持者徽章，已無付款",
+      "designRefunded": "{design} 已退款並移除"
+    },
+    "auditPart": {
+      "days": {
+        "one": "1 天 Patron",
+        "other": "{count} 天 Patron"
+      },
+      "months": {
+        "one": "1 個月",
+        "other": "{count} 個月"
+      },
+      "codes": {
+        "one": "{count} 個碼",
+        "other": "{count} 個碼"
+      },
+      "gifts": {
+        "one": "1 份 Patron 禮物",
+        "other": "{count} 份 Patron 禮物"
+      },
+      "designGifts": {
+        "one": "1 份設計禮物",
+        "other": "{count} 份設計禮物"
+      },
+      "support": "{amount} 贊助",
+      "plan": {
+        "month": "月訂閱",
+        "year": "年訂閱"
+      },
+      "unclaimed": "已擁有，需手動退款：{designs}",
+      "nothing": "無",
+      "refund": "退款",
+      "chargeback": "拒付",
+      "gift": "禮物",
+      "trial": "試用",
+      "noBadge": "無",
+      "animated": "動態",
+      "still": "靜態",
+      "cleared": "（聊天徽章也一併移除）",
+      "field": {
+        "name": "名稱",
+        "price": "價格",
+        "saleFrom": "上架",
+        "saleUntil": "販售至",
+        "visibility": "可見度",
+        "order": "順序"
+      }
+    },
+    "auditTypes": {
+      "badge": "徽章",
+      "booster": "加成者",
+      "clientKey": "機器人金鑰",
+      "code": "兌換碼",
+      "donation": "付款",
+      "login": "登入",
+      "patron": "Patron"
     }
   },
   "dashboard": {

@@ -5,7 +5,7 @@ import { FC, useState, useTransition } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import clsx from 'clsx';
 
-import { readableAudit as readable } from '@/utils/auditText';
+import { auditText, auditType } from '@/utils/auditText';
 import { listAudit, type AuditView } from '@/actions/dashboard';
 import type { AuditEntry, AuditPage, AuditParty } from '@/utils/api/moddex/admin';
 
@@ -129,10 +129,10 @@ export const AuditLog: FC<{ initial: AuditPage; user?: { id: string; name: strin
 
         {rows.map((row) => (
           <div key={row.id} className="row cols-audit">
-            <span className="text-ui text-primary-400 truncate">{row.type}</span>
+            <span className="text-ui text-primary-400 truncate">{auditType(t, row.type)}</span>
 
-            <span className="text-ui min-w-0 break-words" title={row.message}>
-              {readable(row)}
+            <span className="text-ui min-w-0 break-words">
+              {auditText(t, row)}
             </span>
 
             <span className="min-w-0 truncate">

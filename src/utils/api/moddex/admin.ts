@@ -94,6 +94,8 @@ export interface AuditParty {
 export interface AuditEntry {
   id: string;
   type: string;
+  event: string | null;
+  data: Record<string, unknown> | null;
   message: string;
   createdAt: string | null;
   actor: AuditParty | null;
@@ -548,7 +550,7 @@ export interface Member {
     redeemedAt: string;
     revokedAt: string | null;
   }[];
-  audit: { id: string; type: string; message: string; createdAt: string }[];
+  audit: AuditEntry[];
 }
 
 export const getMember = (actor: string, login: string) =>

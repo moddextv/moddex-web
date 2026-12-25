@@ -683,6 +683,89 @@
       "today": "today",
       "empty": "No reads counted yet.",
       "unreadable": "The reads cannot be read right now."
+    },
+    "auditEvent": {
+      "signedIn": "Signed in",
+      "designCreated": "Created the draft {design}",
+      "designChanged": "Changed {design}: {fields}",
+      "designDeleted": "Deleted the draft {design}",
+      "designUploaded": "Uploaded {file} for {design}",
+      "boostersSynced": "Boosters synced: {granted} granted, {revoked} revoked",
+      "keyCreated": "Created bot key {prefix}… ({label})",
+      "keyRotated": "Replaced bot key {from}… with {prefix}… ({label})",
+      "keyRevoked": "Revoked bot key {prefix}… ({label})",
+      "batchCreated": "Created code batch {name}: {codes}, {kind}",
+      "batchDisabled": "Disabled code batch {batch}",
+      "codeTakenBack": "Took back code batch {batch} from {who}: {what}",
+      "codeRedeemed": "Redeemed a code: {what}",
+      "patronGranted": "Gave {who} {days}: {reason}",
+      "patronTakenBack": "Took back {days} from {who}",
+      "cartPaid": "Paid for {what}",
+      "giftReversed": "{months} of gifted patron taken back after a reversal",
+      "renewalReversed": "{kind} on a renewal, {months} of patron taken back",
+      "planReversed": "Plan ended after a reversal, {months} of patron taken back",
+      "badgeGranted": "Gave {badge} to {who}",
+      "badgeRevoked": "Took {badge} from {who}",
+      "chatBadgeSet": "Chat badge of {who}: {to}",
+      "topSupporter": "New top supporter with {amount}",
+      "topSupporterMoved": "Top supporter changed after a {kind}, {amount}",
+      "paymentReversed": "{kind} recorded",
+      "supporterRevoked": "Supporter badge taken, no payment left",
+      "designRefunded": "{design} refunded and removed"
+    },
+    "auditPart": {
+      "days": {
+        "one": "1 patron day",
+        "other": "{count} patron days"
+      },
+      "months": {
+        "one": "1 month",
+        "other": "{count} months"
+      },
+      "codes": {
+        "one": "1 code",
+        "other": "{count} codes"
+      },
+      "gifts": {
+        "one": "1 patron gift",
+        "other": "{count} patron gifts"
+      },
+      "designGifts": {
+        "one": "1 design gift",
+        "other": "{count} design gifts"
+      },
+      "support": "{amount} support",
+      "plan": {
+        "month": "monthly plan",
+        "year": "yearly plan"
+      },
+      "unclaimed": "already owned, refund by hand: {designs}",
+      "nothing": "nothing",
+      "refund": "refund",
+      "chargeback": "chargeback",
+      "gift": "gift",
+      "trial": "trial",
+      "noBadge": "none",
+      "animated": "animated",
+      "still": "still",
+      "cleared": "(chat badge too)",
+      "field": {
+        "name": "name",
+        "price": "price",
+        "saleFrom": "drop",
+        "saleUntil": "on sale until",
+        "visibility": "visibility",
+        "order": "order"
+      }
+    },
+    "auditTypes": {
+      "badge": "Badge",
+      "booster": "Booster",
+      "clientKey": "Bot key",
+      "code": "Code",
+      "donation": "Payment",
+      "login": "Sign-in",
+      "patron": "Patron"
     }
   },
   "dashboard": {

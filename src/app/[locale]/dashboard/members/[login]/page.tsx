@@ -16,7 +16,7 @@ import { getBadges } from '@/utils/api/moddex/public';
 import { badgeNames } from '@/misc/badgeNames';
 import { listPatronGrants } from '@/actions/codes';
 import { listBadgeCatalogue, listBadgeHolders } from '@/actions/badges';
-import { readableAudit } from '@/utils/auditText';
+import { auditText } from '@/utils/auditText';
 import type { Member } from '@/utils/api/moddex/admin';
 
 interface Props {
@@ -286,17 +286,7 @@ export default async function MemberPage({ params }: Props) {
                     key={entry.id}
                     className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5"
                   >
-                    <span className="text-ui min-w-0">
-                      {readableAudit({
-                        ...entry,
-                        subject: {
-                          id: user.id,
-                          login: user.login,
-                          name: user.displayName,
-                          avatar: user.avatar ?? ''
-                        }
-                      })}
-                    </span>
+                    <span className="text-ui min-w-0">{auditText(t, entry, true)}</span>
                     <span className="text-micro text-primary-400 shrink-0">
                       {entry.type} · {t.dateTime(entry.createdAt)}
                     </span>

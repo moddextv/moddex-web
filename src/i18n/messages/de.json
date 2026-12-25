@@ -683,6 +683,89 @@
       "today": "heute",
       "empty": "Noch keine Abrufe gezählt.",
       "unreadable": "Die Abrufe sind gerade nicht lesbar."
+    },
+    "auditEvent": {
+      "signedIn": "Angemeldet",
+      "designCreated": "Entwurf {design} angelegt",
+      "designChanged": "{design} geändert: {fields}",
+      "designDeleted": "Entwurf {design} gelöscht",
+      "designUploaded": "{file} für {design} hochgeladen",
+      "boostersSynced": "Booster abgeglichen: {granted} vergeben, {revoked} entzogen",
+      "keyCreated": "Bot-Schlüssel {prefix}… angelegt ({label})",
+      "keyRotated": "Bot-Schlüssel {from}… durch {prefix}… ersetzt ({label})",
+      "keyRevoked": "Bot-Schlüssel {prefix}… widerrufen ({label})",
+      "batchCreated": "Code-Batch {name} angelegt: {codes}, {kind}",
+      "batchDisabled": "Code-Batch {batch} deaktiviert",
+      "codeTakenBack": "Code-Batch {batch} von {who} zurückgenommen: {what}",
+      "codeRedeemed": "Code eingelöst: {what}",
+      "patronGranted": "{who} {days} geschenkt: {reason}",
+      "patronTakenBack": "{days} von {who} zurückgenommen",
+      "cartPaid": "Bezahlt: {what}",
+      "giftReversed": "{months} geschenktes Patron nach Rückbuchung zurückgenommen",
+      "renewalReversed": "{kind} bei Verlängerung, {months} Patron zurückgenommen",
+      "planReversed": "Abo nach Rückbuchung beendet, {months} Patron zurückgenommen",
+      "badgeGranted": "{badge} an {who} vergeben",
+      "badgeRevoked": "{badge} von {who} entfernt",
+      "chatBadgeSet": "Chat-Badge von {who}: {to}",
+      "topSupporter": "Neuer Top-Supporter mit {amount}",
+      "topSupporterMoved": "Top-Supporter nach {kind} gewechselt, {amount}",
+      "paymentReversed": "{kind} verbucht",
+      "supporterRevoked": "Supporter-Badge entzogen, keine Zahlung mehr",
+      "designRefunded": "{design} erstattet und entfernt"
+    },
+    "auditPart": {
+      "days": {
+        "one": "1 Patron-Tag",
+        "other": "{count} Patron-Tage"
+      },
+      "months": {
+        "one": "1 Monat",
+        "other": "{count} Monate"
+      },
+      "codes": {
+        "one": "1 Code",
+        "other": "{count} Codes"
+      },
+      "gifts": {
+        "one": "1 Patron-Geschenk",
+        "other": "{count} Patron-Geschenke"
+      },
+      "designGifts": {
+        "one": "1 Design-Geschenk",
+        "other": "{count} Design-Geschenke"
+      },
+      "support": "{amount} Support",
+      "plan": {
+        "month": "Monats-Abo",
+        "year": "Jahres-Abo"
+      },
+      "unclaimed": "schon besessen, von Hand erstatten: {designs}",
+      "nothing": "nichts",
+      "refund": "Rückerstattung",
+      "chargeback": "Rückbuchung",
+      "gift": "Geschenk",
+      "trial": "Probe",
+      "noBadge": "keine",
+      "animated": "animiert",
+      "still": "statisch",
+      "cleared": "(Chat-Badge auch)",
+      "field": {
+        "name": "Name",
+        "price": "Preis",
+        "saleFrom": "Drop",
+        "saleUntil": "Verkauf bis",
+        "visibility": "Sichtbarkeit",
+        "order": "Reihenfolge"
+      }
+    },
+    "auditTypes": {
+      "badge": "Badge",
+      "booster": "Booster",
+      "clientKey": "Bot-Schlüssel",
+      "code": "Code",
+      "donation": "Zahlung",
+      "login": "Anmeldung",
+      "patron": "Patron"
     }
   },
   "dashboard": {

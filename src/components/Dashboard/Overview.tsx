@@ -5,7 +5,7 @@ import { FC } from 'react';
 
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Card, Empty, Person, Pill, Stat, Stats, type Tone } from '@/components/Dashboard/kit';
-import { readableAudit } from '@/utils/auditText';
+import { auditText, auditType } from '@/utils/auditText';
 import { backupLate, nightlyRuns, size } from '@/utils/jobHealth';
 import type {
   AdminOverview,
@@ -246,9 +246,9 @@ export const Overview: FC<{
             <ul className="dash-list">
               {audit.map((entry) => (
                 <li key={entry.id} className="flex flex-col gap-0.5">
-                  <span className="text-ui line-clamp-2">{readableAudit(entry)}</span>
+                  <span className="text-ui line-clamp-2">{auditText(t, entry, true)}</span>
                   <span className="text-micro text-primary-400">
-                    {entry.type} · {entry.createdAt ? t.ago(entry.createdAt) : ''}
+                    {auditType(t, entry.type)} · {entry.createdAt ? t.ago(entry.createdAt) : ''}
                   </span>
                 </li>
               ))}
