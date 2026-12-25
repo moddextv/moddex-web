@@ -469,7 +469,7 @@
       "deleteTitle": "刪除 {name}？",
       "deleteBody": "草稿及其檔案將永久刪除。",
       "unreadable": "目前無法讀取目錄。",
-      "owners": {
+      "holders": {
         "one": "{count} 位擁有者",
         "other": "{count} 位擁有者"
       },
@@ -480,7 +480,8 @@
       "filter": {
         "shop": "商店",
         "all": "全部",
-        "draft": "草稿"
+        "draft": "草稿",
+        "drops": "上架排程"
       },
       "visibility": {
         "public": "公開",

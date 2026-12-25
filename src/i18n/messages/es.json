@@ -469,7 +469,7 @@
       "deleteTitle": "¿Eliminar {name}?",
       "deleteBody": "El borrador y sus archivos desaparecen para siempre.",
       "unreadable": "Ahora no se puede leer el catálogo.",
-      "owners": {
+      "holders": {
         "one": "{count} propietario",
         "other": "{count} propietarios"
       },
@@ -480,7 +480,8 @@
       "filter": {
         "shop": "Tienda",
         "all": "Todos",
-        "draft": "Borradores"
+        "draft": "Borradores",
+        "drops": "Lanzamientos"
       },
       "visibility": {
         "public": "Pública",

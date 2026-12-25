@@ -362,7 +362,7 @@ export interface AdminBadge {
   visibility: BadgeVisibility;
   variantOf: string | null;
   twin: string | null;
-  owners: number;
+  holders: number;
   wearers: number;
   files: string[];
 }

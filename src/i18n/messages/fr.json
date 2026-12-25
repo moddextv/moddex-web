@@ -469,7 +469,7 @@
       "deleteTitle": "Supprimer {name} ?",
       "deleteBody": "Le brouillon et ses fichiers disparaissent définitivement.",
       "unreadable": "Impossible de lire le catalogue pour l’instant.",
-      "owners": {
+      "holders": {
         "one": "{count} propriétaire",
         "other": "{count} propriétaires"
       },
@@ -480,7 +480,8 @@
       "filter": {
         "shop": "Boutique",
         "all": "Tous",
-        "draft": "Brouillons"
+        "draft": "Brouillons",
+        "drops": "Sorties"
       },
       "visibility": {
         "public": "Public",

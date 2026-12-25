@@ -17,7 +17,7 @@ import { useI18n } from '@/i18n/context';
 import type { AdminBadge, BadgeChange, BadgeVisibility } from '@/utils/api/moddex/admin';
 
 const VISIBILITIES: BadgeVisibility[] = ['public', 'private', 'draft'];
-const FILTERS = ['shop', 'all', 'public', 'private', 'draft'] as const;
+const FILTERS = ['shop', 'drops', 'all', 'public', 'private', 'draft'] as const;
 type Filter = (typeof FILTERS)[number];
 const FILES = ['icon.svg', 'icon.png', '1x.webp', '2x.webp', '4x.webp'] as const;
 const ACCEPT: Record<string, string> = {
@@ -207,7 +207,7 @@ const Inspector: FC<{
           }))}
         />
         <span className="text-micro text-primary-400">
-          {t('dash.catalog.owners', { count: badge.owners })}
+          {t('dash.catalog.holders', { count: badge.holders })}
           {' · '}
           {t('dash.catalog.wearers', { count: badge.wearers })}
         </span>
@@ -304,7 +304,7 @@ const Inspector: FC<{
         )}
       </div>
 
-      {badge.visibility === 'draft' && !badge.owners && !badge.wearers && (
+      {badge.visibility === 'draft' && !badge.holders && !badge.wearers && (
         <button type="button" className="btn btn-ghost text-vip self-start" onClick={onDelete}>
           {t('dash.catalog.delete')}
         </button>
@@ -391,8 +391,27 @@ const Creator: FC<{
   );
 };
 
+const upcoming = (badge: AdminBadge) =>
+  badge.saleFrom !== null && new Date(badge.saleFrom).getTime() > Date.now();
+
 const matches = (badge: AdminBadge, one: Filter) =>
-  one === 'all' ? true : one === 'shop' ? badge.priceCents !== null : badge.visibility === one;
+  one === 'all'
+    ? true
+    : one === 'shop'
+      ? badge.priceCents !== null
+      : one === 'drops'
+        ? upcoming(badge)
+        : badge.visibility === one;
+
+// one row per drop date, soonest first
+const byDrop = (badges: AdminBadge[]) => {
+  const days = new Map<string, AdminBadge[]>();
+  for (const badge of [...badges].sort((a, b) => a.saleFrom!.localeCompare(b.saleFrom!))) {
+    const day = badge.saleFrom!;
+    days.set(day, [...(days.get(day) ?? []), badge]);
+  }
+  return [...days.entries()];
+};
 
 const remember = (slug: string | null) => {
   const url = new URL(window.location.href);
@@ -447,6 +466,39 @@ export const BadgeCatalog: FC<{
     );
   }, [badges, filter, query]);
 
+  const tile = (badge: AdminBadge) => (
+    <li key={badge.slug}>
+      <button
+        type="button"
+        aria-current={badge.slug === picked ? 'true' : undefined}
+        className={clsx('badge-tile', badge.visibility !== 'public' && 'is-dim')}
+        onClick={() => {
+          setCreating(false);
+          setPicked(badge.slug === picked ? null : badge.slug);
+        }}
+      >
+        <Dot visibility={badge.visibility} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={fileUrl(badge.slug, 'icon.svg', stamp)}
+          alt=""
+          aria-hidden="true"
+          width={44}
+          height={44}
+          className="h-11 w-11"
+        />
+        <span className="text-ui font-bold leading-tight capitalize line-clamp-2">
+          {badge.name}
+        </span>
+        <span className="text-micro text-primary-400 tabular">
+          {badge.priceCents === null
+            ? t('dash.catalog.holders', { count: badge.holders })
+            : `${t.money(badge.priceCents, 'USD')} · ${badge.holders}`}
+        </span>
+      </button>
+    </li>
+  );
+
   const current = badges.find((badge) => badge.slug === picked) ?? null;
   const panel = creating || current !== null;
 
@@ -499,41 +551,20 @@ export const BadgeCatalog: FC<{
             <p className="panel text-ui text-primary-400 text-center py-10">
               {t('dash.catalog.nothing')}
             </p>
-          ) : (
-            <ul className="badge-sheet">
-              {shown.map((badge) => (
-                <li key={badge.slug}>
-                  <button
-                    type="button"
-                    aria-current={badge.slug === picked ? 'true' : undefined}
-                    className={clsx('badge-tile', badge.visibility !== 'public' && 'is-dim')}
-                    onClick={() => {
-                      setCreating(false);
-                      setPicked(badge.slug === picked ? null : badge.slug);
-                    }}
-                  >
-                    <Dot visibility={badge.visibility} />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={fileUrl(badge.slug, 'icon.svg', stamp)}
-                      alt=""
-                      aria-hidden="true"
-                      width={44}
-                      height={44}
-                      className="h-11 w-11"
-                    />
-                    <span className="text-ui font-bold leading-tight capitalize line-clamp-2">
-                      {badge.name}
-                    </span>
-                    <span className="text-micro text-primary-400 tabular">
-                      {badge.priceCents === null
-                        ? t('dash.catalog.owners', { count: badge.owners })
-                        : `${t.money(badge.priceCents, 'USD')} · ${badge.owners}`}
-                    </span>
-                  </button>
-                </li>
+          ) : filter === 'drops' ? (
+            <div className="flex flex-col gap-6">
+              {byDrop(shown).map(([day, group]) => (
+                <section key={day} className="flex flex-col gap-3">
+                  <h3 className="flex items-baseline gap-2 text-ui font-bold">
+                    {t.date(day)}
+                    <span className="text-micro text-primary-400 tabular">{t.since(day)}</span>
+                  </h3>
+                  <ul className="badge-sheet">{group.map(tile)}</ul>
+                </section>
               ))}
-            </ul>
+            </div>
+          ) : (
+            <ul className="badge-sheet">{shown.map(tile)}</ul>
           )}
         </div>
 

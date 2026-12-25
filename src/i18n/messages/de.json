@@ -469,7 +469,7 @@
       "deleteTitle": "{name} löschen?",
       "deleteBody": "Der Entwurf und seine Dateien sind endgültig weg.",
       "unreadable": "Der Katalog lässt sich gerade nicht lesen.",
-      "owners": {
+      "holders": {
         "one": "{count} Besitzer",
         "other": "{count} Besitzer"
       },
@@ -480,7 +480,8 @@
       "filter": {
         "shop": "Shop",
         "all": "Alle",
-        "draft": "Entwürfe"
+        "draft": "Entwürfe",
+        "drops": "Drops"
       },
       "visibility": {
         "public": "Öffentlich",

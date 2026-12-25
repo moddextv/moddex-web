@@ -469,7 +469,7 @@
       "deleteTitle": "Delete {name}?",
       "deleteBody": "The draft and its files are gone for good.",
       "unreadable": "The catalogue could not be read right now.",
-      "owners": {
+      "holders": {
         "one": "{count} owner",
         "other": "{count} owners"
       },
@@ -480,7 +480,8 @@
       "filter": {
         "shop": "Shop",
         "all": "All",
-        "draft": "Drafts"
+        "draft": "Drafts",
+        "drops": "Drops"
       },
       "visibility": {
         "public": "Public",
