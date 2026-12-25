@@ -1251,6 +1251,7 @@
 
 	.dash-shell {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 24px;
 	}
 
@@ -1262,9 +1263,27 @@
 	}
 
 	.dash-nav {
+		min-width: 0;
+	}
+
+	.dash-nav-links {
 		display: flex;
-		flex-wrap: wrap;
 		gap: 6px;
+		margin: 0 -16px;
+		padding: 0 16px 4px;
+		overflow-x: auto;
+		scrollbar-width: thin;
+	}
+
+	@media (min-width: 1024px) {
+		.dash-nav-links {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			margin: 0;
+			padding: 0;
+			overflow: visible;
+		}
 	}
 
 	@media (min-width: 1024px) {

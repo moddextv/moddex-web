@@ -105,6 +105,14 @@ export const DashboardNav: FC<{ isAdmin: boolean }> = ({ isAdmin }) => {
   const groups = isAdmin ? GROUPS : GROUPS.slice(0, 1);
   const router = useRouter();
   const box = useRef<HTMLInputElement>(null);
+  const links = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const row = links.current;
+    const active = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!row || !active || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+  }, [pathname]);
 
   // slash jumps to the member lookup from anywhere in the dashboard
   useEffect(() => {
@@ -141,29 +149,31 @@ export const DashboardNav: FC<{ isAdmin: boolean }> = ({ isAdmin }) => {
           <kbd aria-hidden="true">/</kbd>
         </form>
       )}
-      {groups.map((group) => (
-        <div key={group[0]} className="dash-nav-group">
-          {group.map((id) => {
-            const href = path(hrefOf(id));
-            const active =
-              id === 'overview'
-                ? pathname === href
-                : pathname === href || pathname.startsWith(`${href}/`);
+      <div ref={links} className="dash-nav-links">
+        {groups.map((group) => (
+          <div key={group[0]} className="dash-nav-group">
+            {group.map((id) => {
+              const href = path(hrefOf(id));
+              const active =
+                id === 'overview'
+                  ? pathname === href
+                  : pathname === href || pathname.startsWith(`${href}/`);
 
-            return (
-              <Link
-                key={id}
-                href={href}
-                aria-current={active ? 'page' : undefined}
-                className={clsx('dash-nav-link', active && 'is-active')}
-              >
-                <Glyph>{ICONS[id]}</Glyph>
-                {t(`dash.nav.${id}`)}
-              </Link>
-            );
-          })}
-        </div>
-      ))}
+              return (
+                <Link
+                  key={id}
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={clsx('dash-nav-link', active && 'is-active')}
+                >
+                  <Glyph>{ICONS[id]}</Glyph>
+                  {t(`dash.nav.${id}`)}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </nav>
   );
 };
