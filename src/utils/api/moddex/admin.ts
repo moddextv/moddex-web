@@ -487,15 +487,22 @@ export interface PaymentEntry {
   user: AdminPerson | null;
 }
 
+export interface PaymentMonth {
+  month: string;
+  cents: number;
+  payments: number;
+}
+
 export interface PaymentPage {
   items: PaymentEntry[];
   hasMore: boolean;
   before: string | null;
+  months: PaymentMonth[] | null;
 }
 
 export const getPayments = (
   actor: string,
-  params: { limit?: number; before?: string; kind?: PaymentKind } = {}
+  params: { limit?: number; before?: string; kind?: PaymentKind; login?: string } = {}
 ) =>
   call<PaymentPage>(`/v1/admin/payments${query(asParams(params))}`, {
     authenticated: true,

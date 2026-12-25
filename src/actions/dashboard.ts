@@ -175,15 +175,18 @@ export async function listPatrons(
 
 export async function listPayments(
   before?: string,
-  kind?: PaymentKind
+  kind?: PaymentKind,
+  login?: string
 ): Promise<ActionResult<PaymentPage>> {
   return attempt('listPayments', async () => {
     const { userId } = await admin();
+    const who = login?.trim().replace(/^@/, '').toLowerCase();
 
     return getPayments(userId, {
       limit: 50,
       ...(before ? { before } : {}),
-      ...(kind ? { kind } : {})
+      ...(kind ? { kind } : {}),
+      ...(who && /^[a-z0-9_]{1,25}$/.test(who) ? { login: who } : {})
     });
   });
 }

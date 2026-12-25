@@ -659,7 +659,8 @@
       "unreadable": "No se pudieron cargar los pagos.",
       "viewPayments": "Pagos",
       "viewSupporters": "Supporters",
-      "week": "7 días"
+      "week": "7 días",
+      "perMonth": "Por mes"
     },
     "shop": {
       "designs": "Diseños",

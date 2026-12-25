@@ -2465,3 +2465,21 @@
 	text-align: right;
 	white-space: nowrap;
 }
+
+.pay-months {
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	padding-bottom: 16px;
+	scrollbar-width: thin;
+}
+
+.pay-month {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 112px;
+	padding: 10px 12px;
+	border: 1px solid rgb(var(--line-rgb));
+	border-radius: 10px;
+}
