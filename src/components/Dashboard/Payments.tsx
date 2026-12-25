@@ -16,6 +16,16 @@ import type {
 
 const KINDS: (PaymentKind | null)[] = [null, 'cart', 'renewal', 'donation'];
 
+const lastTwelve = (months: PaymentMonth[]) => {
+  const now = new Date();
+  return Array.from({ length: 12 }, (_, index) => {
+    const at = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + index, 1));
+    const key = at.toISOString().slice(0, 7);
+    const found = months.find((one) => one.month === key);
+    return { key, at, cents: found?.cents ?? 0, payments: found?.payments ?? 0 };
+  });
+};
+
 export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
   const t = useT();
   const [kind, setKind] = useState<PaymentKind | null>(null);
@@ -53,6 +63,8 @@ export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
     filterBy(login.trim().replace(/^@/, '').toLowerCase());
   };
 
+  const top = Math.max(1, ...months.map((month) => month.cents));
+
   const split = (payment: PaymentEntry) =>
     payment.kind === 'cart' &&
     [
@@ -65,20 +77,43 @@ export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
 
   return (
     <>
-      {months.length > 0 && (
-        <ul className="pay-months" aria-label={t('dash.pay.perMonth')}>
-          {months.map((month) => (
-            <li key={month.month} className="pay-month">
-              <span className="text-micro text-primary-400">
-                {t.monthYear(`${month.month}-01`)}
+      {months.some((month) => month.cents > 0) && (
+        <div className="pb-5">
+          <div className="dash-bars dash-bars-sm" role="img" aria-label={t('dash.pay.perMonth')}>
+            {lastTwelve(months).map((month) => (
+              <div
+                key={month.key}
+                className="dash-bar"
+                title={`${t.monthYear(month.at.toISOString())}: ${t.money(month.cents, 'USD')} · ${t('dash.members.paymentsCount', { count: month.payments })}`}
+              >
+                {month.cents > 0 && (
+                  <>
+                    <span className="dash-bar-value text-micro text-primary-400 tabular">
+                      {t.money(month.cents, 'USD')}
+                    </span>
+                    <span
+                      className="dash-bar-stack"
+                      style={{
+                        height: `${(month.cents / top) * 100}%`,
+                        background: 'rgb(var(--founder-rgb))'
+                      }}
+                    />
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-1.5 pt-2">
+            {lastTwelve(months).map((month) => (
+              <span
+                key={month.key}
+                className="flex-1 text-center text-micro text-primary-400 truncate"
+              >
+                {t.monthName(month.at.toISOString())}
               </span>
-              <span className="text-ui font-bold tabular">{t.money(month.cents, 'USD')}</span>
-              <span className="text-micro text-primary-400 tabular">
-                {t('dash.members.paymentsCount', { count: month.payments })}
-              </span>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </div>
       )}
 
       <div className="flex flex-wrap items-center gap-2 pb-4">

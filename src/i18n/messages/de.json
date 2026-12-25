@@ -478,10 +478,7 @@
         "other": "{count} tragen es"
       },
       "filter": {
-        "shop": "Shop",
-        "all": "Alle",
-        "draft": "Entwürfe",
-        "drops": "Drops"
+        "all": "Alle"
       },
       "visibility": {
         "public": "Öffentlich",
@@ -492,9 +489,21 @@
       "visibilityLabel": "Sichtbarkeit",
       "sizes": "Grössen",
       "chatSample": "so sitzt es im Chat",
-      "saleWindow": "Verkaufszeitraum",
       "find": "Badge suchen",
-      "nothing": "Nichts gefunden."
+      "nothing": "Nichts gefunden.",
+      "statuses": {
+        "live": "Im Shop",
+        "scheduled": "Geplant",
+        "draft": "Entwurf",
+        "private": "Nur per Code",
+        "ended": "Beendet"
+      },
+      "statusLabel": "Status",
+      "priceShort": "Preis",
+      "release": "Release",
+      "sold": "Verkauft",
+      "worn": "Getragen",
+      "more": "Mehr"
     },
     "auditOnly": "Nur {name}",
     "members": {

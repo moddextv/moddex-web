@@ -478,10 +478,7 @@
         "other": "{count} la llevan"
       },
       "filter": {
-        "shop": "Tienda",
-        "all": "Todos",
-        "draft": "Borradores",
-        "drops": "Lanzamientos"
+        "all": "Todos"
       },
       "visibility": {
         "public": "Pública",
@@ -492,9 +489,21 @@
       "visibilityLabel": "Visibilidad",
       "sizes": "Tamaños",
       "chatSample": "así se ve en el chat",
-      "saleWindow": "Periodo de venta",
       "find": "Buscar insignia",
-      "nothing": "No hay resultados."
+      "nothing": "No hay resultados.",
+      "statuses": {
+        "live": "En la tienda",
+        "scheduled": "Programados",
+        "draft": "Borrador",
+        "private": "Solo con código",
+        "ended": "Terminó"
+      },
+      "statusLabel": "Estado",
+      "priceShort": "Precio",
+      "release": "Lanzamiento",
+      "sold": "Vendidos",
+      "worn": "Llevados",
+      "more": "Más"
     },
     "auditOnly": "Solo {name}",
     "members": {
