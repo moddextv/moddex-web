@@ -101,7 +101,12 @@ const BADGES = [
     glyph: 'crown',
     neon: { bg: '#141003', dim: '#3A2E05', tube: '#FACC15', core: '#FDE68A' }
   },
-  { slug: 'admin', fill: '#F87171', ink: INK, glyph: 'mark' },
+  {
+    slug: 'admin',
+    fill: '#F87171',
+    ink: INK,
+    glyph: 'mark'
+  },
   { slug: 'bot', fill: '#008585', ink: PAPER, glyph: 'robot' },
   { slug: 'booster', fill: '#FF73FA', ink: INK, glyph: 'boost' },
   { slug: 'translator', fill: '#2563EB', ink: PAPER, glyph: 'globe' },
@@ -118,7 +123,16 @@ const BADGES = [
     fill: '#B7791F',
     ink: PAPER,
     glyph: 'flag',
-    gold: true
+    gold: true,
+    chat: () =>
+      tube({
+        dim: '#3A2606',
+        bg: '#120A01',
+        frame: '#F5B83D',
+        line: '#FFE7B0',
+        glow: '#FCD58A',
+        ink: [PAPER, PAPER]
+      })
   },
 
   // color variants are worn in chat only, so no discord emoji is ever uploaded for one
@@ -193,6 +207,12 @@ for (const slug of designs.filter((one) => !LOOPS[one])) {
 
 // a twin wears its static badge's icon; only the chat mark moves
 for (const slug of Object.keys(LOOPS)) {
+  // a loop named after a badge itself replaces its chat mark, which then always moves
+  const own = !slug.endsWith('-animated') && BADGES.find((one) => one.slug === slug);
+  if (own) {
+    own.moving = true;
+    continue;
+  }
   const of = BADGES.find((one) => one.slug === slug.replace(/-animated$/, ''));
   if (!of) throw new Error(`${slug} has no static badge`);
   BADGES.push({ ...of, slug, variant: true, twin: true });
@@ -233,6 +253,22 @@ const goldTile = (inner) =>
   `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="#FFF4C8" stroke-width="1.5" opacity="0.75"/>\n` +
   `  <g filter="url(#lift)">${inner}</g>\n` +
   `</svg>\n`;
+
+// a neon tile whose mark may carry a colour per half, the logo's own green and pink
+const tube = ({ dim, bg, frame, line, glow, ink, halo = [glow, glow] }) => {
+  const shine = (id, color, wide = 5) =>
+    `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="1.5" flood-color="${color}"/><feDropShadow dx="0" dy="0" stdDeviation="${wide}" flood-color="${color}" flood-opacity="0.85"/></filter>`;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">\n` +
+    `  <defs><radialGradient id="bg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="${dim}"/><stop offset="1" stop-color="${bg}"/></radialGradient>` +
+    `${shine('frame', frame)}${shine('a', halo[0], 3)}${shine('b', halo[1], 3)}</defs>\n` +
+    `  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>\n` +
+    `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="${frame}" stroke-width="3" filter="url(#frame)"/>\n` +
+    `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="${line}" stroke-width="1"/>\n` +
+    `  <g transform="translate(28 28) scale(2.25)"><path d="${MARK[0]}" fill="${ink[0]}" filter="url(#a)"/><path d="${MARK[1]}" fill="${ink[1]}" filter="url(#b)"/></g>\n` +
+    `</svg>\n`
+  );
+};
 
 const srgb = (v) => {
   const c = v / 255;
@@ -314,11 +350,11 @@ for (const badge of BADGES) {
 
   const glyph =
     drawn ?? (badge.gold ? goldTile(glyphs[badge.glyph](badge.ink)) : svgFor(badge, badge.glyph));
-  const chrome = Boolean(drawn || badge.twin);
+  const chrome = Boolean(drawn || badge.twin || badge.moving);
   const mark = chrome
     ? null
-    : badge.gold
-      ? goldTile(glyphs.mark(badge.ink))
+    : badge.chat
+      ? badge.chat()
       : badge.neon
         ? neon(badge)
         : svgFor(badge, 'mark');
@@ -346,8 +382,9 @@ for (const badge of BADGES) {
       if (meta.width !== size || height !== size) {
         wrong.push(`${basename(path)} is ${meta.width}x${height}, wants ${size}`);
       }
-      if (Boolean(badge.twin) !== (meta.pages ?? 1) > 1) {
-        wrong.push(`${basename(path)} ${badge.twin ? 'does not move' : 'moves'}`);
+      const moves = Boolean(badge.twin || badge.moving);
+      if (moves !== (meta.pages ?? 1) > 1) {
+        wrong.push(`${basename(path)} ${moves ? 'does not move' : 'moves'}`);
       }
     }
 
