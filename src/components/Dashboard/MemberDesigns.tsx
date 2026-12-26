@@ -1,10 +1,12 @@
 'use client';
 
+import clsx from 'clsx';
 import { useRouter } from 'next/navigation';
-import { FC, FormEvent, useState } from 'react';
+import { FC, useState } from 'react';
 
-import { Empty } from '@/components/Dashboard/kit';
-import { Image } from '@/components/UI/Image';
+import { BadgeTile } from '@/components/ChatBadgePicker';
+import { CheckIcon } from '@/components/Icons';
+import { ConfirmDialog } from '@/components/UI/ConfirmDialog';
 import { setMemberDesign } from '@/actions/dashboard';
 import { useT } from '@/i18n/context';
 
@@ -15,18 +17,30 @@ export interface DesignChoice {
 
 export const MemberDesigns: FC<{
   userId: string;
+  login: string;
   designs: DesignChoice[];
   owned: { slug: string; paid: boolean }[];
-}> = ({ userId, designs, owned: first }) => {
+}> = ({ userId, login, designs, owned: first }) => {
   const t = useT();
   const router = useRouter();
   const [owned, setOwned] = useState(first);
-  const [pick, setPick] = useState('');
   const [busy, setBusy] = useState('');
+  const [asked, setAsked] = useState<DesignChoice | null>(null);
   const [failed, setFailed] = useState(false);
 
-  const nameOf = (slug: string) => designs.find((one) => one.slug === slug)?.name ?? slug;
-  const open = designs.filter((one) => !owned.some((own) => own.slug === one.slug));
+  const ownOf = (slug: string) => owned.find((one) => one.slug === slug);
+  const groups = [
+    {
+      key: 'owned',
+      title: t('dash.members.designsOwned'),
+      items: designs.filter((one) => ownOf(one.slug))
+    },
+    {
+      key: 'open',
+      title: t('dash.members.designAssign'),
+      items: designs.filter((one) => !ownOf(one.slug))
+    }
+  ];
 
   const change = async (slug: string, on: boolean) => {
     setBusy(slug);
@@ -35,74 +49,70 @@ export const MemberDesigns: FC<{
     const result = await setMemberDesign(userId, slug, on);
 
     if (result.ok) {
-      setOwned(on ? [{ slug, paid: false }, ...owned] : owned.filter((one) => one.slug !== slug));
-      if (on) setPick('');
+      setOwned(on ? [...owned, { slug, paid: false }] : owned.filter((one) => one.slug !== slug));
       router.refresh();
     } else setFailed(true);
 
     setBusy('');
+    setAsked(null);
   };
 
-  const assign = (event: FormEvent) => {
-    event.preventDefault();
-    if (pick) void change(pick, true);
+  const tile = (design: DesignChoice) => {
+    const own = ownOf(design.slug);
+    const name = own?.paid ? `${design.name} · ${t('dash.members.designBought')}` : design.name;
+
+    return (
+      <button
+        key={design.slug}
+        type="button"
+        aria-pressed={Boolean(own)}
+        aria-label={name}
+        title={name}
+        disabled={busy !== ''}
+        onClick={() => (own ? setAsked(design) : void change(design.slug, true))}
+        className={clsx('badge-pick', own && 'is-worn', busy === design.slug && 'opacity-50')}
+      >
+        <BadgeTile slug={design.slug} name={design.name} size={36} label={false} />
+        <span className="badge-pick-name">{design.name}</span>
+        {own && (
+          <span className="badge-pick-check" aria-hidden="true">
+            <CheckIcon size={10} />
+          </span>
+        )}
+      </button>
+    );
   };
 
   return (
-    <>
-      {owned.length ? (
-        <ul className="dash-list">
-          {owned.map((own) => (
-            <li key={own.slug} className="flex items-center gap-3">
-              <Image
-                src={`/badges/${own.slug}/icon.svg`}
-                alt={t('badges.alt', { name: nameOf(own.slug) })}
-                width={24}
-                height={24}
-                radius="sm"
-              />
-              <span className="flex flex-col min-w-0 flex-1">
-                <span className="text-ui font-bold truncate">{nameOf(own.slug)}</span>
-                <span className="text-micro text-primary-400">
-                  {own.paid ? t('dash.members.designBought') : t('dash.members.designAssigned')}
-                </span>
-              </span>
-              <button
-                className="btn btn-ghost shrink-0"
-                disabled={busy === own.slug}
-                onClick={() => void change(own.slug, false)}
-              >
-                {t('dash.members.designRemove')}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <Empty>{t('dash.members.designsNone')}</Empty>
+    <div className="flex flex-col gap-5">
+      {groups.map((group) =>
+        group.items.length ? (
+          <div key={group.key}>
+            <p className="text-meta text-primary-400 mb-2">
+              {group.title} <span className="tabular opacity-60">{group.items.length}</span>
+            </p>
+            <div className="badge-picks">{group.items.map(tile)}</div>
+          </div>
+        ) : null
       )}
 
-      <form onSubmit={assign} className="flex flex-wrap items-center gap-2 pt-4">
-        <span className="search search-md flex-1 min-w-48">
-          <select
-            value={pick}
-            aria-label={t('dash.members.designPick')}
-            onChange={(event) => setPick(event.target.value)}
-            className="w-full bg-transparent"
-          >
-            <option value="">{t('dash.members.designPick')}</option>
-            {open.map((one) => (
-              <option key={one.slug} value={one.slug}>
-                {one.name}
-              </option>
-            ))}
-          </select>
-        </span>
-        <button className="btn" disabled={!pick || busy !== ''}>
-          {t('dash.members.designAssign')}
-        </button>
-      </form>
+      {failed && <p className="text-ui text-vip">{t('dash.members.designFailed')}</p>}
 
-      {failed && <p className="text-ui text-vip pt-3">{t('dash.members.designFailed')}</p>}
-    </>
+      <ConfirmDialog
+        open={asked !== null}
+        pending={busy !== ''}
+        title={t('dash.members.designRemoveTitle', { design: asked?.name ?? '' })}
+        body={t(
+          asked && ownOf(asked.slug)?.paid
+            ? 'dash.members.designRemovePaid'
+            : 'dash.members.designRemoveBody',
+          { login }
+        )}
+        confirm={t('dash.members.designRemove')}
+        cancel={t('common.cancel')}
+        onConfirm={() => asked && void change(asked.slug, false)}
+        onCancel={() => setAsked(null)}
+      />
+    </div>
   );
 };

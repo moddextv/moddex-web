@@ -573,11 +573,12 @@
       "gotDesign": "Design {name}, {how}",
       "designBought": "acheté",
       "designFailed": "Impossible de modifier le design",
-      "designAssigned": "Attribué",
       "designRemove": "Retirer",
-      "designsNone": "Aucun design",
-      "designPick": "Choisir un design",
-      "designAssign": "Attribuer"
+      "designAssign": "Attribuer",
+      "designsOwned": "Possède",
+      "designRemoveTitle": "Retirer {design} ?",
+      "designRemoveBody": "{login} perd le design.",
+      "designRemovePaid": "{login} a acheté ce design. Il est retiré, le paiement reste."
     },
     "nav": {
       "audit": "Journal d'audit",

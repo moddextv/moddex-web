@@ -573,11 +573,12 @@
       "gotDesign": "設計 {name}，{how}",
       "designBought": "已購買",
       "designFailed": "無法變更設計",
-      "designAssigned": "已指派",
       "designRemove": "移除",
-      "designsNone": "沒有設計",
-      "designPick": "選擇設計",
-      "designAssign": "指派"
+      "designAssign": "指派",
+      "designsOwned": "擁有",
+      "designRemoveTitle": "移除 {design}？",
+      "designRemoveBody": "{login} 將失去這個設計。",
+      "designRemovePaid": "{login} 購買了這個設計。設計會被移除，付款保留。"
     },
     "nav": {
       "audit": "稽核紀錄",

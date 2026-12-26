@@ -161,6 +161,7 @@ export default async function MemberPage({ params }: Props) {
             {shop.ok ? (
               <MemberDesigns
                 userId={user.id}
+                login={user.login}
                 designs={designs}
                 owned={member.designs.map((design) => ({ slug: design.slug, paid: design.paid }))}
               />
