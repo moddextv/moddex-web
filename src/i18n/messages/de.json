@@ -1559,7 +1559,7 @@
   "shopPage": {
     "metaDescription": "Chat-Badges für {brandName}: Designs, die dir für immer gehören, animiert für Patrons, und jedes lässt sich verschenken.",
     "heading": "Badge-Shop",
-    "lead": "Designs, die dir für immer gehören, mit oder ohne Patron. Klick eins an, um es neben deinem Namen zu sehen, oder verschenk es an jemanden auf Twitch.",
+    "lead": "Designs, die dir für immer gehören. Im Chat stehen sie still, animiert sind sie nur mit Patron. Klick eins an, um es neben deinem Namen zu sehen, oder verschenk es an jemanden auf Twitch.",
     "teaser": {
       "one": "{count} Design im Shop, jedes für immer deins.",
       "other": "{count} Designs im Shop, jedes für immer deins."
