@@ -2,9 +2,9 @@ import { Locale } from '@/i18n/locales';
 import { getTranslator } from '@/i18n/dictionary';
 import { FC } from 'react';
 
-import { Card, Empty, Pill, Stat, Stats } from '@/components/Dashboard/kit';
+import { Card, Empty, Stat, Stats } from '@/components/Dashboard/kit';
 import { buildPath, H, W } from '@/utils/sparkline';
-import { clientNamed } from '@/misc/chatClients';
+import { byProduct } from '@/utils/reach';
 import type { ChatBadgeReads } from '@/utils/api/moddex/admin';
 
 const Spark: FC<{ values: number[] }> = ({ values }) =>
@@ -32,7 +32,8 @@ export const Reach: FC<{ reads: ChatBadgeReads; locale: Locale }> = ({ reads, lo
   const today = reads.daily.at(-1);
   const todayKey = today?.day ?? '';
   const total = reads.daily.reduce((sum, day) => sum + day.hits, 0);
-  const activeToday = reads.clients.filter((client) => client.lastDay === todayKey).length;
+  const rows = byProduct(reads.clients);
+  const activeToday = rows.filter((row) => row.lastDay === todayKey).length;
 
   return (
     <>
@@ -55,7 +56,7 @@ export const Reach: FC<{ reads: ChatBadgeReads; locale: Locale }> = ({ reads, lo
 
       <section className="enter pb-6">
         <div className="panel-flush">
-          {reads.clients.length === 0 ? (
+          {rows.length === 0 ? (
             <Empty>{t('dash.reach.empty')}</Empty>
           ) : (
             <div className="rows">
@@ -66,16 +67,19 @@ export const Reach: FC<{ reads: ChatBadgeReads; locale: Locale }> = ({ reads, lo
                 <span />
                 <span className="text-right">{t('dash.reach.lastSeen')}</span>
               </div>
-              {reads.clients.map((entry) => {
-                const known = clientNamed(entry.client);
+              {rows.map((entry) => {
+                const [first, ...others] = entry.sources;
+                const sources = others.length
+                  ? entry.sources.map((one) => `${one.name} ${t.number(one.hits)}`).join(' · ')
+                  : first?.name;
 
                 return (
-                  <div key={entry.client} className="row cols-reach">
-                    <span className="flex items-center gap-2 min-w-0">
-                      <span className="text-base font-bold truncate">
-                        {known?.name ?? entry.client}
-                      </span>
-                      {known && <Pill tone="good">{entry.client}</Pill>}
+                  <div key={entry.key} className="row cols-reach">
+                    <span className="flex flex-col min-w-0 leading-tight">
+                      <span className="text-base font-bold truncate">{entry.name}</span>
+                      {sources !== entry.name && (
+                        <span className="text-micro text-primary-400">{sources}</span>
+                      )}
                     </span>
                     <span className="text-ui tabular text-right">{t.number(entry.hits)}</span>
                     <span className="text-ui tabular text-right text-primary-300">

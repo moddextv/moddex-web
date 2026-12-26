@@ -48,5 +48,8 @@ export const CHAT_CLIENTS: ChatClient[] = [
   { key: 'ffz', name: 'FrankerFaceZ', kind: 'extension', live: false, reads: [] }
 ];
 
-export const clientNamed = (read: string): ChatClient | undefined =>
-  CHAT_CLIENTS.find((client) => client.reads.includes(read));
+// named in /dashboard/reach only, never on /badges
+const UNLISTED = [{ key: 'pears', name: 'pears', reads: ['pears.fyi', 'pearsbott'] }];
+
+export const clientNamed = (read: string): { key: string; name: string } | undefined =>
+  [...CHAT_CLIENTS, ...UNLISTED].find((client) => client.reads.includes(read));
