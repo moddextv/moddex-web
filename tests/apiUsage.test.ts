@@ -147,7 +147,7 @@ describe.skipIf(!existsSync(ROUTES))('every public route has a name', () => {
         : [path]
     );
 
-  it.each(walk(ROUTES))('%s', (path) => {
+  it.each(existsSync(ROUTES) ? walk(ROUTES) : [])('%s', (path) => {
     const name = endpointName(path);
     expect(name).not.toBeNull();
     expect(en.dash.api.e).toHaveProperty(name ?? '');
