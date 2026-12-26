@@ -41,7 +41,7 @@ const Tile: FC<{ row: AuditEntry; names: Names }> = ({ row, names }) => {
 
   if (!badge || broken) {
     return (
-      <span className={clsx('act-tile', `is-${signOf(row)}`)}>
+      <span className={clsx('act-sign', `is-${signOf(row)}`)}>
         <Sign row={row} />
       </span>
     );

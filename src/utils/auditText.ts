@@ -245,7 +245,9 @@ export const activityText = (t: Translator, row: Row): string => {
     case 'badgeRevoked':
       return t('settings.activity.badgeRevoked', { badge: design(data.badge) }) + cleared(t, data);
     case 'codeTakenBack':
-      return t('settings.activity.codeTakenBack', { what: grant(t, data) });
+      return num(data.days) > 0 || list(data.badges).length
+        ? t('settings.activity.codeTakenBack', { what: grant(t, data) })
+        : t('settings.activity.codeTakenBackEmpty');
     case 'giftReceived':
       return t('settings.activity.giftReceived', { what: gift(t, data) });
     default:

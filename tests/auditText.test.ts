@@ -98,5 +98,8 @@ describe('an audit row reads as a sentence', () => {
     expect(
       activityText(en, { event: 'patronGranted', message: '', data: { days: 30 }, actor: maersux })
     ).toBe('Received 30 patron days');
+    const back = { event: 'codeTakenBack', message: '', actor: maersux };
+    expect(activityText(en, { ...back, data: { days: 0, badges: [] } })).toBe('Code taken back');
+    expect(activityText(en, { ...back, data: { days: 1 } })).toBe('Code taken back: 1 patron day');
   });
 });

@@ -1269,7 +1269,8 @@
       "badgeGranted": "獲得 {badge}",
       "badgeRevoked": "{badge} 已移除",
       "codeTakenBack": "代碼已收回：{what}",
-      "giftReceived": "收到禮物：{what}"
+      "giftReceived": "收到禮物：{what}",
+      "codeTakenBackEmpty": "代碼已收回"
     },
     "general": "一般"
   },

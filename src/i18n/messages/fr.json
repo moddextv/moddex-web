@@ -1269,7 +1269,8 @@
       "badgeGranted": "{badge} reçu",
       "badgeRevoked": "{badge} retiré",
       "codeTakenBack": "Code repris : {what}",
-      "giftReceived": "Cadeau reçu : {what}"
+      "giftReceived": "Cadeau reçu : {what}",
+      "codeTakenBackEmpty": "Code repris"
     },
     "general": "Général"
   },

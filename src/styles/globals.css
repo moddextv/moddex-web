@@ -1140,28 +1140,21 @@
 		background: var(--hover);
 	}
 
-	.act-tile {
+	.act-sign {
 		display: grid;
 		place-items: center;
-		width: 36px;
-		height: 36px;
-		border-radius: var(--radius-md);
-		background: var(--line);
 	}
 
-	.act-tile.is-add {
-		background: rgb(var(--mod-rgb) / 0.12);
+	.act-sign svg {
+		width: 22px;
+		height: 22px;
 	}
 
-	.act-tile.is-add > span {
+	.act-sign.is-add > span {
 		color: var(--mod);
 	}
 
-	.act-tile.is-remove {
-		background: rgb(var(--vip-rgb) / 0.12);
-	}
-
-	.act-tile.is-remove > span {
+	.act-sign.is-remove > span {
 		color: var(--vip);
 	}
 

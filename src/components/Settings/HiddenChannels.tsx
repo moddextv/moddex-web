@@ -55,7 +55,7 @@ export const HiddenChannels: FC<{ initial: HiddenChannel[] }> = ({ initial }) =>
   const [items, setItems] = useState(initial);
 
   if (items.length === 0) {
-    return <p className="text-read text-primary-300">{t('settings.hidden.none')}</p>;
+    return <p className="text-ui text-primary-300">{t('settings.hidden.none')}</p>;
   }
 
   return (
