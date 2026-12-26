@@ -1470,9 +1470,7 @@
   "badgePage": {
     "metaDescription": "Todas las insignias de moddex: qué significa cada una, cuántas cuentas la llevan y cómo conseguirla.",
     "lead": "Cada insignia que moddex pone junto a un nombre, cuántas cuentas la llevan y cómo conseguirla.",
-    "nobody": "Nadie todavía",
     "from": "desde {amount}",
-    "toShop": "A la tienda",
     "blocks": {
       "kind": "Qué tipo de cuenta",
       "project": "El proyecto",
@@ -1495,8 +1493,7 @@
       "affiliate": "Un afiliado de Twitch. Leído de Twitch."
     },
     "where": {
-      "title": "Dónde se ven",
-      "live": "Disponible",
+      "title": "Se ven en",
       "soon": "Próximamente",
       "kinds": {
         "client": "Cliente de chat",
@@ -1504,7 +1501,21 @@
         "extension": "Extensión",
         "tool": "Herramienta"
       }
-    }
+    },
+    "notes": {
+      "kind": "Qué tipo de cuenta es, antes que cualquier otra cosa.",
+      "project": "Las personas detrás de moddex.",
+      "earned": "Lo que alguien hizo en moddex.",
+      "twitch": "Leído de Twitch, nunca otorgado.",
+      "shop": "Un diseño para tu nombre en el chat."
+    },
+    "own": "La tienes",
+    "copyLink": "Copiar enlace a {name}",
+    "accounts": {
+      "one": "{n} cuenta",
+      "other": "{n} cuentas"
+    },
+    "toShop": "A la tienda"
   },
   "shopPage": {
     "metaDescription": "Insignias de chat para {brandName}: diseños tuyos para siempre, animados para Patrons, y cualquiera se puede regalar.",

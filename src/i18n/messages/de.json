@@ -1470,9 +1470,7 @@
   "badgePage": {
     "metaDescription": "Alle moddex-Badges: was sie bedeuten, wie viele Accounts sie tragen und wie man sie bekommt.",
     "lead": "Jedes Badge, das moddex neben einen Namen setzt, wie viele Accounts es tragen und wie man es bekommt.",
-    "nobody": "Noch niemand",
     "from": "ab {amount}",
-    "toShop": "Zum Shop",
     "blocks": {
       "kind": "Was für ein Account",
       "project": "Das Projekt",
@@ -1495,8 +1493,7 @@
       "affiliate": "Ein Twitch-Affiliate. Von Twitch gelesen."
     },
     "where": {
-      "title": "Wo man sie sieht",
-      "live": "Verfügbar",
+      "title": "Zu sehen in",
       "soon": "Bald",
       "kinds": {
         "client": "Chat-Client",
@@ -1504,7 +1501,21 @@
         "extension": "Erweiterung",
         "tool": "Tool"
       }
-    }
+    },
+    "notes": {
+      "kind": "Sagt, was für ein Account das ist, bevor irgendetwas anderes zählt.",
+      "project": "Wer moddex macht.",
+      "earned": "Was jemand auf moddex getan hat.",
+      "twitch": "Von Twitch gelesen, nie vergeben.",
+      "shop": "Ein Design für deinen Namen im Chat."
+    },
+    "own": "Hast du",
+    "copyLink": "Link zu {name} kopieren",
+    "accounts": {
+      "one": "{n} Account",
+      "other": "{n} Accounts"
+    },
+    "toShop": "Zum Shop"
   },
   "shopPage": {
     "metaDescription": "Chat-Badges für {brandName}: Designs, die dir für immer gehören, animiert für Patrons, und jedes lässt sich verschenken.",

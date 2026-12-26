@@ -2753,3 +2753,28 @@
 	font-size: 0.8125rem;
 	color: var(--text-alt);
 }
+
+@layer components {
+	.badge-moves {
+		position: relative;
+	}
+
+	.badge-moves::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--moves) center / 100% no-repeat;
+		opacity: 0;
+		transition: opacity 0.15s;
+	}
+
+	.group:hover .badge-moves::after {
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.group:hover .badge-moves::after {
+			opacity: 0;
+		}
+	}
+}

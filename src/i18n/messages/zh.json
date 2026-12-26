@@ -1470,9 +1470,7 @@
   "badgePage": {
     "metaDescription": "所有 moddex 徽章：每個徽章的意義、有多少帳號持有，以及如何取得。",
     "lead": "moddex 放在名字旁邊的每一個徽章、有多少帳號持有，以及如何取得。",
-    "nobody": "尚無人持有",
     "from": "{amount} 起",
-    "toShop": "前往商店",
     "blocks": {
       "kind": "帳號類型",
       "project": "專案",
@@ -1495,8 +1493,7 @@
       "affiliate": "Twitch 聯盟夥伴。從 Twitch 讀取。"
     },
     "where": {
-      "title": "在哪裡看得到",
-      "live": "已支援",
+      "title": "出現在",
       "soon": "即將推出",
       "kinds": {
         "client": "聊天客戶端",
@@ -1504,7 +1501,21 @@
         "extension": "擴充功能",
         "tool": "工具"
       }
-    }
+    },
+    "notes": {
+      "kind": "先說明這是什麼樣的帳號。",
+      "project": "經營 moddex 的人。",
+      "earned": "在 moddex 上做過的事。",
+      "twitch": "從 Twitch 讀取，不由我們授予。",
+      "shop": "為你在聊天室裡的名字設計。"
+    },
+    "own": "你擁有",
+    "copyLink": "複製 {name} 的連結",
+    "accounts": {
+      "one": "{n} 個帳號",
+      "other": "{n} 個帳號"
+    },
+    "toShop": "前往商店"
   },
   "shopPage": {
     "metaDescription": "{brandName} 的聊天徽章：永久擁有的設計，Patron 可顯示動畫，每一個都能送人。",
