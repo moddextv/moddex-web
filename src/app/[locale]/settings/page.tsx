@@ -130,7 +130,7 @@ export default async function SettingsPage({
           <h1 className="text-h1">{t('settings.heading')}</h1>
         </header>
 
-        <div className="settings-page">
+        <div>
           {wearable.length > 0 && (
             <section
               className="enter pb-5"

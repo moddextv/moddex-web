@@ -2587,10 +2587,6 @@
 	color: var(--base);
 }
 
-.settings-page {
-	max-width: 760px;
-}
-
 .setting {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
