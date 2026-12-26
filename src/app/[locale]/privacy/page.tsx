@@ -98,9 +98,18 @@ export default async function PrivacyPage({ params }: PageProps) {
         <Para>
           We keep a record of each sign-in: your Twitch id, when it happened, and how many times
           you&apos;ve signed in altogether. One thing is public: an account that has signed in
-          carries the verified badge on its profile. When and how often stays internal. Moddex
-          admins can see it, it is never shared, and it&apos;s there so we can tell the site is
-          being used and notice an account being misused.
+          carries the verified badge on its profile. When and how often is not public. You can see
+          it in your activity, moddex admins can see it, it is never shared, and it&apos;s there so
+          we can tell the site is being used and notice an account being misused.
+        </Para>
+        <Para>
+          We also keep a record of what you change here: the chat badge you pick and whether it
+          moves, opting out and back in, hiding a channel or showing it again, linking or unlinking
+          Discord, connecting your channel and sharing the channels you moderate. Each entry holds
+          your Twitch id, what changed and when. If an admin changes something on your account, that
+          is recorded with their name. You can read all of it on{' '}
+          <Inline href="/settings/activity">your activity page</Inline>. Nobody else can, except
+          moddex admins. It is kept indefinitely, or until you ask us to delete it.
         </Para>
         <Para>
           You can share the list of channels you moderate from{' '}
@@ -113,7 +122,8 @@ export default async function PrivacyPage({ params }: PageProps) {
           store only the Discord account id, and only so the icon on your public profile can point
           at it. We ask for the smallest permission Discord offers: enough to read which account you
           are, and nothing that can touch your messages. The access token is used once to confirm
-          the account and never stored. Remove the link and the record goes with it.
+          the account and never stored. Remove the link and the account id goes with it. That you
+          linked and unlinked one stays in your activity.
         </Para>
       </Clause>
 
@@ -128,7 +138,8 @@ export default async function PrivacyPage({ params }: PageProps) {
         </Para>
         <Para>
           A Patron subscription adds the date it runs until. A gift records who gave it, unless the
-          giver chose to stay anonymous, and the person receiving it is shown that name once.
+          giver chose to stay anonymous, and the person receiving it is shown that name, once as a
+          notice and permanently in their activity.
         </Para>
         <Para>
           Redeeming a code records which code your account used and when, so it works once per
@@ -217,7 +228,7 @@ export default async function PrivacyPage({ params }: PageProps) {
         </Para>
         <Para>
           <strong className="text-primary-100">Unlink Discord</strong> in the same place. That
-          deletes the record.
+          deletes the account id.
         </Para>
         <Para>
           <strong className="text-primary-100">Ask for a copy, a correction or a deletion</strong>{' '}

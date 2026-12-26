@@ -5,7 +5,7 @@ import { FC, useState, useTransition } from 'react';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import clsx from 'clsx';
 
-import { auditText, auditType } from '@/utils/auditText';
+import { AuditRows } from '@/components/AuditRows';
 import { listAudit, type AuditView } from '@/actions/dashboard';
 import type { AuditEntry, AuditPage, AuditParty } from '@/utils/api/moddex/admin';
 
@@ -17,6 +17,7 @@ const VIEWS: { id: AuditView; key: string }[] = [
   { id: 'patron', key: 'dash.nav.patrons' },
   { id: 'codes', key: 'dash.codes.heading' },
   { id: 'keys', key: 'dash.nav.keys' },
+  { id: 'settings', key: 'pages.settings' },
   { id: 'logins', key: 'dash.auditLogins' }
 ];
 
@@ -42,8 +43,7 @@ const Who: FC<{ row: AuditEntry }> = ({ row }) => {
       title={about ? t('dash.auditAbout') : t('dash.auditDidIt')}
       className={clsx('row-name text-ui', !about && 'font-bold')}
     >
-      {about ? '→ ' : ''}
-      {party.name || party.login}
+      {about ? t('dash.auditOn', { name: party.name || party.login }) : party.name || party.login}
     </LocaleLink>
   );
 };
@@ -120,28 +120,7 @@ export const AuditLog: FC<{ initial: AuditPage; user?: { id: string; name: strin
       </div>
 
       <div className="rows">
-        <div className="row-head cols-audit">
-          <span>{t('dash.auditType')}</span>
-          <span>{t('dash.auditWhat')}</span>
-          <span>{t('dash.auditWho')}</span>
-          <span>{t('dash.when')}</span>
-        </div>
-
-        {rows.map((row) => (
-          <div key={row.id} className="row cols-audit">
-            <span className="text-ui text-primary-400 truncate">{auditType(t, row.type)}</span>
-
-            <span className="text-ui min-w-0 break-words">{auditText(t, row)}</span>
-
-            <span className="min-w-0 truncate">
-              <Who row={row} />
-            </span>
-
-            <span className="text-ui text-primary-300 tabular whitespace-nowrap">
-              {t.dateTime(row.createdAt)}
-            </span>
-          </div>
-        ))}
+        <AuditRows rows={rows} who={(row) => <Who row={row} />} />
 
         {rows.length === 0 ? (
           <div className="row">

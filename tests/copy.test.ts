@@ -70,6 +70,7 @@ const TECHNICAL = new Set([
   'shouldBlockScroll',
   'closeOnSelect',
   'disabled',
+  'tab',
   'tabbed',
   'preserveAspectRatio',
   'fill',

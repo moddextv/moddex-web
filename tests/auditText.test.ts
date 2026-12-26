@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { getTranslator } from '@/i18n/dictionary';
-import { auditText, auditType } from '@/utils/auditText';
+import { activityNote, activityText, auditText, auditType } from '@/utils/auditText';
 
 const de = getTranslator('de');
 // money carries a no-break space before the sign
@@ -64,5 +64,39 @@ describe('an audit row reads as a sentence', () => {
     expect(auditType(de, 'client-key')).toBe('Bot-Schlüssel');
     expect(auditType(de, 'donation')).toBe('Zahlung');
     expect(auditType(de, 'schema')).toBe('schema');
+  });
+
+  it('says what was worn before and whether the new one moves', () => {
+    const own = { event: 'chatBadgeSet', message: '', actor: jannis, subject: null };
+
+    expect(auditText(de, { ...own, data: { to: 'frost', from: 'none', animate: true } })).toBe(
+      'Chat-Badge: frost, animiert'
+    );
+    const change = { ...own, data: { to: 'frost', from: 'nebula', animate: true } };
+    expect(auditText(de, change)).toBe('Chat-Badge: frost, animiert, vorher nebula');
+    expect(activityText(de, change)).toBe('Chat-Badge: frost');
+    expect(activityNote(de, change)).toBe('animiert, vorher nebula');
+    expect(auditText(de, { ...own, data: { to: 'none', from: 'nebula', animate: true } })).toBe(
+      'Chat-Badge: keine, vorher nebula'
+    );
+    expect(auditText(de, { ...own, data: { to: 'still', badge: 'frost', animate: false } })).toBe(
+      'Chat-Badge: frost, statisch'
+    );
+    // rows from before these fields existed
+    expect(auditText(de, { ...own, subject: jannis, data: { to: 'frost' } })).toBe(
+      'Chat-Badge von itssjannis: frost'
+    );
+  });
+
+  it('words the same row for the person it is about', () => {
+    const row = { event: 'giftReceived', message: '', actor: maersux, data: { months: 3 } };
+
+    expect(auditText(en, { ...row, subject: jannis })).toBe(
+      'Gift for itssjannis: 3 months of patron'
+    );
+    expect(activityText(en, { ...row, subject: null })).toBe('Received a gift: 3 months of patron');
+    expect(
+      activityText(en, { event: 'patronGranted', message: '', data: { days: 30 }, actor: maersux })
+    ).toBe('Received 30 patron days');
   });
 });

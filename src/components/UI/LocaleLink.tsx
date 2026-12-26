@@ -12,6 +12,7 @@ interface LocaleLinkProps {
   title?: string;
   prefetch?: false;
   'aria-pressed'?: boolean;
+  'aria-current'?: 'page';
   children: ReactNode;
 }
 
@@ -24,6 +25,7 @@ export const LocaleLink: FC<LocaleLinkProps> = ({
   title,
   prefetch,
   'aria-pressed': pressed,
+  'aria-current': current,
   children
 }) => {
   const { path } = useI18n();
@@ -42,7 +44,7 @@ export const LocaleLink: FC<LocaleLinkProps> = ({
         target={target}
         rel={rel}
         title={title}
-        aria-current={pressed ? 'page' : undefined}
+        aria-current={pressed ? 'page' : current}
       >
         {children}
       </a>
@@ -58,6 +60,7 @@ export const LocaleLink: FC<LocaleLinkProps> = ({
       rel={rel}
       title={title}
       aria-pressed={pressed}
+      aria-current={current}
     >
       {children}
     </Link>

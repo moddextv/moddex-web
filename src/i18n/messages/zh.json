@@ -223,10 +223,7 @@
     "auditShown": "顯示 {shown} 筆",
     "auditShownOf": "顯示 {shown} 筆，共 {total} 筆",
     "auditSystem": "系統",
-    "auditType": "類型",
     "auditUnreadable": "無法讀取稽核紀錄。",
-    "auditWhat": "發生了什麼",
-    "auditWho": "誰",
     "backlogsCounted": "積壓已計數",
     "backlogsNotCounted": "積壓未計數",
     "backup": "備份",
@@ -722,7 +719,19 @@
       "topSupporterMoved": "{kind}後頂級支持者易主，{amount}",
       "paymentReversed": "已記錄{kind}",
       "supporterRevoked": "已移除支持者徽章，已無付款",
-      "designRefunded": "{design} 已退款並移除"
+      "designRefunded": "{design} 已退款並移除",
+      "designUploadedMany": "為 {designs} 上傳了 {files}",
+      "chatBadgeOwn": "聊天徽章：{to}",
+      "optedOut": "已開啟退出",
+      "optedIn": "已取消退出",
+      "discordLinked": "已連結 Discord",
+      "discordUnlinked": "已解除 Discord 連結",
+      "channelConnected": "已連接頻道以接收即時更新",
+      "channelDisconnected": "已中斷頻道連接",
+      "moderatedShared": "分享了管理的頻道：{channels}",
+      "channelHidden": "在個人頁隱藏了 {channel}",
+      "channelShown": "在個人頁重新顯示 {channel}",
+      "giftReceived": "給 {who} 的禮物：{what}"
     },
     "auditPart": {
       "days": {
@@ -767,7 +776,13 @@
         "saleUntil": "販售至",
         "visibility": "可見度",
         "order": "順序"
-      }
+      },
+      "files": {
+        "one": "{count} 個檔案",
+        "other": "{count} 個檔案"
+      },
+      "patronMonths": "{months} Patron",
+      "before": "之前是 {badge}"
     },
     "auditTypes": {
       "badge": "徽章",
@@ -776,8 +791,10 @@
       "code": "兌換碼",
       "donation": "付款",
       "login": "登入",
-      "patron": "Patron"
-    }
+      "patron": "Patron",
+      "settings": "設定"
+    },
+    "auditOn": "關於 {name}"
   },
   "dashboard": {
     "signInBlurb": "這裡只限團隊，所以 moddex 必須先知道哪個 Twitch 帳號是你的才能確認。",
@@ -1073,7 +1090,8 @@
     "terms": "條款",
     "support": "支持",
     "badges": "徽章",
-    "shop": "商店"
+    "shop": "商店",
+    "activity": "活動"
   },
   "past": {
     "toggle": "過去",
@@ -1241,7 +1259,19 @@
       "failed": "沒有成功。請稍後再試一次。",
       "byRole": "以管理員身分成為贊助者，沒有期限。"
     },
-    "twitch": "Twitch"
+    "twitch": "Twitch",
+    "activity": {
+      "empty": "目前還沒有紀錄。",
+      "unreadable": "無法讀取你的活動。",
+      "anonymous": "匿名",
+      "patronGranted": "收到 {days}",
+      "patronTakenBack": "收回了 {days}",
+      "badgeGranted": "獲得 {badge}",
+      "badgeRevoked": "{badge} 已移除",
+      "codeTakenBack": "代碼已收回：{what}",
+      "giftReceived": "收到禮物：{what}"
+    },
+    "general": "一般"
   },
   "site": {
     "description": "一個 Twitch 帳號擁有版主、VIP 或創始人身分的每個頻道，以及取得的日期。Twitch 給實況主看自己的名單。{brandName} 保存另一半。",

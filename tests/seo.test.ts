@@ -161,6 +161,7 @@ describe('a page disallowed in robots.txt also sends noindex', () => {
   it.each([
     ['dashboard', 'page.tsx'],
     ['settings', 'page.tsx'],
+    ['settings', 'activity', 'page.tsx'],
     ['design', 'page.tsx']
   ])('%s/%s', (...parts) => {
     expect(read(...parts)).toContain('robots: { index: false, follow: false }');

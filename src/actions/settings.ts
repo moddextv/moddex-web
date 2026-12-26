@@ -2,8 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 import {
+  type ActivityPage,
   clearChannelConnection,
   clearUserSocial,
+  getActivity,
   hideChannelFor,
   setUserChatBadge,
   setUserChatBadgeAnimate,
@@ -16,6 +18,16 @@ import type { ActionResult } from '@/actions/result';
 import { NETWORKS, type Network } from '@/misc/networks';
 
 // every export takes its user from requireUserId, never an argument
+
+export async function moreActivity(cursor: string): Promise<ActionResult<ActivityPage>> {
+  return attempt('moreActivity', async () => {
+    if (typeof cursor !== 'string' || !/^\d{1,12}$/.test(cursor)) {
+      throw new RangeError('the cursor must be an activity id');
+    }
+
+    return getActivity(await requireUserId(), cursor);
+  });
+}
 
 export async function setIgnoredUser(ignoreUser: boolean): Promise<ActionResult> {
   return attempt('setIgnoredUser', async () => {

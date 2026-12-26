@@ -80,18 +80,27 @@ export async function listDonors(): Promise<ActionResult<DonorBoard>> {
 }
 
 export type AuditView =
-  'actions' | 'logins' | 'everything' | 'money' | 'badges' | 'patron' | 'codes' | 'keys';
+  | 'actions'
+  | 'logins'
+  | 'everything'
+  | 'money'
+  | 'badges'
+  | 'patron'
+  | 'codes'
+  | 'keys'
+  | 'settings';
 
 // the view picks the filter here, so an action id cannot widen it
 const FILTERS: Record<AuditView, { type?: string; exclude?: string }> = {
-  actions: { exclude: 'login' },
+  actions: { exclude: 'login,settings' },
   logins: { type: 'login' },
   everything: {},
   money: { type: 'donation' },
   badges: { type: 'badge,booster' },
   patron: { type: 'patron' },
   codes: { type: 'code' },
-  keys: { type: 'client-key' }
+  keys: { type: 'client-key' },
+  settings: { type: 'settings' }
 };
 
 export async function listAudit(
@@ -103,7 +112,7 @@ export async function listAudit(
     const { userId } = await admin();
 
     return getAuditLog(userId, {
-      limit: 50,
+      limit: 100,
       ...(FILTERS[view] ?? FILTERS.actions),
       ...(cursor ? { cursor } : {}),
       ...(user && /^\d{1,20}$/.test(user) ? { user } : {})

@@ -21,27 +21,27 @@ describe('what the dashboard will ask the api for', () => {
   it('leaves sign-ins out of the default view rather than listing the types to keep', async () => {
     await listAudit();
 
-    expect(getAuditLog).toHaveBeenCalledWith('48048659', { limit: 50, exclude: 'login' });
+    expect(getAuditLog).toHaveBeenCalledWith('48048659', { limit: 100, exclude: 'login,settings' });
   });
 
   it('asks for sign-ins by name when that is the view', async () => {
     await listAudit('logins');
 
-    expect(getAuditLog).toHaveBeenCalledWith('48048659', { limit: 50, type: 'login' });
+    expect(getAuditLog).toHaveBeenCalledWith('48048659', { limit: 100, type: 'login' });
   });
 
   it('filters nothing only when the view says everything', async () => {
     await listAudit('everything');
 
-    expect(getAuditLog).toHaveBeenCalledWith('48048659', { limit: 50 });
+    expect(getAuditLog).toHaveBeenCalledWith('48048659', { limit: 100 });
   });
 
   it('sends its own limit no matter what a caller passes', async () => {
     await listAudit('actions', '20');
 
     expect(getAuditLog).toHaveBeenCalledWith('48048659', {
-      limit: 50,
-      exclude: 'login',
+      limit: 100,
+      exclude: 'login,settings',
       cursor: '20'
     });
   });

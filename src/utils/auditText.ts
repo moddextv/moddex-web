@@ -27,6 +27,16 @@ const EVENTS = new Set([
   'badgeGranted',
   'badgeRevoked',
   'chatBadgeSet',
+  'optedOut',
+  'optedIn',
+  'discordLinked',
+  'discordUnlinked',
+  'channelConnected',
+  'channelDisconnected',
+  'moderatedShared',
+  'channelHidden',
+  'channelShown',
+  'giftReceived',
   'topSupporter',
   'topSupporterMoved',
   'paymentReversed',
@@ -77,6 +87,25 @@ const chatTo = (t: Translator, to: unknown) =>
       : to === 'still'
         ? t('dash.auditPart.still')
         : design(to);
+
+// newer rows carry what was worn before and whether it moves
+const chatParts = (t: Translator, data: Record<string, unknown>) => {
+  if (data.badge) return [design(data.badge), chatTo(t, data.to)];
+
+  const moves = data.animate !== undefined && data.to !== 'none';
+  return [
+    chatTo(t, data.to),
+    moves && chatTo(t, data.animate ? 'animated' : 'still'),
+    data.from && data.from !== 'none' && t('dash.auditPart.before', { badge: design(data.from) })
+  ].filter((part): part is string => Boolean(part));
+};
+
+const gift = (t: Translator, data: Record<string, unknown>) =>
+  data.design
+    ? design(data.design)
+    : t('dash.auditPart.patronMonths', {
+        months: t('dash.auditPart.months', { count: num(data.months) })
+      });
 
 const cleared = (t: Translator, data: Record<string, unknown>) =>
   data.cleared ? ` ${t('dash.auditPart.cleared')}` : '';
@@ -146,7 +175,16 @@ const sentence = (t: Translator, row: Row, data: Record<string, unknown>): strin
     case 'badgeRevoked':
       return t(key, { badge: design(data.badge), who }) + cleared(t, data);
     case 'chatBadgeSet':
-      return t(key, { who, to: chatTo(t, data.to) });
+      return who
+        ? t(key, { who, to: chatParts(t, data).join(', ') })
+        : t('dash.auditEvent.chatBadgeOwn', { to: chatParts(t, data).join(', ') });
+    case 'moderatedShared':
+      return t(key, { channels: t.number(num(data.channels)) });
+    case 'channelHidden':
+    case 'channelShown':
+      return t(key, { channel: String(data.channel ?? '') });
+    case 'giftReceived':
+      return t(key, { who, what: gift(t, data) });
     case 'topSupporter':
       return t(key, { amount: t.money(num(data.cents), 'USD') });
     case 'topSupporterMoved':
@@ -179,7 +217,53 @@ export const auditText = (t: Translator, row: Row, lead = false): string => {
   return lead && doer ? `${doer}: ${text}` : text;
 };
 
+// a run of uploads as one sentence, anything else worded by its newest row
+export const auditFoldText = (t: Translator, rows: Row[]): string => {
+  const [first] = rows;
+  if (!first) return '';
+  if (rows.length === 1 || first.event !== 'designUploaded') return auditText(t, first);
+
+  return t('dash.auditEvent.designUploadedMany', {
+    files: t('dash.auditPart.files', { count: rows.length }),
+    designs: [...new Set(rows.map((row) => design(row.data?.slug)))].join(', ')
+  });
+};
+
+// the same rows worded for the person they are about
+export const activityText = (t: Translator, row: Row): string => {
+  const data = row.data ?? {};
+  const days = t('dash.auditPart.days', { count: num(data.days) });
+
+  switch (row.event) {
+    case 'chatBadgeSet':
+      return t('dash.auditEvent.chatBadgeOwn', { to: chatParts(t, data)[0] ?? '' });
+    case 'patronGranted':
+    case 'patronTakenBack':
+      return t(`settings.activity.${row.event}`, { days });
+    case 'badgeGranted':
+      return t('settings.activity.badgeGranted', { badge: design(data.badge) });
+    case 'badgeRevoked':
+      return t('settings.activity.badgeRevoked', { badge: design(data.badge) }) + cleared(t, data);
+    case 'codeTakenBack':
+      return t('settings.activity.codeTakenBack', { what: grant(t, data) });
+    case 'giftReceived':
+      return t('settings.activity.giftReceived', { what: gift(t, data) });
+    default:
+      return auditText(t, row);
+  }
+};
+
+// what a member's row says under its sentence
+export const activityNote = (t: Translator, row: Row): string =>
+  row.event === 'chatBadgeSet'
+    ? chatParts(t, row.data ?? {})
+        .slice(1)
+        .join(', ')
+    : '';
+
 export const auditType = (t: Translator, type: string) =>
-  ['badge', 'booster', 'client-key', 'code', 'donation', 'login', 'patron'].includes(type)
+  ['badge', 'booster', 'client-key', 'code', 'donation', 'login', 'patron', 'settings'].includes(
+    type
+  )
     ? t(`dash.auditTypes.${type.replace('-k', 'K')}`)
     : type;

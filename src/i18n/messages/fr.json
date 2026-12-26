@@ -223,10 +223,7 @@
     "auditShown": "{shown} affichés",
     "auditShownOf": "{shown} affichés sur {total}",
     "auditSystem": "système",
-    "auditType": "Type",
     "auditUnreadable": "Impossible de lire le journal d'audit.",
-    "auditWhat": "Ce qui s'est passé",
-    "auditWho": "Qui",
     "backlogsCounted": "retards comptés",
     "backlogsNotCounted": "retards non comptés",
     "backup": "Sauvegarde",
@@ -722,7 +719,19 @@
       "topSupporterMoved": "Top supporter changé après un {kind}, {amount}",
       "paymentReversed": "{kind} enregistré",
       "supporterRevoked": "Badge supporter retiré, plus aucun paiement",
-      "designRefunded": "{design} remboursé et retiré"
+      "designRefunded": "{design} remboursé et retiré",
+      "designUploadedMany": "{files} pour {designs}",
+      "chatBadgeOwn": "Badge de chat : {to}",
+      "optedOut": "Opt-out activé",
+      "optedIn": "Opt-out désactivé",
+      "discordLinked": "Discord associé",
+      "discordUnlinked": "Discord dissocié",
+      "channelConnected": "Chaîne connectée pour les mises à jour en direct",
+      "channelDisconnected": "Chaîne déconnectée",
+      "moderatedShared": "Chaînes modérées partagées : {channels}",
+      "channelHidden": "{channel} masquée du profil",
+      "channelShown": "{channel} de nouveau visible sur le profil",
+      "giftReceived": "Cadeau pour {who} : {what}"
     },
     "auditPart": {
       "days": {
@@ -767,7 +776,13 @@
         "saleUntil": "en vente jusqu’au",
         "visibility": "visibilité",
         "order": "ordre"
-      }
+      },
+      "files": {
+        "one": "1 fichier envoyé",
+        "other": "{count} fichiers envoyés"
+      },
+      "patronMonths": "{months} de patron",
+      "before": "avant {badge}"
     },
     "auditTypes": {
       "badge": "Badge",
@@ -776,8 +791,10 @@
       "code": "Code",
       "donation": "Paiement",
       "login": "Connexion",
-      "patron": "Patron"
-    }
+      "patron": "Patron",
+      "settings": "Paramètre"
+    },
+    "auditOn": "concerne {name}"
   },
   "dashboard": {
     "signInBlurb": "C'est réservé à l'équipe, donc moddex doit savoir quel compte Twitch est le tien avant de pouvoir vérifier.",
@@ -1073,7 +1090,8 @@
     "terms": "Conditions",
     "support": "Soutenir",
     "badges": "Badges",
-    "shop": "Boutique"
+    "shop": "Boutique",
+    "activity": "Activité"
   },
   "past": {
     "toggle": "Auparavant",
@@ -1241,7 +1259,19 @@
       "failed": "Ça n'est pas passé. Réessaie dans un instant.",
       "byRole": "Patron en tant qu'admin, sans fin."
     },
-    "twitch": "Twitch"
+    "twitch": "Twitch",
+    "activity": {
+      "empty": "Rien pour l’instant.",
+      "unreadable": "Impossible de lire ton activité.",
+      "anonymous": "anonyme",
+      "patronGranted": "{days} reçus",
+      "patronTakenBack": "{days} repris",
+      "badgeGranted": "{badge} reçu",
+      "badgeRevoked": "{badge} retiré",
+      "codeTakenBack": "Code repris : {what}",
+      "giftReceived": "Cadeau reçu : {what}"
+    },
+    "general": "Général"
   },
   "site": {
     "description": "Toutes les chaînes où un compte Twitch est mod, vip ou fondateur, et le jour où il l'est devenu. Twitch montre à un streamer sa propre liste. {brandName} garde l'autre moitié.",

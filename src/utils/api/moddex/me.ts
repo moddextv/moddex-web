@@ -1,3 +1,4 @@
+import type { AuditEntry } from '@/utils/api/moddex/admin';
 import { call } from '@/utils/api/moddex/client';
 
 export const getUserIgnored = (userId: string) =>
@@ -158,4 +159,17 @@ export const redeemCodeFor = (userId: string, code: string, ip: string | null) =
     actor: userId,
     body: { code },
     headers: ip ? { 'x-moddex-client-ip': ip } : {}
+  });
+
+export interface ActivityPage {
+  items: Omit<AuditEntry, 'message' | 'subject'>[];
+  limit: number;
+  hasMore: boolean;
+  cursor: string | null;
+}
+
+export const getActivity = (userId: string, cursor?: string) =>
+  call<ActivityPage>(`/v1/me/activity${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`, {
+    authenticated: true,
+    actor: userId
   });

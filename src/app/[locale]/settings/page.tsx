@@ -11,6 +11,7 @@ import { OptOut, OptOutNote } from '@/components/Settings/OptOut';
 import { ChatBadge } from '@/components/Settings/ChatBadge';
 import { ConnectChannel } from '@/components/Settings/ConnectChannel';
 import { ConnectDiscord } from '@/components/Settings/ConnectDiscord';
+import { SettingsHead } from '@/components/Settings/SettingsHead';
 import { SignOutButton } from '@/components/Settings/SignOutButton';
 import { getBadges } from '@/utils/api/moddex/public';
 import {
@@ -126,9 +127,7 @@ export default async function SettingsPage({
   return (
     <main id="main" className="flex-grow">
       <Container>
-        <header className="enter pt-12 pb-6">
-          <h1 className="text-h1">{t('settings.heading')}</h1>
-        </header>
+        <SettingsHead t={t} tab="general" />
 
         <div>
           {wearable.length > 0 && (

@@ -27,7 +27,7 @@ const TONE: Record<Tone, string> = {
 };
 
 // these repeat a row the timeline already draws from its own table
-const DOUBLED = new Set(['cartPaid', 'codeRedeemed', 'signedIn']);
+const DOUBLED = new Set(['cartPaid', 'codeRedeemed', 'signedIn', 'giftReceived']);
 
 const itemsOf = (member: Member, t: Translator): Item[] => {
   const me = member.user.id;
