@@ -97,7 +97,7 @@ export default async function MemberPage({ params }: Props) {
               @{user.login} · {user.id}
             </p>
             <div className="flex flex-wrap gap-1.5 pt-2">
-              {member.patron?.active && <Pill tone="good">{t('dash.nav.patrons')}</Pill>}
+              {member.patron?.active && <Pill tone="good">{t('dash.ov.patron')}</Pill>}
               {user.verified && <Pill>{t('dash.members.verified')}</Pill>}
               {user.bot && <Pill>{t('dash.members.bot')}</Pill>}
               {user.optedOut && <Pill tone="warn">{t('dash.members.optedOut')}</Pill>}
@@ -148,7 +148,7 @@ export default async function MemberPage({ params }: Props) {
             )}
           </Card>
 
-          <Card title={t('dash.nav.patrons')} blurb={patronLine(member, t)}>
+          <Card title={t('dash.ov.patron')} blurb={patronLine(member, t)}>
             <PatronTime
               grants={grants.ok ? grants.data.items : []}
               login={user.login}
