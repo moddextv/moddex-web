@@ -572,7 +572,12 @@
       "joined": "Primer inicio de sesión",
       "gotDesign": "Diseño {name}, {how}",
       "designBought": "comprado",
-      "designFailed": "No se pudo cambiar el diseño"
+      "designFailed": "No se pudo cambiar el diseño",
+      "designAssigned": "Asignado",
+      "designRemove": "Quitar",
+      "designsNone": "Sin diseños",
+      "designPick": "Elige un diseño",
+      "designAssign": "Asignar"
     },
     "nav": {
       "audit": "Registro de auditoría",

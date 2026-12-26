@@ -572,7 +572,12 @@
       "joined": "Première connexion",
       "gotDesign": "Design {name}, {how}",
       "designBought": "acheté",
-      "designFailed": "Impossible de modifier le design"
+      "designFailed": "Impossible de modifier le design",
+      "designAssigned": "Attribué",
+      "designRemove": "Retirer",
+      "designsNone": "Aucun design",
+      "designPick": "Choisir un design",
+      "designAssign": "Attribuer"
     },
     "nav": {
       "audit": "Journal d'audit",

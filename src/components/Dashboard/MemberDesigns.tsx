@@ -1,8 +1,9 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { FC, useState } from 'react';
+import { FC, FormEvent, useState } from 'react';
 
+import { Empty } from '@/components/Dashboard/kit';
 import { Image } from '@/components/UI/Image';
 import { setMemberDesign } from '@/actions/dashboard';
 import { useT } from '@/i18n/context';
@@ -20,66 +21,87 @@ export const MemberDesigns: FC<{
   const t = useT();
   const router = useRouter();
   const [owned, setOwned] = useState(first);
+  const [pick, setPick] = useState('');
   const [busy, setBusy] = useState('');
   const [failed, setFailed] = useState(false);
 
-  const toggle = async (slug: string, on: boolean) => {
+  const nameOf = (slug: string) => designs.find((one) => one.slug === slug)?.name ?? slug;
+  const open = designs.filter((one) => !owned.some((own) => own.slug === one.slug));
+
+  const change = async (slug: string, on: boolean) => {
     setBusy(slug);
     setFailed(false);
 
     const result = await setMemberDesign(userId, slug, on);
 
     if (result.ok) {
-      setOwned(on ? [...owned, { slug, paid: false }] : owned.filter((one) => one.slug !== slug));
+      setOwned(on ? [{ slug, paid: false }, ...owned] : owned.filter((one) => one.slug !== slug));
+      if (on) setPick('');
       router.refresh();
     } else setFailed(true);
 
     setBusy('');
   };
 
+  const assign = (event: FormEvent) => {
+    event.preventDefault();
+    if (pick) void change(pick, true);
+  };
+
   return (
     <>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {designs.map((design) => {
-          const own = owned.find((one) => one.slug === design.slug);
-
-          return (
-            <label key={design.slug} className="badge-row">
+      {owned.length ? (
+        <ul className="dash-list">
+          {owned.map((own) => (
+            <li key={own.slug} className="flex items-center gap-3">
               <Image
-                src={`/badges/${design.slug}/icon.svg`}
-                alt={t('badges.alt', { name: design.name })}
-                width={20}
-                height={20}
+                src={`/badges/${own.slug}/icon.svg`}
+                alt={t('badges.alt', { name: nameOf(own.slug) })}
+                width={24}
+                height={24}
                 radius="sm"
               />
-              <span className="min-w-0 flex-1">
-                <span
-                  className={own ? 'text-ui font-bold block truncate' : 'text-ui block truncate'}
-                >
-                  {design.name}
+              <span className="flex flex-col min-w-0 flex-1">
+                <span className="text-ui font-bold truncate">{nameOf(own.slug)}</span>
+                <span className="text-micro text-primary-400">
+                  {own.paid ? t('dash.members.designBought') : t('dash.members.designAssigned')}
                 </span>
-                {own?.paid ? (
-                  <span className="text-micro text-primary-400 block truncate">
-                    {t('dash.members.designBought')}
-                  </span>
-                ) : null}
               </span>
               <button
-                type="button"
-                role="switch"
-                aria-checked={Boolean(own)}
-                aria-label={design.name}
-                data-on={Boolean(own)}
-                disabled={busy === design.slug}
-                onClick={() => void toggle(design.slug, !own)}
-                className="toggle cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn btn-ghost shrink-0"
+                disabled={busy === own.slug}
+                onClick={() => void change(own.slug, false)}
               >
-                <span />
+                {t('dash.members.designRemove')}
               </button>
-            </label>
-          );
-        })}
-      </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Empty>{t('dash.members.designsNone')}</Empty>
+      )}
+
+      <form onSubmit={assign} className="flex flex-wrap items-center gap-2 pt-4">
+        <span className="search search-md flex-1 min-w-48">
+          <select
+            value={pick}
+            aria-label={t('dash.members.designPick')}
+            onChange={(event) => setPick(event.target.value)}
+            className="w-full bg-transparent"
+          >
+            <option value="">{t('dash.members.designPick')}</option>
+            {open.map((one) => (
+              <option key={one.slug} value={one.slug}>
+                {one.name}
+              </option>
+            ))}
+          </select>
+        </span>
+        <button className="btn" disabled={!pick || busy !== ''}>
+          {t('dash.members.designAssign')}
+        </button>
+      </form>
+
       {failed && <p className="text-ui text-vip pt-3">{t('dash.members.designFailed')}</p>}
     </>
   );

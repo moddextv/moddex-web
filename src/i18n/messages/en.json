@@ -572,7 +572,12 @@
       "joined": "Signed in for the first time",
       "gotDesign": "Design {name}, {how}",
       "designBought": "bought",
-      "designFailed": "Could not change the design"
+      "designFailed": "Could not change the design",
+      "designAssigned": "Assigned",
+      "designRemove": "Remove",
+      "designsNone": "No designs",
+      "designPick": "Pick a design",
+      "designAssign": "Assign"
     },
     "nav": {
       "audit": "Audit log",

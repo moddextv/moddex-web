@@ -85,7 +85,7 @@ export default async function MemberPage({ params }: Props) {
   const twins = publicCatalogue.flatMap((entry) => (entry.staticOf ? [entry.staticOf] : []));
   const designs = shop.ok
     ? shop.data.items
-        .filter((entry) => entry.priceCents != null && !entry.variantOf)
+        .filter((entry) => entry.priceCents != null && entry.visibility === 'public')
         .map((entry) => ({ slug: entry.slug, name: entry.name }))
         .sort((a, b) => a.name.localeCompare(b.name))
     : [];
