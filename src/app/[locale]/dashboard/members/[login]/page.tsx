@@ -12,7 +12,7 @@ import { LocaleLink } from '@/components/UI/LocaleLink';
 import { fetchMember, fetchMemberChatBadges } from '@/actions/dashboard';
 import { MemberChatBadge } from '@/components/Dashboard/MemberChatBadge';
 import { getBadges } from '@/utils/api/moddex/public';
-import { badgeNames } from '@/misc/badgeNames';
+import { badgeNames, wearableList } from '@/misc/badgeNames';
 import { listPatronGrants } from '@/actions/codes';
 import { listBadgeCatalogue, listBadgeHolders } from '@/actions/badges';
 import { MemberTimeline } from '@/components/Dashboard/MemberTimeline';
@@ -80,12 +80,7 @@ export default async function MemberPage({ params }: Props) {
   ]);
   const names = badgeNames(publicCatalogue, t);
   const twins = publicCatalogue.flatMap((entry) => (entry.staticOf ? [entry.staticOf] : []));
-  const wearable = chat.ok
-    ? chat.data.available.map((badge) => ({
-        slug: badge.slug,
-        name: names[badge.slug] ?? badge.slug
-      }))
-    : [];
+  const wearable = chat.ok ? wearableList(chat.data.available, publicCatalogue, names) : [];
   const chatPatron = chat.ok
     ? chat.data.patronVia === 'admin' ||
       Boolean(chat.data.patronUntil && Date.parse(chat.data.patronUntil) > Date.now())

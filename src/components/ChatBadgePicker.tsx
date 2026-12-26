@@ -8,6 +8,7 @@ import { useT } from '@/i18n/context';
 export interface Wearable {
   slug: string;
   name: string;
+  design?: boolean;
 }
 
 // the chat marks that ship, at the density closest to the drawn size
@@ -66,71 +67,79 @@ export const ChatBadgePicker: FC<Props> = ({
 }) => {
   const t = useT();
   const moving = patron && animate;
+  const earned = badges.filter((badge) => !badge.design);
+  const designs = badges.filter((badge) => badge.design);
+  const groups = [
+    { key: 'earned', title: t('chatBadge.earned'), items: [null, ...earned] },
+    { key: 'designs', title: t('chatBadge.designs'), items: designs }
+  ].filter((group) => group.items.length > 0);
+  const titled = designs.length > 0 && earned.length > 0;
+
+  const tile = (badge: Wearable | null) => {
+    const wearing = worn === (badge?.slug ?? null);
+    const name = badge?.name ?? t('support.mine.none');
+    return (
+      <button
+        key={badge?.slug ?? 'none'}
+        type="button"
+        role="radio"
+        aria-checked={wearing}
+        aria-label={name}
+        title={name}
+        disabled={pending}
+        onClick={() => onChoose(badge?.slug ?? null)}
+        className={clsx('badge-pick', wearing && 'is-worn')}
+      >
+        {badge ? (
+          <BadgeTile
+            slug={badge.slug}
+            name={badge.name}
+            size={36}
+            animated={moving && moves(badge.slug)}
+            label={false}
+          />
+        ) : (
+          <span className="badge-pick-none" />
+        )}
+        <span className="badge-pick-name">{name}</span>
+        {wearing && (
+          <span className="badge-pick-check" aria-hidden="true">
+            <CheckIcon size={10} />
+          </span>
+        )}
+      </button>
+    );
+  };
 
   return (
-    <>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={label}>
-        {[null, ...badges].map((badge) => {
-          const wearing = worn === (badge?.slug ?? null);
-          return (
-            <button
-              key={badge?.slug ?? 'none'}
-              type="button"
-              role="radio"
-              aria-checked={wearing}
-              disabled={pending}
-              onClick={() => onChoose(badge?.slug ?? null)}
-              className={clsx(
-                'flex items-center gap-2.5 rounded-lg border py-1.5 pl-1.5 pr-3 transition-colors',
-                wearing
-                  ? 'border-mod bg-mod/10'
-                  : 'border-[var(--line)] hover:border-[var(--line-strong)]'
-              )}
-            >
-              {badge ? (
-                <BadgeTile
-                  slug={badge.slug}
-                  name={badge.name}
-                  size={32}
-                  animated={moving && moves(badge.slug)}
-                />
-              ) : (
-                <span className="h-8 w-8 rounded-md border border-dashed border-[var(--line-strong)]" />
-              )}
-              <span className="text-left">
-                <span className="block text-ui font-semibold leading-tight">
-                  {badge?.name ?? t('support.mine.none')}
-                </span>
-                <span
-                  className={clsx(
-                    'flex items-center gap-1 text-micro',
-                    wearing ? 'text-mod font-bold' : 'text-primary-400'
-                  )}
-                >
-                  {wearing && <CheckIcon size={11} />}
-                  {wearing
-                    ? t('support.mine.inChat')
-                    : !badge
-                      ? t('support.mine.takeOff')
-                      : t('support.mine.wear')}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
+    <div className="flex flex-col gap-5" role="radiogroup" aria-label={label}>
+      {groups.map((group) => (
+        <div key={group.key}>
+          {titled && (
+            <p className="text-meta text-primary-400 mb-2">
+              {group.title}{' '}
+              <span className="tabular opacity-60">{group.items.filter(Boolean).length}</span>
+            </p>
+          )}
+          <div className="badge-picks">{group.items.map(tile)}</div>
+        </div>
+      ))}
       {patron && (
-        <label className="mt-4 flex w-fit cursor-pointer items-center gap-2.5 text-ui text-primary-200">
-          <input
-            type="checkbox"
-            checked={animate}
+        <label className="flex w-fit cursor-pointer items-center gap-3 text-ui text-primary-200">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={animate}
+            data-on={animate}
             disabled={animatePending}
-            onChange={(event) => onAnimate(event.target.checked)}
-            className="h-4 w-4 accent-[var(--mod)]"
-          />
+            onClick={() => onAnimate(!animate)}
+            className="toggle cursor-pointer disabled:opacity-60"
+          >
+            <span />
+          </button>
           {t('chatBadge.animated')}
         </label>
       )}
-    </>
+    </div>
   );
 };

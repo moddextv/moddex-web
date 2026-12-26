@@ -3,7 +3,7 @@
 import { useT } from '@/i18n/context';
 import { FC, useState } from 'react';
 import { setIgnoredUser } from '@/actions/settings';
-import { OptOutEffect, OptOutReversible } from '@/components/OptOutPromise';
+import { OptOutEffect } from '@/components/OptOutPromise';
 import { useAction } from '@/hooks/useAction';
 
 interface OptOutProps {
@@ -29,28 +29,8 @@ export const OptOut: FC<OptOutProps> = ({ initialIsIgnored }) => {
   };
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-start gap-6 sm:justify-between">
-      <div className="max-w-prose">
-        <p className="text-base font-bold mb-2">{t('optOutPanel.title')}</p>
-        <p className="text-read text-primary-300 leading-relaxed">
-          <OptOutEffect /> {t('optOut.modsUnaffected')} <OptOutReversible />
-        </p>
-
-        {saved && !failed && (
-          <p className="flex items-center gap-3 text-read text-primary-200 mt-4">
-            <span className="corner corner-tl text-mod" aria-hidden="true" />
-            {isIgnored ? t('optOut.savedHidden') : t('optOut.savedListed')}
-          </p>
-        )}
-
-        {failed && (
-          <p className="text-read text-vip mt-4" role="alert">
-            {failed} {t('optOut.nothingChanged')}
-          </p>
-        )}
-      </div>
-
-      <label className="flex items-center gap-3.5 shrink-0 cursor-pointer">
+    <div className="flex flex-col items-end gap-2">
+      <label className="flex items-center gap-3 cursor-pointer">
         <span className={isIgnored ? 'text-ui text-primary-200' : 'text-ui text-primary-400'}>
           {isIgnored ? t('optOut.hidden') : t('optOut.listed')}
         </span>
@@ -67,6 +47,18 @@ export const OptOut: FC<OptOutProps> = ({ initialIsIgnored }) => {
           <span />
         </button>
       </label>
+      {saved && !failed && (
+        <p className="text-micro text-mod" role="status">
+          {isIgnored ? t('optOut.savedHidden') : t('optOut.savedListed')}
+        </p>
+      )}
+      {failed && (
+        <p className="text-micro text-vip" role="alert">
+          {failed} {t('optOut.nothingChanged')}
+        </p>
+      )}
     </div>
   );
 };
+
+export const OptOutNote: FC = () => <OptOutEffect />;

@@ -94,7 +94,8 @@
   "chatBadge": {
     "animated": "Animated in chat",
     "sampleMessage": "forsen has 24 mods, wow",
-    "where": "Where the badge sits"
+    "earned": "Earned",
+    "designs": "Designs"
   },
   "claim": {
     "channel": {
@@ -283,7 +284,6 @@
       "copy": "Copy the key",
       "create": "Create key",
       "createFailed": "The key could not be created.",
-      "heading": "Bot keys",
       "hide": "Done",
       "label": "Key name",
       "lastUsed": "last used {when}",
@@ -299,7 +299,6 @@
       "rotateTitle": "Rotate this key?",
       "shownOnce": "Copy this now. It is shown once and cannot be read back.",
       "unreadable": "The keys could not be read.",
-      "newTitle": "New key",
       "created": "created {date}",
       "used24": "used in the last 24 hours",
       "usageTitle": "How a bot uses it",
@@ -969,7 +968,7 @@
     "account": "Account",
     "adminOnly": "Admin only.",
     "banned": "banned",
-    "connectedShort": "Connected.",
+    "connectedShort": "Connected",
     "endOfList": "That's the end of this list.",
     "errorHeading": "That page didn't finish loading",
     "findAccount": "Find an account",
@@ -1153,10 +1152,7 @@
   },
   "settings": {
     "account": {
-      "avatarAlt": "Your Twitch avatar",
       "discord": "Discord",
-      "publicProfile": "Public profile",
-      "signedIn": "Signed in as",
       "title": "Account"
     },
     "badge": {
@@ -1166,10 +1162,7 @@
       "again": "Connect this channel again",
       "connect": "Connect this channel",
       "disconnectBody": "Mod and VIP changes stop reaching moddex as they happen. Nothing already recorded is lost, and the channel keeps being read on the normal schedule. Reconnecting means going through Twitch again.",
-      "disconnectTitle": "Stop live role updates?",
-      "live": "Mod and VIP changes reach {brandName} as they happen. Founders still come from the normal read, because Twitch has no live event for those. Withdrawing changes nothing that is already recorded.",
-      "noToken": "{brandName} posts nothing and keeps no token, so we read the list of channels you moderate once, right now, and it goes stale from then on. Reconnect to refresh it. You can withdraw at Twitch or here whenever you want.",
-      "pitch": "Two things at once. Mod and VIP changes in your channel reach {brandName} as they happen instead of on the next sweep. And the channels <you>you</you> moderate get filled in straight from Twitch, including ones nobody has ever looked up here."
+      "disconnectTitle": "Stop live role updates?"
     },
     "channelStatus": {
       "canceled": "Canceled. Your channel is unchanged.",
@@ -1201,32 +1194,29 @@
     },
     "heading": "Settings",
     "hidden": {
-      "body": "Hidden from your profile, its counts and the api. The channel’s own list still shows you. Hide one from the eye beside a row on your profile.",
+      "body": "Hidden from your profile. Use the eye next to a row there.",
       "none": "Nothing hidden.",
       "show": "Show again",
       "showing": "Showing…",
       "title": "Hidden channels"
     },
     "live": {
-      "body": "For your own channel. Optional.",
-      "title": "Live role updates"
+      "title": "Live role updates",
+      "note": "Mod and VIP changes in your channel arrive instantly."
     },
     "metaDescription": "Opt out of {domain}, or choose which badge shows next to your name.",
     "privacy": "Privacy",
     "signInHeading": "Settings need a Twitch sign-in",
-    "signedInAs": "Signed in as {login}. Changes save immediately.",
     "moderated": {
       "title": "Channels you moderate",
-      "body": "Optional. For your own mod list.",
-      "pitch": "Only you can see the full list of channels you moderate on Twitch. Share it and {brandName} adds all of them, small and new channels too.",
-      "noToken": "We read the list once and keep no token. Share it again whenever you want it up to date.",
       "share": "Share my mod list",
       "again": "Share it again",
       "last": "Last shared {when}.",
       "channels": {
         "one": "{n} channel in it.",
         "other": "{n} channels in it."
-      }
+      },
+      "note": "Adds every channel you mod, even small ones."
     },
     "moderatedStatus": {
       "shared": "Thanks, your list is saved. Channels we did not know yet get read within a few minutes.",
@@ -1249,8 +1239,9 @@
       "stop": "Stop renewing",
       "keep": "Keep renewing",
       "failed": "That did not go through. Try again in a moment.",
-      "byRole": "You are a Patron as an admin, for as long as you hold that badge. There is nothing to renew."
-    }
+      "byRole": "Patron as admin, no end date."
+    },
+    "twitch": "Twitch"
   },
   "site": {
     "description": "Every channel a Twitch account holds mod, vip or founder in, and the day they got it. Twitch shows a broadcaster their own list. {brandName} keeps the other half.",
@@ -1304,8 +1295,7 @@
       "wear": "Wear",
       "renews": "Patron, renews {date}",
       "until": "Patron until {date}",
-      "byRole": "Patron as an admin",
-      "pick": "Chat shows one badge next to your name. Pick it here, or none at all."
+      "byRole": "Patron as an admin"
     },
     "give": {
       "title": "Support",

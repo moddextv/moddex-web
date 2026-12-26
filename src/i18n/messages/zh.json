@@ -94,7 +94,8 @@
   "chatBadge": {
     "animated": "在聊天室中顯示動畫",
     "sampleMessage": "forsen 有 24 個版主，哇",
-    "where": "徽章顯示的位置"
+    "earned": "已獲得",
+    "designs": "設計"
   },
   "claim": {
     "channel": {
@@ -283,7 +284,6 @@
       "copy": "複製金鑰",
       "create": "建立金鑰",
       "createFailed": "無法建立金鑰。",
-      "heading": "機器人金鑰",
       "hide": "完成",
       "label": "金鑰名稱",
       "lastUsed": "上次使用 {when}",
@@ -299,7 +299,6 @@
       "rotateTitle": "輪替這把金鑰？",
       "shownOnce": "現在就複製。它只顯示一次，無法讀回。",
       "unreadable": "無法讀取金鑰。",
-      "newTitle": "新金鑰",
       "created": "建立於 {date}",
       "used24": "過去 24 小時內使用過",
       "usageTitle": "機器人如何使用",
@@ -969,7 +968,7 @@
     "account": "帳號",
     "adminOnly": "限管理員。",
     "banned": "已停權",
-    "connectedShort": "已連結。",
+    "connectedShort": "已連結",
     "endOfList": "這個清單到此結束。",
     "errorHeading": "這個頁面沒有載入完成",
     "findAccount": "找一個帳號",
@@ -1153,10 +1152,7 @@
   },
   "settings": {
     "account": {
-      "avatarAlt": "你的 Twitch 頭像",
       "discord": "Discord",
-      "publicProfile": "公開個人頁",
-      "signedIn": "登入身分",
       "title": "帳號"
     },
     "badge": {
@@ -1166,10 +1162,7 @@
       "again": "再次連結這個頻道",
       "connect": "連結這個頻道",
       "disconnectBody": "版主和 VIP 的變動不再即時送達 moddex。已記錄的內容不會遺失，頻道也會照正常排程繼續讀取。重新連結需要再走一次 Twitch 流程。",
-      "disconnectTitle": "停止即時身分更新？",
-      "live": "版主和 VIP 的變動會即時送達 {brandName}。創始人仍來自正常讀取，因為 Twitch 沒有對應的即時事件。撤回不會影響已記錄的內容。",
-      "noToken": "{brandName} 不會發文，也不保存權杖，所以我們只在現在讀取一次你擔任版主的頻道清單，之後它會逐漸過時。重新連結就能更新。你隨時可以在 Twitch 或這裡撤回。",
-      "pitch": "一舉兩得。你頻道裡版主和 VIP 的變動會即時送達 {brandName}，而不是等下一次掃描。而且<you>你</you>擔任版主的頻道會直接從 Twitch 填入，包括這裡從沒有人查過的頻道。"
+      "disconnectTitle": "停止即時身分更新？"
     },
     "channelStatus": {
       "canceled": "已取消。你的頻道沒有變動。",
@@ -1201,32 +1194,29 @@
     },
     "heading": "設定",
     "hidden": {
-      "body": "從你的個人頁、它的數字和 API 中隱藏。頻道自己的名單仍會顯示你。在你的個人頁上，用每一列旁邊的眼睛圖示來隱藏。",
+      "body": "在你的個人檔案上隱藏。用列旁邊的眼睛圖示。",
       "none": "沒有隱藏任何頻道。",
       "show": "重新顯示",
       "showing": "顯示中…",
       "title": "隱藏的頻道"
     },
     "live": {
-      "body": "給你自己的頻道。可選。",
-      "title": "即時身分更新"
+      "title": "即時身分更新",
+      "note": "你頻道的 Mod 和 VIP 變動會即時同步。"
     },
     "metaDescription": "退出 {domain} 的索引，或選擇哪個徽章顯示在你的名字旁邊。",
     "privacy": "隱私",
     "signInHeading": "設定需要 Twitch 登入",
-    "signedInAs": "以 {login} 登入。變更會立即儲存。",
     "moderated": {
       "title": "你擔任版主的頻道",
-      "body": "可選。用於你自己的版主清單。",
-      "pitch": "你擔任版主的完整頻道清單，在 Twitch 上只有你看得到。分享它，{brandName} 就會全部收錄，小頻道和新頻道也一樣。",
-      "noToken": "我們只讀取清單一次，不保存權杖。想更新時再分享一次即可。",
       "share": "分享我的版主清單",
       "again": "再分享一次",
       "last": "上次分享於{when}。",
       "channels": {
         "one": "其中有 {n} 個頻道。",
         "other": "其中有 {n} 個頻道。"
-      }
+      },
+      "note": "加入你管理的所有頻道，包括小頻道。"
     },
     "moderatedStatus": {
       "shared": "謝謝，你的清單已儲存。我們還不認識的頻道會在幾分鐘內讀取。",
@@ -1249,8 +1239,9 @@
       "stop": "停止續訂",
       "keep": "繼續續訂",
       "failed": "沒有成功。請稍後再試一次。",
-      "byRole": "只要你持有管理員徽章，你就是 Patron。沒有需要續訂的東西。"
-    }
+      "byRole": "以管理員身分成為贊助者，沒有期限。"
+    },
+    "twitch": "Twitch"
   },
   "site": {
     "description": "一個 Twitch 帳號擁有版主、VIP 或創始人身分的每個頻道，以及取得的日期。Twitch 給實況主看自己的名單。{brandName} 保存另一半。",
@@ -1304,8 +1295,7 @@
       "wear": "配戴",
       "renews": "Patron，{date} 續訂",
       "until": "Patron 到 {date}",
-      "byRole": "管理員身分的 Patron",
-      "pick": "聊天室會在你的名字旁顯示一個徽章。在這裡選，或者都不要。"
+      "byRole": "管理員身分的 Patron"
     },
     "give": {
       "title": "支持",

@@ -97,45 +97,39 @@ export const ClientKeys: FC<ClientKeysProps> = ({ keys: initial }) => {
     key.lastUsedAt !== null && Date.now() - Date.parse(key.lastUsedAt) < 86_400_000;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="panel">
-        <h2 className="text-h3 font-bold mb-4">{t('dash.keys.newTitle')}</h2>
-
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <label className="search search-md w-full sm:flex-1">
-            <input
-              value={label}
-              maxLength={80}
-              onChange={(event) => setLabel(event.target.value)}
-              onKeyDown={submitOnEnter}
-              placeholder={t('dash.keys.label')}
-              aria-label={t('dash.keys.label')}
-              autoComplete="off"
-            />
-          </label>
-
-          <button className="btn" disabled={pending || !label.trim()} onClick={create}>
-            {t('dash.keys.create')}
-          </button>
+    <div className="flex flex-col gap-4">
+      <div className="panel-flush keys">
+        <div className="keys-head">
+          <div className="keys-new">
+            <label className="search search-md flex-1">
+              <input
+                value={label}
+                maxLength={80}
+                onChange={(event) => setLabel(event.target.value)}
+                onKeyDown={submitOnEnter}
+                placeholder={t('dash.keys.label')}
+                aria-label={t('dash.keys.label')}
+                autoComplete="off"
+              />
+            </label>
+            <button className="btn" disabled={pending || !label.trim()} onClick={create}>
+              {t('dash.keys.create')}
+            </button>
+          </div>
         </div>
 
-        {problem ? <p className="text-ui text-donator mt-4">{problem}</p> : null}
+        {problem ? <p className="text-ui text-donator px-5 pb-4">{problem}</p> : null}
 
         {minted ? (
-          <div className="rounded-lg border border-mod/40 bg-mod/5 p-4 mt-5">
-            <div className="flex items-start justify-between gap-3 mb-3">
-              <p className="text-ui text-primary-100">{t('dash.keys.shownOnce')}</p>
-
-              <button
-                className="btn btn-ghost shrink-0 -mt-2 -mr-2"
-                onClick={() => setMinted(null)}
-              >
+          <div className="keys-minted">
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <p className="text-ui font-semibold text-mod">{t('dash.keys.shownOnce')}</p>
+              <button className="btn btn-ghost btn-sm" onClick={() => setMinted(null)}>
                 {t('dash.keys.hide')}
               </button>
             </div>
-
             <div className="flex items-center gap-2">
-              <pre className="flex-1 min-w-0 overflow-x-auto rounded-md border border-primary-700/70 bg-primary-900/60 px-3 py-2">
+              <pre className="flex-1 min-w-0 overflow-x-auto rounded-md bg-primary-900/80 px-3 py-2">
                 <code
                   ref={secret}
                   onClick={selectAll}
@@ -144,51 +138,51 @@ export const ClientKeys: FC<ClientKeysProps> = ({ keys: initial }) => {
                   {minted}
                 </code>
               </pre>
-
               <CopyButton value={minted} label={t('dash.keys.copy')} />
             </div>
           </div>
         ) : null}
-      </div>
 
-      <div className="panel">
-        <h2 className="text-h3 font-bold mb-3">{t('dash.keys.heading')}</h2>
         {keys.length === 0 ? (
-          <p className="text-ui text-primary-400 py-6 text-center">{t('dash.keys.none')}</p>
+          <p className="text-ui text-primary-400 py-10 text-center">{t('dash.keys.none')}</p>
         ) : (
-          <ul className="dash-list">
+          <ul>
             {keys.map((key) => (
-              <li key={key.id} className="flex flex-wrap items-center gap-3">
-                <span
-                  className={clsx('dash-dot', fresh(key) && 'is-public')}
-                  title={fresh(key) ? t('dash.keys.used24') : undefined}
-                  aria-hidden="true"
-                />
-                <span className="flex flex-col min-w-0 flex-1">
-                  <span className="flex items-center gap-2 min-w-0">
-                    <span className="text-ui font-bold truncate">{key.label}</span>
-                    <code className="dash-code">{key.prefix}…</code>
-                  </span>
-                  <span className="text-micro text-primary-400">
-                    {t('dash.keys.created', { date: t.date(key.createdAt) })}
-                    {' · '}
+              <li key={key.id} className="key-row">
+                <span className={clsx('key-tile', fresh(key) && 'is-fresh')} aria-hidden="true">
+                  {key.label.slice(0, 1).toUpperCase()}
+                </span>
+                <span className="flex flex-col min-w-0">
+                  <span className="text-base font-bold truncate">{key.label}</span>
+                  <code className="text-micro font-mono text-primary-400">{key.prefix}…</code>
+                </span>
+                <span className="key-meta">
+                  <span
+                    className={clsx(
+                      'flex items-center gap-1.5',
+                      fresh(key) ? 'text-mod' : 'text-primary-300'
+                    )}
+                    title={fresh(key) ? t('dash.keys.used24') : undefined}
+                  >
+                    {fresh(key) && <span className="key-pulse" aria-hidden="true" />}
                     {key.lastUsedAt
                       ? t('dash.keys.lastUsed', { when: t.ago(key.lastUsedAt) })
                       : t('dash.keys.neverUsed')}
                   </span>
+                  <span className="text-primary-500">
+                    {t('dash.keys.created', { date: t.date(key.createdAt) })}
+                  </span>
                 </span>
-
-                <span className="flex items-center gap-1 shrink-0">
+                <span className="key-actions">
                   <button
-                    className="btn btn-ghost !h-8"
+                    className="btn btn-soft btn-sm"
                     disabled={pending}
                     onClick={() => setAsked({ kind: 'rotate', key })}
                   >
                     {t('dash.keys.rotate')}
                   </button>
-
                   <button
-                    className="btn btn-ghost !h-8 text-vip"
+                    className="btn btn-ghost btn-sm text-vip"
                     disabled={pending}
                     onClick={() => setAsked({ kind: 'revoke', key })}
                   >
@@ -199,13 +193,13 @@ export const ClientKeys: FC<ClientKeysProps> = ({ keys: initial }) => {
             ))}
           </ul>
         )}
-      </div>
 
-      <div className="panel">
-        <h2 className="text-h3 font-bold mb-3">{t('dash.keys.usageTitle')}</h2>
-        <pre className="overflow-x-auto rounded-md border border-primary-700/70 bg-primary-900/60 px-4 py-3 text-ui tabular leading-relaxed">
-          <code>{USAGE}</code>
-        </pre>
+        <details className="keys-usage">
+          <summary>{t('dash.keys.usageTitle')}</summary>
+          <pre className="overflow-x-auto rounded-md bg-primary-900/80 px-4 py-3 text-ui tabular leading-relaxed mt-3">
+            <code>{USAGE}</code>
+          </pre>
+        </details>
       </div>
 
       <ConfirmDialog

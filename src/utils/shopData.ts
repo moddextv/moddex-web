@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/locales';
 import { getTranslator } from '@/i18n/dictionary';
 import { logger } from '@/misc/Logger';
 import { onSale } from '@/misc/shop';
-import { badgeNames } from '@/misc/badgeNames';
+import { badgeNames, wearableList } from '@/misc/badgeNames';
 import type { Me, ShopItem, Upcoming } from '@/components/Support/Support';
 import { serverConfig } from '@/serverConfig';
 import { getBadges, getTopDonation } from '@/utils/api/moddex/public';
@@ -115,10 +115,7 @@ export const loadShop = async (locale: Locale) => {
         color,
         totalCents: donations.totalCents,
         top: donations.top,
-        wearable: badges.available.map((badge) => ({
-          slug: badge.slug,
-          name: names[badge.slug] ?? badge.slug
-        })),
+        wearable: wearableList(badges.available, catalogue, names),
         selected: badges.selected,
         animate: badges.animate ?? true,
         patronUntil: badges.patronUntil ?? null,

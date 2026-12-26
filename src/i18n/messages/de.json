@@ -94,7 +94,8 @@
   "chatBadge": {
     "animated": "Im Chat animiert",
     "sampleMessage": "forsen hat 24 Mods, wow",
-    "where": "Wo das Badge steht"
+    "earned": "Verdient",
+    "designs": "Designs"
   },
   "claim": {
     "channel": {
@@ -283,7 +284,6 @@
       "copy": "Schlüssel kopieren",
       "create": "Schlüssel erstellen",
       "createFailed": "Der Schlüssel konnte nicht erstellt werden.",
-      "heading": "Bot-Schlüssel",
       "hide": "Fertig",
       "label": "Name des Schlüssels",
       "lastUsed": "zuletzt benutzt {when}",
@@ -299,7 +299,6 @@
       "rotateTitle": "Schlüssel rotieren?",
       "shownOnce": "Jetzt kopieren. Er wird einmal gezeigt und ist danach nicht mehr lesbar.",
       "unreadable": "Die Schlüssel konnten nicht gelesen werden.",
-      "newTitle": "Neuer Schlüssel",
       "created": "erstellt am {date}",
       "used24": "in den letzten 24 Stunden benutzt",
       "usageTitle": "So benutzt ein Bot ihn",
@@ -969,7 +968,7 @@
     "account": "Account",
     "adminOnly": "Nur für Admins.",
     "banned": "gesperrt",
-    "connectedShort": "Verbunden.",
+    "connectedShort": "Verbunden",
     "endOfList": "Das ist das Ende dieser Liste.",
     "errorHeading": "Die Seite wurde nicht fertig geladen",
     "findAccount": "Account finden",
@@ -1153,10 +1152,7 @@
   },
   "settings": {
     "account": {
-      "avatarAlt": "Dein Twitch-Avatar",
       "discord": "Discord",
-      "publicProfile": "Öffentliches Profil",
-      "signedIn": "Angemeldet als",
       "title": "Account"
     },
     "badge": {
@@ -1166,10 +1162,7 @@
       "again": "Diesen Kanal erneut verbinden",
       "connect": "Diesen Kanal verbinden",
       "disconnectBody": "Mod- und VIP-Änderungen erreichen moddex dann nicht mehr sofort. Nichts bereits Erfasstes geht verloren, und der Kanal wird weiterhin im normalen Takt gelesen. Neu verbinden heisst, noch einmal über Twitch zu gehen.",
-      "disconnectTitle": "Live-Rollenupdates beenden?",
-      "live": "Mod- und VIP-Änderungen erreichen {brandName}, sobald sie passieren. Founder kommen weiterhin aus dem normalen Lesen, weil Twitch dafür kein Live-Ereignis kennt. Ein Rückzug ändert nichts an dem, was bereits aufgezeichnet ist.",
-      "noToken": "{brandName} postet nichts und behält kein Token. Die Liste der von dir moderierten Kanäle wird deshalb genau einmal gelesen, jetzt, und veraltet ab da. Zum Auffrischen neu verbinden. Zurückziehen kannst du das bei Twitch oder hier, jederzeit.",
-      "pitch": "Zwei Dinge auf einmal. Mod- und VIP-Änderungen in deinem Kanal erreichen {brandName}, sobald sie passieren, statt erst beim nächsten Sweep. Und die Kanäle, die <you>du</you> moderierst, werden direkt von Twitch gefüllt, auch solche, die hier noch nie jemand nachgeschlagen hat."
+      "disconnectTitle": "Live-Rollenupdates beenden?"
     },
     "channelStatus": {
       "canceled": "Abgebrochen. An deinem Kanal hat sich nichts geändert.",
@@ -1201,32 +1194,29 @@
     },
     "heading": "Einstellungen",
     "hidden": {
-      "body": "Auf deinem Profil, in seinen Zahlen und in der API verborgen. Die Liste des Kanals selbst zeigt dich weiterhin. Verbergen geht über das Auge neben einer Zeile auf deinem Profil.",
+      "body": "Auf deinem Profil verborgen. Über das Auge neben einer Zeile dort.",
       "none": "Nichts verborgen.",
       "show": "Wieder zeigen",
       "showing": "Wird gezeigt…",
       "title": "Verborgene Kanäle"
     },
     "live": {
-      "body": "Für den eigenen Kanal. Optional.",
-      "title": "Live-Rollenupdates"
+      "title": "Live-Rollenupdates",
+      "note": "Mod- und VIP-Änderungen in deinem Kanal kommen sofort an."
     },
     "metaDescription": "Sich bei {domain} austragen oder wählen, welches Badge neben dem Namen steht.",
     "privacy": "Datenschutz",
     "signInHeading": "Für die Einstellungen braucht es eine Twitch-Anmeldung",
-    "signedInAs": "Angemeldet als {login}. Änderungen werden sofort gespeichert.",
     "moderated": {
       "title": "Kanäle, die du moderierst",
-      "body": "Optional. Für deine eigene Mod-Liste.",
-      "pitch": "Die vollständige Liste der Kanäle, die du moderierst, siehst auf Twitch nur du. Teil sie, und {brandName} nimmt alle auf, auch kleine und neue Kanäle.",
-      "noToken": "Wir lesen die Liste einmal und speichern kein Token. Teil sie erneut, wenn du sie aktuell haben willst.",
       "share": "Mod-Liste teilen",
       "again": "Erneut teilen",
       "last": "Zuletzt geteilt {when}.",
       "channels": {
         "one": "{n} Kanal darin.",
         "other": "{n} Kanäle darin."
-      }
+      },
+      "note": "Nimmt alle Kanäle auf, die du moderierst, auch kleine."
     },
     "moderatedStatus": {
       "shared": "Danke, deine Liste ist gespeichert. Kanäle, die wir noch nicht kannten, werden in den nächsten Minuten gelesen.",
@@ -1249,8 +1239,9 @@
       "stop": "Nicht mehr verlängern",
       "keep": "Weiter verlängern",
       "failed": "Das hat nicht geklappt. Versuch es gleich nochmal.",
-      "byRole": "Du bist Patron als Admin, solange du dieses Badge hast. Es gibt nichts zu verlängern."
-    }
+      "byRole": "Patron als Admin, ohne Ablauf."
+    },
+    "twitch": "Twitch"
   },
   "site": {
     "description": "Jeder Kanal, in dem ein Twitch-Account Mod, VIP oder Founder ist, und der Tag, an dem er die Rolle bekam. Twitch zeigt einem Streamer die eigene Liste. {brandName} hält die andere Hälfte.",
@@ -1304,8 +1295,7 @@
       "wear": "Tragen",
       "renews": "Patron, verlängert sich am {date}",
       "until": "Patron bis {date}",
-      "byRole": "Patron als Admin",
-      "pick": "Der Chat zeigt ein Badge neben deinem Namen. Wähl es hier aus, oder gar keins."
+      "byRole": "Patron als Admin"
     },
     "give": {
       "title": "Unterstützen",

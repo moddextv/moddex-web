@@ -6,9 +6,8 @@ import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Metadata } from 'next';
 import { auth } from '@/auth';
 import { Container } from '@/components/UI/Container';
-import { Avatar } from '@/components/UI/Avatar';
 import { Login } from '@/components/Login';
-import { OptOut } from '@/components/Settings/OptOut';
+import { OptOut, OptOutNote } from '@/components/Settings/OptOut';
 import { ChatBadge } from '@/components/Settings/ChatBadge';
 import { ConnectChannel } from '@/components/Settings/ConnectChannel';
 import { ConnectDiscord } from '@/components/Settings/ConnectDiscord';
@@ -25,7 +24,7 @@ import { HiddenChannels } from '@/components/Settings/HiddenChannels';
 import { Patron } from '@/components/Settings/Patron';
 import { patronRenewal } from '@/utils/stripe';
 import { getUserById, getUserIgnoreState } from '@/utils/user';
-import { badgeNames } from '@/misc/badgeNames';
+import { badgeNames, wearableList } from '@/misc/badgeNames';
 import { config } from '@/config';
 import { CSSProperties, FC, ReactNode } from 'react';
 
@@ -45,11 +44,34 @@ export const generateMetadata = async ({ params }: MetaProps): Promise<Metadata>
   };
 };
 
-const Fact: FC<{ label: string; children: ReactNode }> = ({ label, children }) => (
-  <div className="row cols-fact">
-    <span className="text-base text-primary-300">{label}</span>
-    {children}
+const Setting: FC<{
+  title: string;
+  note?: ReactNode;
+  action?: ReactNode;
+  children?: ReactNode;
+}> = ({ title, note, action, children }) => (
+  <div className="setting">
+    <div className="min-w-0">
+      <h3 className="text-base font-semibold">{title}</h3>
+      {note && <p className="text-ui text-primary-400 mt-0.5">{note}</p>}
+    </div>
+    {action && <div className="setting-action">{action}</div>}
+    {children && <div className="setting-body">{children}</div>}
   </div>
+);
+
+const Group: FC<{ id: string; title: string; index: number; children: ReactNode }> = ({
+  id,
+  title,
+  index,
+  children
+}) => (
+  <section className="enter pb-5" style={{ '--i': index } as CSSProperties} aria-labelledby={id}>
+    <h2 id={id} className="text-meta text-primary-400 uppercase tracking-wider px-1 pb-2">
+      {title}
+    </h2>
+    <div className="panel-flush settings-group">{children}</div>
+  </section>
 );
 
 export default async function SettingsPage({
@@ -93,205 +115,125 @@ export default async function SettingsPage({
   const patronUntil = mine?.patronUntil ?? null;
   const patronVia = mine?.patronVia ?? null;
   const names = badgeNames(catalogue, t);
-  const wearable = (mine?.available ?? []).map((badge) => ({
-    slug: badge.slug,
-    name: names[badge.slug] ?? badge.slug
-  }));
+  const wearable = wearableList(mine?.available ?? [], catalogue, names);
   const twins = catalogue.flatMap((entry) => (entry.staticOf ? [entry.staticOf] : []));
   const patron =
     patronVia === 'admin' || Boolean(patronUntil && Date.parse(patronUntil) > Date.now());
 
+  const status = (message: string | null | undefined) =>
+    message ? <p className="text-ui text-primary-300 max-w-prose">{message}</p> : null;
+
   return (
     <main id="main" className="flex-grow">
       <Container>
-        <header className="enter pt-12 pb-8">
-          <h1 className="text-h1 mb-2">{t('settings.heading')}</h1>
-          <p className="text-ui text-primary-400">{t('settings.signedInAs', { login })}</p>
+        <header className="enter pt-12 pb-6">
+          <h1 className="text-h1">{t('settings.heading')}</h1>
         </header>
 
-        {wearable.length > 0 && (
-          <section
-            className="enter pb-6"
-            style={{ '--i': 1 } as CSSProperties}
-            aria-labelledby="settings-badge"
-          >
-            <div className="panel">
-              <div className="flex items-center gap-3 flex-wrap mb-2">
-                <span className="corner corner-br text-vip" aria-hidden="true" />
-                <h2 id="settings-badge" className="text-h2">
-                  {t('settings.badge.title')}
-                </h2>
-              </div>
-              <p className="text-read text-primary-300 mb-6">{t('support.mine.pick')}</p>
-
-              <ChatBadge
-                badges={wearable}
-                selected={mine?.selected ?? null}
-                animate={mine?.animate ?? true}
-                patron={patron}
-                twins={twins}
-                login={login}
-              />
-            </div>
-          </section>
-        )}
-
-        <section
-          id="patron"
-          className="enter pb-6 scroll-mt-24"
-          style={{ '--i': 2 } as CSSProperties}
-          aria-labelledby="settings-patron"
-        >
-          <div className="panel">
-            <h2 id="settings-patron" className="text-h2 mb-4">
-              {t('settings.patron.title')}
-            </h2>
-            <Patron until={patronUntil} renewal={renewal} byRole={patronVia === 'admin'} />
-          </div>
-        </section>
-
-        <section
-          className="enter pb-4"
-          style={{ '--i': 2 } as CSSProperties}
-          aria-labelledby="settings-moderated"
-        >
-          <div className="panel">
-            <h2 id="settings-moderated" className="text-h2 mb-1">
-              {t('settings.moderated.title')}
-            </h2>
-            <p className="text-ui text-primary-400 mb-5">{t('settings.moderated.body')}</p>
-
-            <div className="flex flex-col gap-4">
-              <p className="text-read text-primary-300 max-w-prose">
-                {t('settings.moderated.pitch', { brandName: config.brand.name })}
-              </p>
-              <p className="text-read text-primary-300 max-w-prose">
-                {t('settings.moderated.noToken')}
-              </p>
-              {share?.sharedAt && (
-                <p className="text-ui text-primary-300">
-                  {t('settings.moderated.last', { when: t.ago(share.sharedAt) })}{' '}
-                  {share.channels !== null &&
-                    t('settings.moderated.channels', {
-                      count: share.channels,
-                      n: t.number(share.channels)
-                    })}
-                </p>
-              )}
-              <span>
-                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-                <a href="/api/connect/moderated" className="btn btn-twitch-quiet">
-                  <TwitchIcon size={16} />
-                  {share?.sharedAt ? t('settings.moderated.again') : t('settings.moderated.share')}
-                </a>
-              </span>
-            </div>
-
-            {sharedMessage && (
-              <p className="mt-5 text-ui text-primary-300 max-w-prose">{sharedMessage}</p>
-            )}
-          </div>
-        </section>
-
-        <section
-          className="enter pb-4"
-          style={{ '--i': 3 } as CSSProperties}
-          aria-labelledby="settings-channel"
-        >
-          <div className="panel">
-            <h2 id="settings-channel" className="text-h2 mb-1">
-              {t('settings.live.title')}
-            </h2>
-            <p className="text-ui text-primary-400 mb-5">{t('settings.live.body')}</p>
-
-            <ConnectChannel
-              initialConnected={connection.connected}
-              everConnected={connection.everConnected}
-            />
-
-            {channelMessage && (
-              <p className="mt-5 text-ui text-primary-300 max-w-prose">{channelMessage}</p>
-            )}
-          </div>
-        </section>
-
-        <section
-          className="enter pb-6"
-          style={{ '--i': 4 } as CSSProperties}
-          aria-labelledby="settings-privacy"
-        >
-          <div className="panel">
-            <div className="flex items-center gap-3 mb-5">
-              <span className="corner corner-tl text-mod" aria-hidden="true" />
-              <h2 id="settings-privacy" className="text-h2">
-                {t('settings.privacy')}
+        <div className="settings-page">
+          {wearable.length > 0 && (
+            <section
+              className="enter pb-5"
+              style={{ '--i': 1 } as CSSProperties}
+              aria-labelledby="settings-badge"
+            >
+              <h2
+                id="settings-badge"
+                className="text-meta text-primary-400 uppercase tracking-wider px-1 pb-2"
+              >
+                {t('settings.badge.title')}
               </h2>
-            </div>
+              <div className="panel">
+                <ChatBadge
+                  badges={wearable}
+                  selected={mine?.selected ?? null}
+                  animate={mine?.animate ?? true}
+                  patron={patron}
+                  twins={twins}
+                  login={login}
+                />
+              </div>
+            </section>
+          )}
 
-            <OptOut initialIsIgnored={isIgnored} />
-
-            <div className="mt-8 pt-6 border-t border-primary-700/70">
-              <h3 className="text-h3 mb-1">{t('settings.hidden.title')}</h3>
-              <p className="text-ui text-primary-400 mb-4 max-w-prose">
-                {t('settings.hidden.body')}
-              </p>
-              <HiddenChannels initial={hidden.items} />
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="enter pb-4"
-          style={{ '--i': 5 } as CSSProperties}
-          aria-labelledby="settings-account"
-        >
-          <div className="panel-flush">
-            <h2 id="settings-account" className="text-h2 px-4 pb-5">
-              {t('settings.account.title')}
-            </h2>
-
-            <div className="rows">
-              <Fact label={t('settings.account.signedIn')}>
-                <span className="flex items-center gap-3">
-                  {session.user.image ? (
-                    <Avatar
-                      src={session.user.image}
-                      name={session.user.name ?? t('settings.account.avatarAlt')}
-                      size={32}
-                      className="w-8 h-8"
-                    />
-                  ) : (
-                    <span className="avatar w-8 h-8 text-meta" aria-hidden="true">
-                      {login.slice(0, 1)}
-                    </span>
-                  )}
-                  <span className="text-base font-bold">{login}</span>
-                </span>
-              </Fact>
-
-              <Fact label={t('settings.account.publicProfile')}>
-                <LocaleLink
-                  href={`/user/${login}`}
-                  className="text-base text-primary-100 font-semibold hover:underline"
-                >
+          <Group id="settings-account" title={t('settings.account.title')} index={2}>
+            <Setting
+              title={login}
+              note={
+                <LocaleLink href={`/user/${login}`} className="hover:underline">
                   {config.brand.domain}/u/{login}
                 </LocaleLink>
-              </Fact>
-
-              <Fact label={t('settings.account.discord')}>
-                <ConnectDiscord initialDiscordId={discordId} />
-              </Fact>
-
-              {discordMessage && (
-                <p className="px-4 py-3 text-ui text-primary-300 max-w-prose">{discordMessage}</p>
-              )}
+              }
+              action={<SignOutButton />}
+            />
+            <div id="patron" className="scroll-mt-24">
+              <Setting
+                title={t('settings.patron.title')}
+                action={
+                  <Patron until={patronUntil} renewal={renewal} byRole={patronVia === 'admin'} />
+                }
+              />
             </div>
+            <Setting
+              title={t('settings.account.discord')}
+              action={<ConnectDiscord initialDiscordId={discordId} />}
+            >
+              {status(discordMessage)}
+            </Setting>
+          </Group>
 
-            <div className="px-4 pt-5 pb-2">
-              <SignOutButton />
-            </div>
-          </div>
-        </section>
+          <Group id="settings-twitch" title={t('settings.twitch')} index={3}>
+            <Setting
+              title={t('settings.moderated.title')}
+              note={
+                share?.sharedAt
+                  ? [
+                      t('settings.moderated.last', { when: t.ago(share.sharedAt) }),
+                      share.channels !== null &&
+                        t('settings.moderated.channels', {
+                          count: share.channels,
+                          n: t.number(share.channels)
+                        })
+                    ]
+                      .filter(Boolean)
+                      .join(' ')
+                  : t('settings.moderated.note')
+              }
+              action={
+                // eslint-disable-next-line @next/next/no-html-link-for-pages
+                <a href="/api/connect/moderated" className="btn btn-twitch-quiet btn-sm">
+                  <TwitchIcon size={14} />
+                  {share?.sharedAt ? t('settings.moderated.again') : t('settings.moderated.share')}
+                </a>
+              }
+            >
+              {status(sharedMessage)}
+            </Setting>
+            <Setting
+              title={t('settings.live.title')}
+              note={t('settings.live.note')}
+              action={
+                <ConnectChannel
+                  initialConnected={connection.connected}
+                  everConnected={connection.everConnected}
+                />
+              }
+            >
+              {status(channelMessage)}
+            </Setting>
+          </Group>
+
+          <Group id="settings-privacy" title={t('settings.privacy')} index={4}>
+            <Setting
+              title={t('optOutPanel.title')}
+              note={<OptOutNote />}
+              action={<OptOut initialIsIgnored={isIgnored} />}
+            />
+            <Setting title={t('settings.hidden.title')} note={t('settings.hidden.body')}>
+              <HiddenChannels initial={hidden.items} />
+            </Setting>
+          </Group>
+        </div>
       </Container>
     </main>
   );

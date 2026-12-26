@@ -40,7 +40,23 @@ export const ChatBadge: FC<Props> = ({ badges, selected, animate, patron, twins,
   };
 
   return (
-    <>
+    <div className="flex flex-col gap-5">
+      <p className="flex items-center gap-2.5 rounded-md bg-primary-900 px-4 py-3">
+        {shown && (
+          <BadgeTile
+            key={`${shown.slug}-${patron && moving}`}
+            slug={shown.slug}
+            name={shown.name}
+            size={18}
+            animated={patron && moving && moves(shown.slug)}
+          />
+        )}
+        <span className="text-base text-primary-300 min-w-0 break-words">
+          <span className="font-bold text-primary-100">{login}</span>:{' '}
+          {t('chatBadge.sampleMessage')}
+        </span>
+      </p>
+
       <ChatBadgePicker
         badges={badges}
         worn={worn}
@@ -53,25 +69,6 @@ export const ChatBadge: FC<Props> = ({ badges, selected, animate, patron, twins,
         moves={moves}
         label={t('settings.badge.title')}
       />
-
-      <div className="mt-7 pt-6 border-t border-primary-700/70">
-        <p className="text-meta text-primary-400 mb-3">{t('chatBadge.where')}</p>
-        <p className="flex items-center gap-2.5 rounded-md bg-primary-900 px-4 py-3">
-          {shown && (
-            <BadgeTile
-              key={`${shown.slug}-${patron && moving}`}
-              slug={shown.slug}
-              name={shown.name}
-              size={18}
-              animated={patron && moving && moves(shown.slug)}
-            />
-          )}
-          <span className="text-base text-primary-300 min-w-0 break-words">
-            <span className="font-bold text-primary-100">{login}</span>:{' '}
-            {t('chatBadge.sampleMessage')}
-          </span>
-        </p>
-      </div>
-    </>
+    </div>
   );
 };

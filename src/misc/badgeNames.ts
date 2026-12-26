@@ -12,3 +12,18 @@ export const badgeNames = (
   }
   return names;
 };
+
+// shop designs are priced or created from order 100 up, everything else was earned
+export const wearableList = (
+  available: { slug: string }[],
+  catalogue: { slug: string; order: number | null; priceCents: number | null }[],
+  names: Record<string, string>
+) =>
+  available.map((badge) => {
+    const entry = catalogue.find((one) => one.slug === badge.slug);
+    return {
+      slug: badge.slug,
+      name: names[badge.slug] ?? badge.slug,
+      design: Boolean(entry && (entry.priceCents !== null || (entry.order ?? 0) >= 100))
+    };
+  });

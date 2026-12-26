@@ -26,8 +26,8 @@ export const Patron: FC<PatronProps> = ({ until, renewal: initial, byRole = fals
   );
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-read text-primary-300 max-w-prose">
+    <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+      <p className="text-ui text-primary-300">
         {byRole && !renewal
           ? t('settings.patron.byRole')
           : renewal && date
@@ -44,7 +44,7 @@ export const Patron: FC<PatronProps> = ({ until, renewal: initial, byRole = fals
             type="button"
             disabled={save.pending}
             onClick={() => void save.run(!renewal.renews)}
-            className={renewal.renews ? 'btn btn-soft' : 'btn'}
+            className={renewal.renews ? 'btn btn-soft btn-sm' : 'btn btn-sm'}
           >
             {t(renewal.renews ? 'settings.patron.stop' : 'settings.patron.keep')}
           </button>

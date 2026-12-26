@@ -94,7 +94,8 @@
   "chatBadge": {
     "animated": "Animada en el chat",
     "sampleMessage": "forsen tiene 24 mods, madre mía",
-    "where": "Dónde va la insignia"
+    "earned": "Conseguidos",
+    "designs": "Diseños"
   },
   "claim": {
     "channel": {
@@ -283,7 +284,6 @@
       "copy": "Copiar la clave",
       "create": "Crear clave",
       "createFailed": "No se ha podido crear la clave.",
-      "heading": "Claves de bot",
       "hide": "Hecho",
       "label": "Nombre de la clave",
       "lastUsed": "último uso {when}",
@@ -299,7 +299,6 @@
       "rotateTitle": "¿Rotar esta clave?",
       "shownOnce": "Cópiala ahora. Solo se muestra una vez y no se puede volver a leer.",
       "unreadable": "No se han podido leer las claves.",
-      "newTitle": "Nueva clave",
       "created": "creada el {date}",
       "used24": "usada en las últimas 24 horas",
       "usageTitle": "Cómo la usa un bot",
@@ -969,7 +968,7 @@
     "account": "Cuenta",
     "adminOnly": "Solo administradores.",
     "banned": "baneado",
-    "connectedShort": "Conectado.",
+    "connectedShort": "Conectado",
     "endOfList": "Aquí termina esta lista.",
     "errorHeading": "Esa página no terminó de cargar",
     "findAccount": "Buscar una cuenta",
@@ -1153,10 +1152,7 @@
   },
   "settings": {
     "account": {
-      "avatarAlt": "Tu avatar de Twitch",
       "discord": "Discord",
-      "publicProfile": "Perfil público",
-      "signedIn": "Sesión iniciada como",
       "title": "Cuenta"
     },
     "badge": {
@@ -1166,10 +1162,7 @@
       "again": "Volver a conectar este canal",
       "connect": "Conectar este canal",
       "disconnectBody": "Los cambios de mods y VIP dejan de llegar a moddex al momento. No se pierde nada de lo ya registrado, y el canal se sigue leyendo con la frecuencia normal. Volver a conectar implica pasar otra vez por Twitch.",
-      "disconnectTitle": "¿Detener las actualizaciones de roles en directo?",
-      "live": "Los cambios de mods y VIP llegan a {brandName} al momento. Los fundadores siguen llegando con la lectura normal, porque Twitch no tiene un evento en directo para ellos. Retirarte no cambia nada de lo ya registrado.",
-      "noToken": "{brandName} no publica nada ni guarda ningún token, así que leemos la lista de canales que moderas una vez, ahora mismo, y a partir de ahí se queda desactualizada. Vuelve a conectar para actualizarla. Puedes retirarte en Twitch o aquí cuando quieras.",
-      "pitch": "Dos cosas a la vez. Los cambios de mods y VIP en tu canal llegan a {brandName} al momento en vez de en el siguiente barrido. Y los canales que <you>tú</you> moderas se rellenan directamente desde Twitch, incluidos los que nadie ha buscado nunca aquí."
+      "disconnectTitle": "¿Detener las actualizaciones de roles en directo?"
     },
     "channelStatus": {
       "canceled": "Cancelado. Tu canal no ha cambiado.",
@@ -1201,32 +1194,29 @@
     },
     "heading": "Ajustes",
     "hidden": {
-      "body": "Ocultos de tu perfil, sus recuentos y la api. La lista del propio canal te sigue mostrando. Oculta uno con el ojo junto a una fila de tu perfil.",
+      "body": "Ocultos en tu perfil. Con el ojo junto a una fila.",
       "none": "No hay nada oculto.",
       "show": "Volver a mostrar",
       "showing": "Mostrando…",
       "title": "Canales ocultos"
     },
     "live": {
-      "body": "Para tu propio canal. Opcional.",
-      "title": "Actualizaciones de roles en directo"
+      "title": "Actualizaciones de roles en directo",
+      "note": "Los cambios de mods y VIPs de tu canal llegan al instante."
     },
     "metaDescription": "Exclúyete de {domain}, o elige qué insignia aparece junto a tu nombre.",
     "privacy": "Privacidad",
     "signInHeading": "Los ajustes necesitan iniciar sesión con Twitch",
-    "signedInAs": "Sesión iniciada como {login}. Los cambios se guardan al momento.",
     "moderated": {
       "title": "Canales que moderas",
-      "body": "Opcional. Para tu propia lista de moderación.",
-      "pitch": "Solo tú puedes ver en Twitch la lista completa de canales que moderas. Compártela y {brandName} los añade todos, también los pequeños y los nuevos.",
-      "noToken": "Leemos la lista una vez y no guardamos ningún token. Vuelve a compartirla cuando quieras actualizarla.",
       "share": "Compartir mi lista de moderación",
       "again": "Volver a compartirla",
       "last": "Compartida por última vez {when}.",
       "channels": {
         "one": "{n} canal en ella.",
         "other": "{n} canales en ella."
-      }
+      },
+      "note": "Añade todos los canales que moderas, incluso los pequeños."
     },
     "moderatedStatus": {
       "shared": "Gracias, tu lista está guardada. Los canales que aún no conocíamos se leerán en unos minutos.",
@@ -1249,8 +1239,9 @@
       "stop": "Dejar de renovar",
       "keep": "Seguir renovando",
       "failed": "No se pudo completar. Inténtalo de nuevo en un momento.",
-      "byRole": "Eres Patron como admin, mientras tengas esa insignia. No hay nada que renovar."
-    }
+      "byRole": "Patron como admin, sin fecha de fin."
+    },
+    "twitch": "Twitch"
   },
   "site": {
     "description": "Todos los canales donde una cuenta de Twitch es mod, VIP o fundador, y el día en que lo consiguió. Twitch le muestra a cada streamer su propia lista. {brandName} guarda la otra mitad.",
@@ -1304,8 +1295,7 @@
       "wear": "Usar",
       "renews": "Patron, se renueva el {date}",
       "until": "Patron hasta el {date}",
-      "byRole": "Patron como admin",
-      "pick": "El chat muestra una insignia junto a tu nombre. Elígela aquí, o ninguna."
+      "byRole": "Patron como admin"
     },
     "give": {
       "title": "Apoyar",

@@ -94,7 +94,8 @@
   "chatBadge": {
     "animated": "Animé dans le chat",
     "sampleMessage": "forsen a 24 mods, wow",
-    "where": "Où le badge apparaît"
+    "earned": "Obtenus",
+    "designs": "Designs"
   },
   "claim": {
     "channel": {
@@ -283,7 +284,6 @@
       "copy": "Copier la clé",
       "create": "Créer la clé",
       "createFailed": "La clé n a pas pu être créée.",
-      "heading": "Clés de bot",
       "hide": "Terminé",
       "label": "Nom de la clé",
       "lastUsed": "utilisée {when}",
@@ -299,7 +299,6 @@
       "rotateTitle": "Renouveler cette clé ?",
       "shownOnce": "Copiez-la maintenant. Elle est affichée une seule fois et ne peut plus être relue.",
       "unreadable": "Les clés n ont pas pu être lues.",
-      "newTitle": "Nouvelle clé",
       "created": "créée le {date}",
       "used24": "utilisée ces dernières 24 heures",
       "usageTitle": "Comment un bot l’utilise",
@@ -969,7 +968,7 @@
     "account": "Compte",
     "adminOnly": "Administrateurs uniquement.",
     "banned": "banni",
-    "connectedShort": "Connectée.",
+    "connectedShort": "Connectée",
     "endOfList": "C'est la fin de cette liste.",
     "errorHeading": "Cette page n'a pas fini de charger",
     "findAccount": "Trouver un compte",
@@ -1153,10 +1152,7 @@
   },
   "settings": {
     "account": {
-      "avatarAlt": "Ton avatar Twitch",
       "discord": "Discord",
-      "publicProfile": "Profil public",
-      "signedIn": "Connecté en tant que",
       "title": "Compte"
     },
     "badge": {
@@ -1166,10 +1162,7 @@
       "again": "Reconnecter cette chaîne",
       "connect": "Connecter cette chaîne",
       "disconnectBody": "Les changements de mod et de VIP ne parviendront plus à moddex en temps réel. Rien de ce qui est déjà enregistré ne sera perdu, et la chaîne reste lue au rythme normal. Se reconnecter demande de repasser par Twitch.",
-      "disconnectTitle": "Arrêter les mises à jour de rôles en direct ?",
-      "live": "Les changements de mod et de VIP arrivent à {brandName} au moment où ils se produisent. Les fondateurs viennent toujours de la lecture normale, car Twitch n'a pas d'évènement en direct pour eux. Se retirer ne change rien à ce qui est déjà enregistré.",
-      "noToken": "{brandName} ne publie rien et ne conserve aucun jeton : nous lisons donc la liste des chaînes que tu modères une seule fois, maintenant, et elle vieillit à partir de là. Reconnecte-toi pour la rafraîchir. Tu peux te retirer chez Twitch ou ici quand tu veux.",
-      "pitch": "Deux choses à la fois. Les changements de mod et de VIP dans ta chaîne arrivent à {brandName} au moment où ils se produisent, au lieu du prochain balayage. Et les chaînes que <you>tu</you> modères sont remplies directement depuis Twitch, y compris celles que personne n'a jamais cherchées ici."
+      "disconnectTitle": "Arrêter les mises à jour de rôles en direct ?"
     },
     "channelStatus": {
       "canceled": "Annulé. Ta chaîne est inchangée.",
@@ -1201,32 +1194,29 @@
     },
     "heading": "Paramètres",
     "hidden": {
-      "body": "Masquées de ton profil, de ses chiffres et de l’API. La liste de la chaîne elle-même te montre toujours. Masque une chaîne depuis l’œil à côté d’une ligne sur ton profil.",
+      "body": "Masquées sur ton profil. Avec l'œil à côté d'une ligne.",
       "none": "Rien de masqué.",
       "show": "Réafficher",
       "showing": "Réaffichage…",
       "title": "Chaînes masquées"
     },
     "live": {
-      "body": "Pour ta propre chaîne. Facultatif.",
-      "title": "Mises à jour de rôles en direct"
+      "title": "Mises à jour de rôles en direct",
+      "note": "Les changements de mods et VIP de ta chaîne arrivent tout de suite."
     },
     "metaDescription": "Se retirer de {domain}, ou choisir quel badge s'affiche à côté de ton nom.",
     "privacy": "Confidentialité",
     "signInHeading": "Les paramètres demandent une connexion Twitch",
-    "signedInAs": "Connecté en tant que {login}. Les changements sont enregistrés immédiatement.",
     "moderated": {
       "title": "Les chaînes que tu modères",
-      "body": "Facultatif. Pour ta propre liste de modération.",
-      "pitch": "Toi seul vois sur Twitch la liste complète des chaînes que tu modères. Partage-la et {brandName} les ajoute toutes, y compris les petites et les nouvelles.",
-      "noToken": "Nous lisons la liste une fois et ne gardons aucun jeton. Partage-la de nouveau quand tu veux la mettre à jour.",
       "share": "Partager ma liste de modération",
       "again": "La partager de nouveau",
       "last": "Dernier partage {when}.",
       "channels": {
         "one": "{n} chaîne dedans.",
         "other": "{n} chaînes dedans."
-      }
+      },
+      "note": "Ajoute toutes les chaînes que tu modères, même les petites."
     },
     "moderatedStatus": {
       "shared": "Merci, ta liste est enregistrée. Les chaînes que nous ne connaissions pas encore seront lues dans quelques minutes.",
@@ -1249,8 +1239,9 @@
       "stop": "Arrêter le renouvellement",
       "keep": "Continuer le renouvellement",
       "failed": "Ça n'est pas passé. Réessaie dans un instant.",
-      "byRole": "Vous êtes Patron en tant qu’admin, tant que vous avez ce badge. Rien à renouveler."
-    }
+      "byRole": "Patron en tant qu'admin, sans fin."
+    },
+    "twitch": "Twitch"
   },
   "site": {
     "description": "Toutes les chaînes où un compte Twitch est mod, vip ou fondateur, et le jour où il l'est devenu. Twitch montre à un streamer sa propre liste. {brandName} garde l'autre moitié.",
@@ -1304,8 +1295,7 @@
       "wear": "Porter",
       "renews": "Patron, renouvelé le {date}",
       "until": "Patron jusqu'au {date}",
-      "byRole": "Patron en tant qu’admin",
-      "pick": "Le chat affiche un badge à côté de ton nom. Choisis-le ici, ou aucun."
+      "byRole": "Patron en tant qu’admin"
     },
     "give": {
       "title": "Soutenir",
