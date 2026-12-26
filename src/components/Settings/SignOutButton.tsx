@@ -7,7 +7,7 @@ export const SignOutButton = () => {
   const t = useT();
 
   return (
-    <button type="button" className="btn btn-danger" onClick={() => signOut()}>
+    <button type="button" className="btn btn-danger btn-sm" onClick={() => signOut()}>
       {t('nav.signOut')}
     </button>
   );

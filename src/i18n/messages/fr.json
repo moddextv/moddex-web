@@ -1062,7 +1062,7 @@
     }
   },
   "optOut": {
-    "effect": "Le retrait empêche tes données d'être <em>servies</em> : ton profil, les listes de rôles et l'API publique cessent tous de t'inclure.",
+    "effect": "Le retrait empêche tes données d'être <em>servies</em> : ton profil, les listes de rôles et l'API publique cessent tous de t'inclure. Seul un badge de chat que tu portes reste visible.",
     "hidden": "Masqué",
     "listed": "Listé",
     "modsUnaffected": "Les chaînes que tu modères ne sont pas affectées.",

@@ -39,7 +39,7 @@ const Row: FC<{ channel: HiddenChannel; onShown: (id: string) => void }> = ({
         )}
         <button
           type="button"
-          className="btn btn-soft"
+          className="btn btn-soft btn-sm"
           disabled={show.pending}
           onClick={() => void show.run(channel.id)}
         >

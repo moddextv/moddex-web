@@ -54,6 +54,7 @@ export default async function ActivityPage({ params }: PageProps) {
         <div className="enter panel-flush">
           {page ? (
             <ActivityLog
+              me={session.user.id}
               initial={page}
               names={{ ...badgeNames(catalogue, t), supporter: 'Supporter' }}
             />

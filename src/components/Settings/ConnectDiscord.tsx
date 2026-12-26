@@ -29,8 +29,8 @@ export const ConnectDiscord: FC<ConnectDiscordProps> = ({ initialDiscordId }) =>
     return (
       <span className="flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/api/connect/discord" className="btn btn-discord-quiet">
-          <DiscordIcon size={16} />
+        <a href="/api/connect/discord" className="btn btn-discord-quiet btn-sm">
+          <DiscordIcon size={14} />
           {t('settings.connectDiscord')}
         </a>
       </span>

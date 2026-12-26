@@ -218,7 +218,9 @@ export default async function PrivacyPage({ params }: PageProps) {
         <Para>
           <strong className="text-primary-100">Opt out</strong> in{' '}
           <Inline href="/settings">your settings</Inline> at any time. One switch, it takes effect
-          immediately, and you can undo it.
+          immediately, and you can undo it. A chat badge is the exception: chat clients look it up
+          by your Twitch id, so while you wear one that id stays in the public badge list. Take the
+          badge off in your settings and it is gone from there too.
         </Para>
         <Para>
           <strong className="text-primary-100">Hide single channels</strong> from your own profile,

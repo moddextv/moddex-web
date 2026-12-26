@@ -1062,7 +1062,7 @@
     }
   },
   "optOut": {
-    "effect": "Der Opt-out stoppt die <em>Auslieferung</em> deiner Daten: dein Profil, die Rollenlisten und die öffentliche API zeigen dich dann nicht mehr.",
+    "effect": "Der Opt-out stoppt die <em>Auslieferung</em> deiner Daten: dein Profil, die Rollenlisten und die öffentliche API zeigen dich dann nicht mehr. Nur ein Chat-Badge, das du trägst, bleibt sichtbar.",
     "hidden": "Verborgen",
     "listed": "Gelistet",
     "modsUnaffected": "Kanäle, die du moderierst, sind davon nicht betroffen.",

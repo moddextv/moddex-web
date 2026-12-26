@@ -1062,7 +1062,7 @@
     }
   },
   "optOut": {
-    "effect": "La exclusión impide que tus datos se <em>sirvan</em>: tu perfil, las listas de roles y la API pública dejan de incluirte.",
+    "effect": "La exclusión impide que tus datos se <em>sirvan</em>: tu perfil, las listas de roles y la API pública dejan de incluirte. Solo sigue visible la insignia de chat que lleves.",
     "hidden": "Oculto",
     "listed": "Visible",
     "modsUnaffected": "Los canales que moderas no se ven afectados.",

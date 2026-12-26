@@ -1062,7 +1062,7 @@
     }
   },
   "optOut": {
-    "effect": "The opt-out stops your data being <em>served</em>: your profile, the role lists and the public API all cease to include you.",
+    "effect": "The opt-out stops your data being <em>served</em>: your profile, the role lists and the public API all cease to include you. Only a chat badge you wear stays visible.",
     "hidden": "Hidden",
     "listed": "Listed",
     "modsUnaffected": "Channels you moderate are unaffected.",

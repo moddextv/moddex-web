@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { FC, useState } from 'react';
+import { FC, useState, useSyncExternalStore } from 'react';
 
 import { moreActivity } from '@/actions/settings';
 import { Sign, signOf } from '@/components/AuditRows';
@@ -11,12 +11,22 @@ import { Avatar } from '@/components/UI/Avatar';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { config } from '@/config';
 import { useT } from '@/i18n/context';
+import { formatters, type Formatters } from '@/i18n/format';
+import { localeTag } from '@/i18n/locales';
 import type { AuditEntry } from '@/utils/api/moddex/admin';
 import type { ActivityPage } from '@/utils/api/moddex/me';
 import { foldAudit } from '@/utils/auditFold';
 import { activityNote, activityText } from '@/utils/auditText';
 
 type Names = Record<string, string>;
+
+// the server only knows UTC, the reader's zone takes over once hydrated
+const useZone = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+    () => 'UTC'
+  );
 
 const SLUG_KEYS = ['to', 'from', 'badge', 'design', 'slug', 'badges', 'designs'];
 
@@ -78,7 +88,12 @@ const Actor: FC<{ row: AuditEntry }> = ({ row: { actor, event } }) => {
   );
 };
 
-const Entry: FC<{ rows: AuditEntry[]; names: Names }> = ({ rows, names }) => {
+const Entry: FC<{ rows: AuditEntry[]; names: Names; me: string; when: Formatters }> = ({
+  rows,
+  names,
+  me,
+  when
+}) => {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [first] = rows;
@@ -87,6 +102,7 @@ const Entry: FC<{ rows: AuditEntry[]; names: Names }> = ({ rows, names }) => {
   const worded = withNames(first, names);
   const text = activityText(t, worded);
   const note = activityNote(t, worded);
+  const someoneElse = first.actor?.id !== me;
 
   return (
     <>
@@ -109,26 +125,36 @@ const Entry: FC<{ rows: AuditEntry[]; names: Names }> = ({ rows, names }) => {
             </button>
           )}
 
-          <div className="act-by">
-            <Actor row={first} />
-            {note && <span className="act-note">{note}</span>}
-          </div>
+          {(someoneElse || note) && (
+            <div className="act-by">
+              {someoneElse && <Actor row={first} />}
+              {note && <span className="act-note">{note}</span>}
+            </div>
+          )}
         </div>
 
         <span className="text-ui text-primary-400 tabular whitespace-nowrap">
-          {t.time(first.createdAt)}
+          {when.clock(first.createdAt)}
         </span>
       </div>
 
       {open && (
-        <p className="act-times tabular">{rows.map((row) => t.time(row.createdAt)).join(' · ')}</p>
+        <p className="act-times tabular">
+          {rows.map((row) => when.clock(row.createdAt)).join(' · ')}
+        </p>
       )}
     </>
   );
 };
 
-export const ActivityLog: FC<{ initial: ActivityPage; names: Names }> = ({ initial, names }) => {
+export const ActivityLog: FC<{ initial: ActivityPage; names: Names; me: string }> = ({
+  initial,
+  names,
+  me
+}) => {
   const t = useT();
+  const zone = useZone();
+  const when = formatters(localeTag(t.locale), zone);
   const [page, setPage] = useState(initial);
   const [items, setItems] = useState(initial.items);
   const [busy, setBusy] = useState(false);
@@ -150,16 +176,19 @@ export const ActivityLog: FC<{ initial: ActivityPage; names: Names }> = ({ initi
     return <p className="text-ui text-primary-300 px-4 pb-4">{t('settings.activity.empty')}</p>;
   }
 
-  const days = foldAudit(items.map((item) => ({ ...item, message: '', subject: null })));
+  const days = foldAudit(
+    items.map((item) => ({ ...item, message: '', subject: null })),
+    zone
+  );
 
   return (
     <>
       <div className="rows">
         {days.map(({ day, at, folds }) => (
           <section key={folds[0]?.key ?? day}>
-            <h2 className="audit-day">{t.dateLong(at)}</h2>
+            <h2 className="audit-day">{when.dateLong(at)}</h2>
             {folds.map((fold) => (
-              <Entry key={fold.key} rows={fold.rows} names={names} />
+              <Entry key={fold.key} rows={fold.rows} names={names} me={me} when={when} />
             ))}
           </section>
         ))}

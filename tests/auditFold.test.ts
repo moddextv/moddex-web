@@ -45,6 +45,19 @@ describe('the audit log folds what repeats', () => {
     );
   });
 
+  it('cuts the days where the reader has midnight', () => {
+    const rows = [
+      upload('abyss', 'icon.svg', '2026-12-26T23:10:00.000Z'),
+      upload('abyss', '1x.webp', '2026-12-26T22:50:00.000Z')
+    ];
+
+    expect(foldAudit(rows).map(({ day }) => day)).toEqual(['2026-12-26']);
+    expect(foldAudit(rows, 'Europe/Zurich').map(({ day }) => day)).toEqual([
+      '2026-12-27',
+      '2026-12-26'
+    ]);
+  });
+
   it('keeps two sessions, two days and two people apart', () => {
     const late = upload('abyss', 'icon.svg', '2026-12-26T20:33:00.000Z');
 

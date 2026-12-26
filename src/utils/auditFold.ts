@@ -5,7 +5,8 @@ export type AuditDay = { day: string; at: string | null; folds: AuditFold[] };
 
 const BURST_MS = 30 * 60 * 1000;
 
-const dayOf = (row: AuditEntry) => row.createdAt?.slice(0, 10) ?? '';
+const dayOf = ({ createdAt }: AuditEntry, zone: string) =>
+  createdAt ? new Date(createdAt).toLocaleDateString('en-CA', { timeZone: zone }) : '';
 
 const near = (a: AuditEntry, b: AuditEntry) =>
   Math.abs(Date.parse(a.createdAt ?? '') - Date.parse(b.createdAt ?? '')) <= BURST_MS;
@@ -24,12 +25,12 @@ const belongs = (last: AuditEntry, next: AuditEntry) => {
   );
 };
 
-// newest first in, one block per UTC day out, neighbours that say the same thing in one fold
-export const foldAudit = (rows: AuditEntry[]): AuditDay[] => {
+// newest first in, one block per day out, neighbours that say the same thing in one fold
+export const foldAudit = (rows: AuditEntry[], zone = 'UTC'): AuditDay[] => {
   const days: AuditDay[] = [];
 
   for (const row of rows) {
-    const day = dayOf(row);
+    const day = dayOf(row, zone);
     let block = days.at(-1);
 
     if (!block || block.day !== day) {

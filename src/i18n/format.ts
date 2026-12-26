@@ -27,6 +27,7 @@ export interface Formatters {
   monthShort(value?: string | null): string;
   monthName(value?: string | null): string;
   time(value?: string | null): string;
+  clock(value?: string | null): string;
   dayTime(value?: string | null): string;
   since(value?: string | null): string;
   ago(value?: string | null): string;
@@ -51,24 +52,24 @@ const relative =
   };
 
 const dateIn =
-  (tag: string, options: Intl.DateTimeFormatOptions) =>
+  (tag: string, zone: string, options: Intl.DateTimeFormatOptions) =>
   (value?: string | null): string => {
     const date = asDate(value);
 
-    return date ? date.toLocaleString(tag, { ...options, timeZone: ZONE }) : '';
+    return date ? date.toLocaleString(tag, { ...options, timeZone: zone }) : '';
   };
 
-export const formatters = (tag: string): Formatters => ({
+export const formatters = (tag: string, zone = ZONE): Formatters => ({
   number: (value) => Number(value).toLocaleString(tag),
 
   money: (cents, currency) =>
     new Intl.NumberFormat(tag, { style: 'currency', currency }).format(cents / 100),
 
-  date: dateIn(tag, { day: '2-digit', month: 'short', year: 'numeric' }),
+  date: dateIn(tag, zone, { day: '2-digit', month: 'short', year: 'numeric' }),
 
-  dateLong: dateIn(tag, { day: 'numeric', month: 'long', year: 'numeric' }),
+  dateLong: dateIn(tag, zone, { day: 'numeric', month: 'long', year: 'numeric' }),
 
-  dateTime: dateIn(tag, {
+  dateTime: dateIn(tag, zone, {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -77,16 +78,23 @@ export const formatters = (tag: string): Formatters => ({
     hour12: false
   }),
 
-  monthYear: dateIn(tag, { month: 'long', year: 'numeric' }),
+  monthYear: dateIn(tag, zone, { month: 'long', year: 'numeric' }),
 
-  monthShort: dateIn(tag, { month: 'short', year: 'numeric' }),
+  monthShort: dateIn(tag, zone, { month: 'short', year: 'numeric' }),
 
-  monthName: dateIn(tag, { month: 'short' }),
+  monthName: dateIn(tag, zone, { month: 'short' }),
 
   // the jobs are scheduled in UTC, so these two name the zone rather than hide it
-  time: dateIn(tag, { hour: '2-digit', minute: '2-digit', hour12: false, timeZoneName: 'short' }),
+  time: dateIn(tag, zone, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZoneName: 'short'
+  }),
 
-  dayTime: dateIn(tag, {
+  clock: dateIn(tag, zone, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+
+  dayTime: dateIn(tag, zone, {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',
