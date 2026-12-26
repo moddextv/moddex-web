@@ -3,6 +3,7 @@
 import { useT } from '@/i18n/context';
 import { FC, useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
+import { Reveal } from '@/components/UI/Accordion';
 import { ChevronDownIcon } from '@/components/Icons';
 import { UserListItem } from '@/components/User/UserListItem';
 import { fetchPastRolePage } from '@/actions/roleList';
@@ -138,44 +139,42 @@ export const PastRoles: FC<{
             </span>
           </button>
 
-          {open && (
-            <>
-              <p className="px-4 pb-3 text-ui text-primary-400 max-w-prose">{t('past.note')}</p>
+          <Reveal open={open}>
+            <p className="px-4 pb-3 text-ui text-primary-400 max-w-prose">{t('past.note')}</p>
 
-              <div className="rows">
-                <div className={clsx('row-head cols-people', onHide && 'pr-14')}>
-                  <span>
-                    {type === 'channel'
-                      ? t('controls.columns.account')
-                      : t('controls.columns.channel')}
-                  </span>
-                  <span className="text-right">{t('controls.columns.granted.label')}</span>
-                  <span className="text-right" title={t('past.endedHead')}>
-                    {t('past.ended')}
-                  </span>
-                </div>
-
-                {past.items.map((entry) => (
-                  <UserListItem key={entry.id} user={entry} type={type} onHide={onHide} past />
-                ))}
+            <div className="rows">
+              <div className={clsx('row-head cols-people', onHide && 'pr-14')}>
+                <span>
+                  {type === 'channel'
+                    ? t('controls.columns.account')
+                    : t('controls.columns.channel')}
+                </span>
+                <span className="text-right">{t('controls.columns.granted.label')}</span>
+                <span className="text-right" title={t('past.endedHead')}>
+                  {t('past.ended')}
+                </span>
               </div>
 
-              {past.hasMore && (
-                <div className="px-4 py-4">
-                  <button
-                    type="button"
-                    className="btn btn-soft"
-                    onClick={loadMore}
-                    disabled={loadingMore}
-                  >
-                    {loadingMore
-                      ? t('common.loading')
-                      : t('misc.loadMoreCount', { count: PAST_PAGE })}
-                  </button>
-                </div>
-              )}
-            </>
-          )}
+              {past.items.map((entry) => (
+                <UserListItem key={entry.id} user={entry} type={type} onHide={onHide} past />
+              ))}
+            </div>
+
+            {past.hasMore && (
+              <div className="px-4 py-4">
+                <button
+                  type="button"
+                  className="btn btn-soft"
+                  onClick={loadMore}
+                  disabled={loadingMore}
+                >
+                  {loadingMore
+                    ? t('common.loading')
+                    : t('misc.loadMoreCount', { count: PAST_PAGE })}
+                </button>
+              </div>
+            )}
+          </Reveal>
         </>
       )}
     </div>

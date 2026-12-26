@@ -14,6 +14,7 @@ import { join } from 'node:path';
 // person can read, whatever the prop happens to be called
 const TECHNICAL = new Set([
   'className',
+  'headClass',
   'key',
   'id',
   'type',

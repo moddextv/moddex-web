@@ -5,6 +5,7 @@ import clsx from 'clsx';
 
 import { Pill } from '@/components/Dashboard/kit';
 import { LocaleLink } from '@/components/UI/LocaleLink';
+import { Accordion } from '@/components/UI/Accordion';
 import { ConfirmDialog } from '@/components/UI/ConfirmDialog';
 import { CopyButton } from '@/components/UI/CopyButton';
 import { useI18n } from '@/i18n/context';
@@ -209,7 +210,7 @@ export const ClientKeys: FC<ClientKeysProps> = ({ keys: initial, actions, mine }
         ) : null}
 
         {keys.length === 0 ? (
-          <p className="text-ui text-primary-400 py-10 text-center">{t('dash.keys.none')}</p>
+          <p className="keys-empty text-ui text-primary-400">{t('dash.keys.none')}</p>
         ) : (
           <ul>
             {keys.map((key) => (
@@ -249,10 +250,10 @@ export const ClientKeys: FC<ClientKeysProps> = ({ keys: initial, actions, mine }
                     )}
                     title={fresh(key) ? t('dash.keys.used24') : undefined}
                   >
-                    {fresh(key) && <span className="key-pulse" aria-hidden="true" />}
                     {key.lastUsedAt
                       ? t('dash.keys.lastUsed', { when: t.ago(key.lastUsedAt) })
                       : t('dash.keys.neverUsed')}
+                    {fresh(key) && <span className="key-pulse" aria-hidden="true" />}
                   </span>
                   <span className="text-primary-500">
                     {t('dash.keys.created', { date: t.date(key.createdAt) })}
@@ -292,12 +293,11 @@ export const ClientKeys: FC<ClientKeysProps> = ({ keys: initial, actions, mine }
           </ul>
         )}
 
-        <details className="keys-usage">
-          <summary>{t('dash.keys.usageTitle')}</summary>
-          <pre className="overflow-x-auto rounded-md bg-primary-900/80 px-4 py-3 text-ui tabular leading-relaxed mt-3">
+        <Accordion className="keys-usage" head={t('dash.keys.usageTitle')}>
+          <pre className="overflow-x-auto rounded-md bg-primary-900/80 px-4 py-3 text-ui tabular leading-relaxed">
             <code>{USAGE}</code>
           </pre>
-        </details>
+        </Accordion>
       </div>
 
       <ConfirmDialog

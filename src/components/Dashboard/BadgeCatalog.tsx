@@ -13,6 +13,7 @@ import {
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 
+import { Accordion } from '@/components/UI/Accordion';
 import { ConfirmDialog } from '@/components/UI/ConfirmDialog';
 import { Select } from '@/components/UI/Select';
 import { SearchIcon } from '@/components/Icons';
@@ -310,8 +311,7 @@ const Editor: FC<{
         </Field>
       </div>
 
-      <details className="drawer-more">
-        <summary>{t('dash.catalog.more')}</summary>
+      <Accordion className="drawer-more" head={t('dash.catalog.more')}>
         <div className="grid gap-3 grid-cols-2 pt-3">
           <Field label={t('dash.catalog.saleUntil')}>
             <input type="datetime-local" value={until} onChange={(e) => setUntil(e.target.value)} />
@@ -320,10 +320,9 @@ const Editor: FC<{
             <input inputMode="numeric" value={order} onChange={(e) => setOrder(e.target.value)} />
           </Field>
         </div>
-      </details>
+      </Accordion>
 
-      <details className="drawer-more">
-        <summary>{t('dash.catalog.files')}</summary>
+      <Accordion className="drawer-more" head={t('dash.catalog.files')}>
         <div className="flex flex-col gap-2 pt-3">
           <div className="grid gap-2 grid-cols-5">
             {FILES.map((file) => (
@@ -357,7 +356,7 @@ const Editor: FC<{
             </>
           )}
         </div>
-      </details>
+      </Accordion>
 
       <div className="drawer-foot">
         {badge.visibility === 'draft' && !badge.holders && !badge.wearers && (

@@ -1,5 +1,6 @@
 import { Locale, localePath } from '@/i18n/locales';
 import { getTranslator } from '@/i18n/dictionary';
+import { Accordion } from '@/components/UI/Accordion';
 import { Avatar } from '@/components/UI/Avatar';
 import type { RoleUser } from '@/misc/account';
 import type { Role } from '@/utils/api/moddex/public';
@@ -140,38 +141,42 @@ const YearLine: FC<{ year: string; steps: CareerStep[]; index: number; locale: L
     .filter(([, count]) => count > 0);
 
   return (
-    <details className="career-line" style={{ '--i': index } as CSSProperties}>
-      <summary>
-        <span className="career-dot text-primary-300" aria-hidden="true" />
-        <span className="text-base font-bold tabular w-12 shrink-0">{year}</span>
-        <span className="flex items-center gap-3 flex-wrap text-ui">
-          {tally.map(([role, count]) => (
-            <span key={role} className={TONE[role].tone}>
-              {t(`career.count.${role}`, { count, n: t.number(count) })}
-            </span>
-          ))}
-        </span>
-        <span className="career-faces ml-auto" aria-hidden="true">
-          {biggest.map((step) => (
-            <Avatar
-              key={`${step.role}-${step.channel.id}`}
-              src={step.channel.avatar}
-              name={step.channel.name || step.channel.login}
-              size={24}
-              className="w-6 h-6"
-            />
-          ))}
-          {steps.length > FACES && (
-            <span className="text-micro text-primary-400 tabular pl-2">
-              +{t.number(steps.length - FACES)}
-            </span>
-          )}
-        </span>
-      </summary>
-
+    <Accordion
+      className="career-line"
+      style={{ '--i': index } as CSSProperties}
+      head={
+        <>
+          <span className="career-dot text-primary-300" aria-hidden="true" />
+          <span className="text-base font-bold tabular w-12 shrink-0">{year}</span>
+          <span className="flex items-center gap-3 flex-wrap text-ui">
+            {tally.map(([role, count]) => (
+              <span key={role} className={TONE[role].tone}>
+                {t(`career.count.${role}`, { count, n: t.number(count) })}
+              </span>
+            ))}
+          </span>
+          <span className="career-faces ml-auto" aria-hidden="true">
+            {biggest.map((step) => (
+              <Avatar
+                key={`${step.role}-${step.channel.id}`}
+                src={step.channel.avatar}
+                name={step.channel.name || step.channel.login}
+                size={24}
+                className="w-6 h-6"
+              />
+            ))}
+            {steps.length > FACES && (
+              <span className="text-micro text-primary-400 tabular pl-2">
+                +{t.number(steps.length - FACES)}
+              </span>
+            )}
+          </span>
+        </>
+      }
+    >
       <div className="career-line-body">
         <Years steps={steps} locale={locale} offset={0} />
       </div>
-    </details>
+    </Accordion>
   );
 };

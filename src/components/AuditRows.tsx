@@ -3,6 +3,7 @@
 import { FC, ReactNode, useState } from 'react';
 
 import { ChevronDownIcon } from '@/components/Icons';
+import { Reveal } from '@/components/UI/Accordion';
 import { useT } from '@/i18n/context';
 import type { AuditEntry } from '@/utils/api/moddex/admin';
 import { foldAudit } from '@/utils/auditFold';
@@ -92,8 +93,8 @@ const Fold: FC<{ rows: AuditEntry[]; who: Who }> = ({ rows, who }) => {
         </span>
       </div>
 
-      {open &&
-        rows.map((row) => (
+      <Reveal open={open}>
+        {rows.map((row) => (
           <div key={row.id} className="row cols-audit is-detail text-primary-300">
             <span />
             <span className="text-ui min-w-0 break-words">{auditText(t, row)}</span>
@@ -103,6 +104,7 @@ const Fold: FC<{ rows: AuditEntry[]; who: Who }> = ({ rows, who }) => {
             </span>
           </div>
         ))}
+      </Reveal>
     </>
   );
 };

@@ -3,6 +3,7 @@
 import { FC, FormEvent, useState, useTransition } from 'react';
 import clsx from 'clsx';
 
+import { Accordion, Reveal } from '@/components/UI/Accordion';
 import { ConfirmDialog } from '@/components/UI/ConfirmDialog';
 import { CopyButton } from '@/components/UI/CopyButton';
 import {
@@ -164,8 +165,8 @@ export const Codes: FC<CodesProps> = ({ batches: first, designs, origin }) => {
           </button>
         </div>
 
-        {creating && (
-          <form onSubmit={create} className="enter flex flex-col gap-4 mb-6">
+        <Reveal open={creating}>
+          <form onSubmit={create} className="flex flex-col gap-4 mb-6">
             <fieldset className={section}>
               <legend className="text-ui font-bold px-1">{t('dash.codes.whatTitle')}</legend>
               <div className="flex flex-col gap-1.5">
@@ -296,10 +297,11 @@ export const Codes: FC<CodesProps> = ({ batches: first, designs, origin }) => {
               </div>
             </fieldset>
 
-            <details className={section}>
-              <summary className="text-ui font-bold cursor-pointer">
-                {t('dash.codes.whenTitle')}
-              </summary>
+            <Accordion
+              className="rounded-lg border border-primary-700/70 p-4"
+              headClass="font-bold"
+              head={t('dash.codes.whenTitle')}
+            >
               <div className="grid gap-4 sm:grid-cols-2 pt-2">
                 <label className="flex flex-col gap-1.5">
                   <span className={label}>{t('dash.codes.starts')}</span>
@@ -322,7 +324,7 @@ export const Codes: FC<CodesProps> = ({ batches: first, designs, origin }) => {
                   </span>
                 </label>
               </div>
-            </details>
+            </Accordion>
 
             <div className="flex flex-wrap items-center gap-3">
               <button
@@ -334,7 +336,7 @@ export const Codes: FC<CodesProps> = ({ batches: first, designs, origin }) => {
               {problem ? <p className="text-ui text-donator">{problem}</p> : null}
             </div>
           </form>
-        )}
+        </Reveal>
 
         {minted ? (
           <div className="rounded-lg border border-mod/40 bg-mod/5 p-4 mb-6">
@@ -433,7 +435,7 @@ export const Codes: FC<CodesProps> = ({ batches: first, designs, origin }) => {
                     )}
                   </span>
 
-                  {openBatch === batch.id && (
+                  <Reveal open={openBatch === batch.id} className="w-full">
                     <ul className="w-full flex flex-col pl-4 border-l border-primary-700/70">
                       {redeemed === null ? (
                         <li className="text-ui text-primary-400 py-2">{t('dash.loading')}</li>
@@ -478,7 +480,7 @@ export const Codes: FC<CodesProps> = ({ batches: first, designs, origin }) => {
                         ))
                       )}
                     </ul>
-                  )}
+                  </Reveal>
                 </li>
               );
             })}

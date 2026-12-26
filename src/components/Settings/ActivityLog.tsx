@@ -7,6 +7,7 @@ import { moreActivity } from '@/actions/settings';
 import { Sign, signOf } from '@/components/AuditRows';
 import { badgeSrc } from '@/components/ChatBadgePicker';
 import { ChevronDownIcon } from '@/components/Icons';
+import { Reveal } from '@/components/UI/Accordion';
 import { Avatar } from '@/components/UI/Avatar';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { config } from '@/config';
@@ -131,11 +132,11 @@ const Entry: FC<{ rows: AuditEntry[]; names: Names; me: string; when: Formatters
         </span>
       </div>
 
-      {open && (
+      <Reveal open={open}>
         <p className="act-times tabular">
           {rows.map((row) => when.clock(row.createdAt)).join(', ')}
         </p>
-      )}
+      </Reveal>
     </>
   );
 };
