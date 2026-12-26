@@ -79,6 +79,11 @@ const glyphs = {
     `<rect x="36" y="28" width="10" height="72" rx="5" fill="${ink}"/>` +
     `<path d="M46 32 H94 L82 51 L94 70 H46 Z" fill="${ink}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`,
 
+  // a four-point spark with a small one beside it, the early patron's gleam
+  spark: (ink) =>
+    `<path d="M58 22 C61 46 66 52 90 56 C66 60 61 66 58 90 C55 66 50 60 26 56 C50 52 55 46 58 22 Z" fill="${ink}"/>` +
+    `<path d="M88 74 C89 84 91 86 101 87 C91 88 89 90 88 100 C87 90 85 88 75 87 C85 86 87 84 88 74 Z" fill="${ink}"/>`,
+
   mark: (ink) => mark(ink)
 };
 
@@ -120,9 +125,9 @@ const BADGES = [
   },
   {
     slug: 'early-patron',
-    fill: '#B7791F',
-    ink: PAPER,
-    glyph: 'flag',
+    fill: '#1C1405',
+    ink: '#F1B84A',
+    glyph: 'spark',
     gold: true,
     chat: () =>
       tube({
@@ -236,22 +241,21 @@ const neon = ({ neon: n }) => {
   );
 };
 
-// solid gold leaf with a white drawing, the founders' badge
+// a dark tile with the drawing in gold leaf, the founders' badge
 const GOLD_STOPS = [
   ['0', '#FDE68A'],
-  ['.3', '#E2A93B'],
-  ['.55', '#B7791F'],
-  ['.8', '#F1C65B'],
-  ['1', '#A0661A']
+  ['.35', '#F1B84A'],
+  ['.6', '#C98A1C'],
+  ['1', '#F6D27A']
 ];
 
 const goldTile = (inner) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">\n` +
-  `  <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">${GOLD_STOPS.map(([at, color]) => `<stop offset="${at}" stop-color="${color}"/>`).join('')}</linearGradient>` +
-  `<filter id="lift" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#5C3A06" flood-opacity="0.75"/></filter></defs>\n` +
-  `  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#gold)"/>\n` +
-  `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="#FFF4C8" stroke-width="1.5" opacity="0.75"/>\n` +
-  `  <g filter="url(#lift)">${inner}</g>\n` +
+  `  <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">${GOLD_STOPS.map(([at, color]) => `<stop offset="${at}" stop-color="${color}"/>`).join('')}</linearGradient></defs>\n` +
+  `  <rect x="12" y="12" width="104" height="104" rx="22" fill="#1C1405"/>\n` +
+  `  <rect x="15" y="15" width="98" height="98" rx="19" fill="none" stroke="url(#gold)" stroke-width="3"/>\n` +
+  `  ${inner}\n` +
+  `  <rect x="3" y="3" width="122" height="122" rx="26" fill="none" stroke="#B7791F" stroke-width="4" opacity="0.55"/>\n` +
   `</svg>\n`;
 
 // a neon tile whose mark may carry a colour per half, the logo's own green and pink
@@ -349,7 +353,8 @@ for (const badge of BADGES) {
   if (ratio !== null && ratio < 3) drift++;
 
   const glyph =
-    drawn ?? (badge.gold ? goldTile(glyphs[badge.glyph](badge.ink)) : svgFor(badge, badge.glyph));
+    drawn ??
+    (badge.gold ? goldTile(glyphs[badge.glyph]('url(#gold)')) : svgFor(badge, badge.glyph));
   const chrome = Boolean(drawn || badge.twin || badge.moving);
   const mark = chrome
     ? null
