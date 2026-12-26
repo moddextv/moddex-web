@@ -21,6 +21,7 @@ import {
   getMembers,
   getMemberChatBadges,
   setMemberChatBadge as putMemberChatBadge,
+  setMemberDesign as putMemberDesign,
   getPatrons,
   getPayments,
   getMember,
@@ -252,5 +253,19 @@ export async function setMemberChatBadgeAnimate(
     if (!TWITCH_ID.test(id) || typeof animate !== 'boolean') throw new RangeError('bad input');
 
     await putMemberChatBadge(userId, id, { animate });
+  });
+}
+
+export async function setMemberDesign(
+  id: string,
+  slug: string,
+  on: boolean
+): Promise<ActionResult> {
+  return attempt('setMemberDesign', async () => {
+    const { userId } = await admin();
+    if (!TWITCH_ID.test(id) || !/^[a-z0-9-]{1,60}$/.test(slug) || typeof on !== 'boolean')
+      throw new RangeError('bad input');
+
+    await putMemberDesign(userId, id, slug, on);
   });
 }

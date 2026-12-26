@@ -570,7 +570,9 @@
       "nothingWearable": "Rien à porter dans le chat",
       "noMatch": "Personne ne correspond, Entrée ouvre quand même le pseudo",
       "joined": "Première connexion",
-      "gotDesign": "Design {name}, {how}"
+      "gotDesign": "Design {name}, {how}",
+      "designBought": "acheté",
+      "designFailed": "Impossible de modifier le design"
     },
     "nav": {
       "audit": "Journal d'audit",

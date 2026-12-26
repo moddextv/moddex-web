@@ -16,6 +16,8 @@ import { badgeNames, wearableList } from '@/misc/badgeNames';
 import { listPatronGrants } from '@/actions/codes';
 import { listBadgeCatalogue, listBadgeHolders } from '@/actions/badges';
 import { MemberTimeline } from '@/components/Dashboard/MemberTimeline';
+import { MemberDesigns } from '@/components/Dashboard/MemberDesigns';
+import { listAdminBadges } from '@/actions/badgeAdmin';
 import type { Member } from '@/utils/api/moddex/admin';
 
 interface Props {
@@ -48,11 +50,12 @@ const patronLine = (member: Member, t: Translator) => {
 export default async function MemberPage({ params }: Props) {
   const { locale: raw, login } = await params;
   const t = getTranslator(asLocale(raw));
-  const [result, grants, catalogue, admins] = await Promise.all([
+  const [result, grants, catalogue, admins, shop] = await Promise.all([
     fetchMember(login),
     listPatronGrants(),
     listBadgeCatalogue(),
-    listBadgeHolders('admin')
+    listBadgeHolders('admin'),
+    listAdminBadges()
   ]);
 
   if (!result.ok || !result.data) {
@@ -80,6 +83,12 @@ export default async function MemberPage({ params }: Props) {
   ]);
   const names = badgeNames(publicCatalogue, t);
   const twins = publicCatalogue.flatMap((entry) => (entry.staticOf ? [entry.staticOf] : []));
+  const designs = shop.ok
+    ? shop.data.items
+        .filter((entry) => entry.priceCents != null && !entry.variantOf)
+        .map((entry) => ({ slug: entry.slug, name: entry.name }))
+        .sort((a, b) => a.name.localeCompare(b.name))
+    : [];
   const wearable = chat.ok ? wearableList(chat.data.available, publicCatalogue, names) : [];
   const chatPatron = chat.ok
     ? chat.data.patronVia === 'admin' ||
@@ -142,6 +151,18 @@ export default async function MemberPage({ params }: Props) {
                 ownerId={ownerId}
                 userId={user.id}
                 badges={member.badges}
+              />
+            ) : (
+              <p className="text-ui text-primary-400">{t('dash.catalogueUnreadable')}</p>
+            )}
+          </Card>
+
+          <Card title={t('dash.members.designs')}>
+            {shop.ok ? (
+              <MemberDesigns
+                userId={user.id}
+                designs={designs}
+                owned={member.designs.map((design) => ({ slug: design.slug, paid: design.paid }))}
               />
             ) : (
               <p className="text-ui text-primary-400">{t('dash.catalogueUnreadable')}</p>

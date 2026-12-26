@@ -624,3 +624,9 @@ export const setMemberChatBadge = (
     actor,
     body
   });
+
+export const setMemberDesign = (actor: string, id: string, slug: string, on: boolean) =>
+  call<{ userId: string; design: string; owned: boolean; changed: boolean }>(
+    `/v1/admin/members/by-id/${id}/designs/${encodeURIComponent(slug)}`,
+    { authenticated: true, method: on ? 'PUT' : 'DELETE', actor }
+  );

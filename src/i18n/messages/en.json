@@ -570,7 +570,9 @@
       "nothingWearable": "Holds nothing wearable in chat",
       "noMatch": "Nobody matches, enter still opens the login",
       "joined": "Signed in for the first time",
-      "gotDesign": "Design {name}, {how}"
+      "gotDesign": "Design {name}, {how}",
+      "designBought": "bought",
+      "designFailed": "Could not change the design"
     },
     "nav": {
       "audit": "Audit log",

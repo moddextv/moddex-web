@@ -570,7 +570,9 @@
       "nothingWearable": "Hat nichts, was man im Chat tragen kann",
       "noMatch": "Niemand passt, Enter öffnet den Login trotzdem",
       "joined": "Zum ersten Mal angemeldet",
-      "gotDesign": "Design {name}, {how}"
+      "gotDesign": "Design {name}, {how}",
+      "designBought": "gekauft",
+      "designFailed": "Konnte das Design nicht ändern"
     },
     "nav": {
       "audit": "Audit-Log",

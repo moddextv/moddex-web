@@ -570,7 +570,9 @@
       "nothingWearable": "沒有可在聊天室配戴的徽章",
       "noMatch": "沒有符合的成員，按 Enter 仍會開啟該帳號",
       "joined": "首次登入",
-      "gotDesign": "設計 {name}，{how}"
+      "gotDesign": "設計 {name}，{how}",
+      "designBought": "已購買",
+      "designFailed": "無法變更設計"
     },
     "nav": {
       "audit": "稽核紀錄",
