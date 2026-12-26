@@ -42,7 +42,11 @@ export default async function BadgesPage({ params }: PageProps) {
   const locale = asLocale((await params).locale);
   const t = getTranslator(locale);
   const catalogue = await getBadges().catch(() => []);
-  const names = badgeNames(catalogue, t);
+  // the support page names the green supporter by its colour, here it is the badge itself
+  const names: Record<string, string> = {
+    ...badgeNames(catalogue, t),
+    supporter: t('badges.donator')
+  };
 
   const now = Date.now();
   // a shop badge is listed while it can be bought, never before and never after
@@ -58,11 +62,15 @@ export default async function BadgesPage({ params }: PageProps) {
   const order = (one: BadgeCatalogueEntry) => one.order ?? 0;
   const shop = shown.filter((one) => one.priceCents != null).sort((a, b) => order(a) - order(b));
 
-  const Icon: FC<{ slug: string; size: number }> = ({ slug, size }) => (
+  const Icon: FC<{ slug: string; size: number; animate?: boolean }> = ({
+    slug,
+    size,
+    animate = false
+  }) => (
     <span
-      className={moves(slug) ? 'badge-moves shrink-0' : 'shrink-0'}
+      className={animate && moves(slug) ? 'badge-moves block shrink-0' : 'block shrink-0'}
       style={
-        moves(slug)
+        animate && moves(slug)
           ? ({ '--moves': `url(/badges/${slug}-animated/4x.webp)` } as CSSProperties)
           : undefined
       }
@@ -91,12 +99,14 @@ export default async function BadgesPage({ params }: PageProps) {
         id={badge.slug}
         className="group flex gap-4 border-b border-[var(--line)] py-4 first:pt-0 last:border-b-0 scroll-mt-24"
       >
-        <Icon slug={badge.slug} size={44} />
+        <span className="relative block shrink-0">
+          <Icon slug={badge.slug} size={44} />
+          <OwnMark slug={badge.slug} />
+        </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2.5">
             <h3 className="text-ui font-bold leading-tight">{names[badge.slug]}</h3>
             <CopyLink slug={badge.slug} name={names[badge.slug] ?? badge.slug} />
-            <OwnMark slug={badge.slug} />
             {held !== null && (
               <span className="ml-auto whitespace-nowrap font-mono text-micro text-primary-300 tabular">
                 {t('badgePage.accounts', { count: held, n: t.number(held) })}
@@ -160,7 +170,7 @@ export default async function BadgesPage({ params }: PageProps) {
   return (
     <main id="main" className="flex-grow">
       <Container>
-        <div className="mx-auto max-w-[1040px] pb-24">
+        <div className="pb-24">
           <header className="enter pt-14">
             <h1 className="text-h1 mb-3">{t('pages.badges')}</h1>
             <p className="text-lead text-primary-300 max-w-prose">{t('badgePage.lead')}</p>
@@ -246,14 +256,16 @@ export default async function BadgesPage({ params }: PageProps) {
                     id={badge.slug}
                     className="group flex items-center gap-4 border-b border-[var(--line)] py-3.5 scroll-mt-24"
                   >
-                    <Icon slug={badge.slug} size={64} />
+                    <span className="relative block shrink-0">
+                      <Icon slug={badge.slug} size={64} animate />
+                      <OwnMark slug={badge.slug} />
+                    </span>
                     <LocaleLink
                       href={`/shop?item=${badge.slug}`}
                       className="text-lead font-bold hover:underline"
                     >
                       {names[badge.slug]}
                     </LocaleLink>
-                    <OwnMark slug={badge.slug} />
                     <span className="ml-auto font-mono text-micro text-primary-300 tabular">
                       {t.money(badge.priceCents!, 'USD')}
                     </span>

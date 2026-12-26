@@ -2772,9 +2772,17 @@
 		opacity: 1;
 	}
 
+	.group:hover .badge-moves img {
+		opacity: 0;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.group:hover .badge-moves::after {
 			opacity: 0;
+		}
+
+		.group:hover .badge-moves img {
+			opacity: 1;
 		}
 	}
 }
