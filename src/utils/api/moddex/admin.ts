@@ -192,38 +192,53 @@ export interface ClientKeyEntry {
   id: number;
   prefix: string;
   label: string;
-  createdBy: string;
   createdAt: string;
   lastUsedAt: string | null;
+  selfMade: boolean;
+  blocked: boolean;
+  owner?: { login: string; name: string } | null;
+  hits?: number;
+  limited?: number;
+}
+
+export interface MintedKey {
+  id: number;
+  prefix: string;
+  label: string;
+  key: string;
 }
 
 export const getClientKeys = (actor: string) =>
   call<{ items: ClientKeyEntry[] }>('/v1/admin/client-keys', { authenticated: true, actor });
 
 // the key exists only in this reply
-export const createClientKey = (actor: string, label: string) =>
-  call<{ id: number; prefix: string; label: string; key: string }>('/v1/admin/client-keys', {
+export const createClientKey = (actor: string, label: string, owner = '') =>
+  call<MintedKey>('/v1/admin/client-keys', {
     authenticated: true,
     method: 'POST',
     actor,
-    body: { label }
+    body: { label, owner }
   });
 
 // same row, new secret, the old one dies on return
 export const rotateClientKey = (actor: string, id: number) =>
-  call<{ id: number; prefix: string; label: string; key: string }>(
-    `/v1/admin/client-keys/${id}/rotate`,
-    {
-      authenticated: true,
-      method: 'POST',
-      actor
-    }
-  );
+  call<MintedKey>(`/v1/admin/client-keys/${id}/rotate`, {
+    authenticated: true,
+    method: 'POST',
+    actor
+  });
 
 export const revokeClientKey = (actor: string, id: number) =>
   call<{ id: number; revoked: boolean }>(`/v1/admin/client-keys/${id}`, {
     authenticated: true,
     method: 'DELETE',
+    actor
+  });
+
+export const blockClientKey = (actor: string, id: number, blocked: boolean) =>
+  call<{ id: number; blocked: boolean }>(`/v1/admin/client-keys/${id}/block`, {
+    authenticated: true,
+    method: blocked ? 'PUT' : 'DELETE',
     actor
   });
 
@@ -569,25 +584,54 @@ export interface Member {
 export const getMember = (actor: string, login: string) =>
   call<Member>(`/v1/admin/members/${encodeURIComponent(login)}`, { authenticated: true, actor });
 
-export interface ChatBadgeReadClient {
+export interface UsageSeries {
+  now: number[];
+  before: number[] | null;
+}
+
+export interface UsageClient {
   client: string;
-  hits: number;
-  peakAddresses: number;
-  lastDay: string;
-  series: number[];
+  label: string | null;
+  owner?: string | null;
+  firstDay: string | null;
+  lastDay: string | null;
+  hits: UsageSeries;
+  limited: number;
+  errors: number;
 }
 
-export interface ChatBadgeReads {
+export interface UsageEndpoint {
+  endpoint: string;
+  hits: UsageSeries;
+  notFound: number;
+  limited: number;
+  errors: number;
+  timed: number;
+  micros: number;
+}
+
+export interface ApiUsage {
   days: number;
-  clients: ChatBadgeReadClient[];
-  daily: { day: string; hits: number; addresses: number }[];
+  countedSince: string | null;
+  slots: string[];
+  before: string[] | null;
+  total: Record<'hits' | 'notFound' | 'limited' | 'errors' | 'timed' | 'micros', UsageSeries>;
+  addresses: UsageSeries | null;
+  endpoints: UsageEndpoint[];
+  clients: UsageClient[];
 }
 
-export const getChatBadgeReads = (actor: string, days: number) =>
-  call<ChatBadgeReads>(`/v1/admin/chat-badges/reads${query({ days: String(days) })}`, {
-    authenticated: true,
-    actor
-  });
+export const getApiUsage = (
+  actor: string,
+  days: number,
+  filter: { clients?: string[]; endpoint?: string }
+) => {
+  const params = new URLSearchParams({ days: String(days) });
+  for (const client of filter.clients ?? []) params.append('client', client);
+  if (filter.endpoint) params.set('endpoint', filter.endpoint);
+
+  return call<ApiUsage>(`/v1/admin/usage?${params}`, { authenticated: true, actor });
+};
 
 export type MemberSort = 'recent' | 'new' | 'most';
 

@@ -2,14 +2,14 @@
 
 import { getEventsubHealth, type EventsubHealth } from '@/utils/api/moddex/public';
 import {
+  blockClientKey,
   createClientKey,
   getClientKeys,
   revokeClientKey,
   rotateClientKey,
   type ClientKeyEntry,
+  getApiUsage,
   getAuditLog,
-  getChatBadgeReads,
-  type ChatBadgeReads,
   getConnections,
   getDonorBoard,
   getJobHealth,
@@ -35,6 +35,7 @@ import {
   type PaymentPage,
   type Member
 } from '@/utils/api/moddex/admin';
+import { sourcesOf, usageView, type UsageView } from '@/utils/apiUsage';
 import { ModdexApiError } from '@/utils/api/moddex/client';
 import { requirePermission } from '@/utils/authz';
 import { attempt } from '@/actions/attempt';
@@ -53,14 +54,6 @@ export async function fetchJobHealth(
     const { userId } = await admin();
 
     return getJobHealth(userId, withDepth, historyDays);
-  });
-}
-
-export async function fetchChatBadgeReads(days: number): Promise<ActionResult<ChatBadgeReads>> {
-  return attempt('fetchChatBadgeReads', async () => {
-    const { userId } = await admin();
-
-    return getChatBadgeReads(userId, days);
   });
 }
 
@@ -138,12 +131,13 @@ export async function listClientKeys(): Promise<ActionResult<{ items: ClientKeyE
 }
 
 export async function mintClientKey(
-  label: string
+  label: string,
+  owner = ''
 ): Promise<ActionResult<{ id: number; prefix: string; label: string; key: string }>> {
   return attempt('mintClientKey', async () => {
     const { userId } = await admin();
 
-    return createClientKey(userId, label);
+    return createClientKey(userId, label, owner);
   });
 }
 
@@ -162,6 +156,14 @@ export async function killClientKey(id: number): Promise<ActionResult<{ revoked:
     const { userId } = await admin();
 
     return revokeClientKey(userId, id);
+  });
+}
+
+export async function blockKey(id: number, blocked: boolean): Promise<ActionResult> {
+  return attempt('blockKey', async () => {
+    const { userId } = await admin();
+
+    await blockClientKey(userId, id, blocked);
   });
 }
 
@@ -267,5 +269,20 @@ export async function setMemberDesign(
       throw new RangeError('bad input');
 
     await putMemberDesign(userId, id, slug, on);
+  });
+}
+
+export async function fetchApiUsage(
+  days: number,
+  filter: { client?: string; endpoint?: string }
+): Promise<ActionResult<UsageView>> {
+  return attempt('fetchApiUsage', async () => {
+    const { userId } = await admin();
+    const usage = await getApiUsage(userId, days, {
+      clients: filter.client ? sourcesOf(filter.client) : undefined,
+      endpoint: filter.endpoint
+    });
+
+    return usageView(usage);
   });
 }

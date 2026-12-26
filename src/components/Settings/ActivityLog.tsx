@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { FC, useState, useSyncExternalStore } from 'react';
+import { FC, useState } from 'react';
 
 import { moreActivity } from '@/actions/settings';
 import { Sign, signOf } from '@/components/AuditRows';
@@ -10,6 +10,7 @@ import { ChevronDownIcon } from '@/components/Icons';
 import { Avatar } from '@/components/UI/Avatar';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { config } from '@/config';
+import { useZone } from '@/hooks/useZone';
 import { useT } from '@/i18n/context';
 import { formatters, type Formatters } from '@/i18n/format';
 import { localeTag } from '@/i18n/locales';
@@ -19,14 +20,6 @@ import { foldAudit } from '@/utils/auditFold';
 import { activityNote, activityText } from '@/utils/auditText';
 
 type Names = Record<string, string>;
-
-// the server only knows UTC, the reader's zone takes over once hydrated
-const useZone = () =>
-  useSyncExternalStore(
-    () => () => {},
-    () => Intl.DateTimeFormat().resolvedOptions().timeZone,
-    () => 'UTC'
-  );
 
 const SLUG_KEYS = ['to', 'from', 'badge', 'design', 'slug', 'badges', 'designs'];
 
@@ -140,7 +133,7 @@ const Entry: FC<{ rows: AuditEntry[]; names: Names; me: string; when: Formatters
 
       {open && (
         <p className="act-times tabular">
-          {rows.map((row) => when.clock(row.createdAt)).join(' · ')}
+          {rows.map((row) => when.clock(row.createdAt)).join(', ')}
         </p>
       )}
     </>

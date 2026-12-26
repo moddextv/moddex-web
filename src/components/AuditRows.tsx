@@ -24,7 +24,9 @@ export const signOf = ({ event, type }: AuditEntry): keyof typeof SIGNS => {
   if (type === 'login') return 'person';
   if (
     event &&
-    /Deleted|Revoked|Disabled|TakenBack|Reversed|Refunded|Unlinked|Disconnected/.test(event)
+    /Deleted|Revoked|Disabled|TakenBack|Reversed|Refunded|Unlinked|Disconnected|keyBlocked/.test(
+      event
+    )
   )
     return 'remove';
   if (event && /Created|Granted|Redeemed|Received|Linked|Connected/.test(event)) return 'add';

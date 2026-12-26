@@ -112,6 +112,14 @@ export default async function PrivacyPage({ params }: PageProps) {
           moddex admins. It is kept indefinitely, or until you ask us to delete it.
         </Para>
         <Para>
+          You can create keys for the api in <Inline href="/settings/keys">your settings</Inline>.
+          We store the name you give a key, who it belongs to, when it was last used and a one-way
+          hash of it, never the key itself. We count the requests made with it: how many per day, to
+          which kind of page of the api, and how many failed, never whose profile was looked up. You
+          and moddex admins can see that. Daily counts are deleted after about six months, and a key
+          is deleted when you revoke it.
+        </Para>
+        <Para>
           You can share the list of channels you moderate from{' '}
           <Inline href="/settings">your settings</Inline>. We record those roles like any other role
           on this site. The token is used once to read the list and is never stored. We keep when

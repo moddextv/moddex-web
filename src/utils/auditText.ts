@@ -14,6 +14,8 @@ const EVENTS = new Set([
   'keyCreated',
   'keyRotated',
   'keyRevoked',
+  'keyBlocked',
+  'keyUnblocked',
   'batchCreated',
   'batchDisabled',
   'codeTakenBack',
@@ -136,6 +138,8 @@ const sentence = (t: Translator, row: Row, data: Record<string, unknown>): strin
       );
     case 'keyCreated':
     case 'keyRevoked':
+    case 'keyBlocked':
+    case 'keyUnblocked':
       return t(key, { prefix: String(data.prefix ?? ''), label: String(data.label ?? '') });
     case 'keyRotated':
       return t(key, {

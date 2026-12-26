@@ -5,13 +5,19 @@ import {
   type ActivityPage,
   clearChannelConnection,
   clearUserSocial,
+  createMyKey,
   getActivity,
+  getMyKeys,
   hideChannelFor,
+  type MyKeys,
+  revokeMyKey,
+  rotateMyKey,
   setUserChatBadge,
   setUserChatBadgeAnimate,
   setUserIgnored,
   unhideChannelFor
 } from '@/utils/api/moddex/me';
+import type { MintedKey } from '@/utils/api/moddex/admin';
 import { requireUserId } from '@/utils/authz';
 import { attempt } from '@/actions/attempt';
 import type { ActionResult } from '@/actions/result';
@@ -107,4 +113,26 @@ export async function disconnectChannel(): Promise<ActionResult> {
 
     revalidatePath('/settings');
   });
+}
+
+const keyId = (value: unknown): number => {
+  if (!Number.isInteger(value) || Number(value) < 1) throw new RangeError('not a key id');
+
+  return Number(value);
+};
+
+export async function listMyKeys(): Promise<ActionResult<MyKeys>> {
+  return attempt('listMyKeys', async () => getMyKeys(await requireUserId()));
+}
+
+export async function mintMyKey(label: string): Promise<ActionResult<MintedKey>> {
+  return attempt('mintMyKey', async () => createMyKey(await requireUserId(), String(label)));
+}
+
+export async function swapMyKey(id: number): Promise<ActionResult<MintedKey>> {
+  return attempt('swapMyKey', async () => rotateMyKey(await requireUserId(), keyId(id)));
+}
+
+export async function killMyKey(id: number): Promise<ActionResult<{ revoked: boolean }>> {
+  return attempt('killMyKey', async () => revokeMyKey(await requireUserId(), keyId(id)));
 }

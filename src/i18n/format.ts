@@ -19,9 +19,13 @@ const RELATIVE_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
 
 export interface Formatters {
   number(value: number | string): string;
+  percent(ratio: number): string;
+  change(ratio: number): string;
   money(cents: number, currency: string): string;
   date(value?: string | null): string;
   dateLong(value?: string | null): string;
+  dayMonth(value?: string | null): string;
+  weekday(value?: string | null): string;
   dateTime(value?: string | null): string;
   monthYear(value?: string | null): string;
   monthShort(value?: string | null): string;
@@ -62,10 +66,23 @@ const dateIn =
 export const formatters = (tag: string, zone = ZONE): Formatters => ({
   number: (value) => Number(value).toLocaleString(tag),
 
+  percent: (ratio) => ratio.toLocaleString(tag, { style: 'percent', maximumFractionDigits: 1 }),
+
+  change: (ratio) =>
+    ratio.toLocaleString(tag, {
+      style: 'percent',
+      maximumFractionDigits: 0,
+      signDisplay: 'exceptZero'
+    }),
+
   money: (cents, currency) =>
     new Intl.NumberFormat(tag, { style: 'currency', currency }).format(cents / 100),
 
   date: dateIn(tag, zone, { day: '2-digit', month: 'short', year: 'numeric' }),
+
+  dayMonth: dateIn(tag, zone, { day: 'numeric', month: 'short' }),
+
+  weekday: dateIn(tag, zone, { weekday: 'short', day: 'numeric', month: 'long' }),
 
   dateLong: dateIn(tag, zone, { day: 'numeric', month: 'long', year: 'numeric' }),
 

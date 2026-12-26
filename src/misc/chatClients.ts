@@ -1,4 +1,4 @@
-// where moddex badges show; reads are the client keys /v1/admin/chat-badges/reads reports
+// where moddex badges show; reads are the client names /v1/admin/usage reports
 export const CLIENT_KINDS = ['client', 'overlay', 'tool', 'extension'] as const;
 export type ClientKind = (typeof CLIENT_KINDS)[number];
 
@@ -48,8 +48,8 @@ export const CHAT_CLIENTS: ChatClient[] = [
   { key: 'ffz', name: 'FrankerFaceZ', kind: 'extension', live: false, reads: [] }
 ];
 
-// named in /dashboard/reach only, never on /badges
-const UNLISTED = [{ key: 'pears', name: 'pears', reads: ['pears.fyi', 'pearsbott'] }];
+// named in /dashboard/api only, never on /badges
+export const UNLISTED = [{ key: 'pears', name: 'pears', reads: ['pears.fyi', 'pearsbott'] }];
 
 export const clientNamed = (read: string): { key: string; name: string } | undefined =>
   [...CHAT_CLIENTS, ...UNLISTED].find((client) => client.reads.includes(read));

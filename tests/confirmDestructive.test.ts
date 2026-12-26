@@ -23,7 +23,7 @@ describe('a destructive key action asks first', () => {
   });
 
   // both are irreversible: only the hash is stored, so neither may be one click
-  it.each(['revoke', 'rotate'])('opens the dialog rather than acting, for %s', (kind) => {
+  it.each(['revoke', 'rotate', 'block'])('opens the dialog rather than acting, for %s', (kind) => {
     expect(keys).toContain(`setAsked({ kind: '${kind}', key })`);
   });
 

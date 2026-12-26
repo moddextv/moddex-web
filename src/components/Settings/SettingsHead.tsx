@@ -5,7 +5,8 @@ import type { Translator } from '@/i18n/translate';
 
 const TABS = [
   { id: 'general', href: '/settings', label: 'settings.general' },
-  { id: 'activity', href: '/settings/activity', label: 'pages.activity' }
+  { id: 'activity', href: '/settings/activity', label: 'pages.activity' },
+  { id: 'keys', href: '/settings/keys', label: 'dash.nav.keys' }
 ] as const;
 
 export const SettingsHead: FC<{ t: Translator; tab: (typeof TABS)[number]['id'] }> = ({

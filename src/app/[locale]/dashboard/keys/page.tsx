@@ -5,7 +5,13 @@ import { Metadata } from 'next';
 import { PageHead, Stat, Stats } from '@/components/Dashboard/kit';
 
 import { ClientKeys } from '@/components/Dashboard/ClientKeys';
-import { listClientKeys } from '@/actions/dashboard';
+import {
+  blockKey,
+  killClientKey,
+  listClientKeys,
+  mintClientKey,
+  swapClientKey
+} from '@/actions/dashboard';
 
 interface MetaProps {
   params: Promise<{ locale: string }>;
@@ -58,7 +64,16 @@ export default async function KeysPage({ params }: MetaProps) {
         />
       </Stats>
       <section className="enter pb-6">
-        <ClientKeys keys={keys} />
+        <ClientKeys
+          keys={keys}
+          actions={{
+            list: listClientKeys,
+            mint: mintClientKey,
+            swap: swapClientKey,
+            kill: killClientKey,
+            block: blockKey
+          }}
+        />
       </section>
     </>
   );

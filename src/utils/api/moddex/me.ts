@@ -1,4 +1,4 @@
-import type { AuditEntry } from '@/utils/api/moddex/admin';
+import type { AuditEntry, ClientKeyEntry, MintedKey } from '@/utils/api/moddex/admin';
 import { call } from '@/utils/api/moddex/client';
 
 export const getUserIgnored = (userId: string) =>
@@ -171,5 +171,37 @@ export interface ActivityPage {
 export const getActivity = (userId: string, cursor?: string) =>
   call<ActivityPage>(`/v1/me/activity${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`, {
     authenticated: true,
+    actor: userId
+  });
+
+export interface MyKeys {
+  items: ClientKeyEntry[];
+  max: number;
+  perMinute: number;
+  canCreate: boolean;
+}
+
+export const getMyKeys = (userId: string) =>
+  call<MyKeys>('/v1/me/client-keys', { authenticated: true, actor: userId });
+
+export const createMyKey = (userId: string, label: string) =>
+  call<MintedKey>('/v1/me/client-keys', {
+    authenticated: true,
+    method: 'POST',
+    actor: userId,
+    body: { label }
+  });
+
+export const rotateMyKey = (userId: string, id: number) =>
+  call<MintedKey>(`/v1/me/client-keys/${id}/rotate`, {
+    authenticated: true,
+    method: 'POST',
+    actor: userId
+  });
+
+export const revokeMyKey = (userId: string, id: number) =>
+  call<{ id: number; revoked: boolean }>(`/v1/me/client-keys/${id}`, {
+    authenticated: true,
+    method: 'DELETE',
     actor: userId
   });

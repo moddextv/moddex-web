@@ -71,6 +71,7 @@ const TECHNICAL = new Set([
   'closeOnSelect',
   'disabled',
   'tab',
+  'textAnchor',
   'tabbed',
   'preserveAspectRatio',
   'fill',
