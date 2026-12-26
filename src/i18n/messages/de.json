@@ -577,7 +577,8 @@
       "designsConfirm": "Designs von {login} ändern?",
       "designsAdd": "Zuweisen: {designs}.",
       "designsDrop": "Entfernen: {designs}.",
-      "designsDropPaid": "Gekauft, die Zahlung bleibt: {designs}."
+      "designsDropPaid": "Gekauft, die Zahlung bleibt: {designs}.",
+      "assigned": "zugewiesen"
     },
     "nav": {
       "audit": "Audit-Log",

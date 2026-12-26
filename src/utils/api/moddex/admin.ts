@@ -538,7 +538,13 @@ export interface Member {
   }[];
   giftsReceived: { months: number; badge: string | null; from: string | null; createdAt: string }[];
   giftsSent: number;
-  designs: { slug: string; name: string; acquiredAt: string; paid: boolean }[];
+  designs: {
+    slug: string;
+    name: string;
+    acquiredAt: string;
+    paid: boolean;
+    via?: 'payment' | 'code' | 'assigned';
+  }[];
   donations: { totalCents: number; payments: number };
   payments: {
     id: string;

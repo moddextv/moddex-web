@@ -47,7 +47,9 @@ const itemsOf = (member: Member, t: Translator): Item[] => {
       tone: 'design' as const,
       text: t('dash.members.gotDesign', {
         name: design.name,
-        how: design.paid ? t('dash.members.bought') : t('dash.members.fromCode')
+        how: t(
+          `dash.members.${{ payment: 'bought', code: 'fromCode', assigned: 'assigned' }[design.via ?? (design.paid ? 'payment' : 'code')]}`
+        )
       })
     })),
     ...member.giftsReceived.map((gift, index) => ({

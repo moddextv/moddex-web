@@ -577,7 +577,8 @@
       "designsConfirm": "變更 {login} 的設計？",
       "designsAdd": "指派：{designs}。",
       "designsDrop": "移除：{designs}。",
-      "designsDropPaid": "已購買，付款保留：{designs}。"
+      "designsDropPaid": "已購買，付款保留：{designs}。",
+      "assigned": "已指派"
     },
     "nav": {
       "audit": "稽核紀錄",
