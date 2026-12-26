@@ -2636,6 +2636,16 @@
 	gap: 6px;
 }
 
+.badge-picks.is-six {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+	.badge-picks.is-six {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+
 .badge-pick {
 	position: relative;
 	display: flex;

@@ -573,12 +573,11 @@
       "gotDesign": "Design {name}, {how}",
       "designBought": "bought",
       "designFailed": "Could not change the design",
-      "designRemove": "Remove",
-      "designAssign": "Assign",
-      "designsOwned": "Owns",
-      "designRemoveTitle": "Remove {design}?",
-      "designRemoveBody": "{login} loses the design.",
-      "designRemovePaid": "{login} bought this design. It is removed, the payment stays."
+      "designsSave": "Save",
+      "designsConfirm": "Change the designs of {login}?",
+      "designsAdd": "Assign: {designs}.",
+      "designsDrop": "Remove: {designs}.",
+      "designsDropPaid": "Bought, the payment stays: {designs}."
     },
     "nav": {
       "audit": "Audit log",
