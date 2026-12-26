@@ -1494,7 +1494,6 @@
       "partner": "Twitch 合作夥伴。從 Twitch 讀取。",
       "affiliate": "Twitch 聯盟夥伴。從 Twitch 讀取。"
     },
-    "retired": "已停售",
     "where": {
       "title": "在哪裡看得到",
       "live": "已支援",

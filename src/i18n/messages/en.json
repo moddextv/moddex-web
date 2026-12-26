@@ -1494,7 +1494,6 @@
       "partner": "A Twitch partner. Read from Twitch.",
       "affiliate": "A Twitch affiliate. Read from Twitch."
     },
-    "retired": "No longer sold",
     "where": {
       "title": "Where they show up",
       "live": "Available",

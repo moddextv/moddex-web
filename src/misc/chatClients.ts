@@ -41,9 +41,9 @@ export const CHAT_CLIENTS: ChatClient[] = [
     key: 'vanity',
     name: 'Vanity Tester',
     kind: 'tool',
-    url: 'https://vanity.zonian.dev',
+    url: 'https://vanity.chat',
     live: true,
-    reads: ['vanity tester', 'vanity.zonian.dev']
+    reads: ['vanity tester', 'vanity.chat', 'vanity.zonian.dev']
   },
   { key: 'ffz', name: 'FrankerFaceZ', kind: 'extension', live: false, reads: [] }
 ];
