@@ -863,7 +863,7 @@ export const Support: FC<{
           </section>
         )}
         <Section id="patron" title={t('support.patron.title')}>
-          <div className="grid gap-3 sm:grid-cols-3 mb-4">
+          <div className="grid gap-3 sm:grid-cols-2 mb-4">
             {[
               {
                 slug: 'patron',
@@ -876,6 +876,10 @@ export const Support: FC<{
               {
                 slug: 'verified',
                 title: t('support.patron.perk3')
+              },
+              {
+                slug: 'early-patron',
+                title: t('support.patron.perk4')
               }
             ].map((perk) => (
               <div

@@ -51,6 +51,7 @@ export const SOURCES: Record<string, string> = {
   supporter: 'the donations',
   'top supporter': 'the donations',
   patron: 'the subscription',
+  'early patron': 'the first fifty patrons',
   booster: 'discord boosts'
 };
 

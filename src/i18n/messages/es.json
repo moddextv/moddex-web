@@ -1284,6 +1284,7 @@
       "top-supporter-onyx": "Corona de ónix",
       "top-supporter-platinum": "Corona de platino",
       "patron": "Patron",
+      "early-patron": "Early Patron",
       "verified": "Verificado",
       "admin": "Admin",
       "translator": "Traductor",
@@ -1338,7 +1339,8 @@
       "ends": "Tu Patron termina el {date} y no se renovará.",
       "resume": "Seguir renovando",
       "forMe": "Para mí",
-      "forGift": "Regalar"
+      "forGift": "Regalar",
+      "perk4": "Para los primeros 50 patrons, para siempre"
     },
     "gift": {
       "login": "Usuario de Twitch",
@@ -1496,6 +1498,7 @@
       "supporter": "Aportó cualquier cantidad. Se desbloquean más colores a medida que crece tu total.",
       "verified": "Inició sesión en moddex al menos una vez.",
       "patron": "Apoya a moddex cada mes o cada año. La insignia de un patron se mueve en el chat.",
+      "early-patron": "Es de las primeras 50 personas que pagaron un mes de patron. Se queda para siempre.",
       "booster": "Boostea el servidor de Discord de moddex.",
       "staff": "Trabaja en Twitch. Leído de Twitch, aquí nadie lo otorga.",
       "partner": "Un partner de Twitch. Leído de Twitch.",

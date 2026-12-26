@@ -74,6 +74,11 @@ const glyphs = {
     `<path d="M64 32 L72.8 54.9 L97.3 56.2 L78.3 71.6 L84.6 95.3 L64 82 L43.4 95.3 L49.7 71.6 ` +
     `L30.7 56.2 L55.2 54.9 Z" fill="${ink}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`,
 
+  // a flag planted: there first
+  flag: (ink) =>
+    `<rect x="36" y="28" width="10" height="72" rx="5" fill="${ink}"/>` +
+    `<path d="M46 32 H94 L82 51 L94 70 H46 Z" fill="${ink}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`,
+
   mark: (ink) => mark(ink)
 };
 
@@ -107,6 +112,13 @@ const BADGES = [
     ink: PAPER,
     glyph: 'star',
     neon: { bg: '#021314', dim: '#083436', tube: '#2DD4BF', core: '#99F6E4' }
+  },
+  {
+    slug: 'early-patron',
+    fill: '#4338CA',
+    ink: PAPER,
+    glyph: 'flag',
+    neon: { bg: '#06061A', dim: '#1B1B4A', tube: '#6366F1', core: '#C7D2FE' }
   },
 
   // color variants are worn in chat only, so no discord emoji is ever uploaded for one
