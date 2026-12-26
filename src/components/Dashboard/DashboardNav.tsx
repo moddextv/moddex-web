@@ -163,6 +163,7 @@ export const DashboardNav: FC<{ isAdmin: boolean }> = ({ isAdmin }) => {
                 <Link
                   key={id}
                   href={href}
+                  prefetch={false}
                   aria-current={active ? 'page' : undefined}
                   className={clsx('dash-nav-link', active && 'is-active')}
                 >

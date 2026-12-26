@@ -24,6 +24,7 @@ export const Header = async ({ locale }: { locale: Locale }) => {
         <Container className="nav-inner">
           <Link
             href={localePath(locale, '/')}
+            prefetch={false}
             className="brand text-primary-100"
             aria-label={`${config.brand.name} ${t('pages.home')}`}
           >

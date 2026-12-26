@@ -10,6 +10,7 @@ interface LocaleLinkProps {
   target?: string;
   rel?: string;
   title?: string;
+  prefetch?: false;
   'aria-pressed'?: boolean;
   children: ReactNode;
 }
@@ -21,6 +22,7 @@ export const LocaleLink: FC<LocaleLinkProps> = ({
   target,
   rel,
   title,
+  prefetch,
   'aria-pressed': pressed,
   children
 }) => {
@@ -50,7 +52,7 @@ export const LocaleLink: FC<LocaleLinkProps> = ({
   return (
     <Link
       href={url}
-      prefetch={profile ? false : undefined}
+      prefetch={profile ? false : prefetch}
       className={className}
       target={target}
       rel={rel}

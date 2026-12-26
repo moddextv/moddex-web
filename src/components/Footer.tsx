@@ -15,6 +15,7 @@ const FooterLink: FC<{
 }> = ({ href, newTab, icon, children }) => (
   <LocaleLink
     href={href}
+    prefetch={false}
     target={newTab ? '_blank' : undefined}
     rel={newTab ? 'noopener noreferrer' : undefined}
     className={`inline-flex items-center ${icon ? 'gap-2 ' : ''}text-ui text-primary-300 hover:text-primary-100 transition-colors`}

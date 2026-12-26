@@ -30,6 +30,7 @@ export const NavLinks: FC = () => {
           <Link
             key={link.href}
             href={href}
+            prefetch={false}
             aria-current={at(href) ? 'page' : undefined}
             className={clsx('nav-link', at(href) && 'is-active')}
           >
@@ -42,6 +43,7 @@ export const NavLinks: FC = () => {
       {/* a heart on a phone, where three words and the menu do not fit beside the mark */}
       <Link
         href={support}
+        prefetch={false}
         aria-current={at(support) || at(shop) ? 'page' : undefined}
         aria-label={t('pages.support')}
         className={clsx('nav-link', (at(support) || at(shop)) && 'is-active')}
