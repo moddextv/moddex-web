@@ -115,10 +115,10 @@ const BADGES = [
   },
   {
     slug: 'early-patron',
-    fill: '#4338CA',
+    fill: '#B7791F',
     ink: PAPER,
     glyph: 'flag',
-    neon: { bg: '#06061A', dim: '#1B1B4A', tube: '#6366F1', core: '#C7D2FE' }
+    gold: true
   },
 
   // color variants are worn in chat only, so no discord emoji is ever uploaded for one
@@ -216,6 +216,24 @@ const neon = ({ neon: n }) => {
   );
 };
 
+// solid gold leaf with a white drawing, the founders' badge
+const GOLD_STOPS = [
+  ['0', '#FDE68A'],
+  ['.3', '#E2A93B'],
+  ['.55', '#B7791F'],
+  ['.8', '#F1C65B'],
+  ['1', '#A0661A']
+];
+
+const goldTile = (inner) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">\n` +
+  `  <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">${GOLD_STOPS.map(([at, color]) => `<stop offset="${at}" stop-color="${color}"/>`).join('')}</linearGradient>` +
+  `<filter id="lift" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#5C3A06" flood-opacity="0.75"/></filter></defs>\n` +
+  `  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#gold)"/>\n` +
+  `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="#FFF4C8" stroke-width="1.5" opacity="0.75"/>\n` +
+  `  <g filter="url(#lift)">${inner}</g>\n` +
+  `</svg>\n`;
+
 const srgb = (v) => {
   const c = v / 255;
   return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
@@ -294,9 +312,16 @@ for (const badge of BADGES) {
   const ratio = drawn ? null : contrast(badge.fill, badge.ink);
   if (ratio !== null && ratio < 3) drift++;
 
-  const glyph = drawn ?? svgFor(badge, badge.glyph);
+  const glyph =
+    drawn ?? (badge.gold ? goldTile(glyphs[badge.glyph](badge.ink)) : svgFor(badge, badge.glyph));
   const chrome = Boolean(drawn || badge.twin);
-  const mark = chrome ? null : badge.neon ? neon(badge) : svgFor(badge, 'mark');
+  const mark = chrome
+    ? null
+    : badge.gold
+      ? goldTile(glyphs.mark(badge.ink))
+      : badge.neon
+        ? neon(badge)
+        : svgFor(badge, 'mark');
 
   const icon = iconPaths(badge.slug);
   const marks = markPaths(badge.slug);
