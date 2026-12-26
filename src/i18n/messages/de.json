@@ -1485,7 +1485,7 @@
       "title": "Dein Chat",
       "animated": "Animiert",
       "noBadge": "Kein Badge",
-      "previewOnly": "Nur Vorschau, <stop>beenden</stop>",
+      "previewOnly": "Nur Vorschau, <stop>entfernen</stop>",
       "none": "Der Chat zeigt kein Badge",
       "moving": "Bewegt sich, du bist Patron",
       "still": "Animation aus",
@@ -1500,7 +1500,8 @@
         "dark": "Dunkel",
         "light": "Hell",
         "overlay": "Overlay"
-      }
+      },
+      "previewStill": "Vorschau, animiert nur mit Patron, <stop>entfernen</stop>"
     },
     "cart": {
       "title": "Warenkorb",
@@ -1633,7 +1634,7 @@
   "shopPage": {
     "metaDescription": "Chat-Badges für {brandName}: Designs, die dir für immer gehören, animiert für Patrons, und jedes lässt sich verschenken.",
     "heading": "Badge-Shop",
-    "lead": "Designs, die dir für immer gehören. Im Chat stehen sie still, animiert sind sie nur mit Patron. Klick eins an, um es neben deinem Namen zu sehen, oder verschenk es an jemanden auf Twitch.",
+    "lead": "Einmal kaufen, für immer deins. Klick eins an, um es neben deinem Namen zu sehen, oder verschenk es an jemanden auf Twitch.",
     "teaser": {
       "one": "{count} Design im Shop, jedes für immer deins.",
       "other": "{count} Designs im Shop, jedes für immer deins."

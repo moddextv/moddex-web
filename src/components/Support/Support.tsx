@@ -609,7 +609,7 @@ export const Support: FC<{
           <p className="text-h3 font-bold truncate">{shown?.name ?? t('support.chat.noBadge')}</p>
           <p className="text-ui text-primary-400">
             {tryItem
-              ? rich('support.chat.previewOnly', {
+              ? rich(patron ? 'support.chat.previewOnly' : 'support.chat.previewStill', {
                   stop: (chunk) => (
                     <button
                       type="button"

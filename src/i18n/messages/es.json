@@ -1485,7 +1485,7 @@
       "title": "Tu chat",
       "animated": "Animada",
       "noBadge": "Sin insignia",
-      "previewOnly": "Solo vista previa, <stop>parar</stop>",
+      "previewOnly": "Solo vista previa, <stop>quitar</stop>",
       "none": "El chat no muestra insignia",
       "moving": "Se mueve, eres Patron",
       "still": "Animación apagada",
@@ -1500,7 +1500,8 @@
         "dark": "Oscuro",
         "light": "Claro",
         "overlay": "Overlay"
-      }
+      },
+      "previewStill": "Vista previa, animado solo con Patron, <stop>quitar</stop>"
     },
     "cart": {
       "title": "Carrito",
@@ -1633,7 +1634,7 @@
   "shopPage": {
     "metaDescription": "Insignias de chat para {brandName}: diseños tuyos para siempre, animados para Patrons, y cualquiera se puede regalar.",
     "heading": "Tienda de insignias",
-    "lead": "Diseños tuyos para siempre. En el chat se quedan quietos, solo se animan con Patron. Haz clic en uno para verlo junto a tu nombre, o regálalo a alguien en Twitch.",
+    "lead": "Compra una vez, tuyo para siempre. Haz clic en uno para verlo junto a tu nombre, o regálalo a alguien en Twitch.",
     "teaser": {
       "one": "{count} diseño en la tienda, tuyo para siempre.",
       "other": "{count} diseños en la tienda, cada uno tuyo para siempre."

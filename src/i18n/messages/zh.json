@@ -1485,7 +1485,7 @@
       "title": "你的聊天室",
       "animated": "動態",
       "noBadge": "不用徽章",
-      "previewOnly": "僅預覽，<stop>停止</stop>",
+      "previewOnly": "僅預覽，<stop>移除</stop>",
       "none": "聊天室不顯示徽章",
       "moving": "動態中，你是 Patron",
       "still": "動畫已關閉",
@@ -1500,7 +1500,8 @@
         "dark": "深色",
         "light": "淺色",
         "overlay": "疊加層"
-      }
+      },
+      "previewStill": "預覽，只有 Patron 才會動，<stop>移除</stop>"
     },
     "cart": {
       "title": "購物車",
@@ -1633,7 +1634,7 @@
   "shopPage": {
     "metaDescription": "{brandName} 的聊天徽章：永久擁有的設計，Patron 可顯示動畫，每一個都能送人。",
     "heading": "徽章商店",
-    "lead": "永久擁有的設計。在聊天室中是靜態的，只有 Patron 才會動起來。點一下就能看到它在你名字旁的樣子，也可以送給 Twitch 上的任何人。",
+    "lead": "買一次，永遠是你的。點一下就能看到它在你名字旁的樣子，也可以送給 Twitch 上的任何人。",
     "teaser": {
       "one": "商店裡有 {count} 個設計，每一個都永久屬於你。",
       "other": "商店裡有 {count} 個設計，每一個都永久屬於你。"

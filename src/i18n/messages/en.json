@@ -1485,7 +1485,7 @@
       "title": "Your chat",
       "animated": "Animated",
       "noBadge": "No badge",
-      "previewOnly": "Preview only, <stop>stop</stop>",
+      "previewOnly": "Preview only, <stop>remove</stop>",
       "none": "Chat shows no badge",
       "moving": "Moving, you are a patron",
       "still": "Animation off",
@@ -1500,7 +1500,8 @@
         "dark": "Dark",
         "light": "Light",
         "overlay": "Overlay"
-      }
+      },
+      "previewStill": "Preview, moves only with Patron, <stop>remove</stop>"
     },
     "cart": {
       "title": "Cart",
@@ -1633,7 +1634,7 @@
   "shopPage": {
     "metaDescription": "Chat badges for {brandName}: designs you keep for good, animated for Patrons, and every one of them can be gifted.",
     "heading": "Badge shop",
-    "lead": "Designs you keep for good. In chat they stand still, they only move with Patron. Click one to see it beside your name, or gift it to somebody on Twitch.",
+    "lead": "Buy once, yours for good. Click one to see it beside your name, or gift it to somebody on Twitch.",
     "teaser": {
       "one": "{count} design in the shop, each yours for good.",
       "other": "{count} designs in the shop, each yours for good."

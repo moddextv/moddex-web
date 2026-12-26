@@ -1485,7 +1485,7 @@
       "title": "Ton chat",
       "animated": "Animé",
       "noBadge": "Aucun badge",
-      "previewOnly": "Aperçu seulement, <stop>arrêter</stop>",
+      "previewOnly": "Aperçu seulement, <stop>retirer</stop>",
       "none": "Le chat n'affiche aucun badge",
       "moving": "Animé, tu es Patron",
       "still": "Animation coupée",
@@ -1500,7 +1500,8 @@
         "dark": "Sombre",
         "light": "Clair",
         "overlay": "Overlay"
-      }
+      },
+      "previewStill": "Aperçu, animé seulement avec Patron, <stop>retirer</stop>"
     },
     "cart": {
       "title": "Panier",
@@ -1633,7 +1634,7 @@
   "shopPage": {
     "metaDescription": "Badges de chat pour {brandName} : des designs à toi pour de bon, animés pour les Patrons, et chacun peut être offert.",
     "heading": "Boutique de badges",
-    "lead": "Des designs à toi pour de bon. Dans le chat ils restent immobiles, ils ne s’animent qu’avec Patron. Clique sur un design pour le voir à côté de ton nom, ou offre-le à quelqu’un sur Twitch.",
+    "lead": "Achète une fois, à toi pour de bon. Clique sur un design pour le voir à côté de ton nom, ou offre-le à quelqu’un sur Twitch.",
     "teaser": {
       "one": "{count} design dans la boutique, à toi pour de bon.",
       "other": "{count} designs dans la boutique, chacun à toi pour de bon."
