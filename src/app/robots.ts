@@ -18,7 +18,9 @@ const PROFILE_CRAWLERS = [
   'Claude-SearchBot',
   'meta-externalagent',
   'Amazonbot',
-  'ShapBot'
+  'ShapBot',
+  'ExaSearchBot',
+  'ExaSearchBot-Images'
 ];
 
 // an seo crawler brings no visitor, so it gets nothing at all
