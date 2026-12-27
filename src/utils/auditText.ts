@@ -1,4 +1,4 @@
-import type { Translator } from '@/i18n/translate';
+import { tokenize, type Translator } from '@/i18n/translate';
 import type { AuditEntry, AuditParty } from '@/utils/api/moddex/admin';
 
 type Row = Pick<AuditEntry, 'message' | 'event' | 'data'> &
@@ -46,7 +46,7 @@ const EVENTS = new Set([
   'designRefunded'
 ]);
 
-const nameOf = (party: AuditParty | null | undefined) =>
+export const nameOf = (party: AuditParty | null | undefined) =>
   party ? party.name || party.login || party.id : '';
 
 const num = (value: unknown) => (typeof value === 'number' ? value : Number(value) || 0);
@@ -91,18 +91,49 @@ const chatTo = (t: Translator, to: unknown) =>
         : design(to);
 
 // newer rows carry what was worn before and whether it moves
-const chatParts = (t: Translator, data: Record<string, unknown>) => {
-  if (data.badge) return [design(data.badge), chatTo(t, data.to)];
+export interface ChatChange {
+  key: string;
+  vars: Record<string, string>;
+  from: string | null;
+  to: string;
+  extra: string;
+}
 
-  const moves = data.animate !== undefined && data.to !== 'none';
-  const to = chatTo(t, data.to);
-  return [
-    data.from && data.from !== 'none'
-      ? `${to} ${t('dash.auditPart.before', { badge: chatTo(t, data.from) })}`
-      : to,
-    moves && chatTo(t, data.animate ? 'animated' : 'still')
-  ].filter((part): part is string => Boolean(part));
+export const chatChange = (t: Translator, data: Record<string, unknown>, who = ''): ChatChange => {
+  if (data.badge) {
+    const to = String(data.badge);
+    return {
+      key: who ? 'dash.auditEvent.chatBadgeSet' : 'dash.auditEvent.chatBadgeOwn',
+      vars: { who, to: design(to) },
+      from: null,
+      to,
+      extra: chatTo(t, data.to)
+    };
+  }
+
+  const to = String(data.to ?? 'none');
+  const from = !who && data.from !== undefined ? String(data.from) : null;
+  const moves = data.animate !== undefined && to !== 'none';
+  return {
+    key: from
+      ? 'dash.auditEvent.chatBadgeChanged'
+      : who
+        ? 'dash.auditEvent.chatBadgeSet'
+        : 'dash.auditEvent.chatBadgeOwn',
+    vars: { who, to: chatTo(t, to), ...(from ? { from: chatTo(t, from) } : {}) },
+    from,
+    to,
+    extra: moves ? chatTo(t, data.animate ? 'animated' : 'still') : ''
+  };
 };
+
+const flat = (text: string) =>
+  tokenize(text)
+    .map((token) => token.text)
+    .join('');
+
+const chatSentence = (t: Translator, change: ChatChange, withExtra = true) =>
+  flat(t(change.key, change.vars)) + (withExtra && change.extra ? `, ${change.extra}` : '');
 
 const gift = (t: Translator, data: Record<string, unknown>) =>
   data.design
@@ -192,9 +223,7 @@ const sentence = (t: Translator, row: Row, data: Record<string, unknown>): strin
     case 'badgeRevoked':
       return t(key, { badge: design(data.badge), who }) + cleared(t, data);
     case 'chatBadgeSet':
-      return who
-        ? t(key, { who, to: chatParts(t, data).join(', ') })
-        : t('dash.auditEvent.chatBadgeOwn', { to: chatParts(t, data).join(', ') });
+      return chatSentence(t, chatChange(t, data, who));
     case 'moderatedShared':
       return t(key, { channels: t.number(num(data.channels)) });
     case 'channelHidden':
@@ -253,7 +282,7 @@ export const activityText = (t: Translator, row: Row): string => {
 
   switch (row.event) {
     case 'chatBadgeSet':
-      return t('dash.auditEvent.chatBadgeOwn', { to: chatParts(t, data)[0] ?? '' });
+      return chatSentence(t, chatChange(t, data), false);
     case 'patronGranted':
     case 'patronTakenBack':
       return t(`settings.activity.${row.event}`, { days });
@@ -274,11 +303,7 @@ export const activityText = (t: Translator, row: Row): string => {
 
 // what a member's row says under its sentence
 export const activityNote = (t: Translator, row: Row): string =>
-  row.event === 'chatBadgeSet'
-    ? chatParts(t, row.data ?? {})
-        .slice(1)
-        .join(', ')
-    : '';
+  row.event === 'chatBadgeSet' ? chatChange(t, row.data ?? {}).extra : '';
 
 export const auditType = (t: Translator, type: string) =>
   ['badge', 'booster', 'client-key', 'code', 'donation', 'login', 'patron', 'settings'].includes(

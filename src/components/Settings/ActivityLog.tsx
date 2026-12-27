@@ -19,6 +19,7 @@ import type { AuditEntry } from '@/utils/api/moddex/admin';
 import type { ActivityPage } from '@/utils/api/moddex/me';
 import { foldAudit } from '@/utils/auditFold';
 import { activityNote, activityText } from '@/utils/auditText';
+import { AuditSentence } from '@/components/AuditSentence';
 
 type Names = Record<string, string>;
 
@@ -105,7 +106,9 @@ const Entry: FC<{ rows: AuditEntry[]; names: Names; me: string; when: Formatters
 
         <div className="min-w-0">
           {rows.length === 1 ? (
-            <p className="font-semibold break-words">{text}</p>
+            <p className="font-semibold break-words">
+              <AuditSentence row={worded} activity />
+            </p>
           ) : (
             <button
               type="button"

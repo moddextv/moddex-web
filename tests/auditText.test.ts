@@ -75,21 +75,21 @@ describe('an audit row reads as a sentence', () => {
     const own = { event: 'chatBadgeSet', message: '', actor: jannis, subject: null };
 
     expect(auditText(de, { ...own, data: { to: 'frost', from: 'none', animate: true } })).toBe(
-      'Chat-Badge: frost, animiert'
+      'Chat-Badge von kein Badge zu frost gewechselt, animiert'
     );
     const change = { ...own, data: { to: 'frost', from: 'nebula', animate: true } };
-    expect(auditText(de, change)).toBe('Chat-Badge: frost (vorher nebula), animiert');
-    expect(activityText(de, change)).toBe('Chat-Badge: frost (vorher nebula)');
+    expect(auditText(de, change)).toBe('Chat-Badge von nebula zu frost gewechselt, animiert');
+    expect(activityText(de, change)).toBe('Chat-Badge von nebula zu frost gewechselt');
     expect(activityNote(de, change)).toBe('animiert');
     expect(auditText(de, { ...own, data: { to: 'none', from: 'nebula', animate: true } })).toBe(
-      'Chat-Badge: keine (vorher nebula)'
+      'Chat-Badge von nebula zu kein Badge gewechselt'
     );
     expect(auditText(de, { ...own, data: { to: 'still', badge: 'frost', animate: false } })).toBe(
-      'Chat-Badge: frost, statisch'
+      'Chat-Badge auf frost gesetzt, statisch'
     );
     // rows from before these fields existed
     expect(auditText(de, { ...own, subject: jannis, data: { to: 'frost' } })).toBe(
-      'Chat-Badge von itssjannis: frost'
+      'Chat-Badge von itssjannis auf frost gesetzt'
     );
   });
 

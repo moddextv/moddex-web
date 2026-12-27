@@ -794,14 +794,14 @@
       "planReversed": "因退款結束訂閱，收回 {months} Patron",
       "badgeGranted": "把 {badge} 給了 {who}",
       "badgeRevoked": "從 {who} 移除 {badge}",
-      "chatBadgeSet": "{who} 的聊天徽章：{to}",
+      "chatBadgeSet": "{who} 的聊天徽章設為 <to>{to}</to>",
       "topSupporter": "新的頂級支持者，金額 {amount}",
       "topSupporterMoved": "{kind}後頂級支持者易主，{amount}",
       "paymentReversed": "已記錄{kind}",
       "supporterRevoked": "已移除支持者徽章，已無付款",
       "designRefunded": "{design} 已退款並移除",
       "designUploadedMany": "為 {designs} 上傳了 {files}",
-      "chatBadgeOwn": "聊天徽章：{to}",
+      "chatBadgeOwn": "聊天徽章設為 <to>{to}</to>",
       "optedOut": "已開啟退出",
       "optedIn": "已取消退出",
       "discordLinked": "已連結 Discord",
@@ -814,7 +814,8 @@
       "giftReceived": "給 {who} 的禮物：{what}",
       "keyBlocked": "封鎖了機器人金鑰 {prefix}…（{label}）",
       "keyUnblocked": "解除封鎖機器人金鑰 {prefix}…（{label}）",
-      "donated": "贊助了 {amount}"
+      "donated": "贊助了 {amount}",
+      "chatBadgeChanged": "聊天徽章從 <from>{from}</from> 換成 <to>{to}</to>"
     },
     "auditPart": {
       "days": {
@@ -848,7 +849,7 @@
       "chargeback": "拒付",
       "gift": "禮物",
       "trial": "試用",
-      "noBadge": "無",
+      "noBadge": "無徽章",
       "animated": "動態",
       "still": "靜態",
       "cleared": "（聊天徽章也一併移除）",
@@ -864,8 +865,7 @@
         "one": "{count} 個檔案",
         "other": "{count} 個檔案"
       },
-      "patronMonths": "{months} Patron",
-      "before": "（之前是 {badge}）"
+      "patronMonths": "{months} Patron"
     },
     "auditTypes": {
       "badge": "徽章",

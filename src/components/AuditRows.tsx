@@ -7,7 +7,8 @@ import { Reveal } from '@/components/UI/Accordion';
 import { useT } from '@/i18n/context';
 import type { AuditEntry } from '@/utils/api/moddex/admin';
 import { foldAudit } from '@/utils/auditFold';
-import { auditFoldText, auditText, auditType } from '@/utils/auditText';
+import { auditFoldText, auditType } from '@/utils/auditText';
+import { AuditSentence } from '@/components/AuditSentence';
 
 type Who = (row: AuditEntry) => ReactNode;
 
@@ -72,7 +73,9 @@ const Fold: FC<{ rows: AuditEntry[]; who: Who }> = ({ rows, who }) => {
         <Sign row={first} />
 
         {rows.length === 1 ? (
-          <span className="text-ui min-w-0 break-words">{text}</span>
+          <span className="text-ui min-w-0 break-words">
+            <AuditSentence row={first} />
+          </span>
         ) : (
           <button
             type="button"
@@ -97,7 +100,9 @@ const Fold: FC<{ rows: AuditEntry[]; who: Who }> = ({ rows, who }) => {
         {rows.map((row) => (
           <div key={row.id} className="row cols-audit is-detail text-primary-300">
             <span />
-            <span className="text-ui min-w-0 break-words">{auditText(t, row)}</span>
+            <span className="text-ui min-w-0 break-words">
+              <AuditSentence row={row} />
+            </span>
             <span />
             <span className="text-ui text-primary-400 tabular whitespace-nowrap text-right">
               {t.time(row.createdAt)}

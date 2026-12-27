@@ -794,14 +794,14 @@
       "planReversed": "Plan ended after a reversal, {months} of patron taken back",
       "badgeGranted": "Gave {badge} to {who}",
       "badgeRevoked": "Took {badge} from {who}",
-      "chatBadgeSet": "Chat badge of {who}: {to}",
+      "chatBadgeSet": "Set {who}'s chat badge to <to>{to}</to>",
       "topSupporter": "New top supporter with {amount}",
       "topSupporterMoved": "Top supporter changed after a {kind}, {amount}",
       "paymentReversed": "{kind} recorded",
       "supporterRevoked": "Supporter badge taken, no payment left",
       "designRefunded": "{design} refunded and removed",
       "designUploadedMany": "Uploaded {files} for {designs}",
-      "chatBadgeOwn": "Chat badge: {to}",
+      "chatBadgeOwn": "Set chat badge to <to>{to}</to>",
       "optedOut": "Turned the opt-out on",
       "optedIn": "Turned the opt-out off",
       "discordLinked": "Linked Discord",
@@ -814,7 +814,8 @@
       "giftReceived": "Gift for {who}: {what}",
       "keyBlocked": "Blocked bot key {prefix}… ({label})",
       "keyUnblocked": "Unblocked bot key {prefix}… ({label})",
-      "donated": "Donated {amount}"
+      "donated": "Donated {amount}",
+      "chatBadgeChanged": "Changed chat badge from <from>{from}</from> to <to>{to}</to>"
     },
     "auditPart": {
       "days": {
@@ -848,7 +849,7 @@
       "chargeback": "chargeback",
       "gift": "gift",
       "trial": "trial",
-      "noBadge": "none",
+      "noBadge": "no badge",
       "animated": "animated",
       "still": "still",
       "cleared": "(chat badge too)",
@@ -864,8 +865,7 @@
         "one": "1 file",
         "other": "{count} files"
       },
-      "patronMonths": "{months} of patron",
-      "before": "(before: {badge})"
+      "patronMonths": "{months} of patron"
     },
     "auditTypes": {
       "badge": "Badge",

@@ -794,14 +794,14 @@
       "planReversed": "Abonnement arrêté après une annulation, {months} de patron repris",
       "badgeGranted": "{badge} attribué à {who}",
       "badgeRevoked": "{badge} retiré à {who}",
-      "chatBadgeSet": "Badge de chat de {who} : {to}",
+      "chatBadgeSet": "Badge de chat de {who} mis sur <to>{to}</to>",
       "topSupporter": "Nouveau top supporter avec {amount}",
       "topSupporterMoved": "Top supporter changé après un {kind}, {amount}",
       "paymentReversed": "{kind} enregistré",
       "supporterRevoked": "Badge supporter retiré, plus aucun paiement",
       "designRefunded": "{design} remboursé et retiré",
       "designUploadedMany": "{files} pour {designs}",
-      "chatBadgeOwn": "Badge de chat : {to}",
+      "chatBadgeOwn": "Badge de chat mis sur <to>{to}</to>",
       "optedOut": "Opt-out activé",
       "optedIn": "Opt-out désactivé",
       "discordLinked": "Discord associé",
@@ -814,7 +814,8 @@
       "giftReceived": "Cadeau pour {who} : {what}",
       "keyBlocked": "Clé de bot {prefix}… bloquée ({label})",
       "keyUnblocked": "Clé de bot {prefix}… débloquée ({label})",
-      "donated": "Don de {amount}"
+      "donated": "Don de {amount}",
+      "chatBadgeChanged": "Badge de chat changé de <from>{from}</from> à <to>{to}</to>"
     },
     "auditPart": {
       "days": {
@@ -848,7 +849,7 @@
       "chargeback": "rétrofacturation",
       "gift": "cadeau",
       "trial": "essai",
-      "noBadge": "aucune",
+      "noBadge": "aucun badge",
       "animated": "animé",
       "still": "fixe",
       "cleared": "(badge de chat aussi)",
@@ -864,8 +865,7 @@
         "one": "1 fichier envoyé",
         "other": "{count} fichiers envoyés"
       },
-      "patronMonths": "{months} de patron",
-      "before": "(avant : {badge})"
+      "patronMonths": "{months} de patron"
     },
     "auditTypes": {
       "badge": "Badge",
