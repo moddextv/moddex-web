@@ -1,7 +1,7 @@
 {
   "about": {
     "cost": {
-      "one": "Rien. Il n'y a pas d'offre payante, pas de publicité, rien derrière une connexion, et l'<docs>api</docs> est ouverte. Les <donate>dons</donate> sont la seule chose qui maintient cela, et les badges qu'ils rapportent sont purement décoratifs.",
+      "one": "Rien. Il n'y a pas d'offre payante, pas de publicité, rien derrière une connexion, et l'<docs>api</docs> est ouverte. Les <donate>dons</donate>, Patron et les designs de la boutique maintiennent cela, et tout est purement décoratif.",
       "title": "Ce que ça te coûte",
       "two": "Ce qui est conservé sur un compte, et comment y mettre fin, se trouve sur la <privacy>page de confidentialité</privacy>. Le retrait tient en un interrupteur et prend effet immédiatement. Les <tos>conditions</tos> disent le reste. {name} n'est ni affilié à Twitch Interactive, Inc., ni approuvé ni sponsorisé par eux."
     },
@@ -12,7 +12,7 @@
     },
     "heading": "Ce qu'est {name}, et qui le fait tourner",
     "history": {
-      "one": "{name} a commencé sous le nom modchecker.com. En août 2026, le projet s'est séparé de ce domaine et de son propriétaire d'origine, a déménagé vers {domain}, et a été reconstruit en chemin en quatre services distincts.",
+      "one": "{name} a commencé sous le nom modchecker.com. En août 2026, le projet s'est séparé de ce domaine et de son propriétaire d'origine, a déménagé vers {domain}, et a été reconstruit en chemin en services distincts.",
       "title": "C'était modchecker.com autrefois"
     },
     "lead": "{name} enregistre quels comptes Twitch sont modérateur, VIP ou fondateur dans quelles chaînes, et depuis quel jour. Twitch montre à un streamer sa propre liste. {name} garde l'autre moitié.",

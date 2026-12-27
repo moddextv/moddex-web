@@ -1,7 +1,7 @@
 {
   "about": {
     "cost": {
-      "one": "不用錢。沒有付費方案、沒有廣告、沒有東西鎖在登入後面，而且 <docs>API</docs> 是開放的。<donate>贊助</donate>是唯一讓它維持這樣的東西，附帶的徽章純粹是裝飾。",
+      "one": "不用錢。沒有付費方案、沒有廣告、沒有東西鎖在登入後面，而且 <docs>API</docs> 是開放的。<donate>贊助</donate>、Patron 和商店裡的設計讓它維持這樣，而且全部純粹是裝飾。",
       "title": "你要付出什麼",
       "two": "關於一個帳號會保存什麼、以及怎麼讓它停止，都在<privacy>隱私頁</privacy>。退出索引只是一個開關，立即生效。<tos>使用條款</tos>說明其餘的部分。{name} 與 Twitch Interactive, Inc. 沒有任何隸屬、背書或贊助關係。"
     },
@@ -12,7 +12,7 @@
     },
     "heading": "{name} 是什麼，由誰經營",
     "history": {
-      "one": "{name} 最初叫做 modchecker.com。2026 年 8 月，專案與那個網域及其原持有人分開，搬到了 {domain}，並在過程中重建為四個獨立的服務。",
+      "one": "{name} 最初叫做 modchecker.com。2026 年 8 月，專案與那個網域及其原持有人分開，搬到了 {domain}，並在過程中重建為獨立的服務。",
       "title": "它以前叫 modchecker.com"
     },
     "lead": "{name} 記錄哪些 Twitch 帳號在哪些頻道擁有版主、VIP 或創始人身分，以及取得的日期。Twitch 只給實況主看自己的名單。{name} 保存另一半。",

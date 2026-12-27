@@ -1,7 +1,7 @@
 {
   "about": {
     "cost": {
-      "one": "Nada. No hay plan de pago, ni publicidad, ni nada tras un inicio de sesión, y la <docs>api</docs> es abierta. Las <donate>donaciones</donate> son lo único que lo mantiene así, y las insignias que traen son solo estéticas.",
+      "one": "Nada. No hay plan de pago, ni publicidad, ni nada tras un inicio de sesión, y la <docs>api</docs> es abierta. Las <donate>donaciones</donate>, Patron y los diseños de la tienda lo mantienen así, y todo ello es solo estético.",
       "title": "Lo que te cuesta",
       "two": "Qué se guarda sobre una cuenta, y cómo pararlo, está en la <privacy>página de privacidad</privacy>. La exclusión es un solo interruptor y se aplica al instante. Los <tos>términos</tos> dicen el resto. {name} no está afiliado, respaldado ni patrocinado por Twitch Interactive, Inc."
     },
@@ -12,7 +12,7 @@
     },
     "heading": "Qué es {name} y quién lo lleva",
     "history": {
-      "one": "{name} empezó con el nombre modchecker.com. En agosto de 2026 el proyecto se separó de ese dominio y de su propietario original, se mudó a {domain} y por el camino se reconstruyó en cuatro servicios separados.",
+      "one": "{name} empezó con el nombre modchecker.com. En agosto de 2026 el proyecto se separó de ese dominio y de su propietario original, se mudó a {domain} y por el camino se reconstruyó en servicios separados.",
       "title": "Antes era modchecker.com"
     },
     "lead": "{name} registra qué cuentas de Twitch son moderadores, VIP o fundadores en qué canales, y el día en que lo consiguieron. Twitch le muestra a cada streamer su propia lista. {name} guarda la otra mitad.",

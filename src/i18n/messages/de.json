@@ -1,18 +1,18 @@
 {
   "about": {
     "cost": {
-      "one": "Nichts. Es gibt keine Bezahlstufe, keine Werbung, nichts hinter einem Login, und die <docs>API</docs> ist offen. <donate>Spenden</donate> sind das Einzige, was das so hält, und die Badges dafür sind reine Zierde.",
+      "one": "Nichts. Es gibt keine Bezahlstufe, keine Werbung, nichts hinter einem Login, und die <docs>API</docs> ist offen. <donate>Spenden</donate>, Patron und die Designs im Shop halten das so, und alles davon ist reine Zierde.",
       "title": "Was es dich kostet",
       "two": "Was über einen Account gespeichert wird und wie man das beendet, steht auf der <privacy>Datenschutzseite</privacy>. Der Opt-out ist ein Schalter und wirkt sofort. Die <tos>Nutzungsbedingungen</tos> sagen den Rest. {name} steht in keiner Verbindung zu Twitch Interactive, Inc. und wird von dort weder unterstützt noch gesponsert."
     },
     "donated": {
-      "one": "Deine Spende zählt hier weiterhin. Wir haben uns entschieden, jede Spende unter dem alten Namen anzuerkennen statt bei null anzufangen. Das Donator-Badge von damals kam mit den übrigen Daten mit und steht jetzt auf deinem Profil.",
+      "one": "Deine Spende zählt hier weiterhin. Wir haben uns entschieden, jede Spende unter dem alten Namen anzuerkennen statt bei null anzufangen. Das Supporter-Badge von damals kam mit den übrigen Daten mit und steht jetzt auf deinem Profil.",
       "title": "Wenn du zu modchecker-Zeiten gespendet hast",
       "two": "Das ist die wahrscheinliche Erklärung, wenn du auf einer Seite ein Badge trägst, an eine Spende dorthin aber keine Erinnerung hast. Es gibt nichts einzulösen und nichts zu erneuern, und es läuft nicht ab. Falls du damals gespendet hast und das Badge fehlt, sag es <discord>im Discord</discord> und es wird von Hand nachgetragen."
     },
     "heading": "Was {name} ist, und wer dahintersteht",
     "history": {
-      "one": "{name} startete unter dem Namen modchecker.com. Im August 2026 hat sich das Projekt von dieser Domain und ihrem ursprünglichen Besitzer getrennt, ist auf {domain} umgezogen und wurde dabei in vier eigenständige Dienste zerlegt.",
+      "one": "{name} startete unter dem Namen modchecker.com. Im August 2026 hat sich das Projekt von dieser Domain und ihrem ursprünglichen Besitzer getrennt, ist auf {domain} umgezogen und wurde dabei in eigenständige Dienste zerlegt.",
       "title": "Früher war es modchecker.com"
     },
     "lead": "{name} hält fest, welche Twitch-Accounts in welchen Kanälen Mod, VIP oder Founder sind, und seit wann. Twitch zeigt einem Streamer die eigene Liste. {name} führt die andere Hälfte.",

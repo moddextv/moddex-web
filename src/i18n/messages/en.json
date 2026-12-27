@@ -1,7 +1,7 @@
 {
   "about": {
     "cost": {
-      "one": "Nothing. There is no paid tier, no advertising, nothing behind a login, and the <docs>api</docs> is open. <donate>Donations</donate> are the only thing keeping it that way, and the badges they carry are cosmetic.",
+      "one": "Nothing. There is no paid tier, no advertising, nothing behind a login, and the <docs>api</docs> is open. <donate>Donations</donate>, Patron and the designs in the shop keep it that way, and all of it is cosmetic.",
       "title": "What it costs you",
       "two": "What is held about an account, and how to make it stop, is on the <privacy>privacy page</privacy>. The opt-out is one switch and takes effect immediately. The <tos>terms</tos> say the rest. {name} is not affiliated with, endorsed by, or sponsored by Twitch Interactive, Inc."
     },
@@ -12,7 +12,7 @@
     },
     "heading": "What {name} is, and who runs it",
     "history": {
-      "one": "{name} started out under the name modchecker.com. In August 2026 the project separated from that domain and from its original owner, moved to {domain}, and was rebuilt along the way into four separate services.",
+      "one": "{name} started out under the name modchecker.com. In August 2026 the project separated from that domain and from its original owner, moved to {domain}, and was rebuilt along the way into separate services.",
       "title": "It used to be modchecker.com"
     },
     "lead": "{name} records which Twitch accounts hold moderator, VIP or founder status in which channels, and the day they got it. Twitch shows a broadcaster their own list. {name} keeps the other half.",
