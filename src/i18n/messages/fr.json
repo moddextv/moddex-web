@@ -968,10 +968,10 @@
       "vips": "VIP d'une chaîne",
       "modrank": "rang d'un pseudo selon les chaînes modérées"
     },
-    "fills": {
-      "action": "Indexer une chaîne",
-      "body": "Une chaîne est ajoutée la première fois que quelqu'un la cherche. Cette seule recherche récupère ses listes de mods et de vips et les conserve, pour tout le monde. Aucun compte n'est nécessaire.",
-      "title": "L'index se remplit en étant utilisé"
+    "live": {
+      "title": "Ta chaîne, en direct",
+      "body": "Relie ta chaîne et chaque mod et VIP que tu ajoutes ou retires apparaît ici aussitôt. Twitch nous prévient directement, et nous ne gardons aucun jeton.",
+      "action": "Relier ta chaîne"
     },
     "growth": {
       "notMeasured": "pas encore mesuré",

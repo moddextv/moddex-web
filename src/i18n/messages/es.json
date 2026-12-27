@@ -968,10 +968,10 @@
       "vips": "VIPs de un canal",
       "modrank": "rango de un nombre por canales moderados"
     },
-    "fills": {
-      "action": "Indexar un canal",
-      "body": "Un canal se añade la primera vez que alguien lo busca. Esa búsqueda trae sus listas de mods y VIP y las guarda, para todos. No necesitas cuenta.",
-      "title": "El índice se llena a base de usarlo"
+    "live": {
+      "title": "Tu canal, en directo",
+      "body": "Conecta tu canal y cada mod y VIP que añadas o quites aparece aquí al momento. Twitch nos avisa directamente y no guardamos ningún token.",
+      "action": "Conectar tu canal"
     },
     "growth": {
       "notMeasured": "aún sin medir",

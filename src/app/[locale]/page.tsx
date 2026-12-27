@@ -3,7 +3,7 @@ import { getRich, getTranslator } from '@/i18n/dictionary';
 import { pageMetadata } from '@/misc/metadata';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { OptOutEffect, OptOutReversible } from '@/components/OptOutPromise';
-import { ArrowRightIcon } from '@/components/Icons';
+import { ArrowRightIcon, TwitchIcon } from '@/components/Icons';
 import { BrowseRows } from '@/components/Browse/BrowseRows';
 import { Container } from '@/components/UI/Container';
 import { Mark } from '@/components/UI/Mark';
@@ -165,6 +165,35 @@ export default async function Home({ params }: MetaProps) {
 
         <section
           className="enter pb-12"
+          style={{ '--i': 2 } as CSSProperties}
+          aria-labelledby="home-live"
+        >
+          <div className="panel flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
+            <div className="min-w-0">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
+                  <span className="absolute inset-0 rounded-full bg-mod opacity-60 motion-safe:animate-ping" />
+                  <span className="relative w-2.5 h-2.5 rounded-full bg-mod" />
+                </span>
+                <h2 id="home-live" className="text-h2">
+                  {t('home.live.title')}
+                </h2>
+              </div>
+              <p className="text-read text-primary-300 max-w-[56ch]">{t('home.live.body')}</p>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a
+              href="/api/connect/channel"
+              className="btn btn-twitch shrink-0 self-start sm:self-auto"
+            >
+              <TwitchIcon size={16} color="text-white" />
+              {t('home.live.action')}
+            </a>
+          </div>
+        </section>
+
+        <section
+          className="enter pb-12"
           style={{ '--i': 3 } as CSSProperties}
           aria-labelledby="home-chat"
         >
@@ -258,24 +287,15 @@ export default async function Home({ params }: MetaProps) {
           </section>
         )}
 
-        <section
-          className="enter grid gap-6 md:grid-cols-2 pb-4"
-          style={{ '--i': 6 } as CSSProperties}
-        >
-          <div className="panel flex flex-col h-full">
-            <h2 className="text-h2 mb-3">{t('home.fills.title')}</h2>
-            <p className="text-read text-primary-300 max-w-[46ch] mb-5">{t('home.fills.body')}</p>
-            <LocaleLink href="/channel" className="mt-auto self-start btn btn-soft">
-              {t('home.fills.action')}
-            </LocaleLink>
-          </div>
-
-          <div className="panel flex flex-col h-full">
-            <h2 className="text-h2 mb-3">{t('home.optOut.title')}</h2>
-            <p className="text-read text-primary-300 max-w-[46ch] mb-5">
-              {t('home.optOut.body')} <OptOutEffect /> <OptOutReversible />
-            </p>
-            <LocaleLink href="/settings" className="mt-auto self-start btn btn-soft">
+        <section className="enter pb-4" style={{ '--i': 6 } as CSSProperties}>
+          <div className="panel flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
+            <div className="min-w-0">
+              <h2 className="text-h2 mb-2">{t('home.optOut.title')}</h2>
+              <p className="text-read text-primary-300 max-w-[56ch]">
+                {t('home.optOut.body')} <OptOutEffect /> <OptOutReversible />
+              </p>
+            </div>
+            <LocaleLink href="/settings" className="btn btn-soft shrink-0 self-start sm:self-auto">
               {t('home.optOut.action')}
             </LocaleLink>
           </div>

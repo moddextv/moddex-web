@@ -968,10 +968,10 @@
       "vips": "VIPs in a channel",
       "modrank": "a name's rank by channels modded"
     },
-    "fills": {
-      "action": "Index a channel",
-      "body": "A channel gets added the first time somebody searches for it. That one lookup pulls in its mod and vip lists and keeps them, for everybody. You don't need an account.",
-      "title": "The index fills up by being used"
+    "live": {
+      "title": "Your channel, live",
+      "body": "Connect your channel and every mod and VIP you add or remove shows up here as it happens. Twitch tells us directly, and we keep no token.",
+      "action": "Connect your channel"
     },
     "growth": {
       "notMeasured": "not measured yet",
