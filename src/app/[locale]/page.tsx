@@ -189,6 +189,11 @@ export default async function Home({ params }: MetaProps) {
                   </h2>
                 </div>
                 <p className="text-read text-primary-300 max-w-[56ch]">{t('home.live.body')}</p>
+                {stats.connected ? (
+                  <p className="text-ui text-mod mt-2 tabular">
+                    {t('home.live.count', { count: stats.connected })}
+                  </p>
+                ) : null}
               </div>
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a

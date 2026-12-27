@@ -33,7 +33,8 @@ export const statsShape = object({
   mods: num,
   vips: num,
   founders: nullable(num),
-  takenAt: nullable(str)
+  takenAt: nullable(str),
+  connected: (value: unknown, at: string) => (value === undefined ? undefined : num(value, at))
 });
 
 export const historyShape = arrayOf(

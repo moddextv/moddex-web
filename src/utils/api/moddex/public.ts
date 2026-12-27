@@ -124,6 +124,7 @@ export const getStats = () =>
     vips: number;
     founders: number | null;
     takenAt: string | null;
+    connected?: number;
   }>('/v1/stats', { expect: statsShape });
 
 export interface HistoryPoint {

@@ -971,7 +971,11 @@
     "live": {
       "title": "Dein Kanal, live",
       "body": "Verbinde deinen Kanal, und jeder Mod und VIP, den du hinzufügst oder entfernst, erscheint hier sofort. Twitch meldet es uns direkt, ein Token behalten wir nicht.",
-      "action": "Kanal verbinden"
+      "action": "Kanal verbinden",
+      "count": {
+        "one": "{count} Kanal ist schon verbunden.",
+        "other": "{count} Kanäle sind schon verbunden."
+      }
     },
     "growth": {
       "notMeasured": "noch nicht gemessen",

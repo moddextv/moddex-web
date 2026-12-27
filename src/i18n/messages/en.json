@@ -971,7 +971,11 @@
     "live": {
       "title": "Your channel, live",
       "body": "Connect your channel and every mod and VIP you add or remove shows up here as it happens. Twitch tells us directly, and we keep no token.",
-      "action": "Connect your channel"
+      "action": "Connect your channel",
+      "count": {
+        "one": "{count} channel is connected already.",
+        "other": "{count} channels are connected already."
+      }
     },
     "growth": {
       "notMeasured": "not measured yet",

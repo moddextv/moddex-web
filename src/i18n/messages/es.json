@@ -971,7 +971,11 @@
     "live": {
       "title": "Tu canal, en directo",
       "body": "Conecta tu canal y cada mod y VIP que añadas o quites aparece aquí al momento. Twitch nos avisa directamente y no guardamos ningún token.",
-      "action": "Conectar tu canal"
+      "action": "Conectar tu canal",
+      "count": {
+        "one": "{count} canal ya está conectado.",
+        "other": "{count} canales ya están conectados."
+      }
     },
     "growth": {
       "notMeasured": "aún sin medir",

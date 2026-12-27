@@ -971,7 +971,11 @@
     "live": {
       "title": "你的頻道，即時更新",
       "body": "連結你的頻道，你新增或移除的每個版主和 VIP 都會立刻出現在這裡。Twitch 直接通知我們，我們不保存任何權杖。",
-      "action": "連結你的頻道"
+      "action": "連結你的頻道",
+      "count": {
+        "one": "已有 {count} 個頻道連結。",
+        "other": "已有 {count} 個頻道連結。"
+      }
     },
     "growth": {
       "notMeasured": "尚未測量",
