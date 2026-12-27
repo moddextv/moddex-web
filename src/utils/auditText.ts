@@ -95,10 +95,10 @@ const chatParts = (t: Translator, data: Record<string, unknown>) => {
   if (data.badge) return [design(data.badge), chatTo(t, data.to)];
 
   const moves = data.animate !== undefined && data.to !== 'none';
+  const to = chatTo(t, data.to);
   return [
-    chatTo(t, data.to),
-    moves && chatTo(t, data.animate ? 'animated' : 'still'),
-    data.from && data.from !== 'none' && t('dash.auditPart.before', { badge: design(data.from) })
+    data.from && data.from !== 'none' ? `${chatTo(t, data.from)} → ${to}` : to,
+    moves && chatTo(t, data.animate ? 'animated' : 'still')
   ].filter((part): part is string => Boolean(part));
 };
 
@@ -167,8 +167,19 @@ const sentence = (t: Translator, row: Row, data: Record<string, unknown>): strin
       });
     case 'patronTakenBack':
       return t(key, { who, days: t('dash.auditPart.days', { count: num(data.days) }) });
-    case 'cartPaid':
-      return t(key, { what: cart(t, data) });
+    case 'cartPaid': {
+      const donationOnly =
+        num(data.supportCents) > 0 &&
+        !list(data.designs).length &&
+        !num(data.gifts) &&
+        !num(data.designGifts) &&
+        !data.plan;
+      if (donationOnly) {
+        return t('dash.auditEvent.donated', { amount: t.money(num(data.supportCents), 'USD') });
+      }
+      const total = num(data.totalCents);
+      return t(key, { what: cart(t, data) }) + (total > 0 ? ` · ${t.money(total, 'USD')}` : '');
+    }
     case 'giftReversed':
     case 'planReversed':
       return t(key, { months });

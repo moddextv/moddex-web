@@ -668,11 +668,6 @@
     "pay": {
       "all": "全部",
       "anonymous": "無帳號",
-      "kind": {
-        "cart": "購物車",
-        "donation": "捐款",
-        "renewal": "續訂"
-      },
       "month": "30 天",
       "none": "還沒有付款。",
       "reversed": "已退款",
@@ -686,7 +681,12 @@
       "viewPayments": "付款",
       "viewSupporters": "支持者",
       "week": "7 天",
-      "perMonth": "每月"
+      "perMonth": "每月",
+      "kind": {
+        "cart": "購物車",
+        "donation": "捐款",
+        "renewal": "續訂"
+      }
     },
     "shop": {
       "designs": "設計",
@@ -788,7 +788,7 @@
       "codeRedeemed": "兌換了一組代碼：{what}",
       "patronGranted": "送給 {who} {days}：{reason}",
       "patronTakenBack": "從 {who} 收回 {days}",
-      "cartPaid": "已付款：{what}",
+      "cartPaid": "已購買：{what}",
       "giftReversed": "因退款收回 {months} 贈送的 Patron",
       "renewalReversed": "續訂發生{kind}，收回 {months} Patron",
       "planReversed": "因退款結束訂閱，收回 {months} Patron",
@@ -813,7 +813,8 @@
       "channelShown": "在個人頁重新顯示 {channel}",
       "giftReceived": "給 {who} 的禮物：{what}",
       "keyBlocked": "封鎖了機器人金鑰 {prefix}…（{label}）",
-      "keyUnblocked": "解除封鎖機器人金鑰 {prefix}…（{label}）"
+      "keyUnblocked": "解除封鎖機器人金鑰 {prefix}…（{label}）",
+      "donated": "贊助了 {amount}"
     },
     "auditPart": {
       "days": {
@@ -863,8 +864,7 @@
         "one": "{count} 個檔案",
         "other": "{count} 個檔案"
       },
-      "patronMonths": "{months} Patron",
-      "before": "之前是 {badge}"
+      "patronMonths": "{months} Patron"
     },
     "auditTypes": {
       "badge": "徽章",

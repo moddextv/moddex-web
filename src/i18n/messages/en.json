@@ -668,11 +668,6 @@
     "pay": {
       "all": "All",
       "anonymous": "No account",
-      "kind": {
-        "cart": "Cart",
-        "donation": "Donation",
-        "renewal": "Renewal"
-      },
       "month": "30 days",
       "none": "No payments yet.",
       "reversed": "Refunded",
@@ -686,7 +681,12 @@
       "viewPayments": "Payments",
       "viewSupporters": "Supporters",
       "week": "7 days",
-      "perMonth": "Per month"
+      "perMonth": "Per month",
+      "kind": {
+        "cart": "Cart",
+        "donation": "Donation",
+        "renewal": "Renewal"
+      }
     },
     "shop": {
       "designs": "Designs",
@@ -788,7 +788,7 @@
       "codeRedeemed": "Redeemed a code: {what}",
       "patronGranted": "Gave {who} {days}: {reason}",
       "patronTakenBack": "Took back {days} from {who}",
-      "cartPaid": "Paid for {what}",
+      "cartPaid": "Bought {what}",
       "giftReversed": "{months} of gifted patron taken back after a reversal",
       "renewalReversed": "{kind} on a renewal, {months} of patron taken back",
       "planReversed": "Plan ended after a reversal, {months} of patron taken back",
@@ -813,7 +813,8 @@
       "channelShown": "Showed {channel} on the profile again",
       "giftReceived": "Gift for {who}: {what}",
       "keyBlocked": "Blocked bot key {prefix}… ({label})",
-      "keyUnblocked": "Unblocked bot key {prefix}… ({label})"
+      "keyUnblocked": "Unblocked bot key {prefix}… ({label})",
+      "donated": "Donated {amount}"
     },
     "auditPart": {
       "days": {
@@ -836,7 +837,7 @@
         "one": "1 design gift",
         "other": "{count} design gifts"
       },
-      "support": "{amount} support",
+      "support": "{amount} donation",
       "plan": {
         "month": "monthly plan",
         "year": "yearly plan"
@@ -863,8 +864,7 @@
         "one": "1 file",
         "other": "{count} files"
       },
-      "patronMonths": "{months} of patron",
-      "before": "{badge} before"
+      "patronMonths": "{months} of patron"
     },
     "auditTypes": {
       "badge": "Badge",

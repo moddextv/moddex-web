@@ -668,11 +668,6 @@
     "pay": {
       "all": "Alle",
       "anonymous": "Kein Konto",
-      "kind": {
-        "cart": "Warenkorb",
-        "donation": "Spende",
-        "renewal": "Verlängerung"
-      },
       "month": "30 Tage",
       "none": "Noch keine Zahlungen.",
       "reversed": "Erstattet",
@@ -686,7 +681,12 @@
       "viewPayments": "Zahlungen",
       "viewSupporters": "Supporter",
       "week": "7 Tage",
-      "perMonth": "Pro Monat"
+      "perMonth": "Pro Monat",
+      "kind": {
+        "cart": "Warenkorb",
+        "donation": "Spende",
+        "renewal": "Verlängerung"
+      }
     },
     "shop": {
       "designs": "Designs",
@@ -788,7 +788,7 @@
       "codeRedeemed": "Code eingelöst: {what}",
       "patronGranted": "{who} {days} geschenkt: {reason}",
       "patronTakenBack": "{days} von {who} zurückgenommen",
-      "cartPaid": "Bezahlt: {what}",
+      "cartPaid": "Gekauft: {what}",
       "giftReversed": "{months} geschenktes Patron nach Rückbuchung zurückgenommen",
       "renewalReversed": "{kind} bei Verlängerung, {months} Patron zurückgenommen",
       "planReversed": "Abo nach Rückbuchung beendet, {months} Patron zurückgenommen",
@@ -813,7 +813,8 @@
       "channelShown": "{channel} im Profil wieder eingeblendet",
       "giftReceived": "Geschenk für {who}: {what}",
       "keyBlocked": "Bot-Schlüssel {prefix}… gesperrt ({label})",
-      "keyUnblocked": "Bot-Schlüssel {prefix}… entsperrt ({label})"
+      "keyUnblocked": "Bot-Schlüssel {prefix}… entsperrt ({label})",
+      "donated": "{amount} gespendet"
     },
     "auditPart": {
       "days": {
@@ -836,7 +837,7 @@
         "one": "1 Design-Geschenk",
         "other": "{count} Design-Geschenke"
       },
-      "support": "{amount} Support",
+      "support": "{amount} Spende",
       "plan": {
         "month": "Monats-Abo",
         "year": "Jahres-Abo"
@@ -863,8 +864,7 @@
         "one": "1 Datei",
         "other": "{count} Dateien"
       },
-      "patronMonths": "{months} Patron",
-      "before": "vorher {badge}"
+      "patronMonths": "{months} Patron"
     },
     "auditTypes": {
       "badge": "Badge",

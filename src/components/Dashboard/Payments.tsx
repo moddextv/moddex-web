@@ -9,12 +9,18 @@ import { Empty, Person, Pill } from '@/components/Dashboard/kit';
 import { SearchIcon } from '@/components/Icons';
 import type {
   PaymentEntry,
-  PaymentKind,
+  PaymentContent,
   PaymentMonth,
   PaymentPage
 } from '@/utils/api/moddex/admin';
 
-const KINDS: (PaymentKind | null)[] = [null, 'cart', 'renewal', 'donation'];
+const FILTERS: [PaymentContent | null, string][] = [
+  [null, 'dash.pay.all'],
+  ['support', 'dash.ov.support'],
+  ['designs', 'dash.ov.designs'],
+  ['patron', 'dash.ov.patron'],
+  ['reversed', 'dash.pay.reversed']
+];
 
 const lastTwelve = (months: PaymentMonth[]) => {
   const now = new Date();
@@ -28,7 +34,7 @@ const lastTwelve = (months: PaymentMonth[]) => {
 
 export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
   const t = useT();
-  const [kind, setKind] = useState<PaymentKind | null>(null);
+  const [kind, setKind] = useState<PaymentContent | null>(null);
   const [items, setItems] = useState<PaymentEntry[]>(initial.items);
   const [before, setBefore] = useState(initial.before);
   const [months, setMonths] = useState<PaymentMonth[]>(initial.months ?? []);
@@ -37,7 +43,7 @@ export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
   const [failed, setFailed] = useState(false);
   const [pending, start] = useTransition();
 
-  const load = (next: PaymentKind | null, person: string, cursor?: string) =>
+  const load = (next: PaymentContent | null, person: string, cursor?: string) =>
     start(async () => {
       setFailed(false);
       const result = await listPayments(cursor, next ?? undefined, person || undefined);
@@ -47,7 +53,7 @@ export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
       if (result.data.months) setMonths(result.data.months);
     });
 
-  const pick = (next: PaymentKind | null) => {
+  const pick = (next: PaymentContent | null) => {
     setKind(next);
     load(next, who);
   };
@@ -66,7 +72,6 @@ export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
   const top = Math.max(1, ...months.map((month) => month.cents));
 
   const split = (payment: PaymentEntry) =>
-    payment.kind === 'cart' &&
     [
       payment.supportCents && `${t('dash.ov.support')} ${t.money(payment.supportCents, 'USD')}`,
       payment.designCents && `${t('dash.ov.designs')} ${t.money(payment.designCents, 'USD')}`,
@@ -117,7 +122,7 @@ export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
       )}
 
       <div className="flex flex-wrap items-center gap-2 pb-4">
-        {KINDS.map((one) => (
+        {FILTERS.map(([one, label]) => (
           <button
             key={one ?? 'all'}
             type="button"
@@ -125,7 +130,7 @@ export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
             onClick={() => pick(one)}
             disabled={pending}
           >
-            {one ? t(`dash.pay.kind.${one}`) : t('dash.pay.all')}
+            {t(label)}
           </button>
         ))}
         <form onSubmit={submit} className="flex items-center gap-2 w-full sm:w-auto sm:ml-auto">
@@ -159,12 +164,7 @@ export const Payments: FC<{ initial: PaymentPage }> = ({ initial }) => {
                 <Person person={payment.user} fallback={t('dash.pay.anonymous')} />
               </span>
               <span className="flex flex-wrap items-center gap-3 sm:gap-5">
-                <span className="text-micro text-primary-400 hidden lg:inline">
-                  {split(payment)}
-                </span>
-                <Pill tone={payment.kind === 'renewal' ? 'good' : 'quiet'}>
-                  {t(`dash.pay.kind.${payment.kind}`)}
-                </Pill>
+                <span className="text-ui text-primary-300">{split(payment)}</span>
                 {payment.reversedAt && <Pill tone="bad">{t('dash.pay.reversed')}</Pill>}
                 <span className="text-micro text-primary-400 tabular w-28 text-right whitespace-nowrap">
                   {t.date(payment.paidAt)}

@@ -488,6 +488,7 @@ export const getPatrons = (actor: string, status: PatronStatus) =>
   });
 
 export type PaymentKind = 'donation' | 'cart' | 'renewal';
+export type PaymentContent = 'support' | 'designs' | 'patron' | 'reversed';
 
 export interface PaymentEntry {
   id: string;
@@ -517,7 +518,7 @@ export interface PaymentPage {
 
 export const getPayments = (
   actor: string,
-  params: { limit?: number; before?: string; kind?: PaymentKind; login?: string } = {}
+  params: { limit?: number; before?: string; what?: PaymentContent; login?: string } = {}
 ) =>
   call<PaymentPage>(`/v1/admin/payments${query(asParams(params))}`, {
     authenticated: true,

@@ -20,7 +20,8 @@ describe('an audit row reads as a sentence', () => {
         designs: ['event-horizon'],
         gifts: 2,
         designGifts: 0,
-        plan: 'year'
+        plan: 'year',
+        totalCents: 4900
       },
       message: '2 paid for $5.00 support, event-horizon, 2 patron gifts, year plan',
       actor: jannis,
@@ -28,11 +29,15 @@ describe('an audit row reads as a sentence', () => {
     };
 
     expect(plain(auditText(de, row))).toBe(
-      'Bezahlt: 5,00 $ Support, event horizon, 2 Patron-Geschenke, Jahres-Abo'
+      'Gekauft: 5,00 $ Spende, event horizon, 2 Patron-Geschenke, Jahres-Abo · 49,00 $'
     );
     expect(auditText(en, row, true)).toBe(
-      'itssjannis: Paid for $5.00 support, event horizon, 2 patron gifts, yearly plan'
+      'itssjannis: Bought $5.00 donation, event horizon, 2 patron gifts, yearly plan · $49.00'
     );
+    const donation = { ...row, data: { supportCents: 2500, designs: [], totalCents: 2500 } };
+    expect(auditText(en, donation)).toBe('Donated $25.00');
+    const older = { ...row, data: { designs: ['nebula'] } };
+    expect(auditText(en, older)).toBe('Bought nebula');
   });
 
   it('names the person an admin acted on', () => {
@@ -73,11 +78,11 @@ describe('an audit row reads as a sentence', () => {
       'Chat-Badge: frost, animiert'
     );
     const change = { ...own, data: { to: 'frost', from: 'nebula', animate: true } };
-    expect(auditText(de, change)).toBe('Chat-Badge: frost, animiert, vorher nebula');
-    expect(activityText(de, change)).toBe('Chat-Badge: frost');
-    expect(activityNote(de, change)).toBe('animiert, vorher nebula');
+    expect(auditText(de, change)).toBe('Chat-Badge: nebula → frost, animiert');
+    expect(activityText(de, change)).toBe('Chat-Badge: nebula → frost');
+    expect(activityNote(de, change)).toBe('animiert');
     expect(auditText(de, { ...own, data: { to: 'none', from: 'nebula', animate: true } })).toBe(
-      'Chat-Badge: keine, vorher nebula'
+      'Chat-Badge: nebula → keine'
     );
     expect(auditText(de, { ...own, data: { to: 'still', badge: 'frost', animate: false } })).toBe(
       'Chat-Badge: frost, statisch'

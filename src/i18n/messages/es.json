@@ -668,11 +668,6 @@
     "pay": {
       "all": "Todos",
       "anonymous": "Sin cuenta",
-      "kind": {
-        "cart": "Carrito",
-        "donation": "Donación",
-        "renewal": "Renovación"
-      },
       "month": "30 días",
       "none": "Aún no hay pagos.",
       "reversed": "Reembolsado",
@@ -686,7 +681,12 @@
       "viewPayments": "Pagos",
       "viewSupporters": "Supporters",
       "week": "7 días",
-      "perMonth": "Por mes"
+      "perMonth": "Por mes",
+      "kind": {
+        "cart": "Carrito",
+        "donation": "Donación",
+        "renewal": "Renovación"
+      }
     },
     "shop": {
       "designs": "Diseños",
@@ -788,7 +788,7 @@
       "codeRedeemed": "Código canjeado: {what}",
       "patronGranted": "{days} regalados a {who}: {reason}",
       "patronTakenBack": "{days} retirados a {who}",
-      "cartPaid": "Pagado: {what}",
+      "cartPaid": "Comprado: {what}",
       "giftReversed": "{months} de patron regalado retirados tras una devolución",
       "renewalReversed": "{kind} en una renovación, {months} de patron retirados",
       "planReversed": "Plan terminado tras una devolución, {months} de patron retirados",
@@ -813,7 +813,8 @@
       "channelShown": "{channel} visible de nuevo en el perfil",
       "giftReceived": "Regalo para {who}: {what}",
       "keyBlocked": "Clave de bot {prefix}… bloqueada ({label})",
-      "keyUnblocked": "Clave de bot {prefix}… desbloqueada ({label})"
+      "keyUnblocked": "Clave de bot {prefix}… desbloqueada ({label})",
+      "donated": "Donó {amount}"
     },
     "auditPart": {
       "days": {
@@ -836,7 +837,7 @@
         "one": "1 diseño regalado",
         "other": "{count} diseños regalados"
       },
-      "support": "{amount} de apoyo",
+      "support": "{amount} de donación",
       "plan": {
         "month": "plan mensual",
         "year": "plan anual"
@@ -863,8 +864,7 @@
         "one": "1 archivo subido",
         "other": "{count} archivos subidos"
       },
-      "patronMonths": "{months} de patron",
-      "before": "antes {badge}"
+      "patronMonths": "{months} de patron"
     },
     "auditTypes": {
       "badge": "Insignia",

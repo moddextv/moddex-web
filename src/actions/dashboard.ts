@@ -31,7 +31,7 @@ import {
   type MemberChatBadges,
   type MemberSort,
   type PatronStatus,
-  type PaymentKind,
+  type PaymentContent,
   type PaymentPage,
   type Member
 } from '@/utils/api/moddex/admin';
@@ -187,7 +187,7 @@ export async function listPatrons(
 
 export async function listPayments(
   before?: string,
-  kind?: PaymentKind,
+  what?: PaymentContent,
   login?: string
 ): Promise<ActionResult<PaymentPage>> {
   return attempt('listPayments', async () => {
@@ -197,7 +197,7 @@ export async function listPayments(
     return getPayments(userId, {
       limit: 50,
       ...(before ? { before } : {}),
-      ...(kind ? { kind } : {}),
+      ...(what ? { what } : {}),
       ...(who && /^[a-z0-9_]{1,25}$/.test(who) ? { login: who } : {})
     });
   });
