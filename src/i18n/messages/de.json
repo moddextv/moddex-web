@@ -864,7 +864,8 @@
         "one": "1 Datei",
         "other": "{count} Dateien"
       },
-      "patronMonths": "{months} Patron"
+      "patronMonths": "{months} Patron",
+      "before": "(vorher {badge})"
     },
     "auditTypes": {
       "badge": "Badge",

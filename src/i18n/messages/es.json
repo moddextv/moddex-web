@@ -864,7 +864,8 @@
         "one": "1 archivo subido",
         "other": "{count} archivos subidos"
       },
-      "patronMonths": "{months} de patron"
+      "patronMonths": "{months} de patron",
+      "before": "(antes: {badge})"
     },
     "auditTypes": {
       "badge": "Insignia",

@@ -97,7 +97,9 @@ const chatParts = (t: Translator, data: Record<string, unknown>) => {
   const moves = data.animate !== undefined && data.to !== 'none';
   const to = chatTo(t, data.to);
   return [
-    data.from && data.from !== 'none' ? `${chatTo(t, data.from)} → ${to}` : to,
+    data.from && data.from !== 'none'
+      ? `${to} ${t('dash.auditPart.before', { badge: chatTo(t, data.from) })}`
+      : to,
     moves && chatTo(t, data.animate ? 'animated' : 'still')
   ].filter((part): part is string => Boolean(part));
 };

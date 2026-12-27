@@ -864,7 +864,8 @@
         "one": "1 fichier envoyé",
         "other": "{count} fichiers envoyés"
       },
-      "patronMonths": "{months} de patron"
+      "patronMonths": "{months} de patron",
+      "before": "(avant : {badge})"
     },
     "auditTypes": {
       "badge": "Badge",

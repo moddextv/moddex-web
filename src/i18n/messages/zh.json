@@ -864,7 +864,8 @@
         "one": "{count} 個檔案",
         "other": "{count} 個檔案"
       },
-      "patronMonths": "{months} Patron"
+      "patronMonths": "{months} Patron",
+      "before": "（之前是 {badge}）"
     },
     "auditTypes": {
       "badge": "徽章",

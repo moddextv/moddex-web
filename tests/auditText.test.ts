@@ -78,11 +78,11 @@ describe('an audit row reads as a sentence', () => {
       'Chat-Badge: frost, animiert'
     );
     const change = { ...own, data: { to: 'frost', from: 'nebula', animate: true } };
-    expect(auditText(de, change)).toBe('Chat-Badge: nebula → frost, animiert');
-    expect(activityText(de, change)).toBe('Chat-Badge: nebula → frost');
+    expect(auditText(de, change)).toBe('Chat-Badge: frost (vorher nebula), animiert');
+    expect(activityText(de, change)).toBe('Chat-Badge: frost (vorher nebula)');
     expect(activityNote(de, change)).toBe('animiert');
     expect(auditText(de, { ...own, data: { to: 'none', from: 'nebula', animate: true } })).toBe(
-      'Chat-Badge: nebula → keine'
+      'Chat-Badge: keine (vorher nebula)'
     );
     expect(auditText(de, { ...own, data: { to: 'still', badge: 'frost', animate: false } })).toBe(
       'Chat-Badge: frost, statisch'
