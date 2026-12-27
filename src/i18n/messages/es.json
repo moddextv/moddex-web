@@ -1188,7 +1188,8 @@
     "endedTitle": "Detectado el {date}. El rol pudo terminar antes."
   },
   "profile": {
-    "connected": "conectado",
+    "live": "roles en directo",
+    "liveTitle": "Los cambios de mods y VIP llegan al momento",
     "copyShortUrl": "Copiar url corta",
     "directionLabel": "En qué dirección leer esta cuenta",
     "elsewhere": "Roles en otros canales",
@@ -1358,7 +1359,15 @@
       "giftReceived": "Regalo recibido: {what}",
       "codeTakenBackEmpty": "Código retirado"
     },
-    "general": "General"
+    "general": "General",
+    "overview": {
+      "mod": "Mod en",
+      "vip": "VIP en",
+      "founder": "Fundador en",
+      "rank": "Puesto",
+      "live": "Canal en directo",
+      "profile": "Tu perfil"
+    }
   },
   "site": {
     "description": "Todos los canales donde una cuenta de Twitch es mod, VIP o fundador, y el día en que lo consiguió. Twitch le muestra a cada streamer su propia lista. {brandName} guarda la otra mitad.",

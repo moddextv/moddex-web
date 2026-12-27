@@ -132,10 +132,23 @@ export const UserProfile: FC<{ user: User; isUser?: boolean }> = ({ user, isUser
             </span>
           )}
 
-          {lastRead && (
-            <span suppressHydrationWarning>
-              {t('profile.rolesRead')} <span className="text-primary-200">{lastRead}</span>
+          {!isUser && currentUser?.connected ? (
+            <span
+              className="flex items-center gap-2 text-mod font-bold"
+              title={t('profile.liveTitle')}
+            >
+              <span className="relative flex w-2 h-2" aria-hidden="true">
+                <span className="absolute inset-0 rounded-full bg-mod opacity-60 motion-safe:animate-ping" />
+                <span className="relative w-2 h-2 rounded-full bg-mod" />
+              </span>
+              {t('profile.live')}
             </span>
+          ) : (
+            lastRead && (
+              <span suppressHydrationWarning>
+                {t('profile.rolesRead')} <span className="text-primary-200">{lastRead}</span>
+              </span>
+            )
           )}
 
           {isUser && standing?.rank && standing.of && (
@@ -144,10 +157,6 @@ export const UserProfile: FC<{ user: User; isUser?: boolean }> = ({ user, isUser
                 {t('profile.rank', { rank: t.number(standing.rank), of: t.number(standing.of) })}
               </span>
             </span>
-          )}
-
-          {!isUser && currentUser?.connected && (
-            <span className="text-mod font-bold">{t('profile.connected')}</span>
           )}
 
           {isUser && !!(currentUser?.reach ?? user.reach) && (

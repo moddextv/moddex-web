@@ -130,6 +130,51 @@ export default async function SettingsPage({
         <SettingsHead t={t} tab="general" />
 
         <div>
+          {self?.roles && (
+            <section className="enter pb-5" style={{ '--i': 0 } as CSSProperties}>
+              <div className="panel flex flex-wrap items-end gap-x-10 gap-y-5">
+                {(
+                  [
+                    ['mod', 'corner-tl', 'text-mod'],
+                    ['vip', 'corner-br', 'text-vip'],
+                    ['founder', 'corner-bl', 'text-founder']
+                  ] as const
+                ).map(([role, corner, tone]) => (
+                  <div key={role}>
+                    <p className="flex items-center gap-2 text-ui text-primary-400 mb-1.5">
+                      <span className={`corner ${corner} ${tone}`} aria-hidden="true" />
+                      {t(`settings.overview.${role}`)}
+                    </p>
+                    <p className={`text-h2 font-bold leading-none tabular ${tone}`}>
+                      {t.number(self.roles?.[role]?.count ?? 0)}
+                    </p>
+                  </div>
+                ))}
+                {self.roles.total?.rank && (
+                  <div>
+                    <p className="text-ui text-primary-400 mb-1.5">{t('settings.overview.rank')}</p>
+                    <p className="text-h2 font-bold leading-none tabular text-primary-100">
+                      #{t.number(self.roles.total.rank)}
+                    </p>
+                  </div>
+                )}
+                <div className="ml-auto flex flex-wrap items-center gap-4">
+                  {connection.connected && (
+                    <span className="flex items-center gap-2 text-ui text-mod font-bold">
+                      <span className="relative flex w-2 h-2" aria-hidden="true">
+                        <span className="absolute inset-0 rounded-full bg-mod opacity-60 motion-safe:animate-ping" />
+                        <span className="relative w-2 h-2 rounded-full bg-mod" />
+                      </span>
+                      {t('settings.overview.live')}
+                    </span>
+                  )}
+                  <LocaleLink href={`/user/${login}`} className="btn btn-soft btn-sm">
+                    {t('settings.overview.profile')}
+                  </LocaleLink>
+                </div>
+              </div>
+            </section>
+          )}
           {wearable.length > 0 && (
             <section
               className="enter pb-5"

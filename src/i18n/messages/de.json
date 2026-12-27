@@ -1188,7 +1188,8 @@
     "endedTitle": "Bemerkt am {date}. Die Rolle kann früher geendet haben."
   },
   "profile": {
-    "connected": "verbunden",
+    "live": "Rollen live",
+    "liveTitle": "Mod- und VIP-Änderungen kommen sofort an",
     "copyShortUrl": "Kurz-URL kopieren",
     "directionLabel": "In welche Richtung dieser Account gelesen wird",
     "elsewhere": "Rollen anderswo",
@@ -1358,7 +1359,15 @@
       "giftReceived": "Geschenk erhalten: {what}",
       "codeTakenBackEmpty": "Code zurückgenommen"
     },
-    "general": "Allgemein"
+    "general": "Allgemein",
+    "overview": {
+      "mod": "Mod in",
+      "vip": "VIP in",
+      "founder": "Founder in",
+      "rank": "Rang",
+      "live": "Kanal live",
+      "profile": "Dein Profil"
+    }
   },
   "site": {
     "description": "Jeder Kanal, in dem ein Twitch-Account Mod, VIP oder Founder ist, und der Tag, an dem er die Rolle bekam. Twitch zeigt einem Streamer die eigene Liste. {brandName} hält die andere Hälfte.",

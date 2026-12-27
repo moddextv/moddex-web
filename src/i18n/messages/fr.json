@@ -1188,7 +1188,8 @@
     "endedTitle": "Remarqué le {date}. Le rôle a pu prendre fin plus tôt."
   },
   "profile": {
-    "connected": "connectée",
+    "live": "rôles en direct",
+    "liveTitle": "Les changements de mod et de VIP arrivent aussitôt",
     "copyShortUrl": "Copier l'url courte",
     "directionLabel": "Dans quel sens lire ce compte",
     "elsewhere": "Rôles ailleurs",
@@ -1358,7 +1359,15 @@
       "giftReceived": "Cadeau reçu : {what}",
       "codeTakenBackEmpty": "Code repris"
     },
-    "general": "Général"
+    "general": "Général",
+    "overview": {
+      "mod": "Mod dans",
+      "vip": "VIP dans",
+      "founder": "Fondateur dans",
+      "rank": "Rang",
+      "live": "Chaîne en direct",
+      "profile": "Ton profil"
+    }
   },
   "site": {
     "description": "Toutes les chaînes où un compte Twitch est mod, vip ou fondateur, et le jour où il l'est devenu. Twitch montre à un streamer sa propre liste. {brandName} garde l'autre moitié.",

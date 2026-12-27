@@ -1188,7 +1188,8 @@
     "endedTitle": "Noticed on {date}. The role may have ended sooner."
   },
   "profile": {
-    "connected": "connected",
+    "live": "roles live",
+    "liveTitle": "Mod and VIP changes arrive the moment they happen",
     "copyShortUrl": "Copy short url",
     "directionLabel": "Which direction to read this account",
     "elsewhere": "Roles elsewhere",
@@ -1358,7 +1359,15 @@
       "giftReceived": "Received a gift: {what}",
       "codeTakenBackEmpty": "Code taken back"
     },
-    "general": "General"
+    "general": "General",
+    "overview": {
+      "mod": "Mod in",
+      "vip": "VIP in",
+      "founder": "Founder in",
+      "rank": "Rank",
+      "live": "Channel live",
+      "profile": "Your profile"
+    }
   },
   "site": {
     "description": "Every channel a Twitch account holds mod, vip or founder in, and the day they got it. Twitch shows a broadcaster their own list. {brandName} keeps the other half.",

@@ -1188,7 +1188,8 @@
     "endedTitle": "於 {date} 發現。該身分可能更早就已結束。"
   },
   "profile": {
-    "connected": "已連結",
+    "live": "身分即時更新",
+    "liveTitle": "版主和 VIP 的變動會立刻送達",
     "copyShortUrl": "複製短網址",
     "directionLabel": "從哪個方向讀這個帳號",
     "elsewhere": "在其他地方的身分",
@@ -1358,7 +1359,15 @@
       "giftReceived": "收到禮物：{what}",
       "codeTakenBackEmpty": "代碼已收回"
     },
-    "general": "一般"
+    "general": "一般",
+    "overview": {
+      "mod": "版主於",
+      "vip": "VIP 於",
+      "founder": "創始人於",
+      "rank": "排名",
+      "live": "頻道即時",
+      "profile": "你的個人頁"
+    }
   },
   "site": {
     "description": "一個 Twitch 帳號擁有版主、VIP 或創始人身分的每個頻道，以及取得的日期。Twitch 給實況主看自己的名單。{brandName} 保存另一半。",
