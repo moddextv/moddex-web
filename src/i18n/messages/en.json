@@ -1211,8 +1211,6 @@
     "openTwitch": "Open on Twitch",
     "rank": "#{rank} of {of}",
     "rankTitle": "Place by roles held, counted once a night",
-    "reach": "reach",
-    "reachTitle": "Followers of every channel this account holds a role in, added up",
     "refresh": "Refresh",
     "refreshChannel": "Read this channel again from Twitch",
     "refreshProfile": "Read this profile again from Twitch",

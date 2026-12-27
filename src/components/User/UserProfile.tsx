@@ -158,17 +158,6 @@ export const UserProfile: FC<{ user: User; isUser?: boolean }> = ({ user, isUser
               </span>
             </span>
           )}
-
-          {isUser && !!(currentUser?.reach ?? user.reach) && (
-            <span title={t('profile.reachTitle')} className="cursor-help">
-              <span className="tabular text-primary-100 font-bold">
-                {t.number(currentUser?.reach ?? user.reach ?? 0)}
-              </span>{' '}
-              <span className="underline decoration-dotted underline-offset-4">
-                {t('profile.reach')}
-              </span>
-            </span>
-          )}
         </div>
 
         <div className="profile-actions flex items-center gap-2 flex-wrap">

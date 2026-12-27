@@ -1211,8 +1211,6 @@
     "openTwitch": "在 Twitch 開啟",
     "rank": "第 {rank} 名，共 {of}",
     "rankTitle": "依持有身分數排名，每晚計算一次",
-    "reach": "觸及",
-    "reachTitle": "這個帳號擁有身分的所有頻道的追隨者總和",
     "refresh": "重新整理",
     "refreshChannel": "從 Twitch 重新讀取這個頻道",
     "refreshProfile": "從 Twitch 重新讀取這個個人頁",
