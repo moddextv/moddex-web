@@ -61,7 +61,14 @@ const COMMANDS = [
 export const BotCommands: FC<{ apiUrl: string }> = ({ apiUrl }) => {
   const { t } = useI18n();
   const [bot, setBot] = useState<Bot>('Nightbot');
+  const [active, setActive] = useState(0);
   const spell = BOTS[bot];
+  const lineOf = (command: (typeof COMMANDS)[number]) => {
+    const subject = spell[command.on];
+    const url = `${apiUrl}/v1/chat/${command.path.replace('{}', subject)}`;
+    return command.text.replace('{s}', subject).replace('{n}', spell.fetch(url));
+  };
+  const line = lineOf(COMMANDS[active]!);
 
   return (
     <>
@@ -79,26 +86,33 @@ export const BotCommands: FC<{ apiUrl: string }> = ({ apiUrl }) => {
         ))}
       </div>
 
-      <div className="flex flex-col gap-3">
-        {COMMANDS.map((command) => {
-          const subject = spell[command.on];
-          const url = `${apiUrl}/v1/chat/${command.path.replace('{}', subject)}`;
-          const line = command.text.replace('{s}', subject).replace('{n}', spell.fetch(url));
+      <div className="grid gap-2 grid-cols-2 lg:grid-cols-4 mb-3" role="group">
+        {COMMANDS.map((command, index) => (
+          <button
+            key={command.name}
+            type="button"
+            onClick={() => setActive(index)}
+            aria-pressed={active === index}
+            className={clsx(
+              'rounded-lg border px-3 py-2.5 text-left transition-colors',
+              active === index
+                ? 'border-[var(--line-strong)] bg-[var(--raised)]'
+                : 'border-[var(--line)] hover:bg-[var(--raised)]'
+            )}
+          >
+            <span className="block font-mono text-base font-bold text-primary-100">
+              {command.name}
+            </span>
+            <span className="block text-ui text-primary-400">{t(command.says)}</span>
+          </button>
+        ))}
+      </div>
 
-          return (
-            <div
-              key={command.name}
-              className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"
-            >
-              <span className="font-mono text-base font-bold text-primary-100 sm:w-24 shrink-0">
-                {command.name}
-              </span>
-              <span className="text-ui text-primary-400 sm:w-56 shrink-0">{t(command.says)}</span>
-              <code className="font-mono text-ui text-primary-200 break-all flex-1">{line}</code>
-              <CopyButton label={t('home.chat.copy')} value={line} />
-            </div>
-          );
-        })}
+      <div className="flex items-start gap-3 rounded-lg bg-[var(--raised)] px-4 py-3">
+        <code className="font-mono text-ui text-primary-200 break-all flex-1 leading-relaxed">
+          {line}
+        </code>
+        <CopyButton label={t('home.chat.copy')} value={line} />
       </div>
     </>
   );

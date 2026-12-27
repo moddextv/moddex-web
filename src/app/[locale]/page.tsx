@@ -16,6 +16,9 @@ import { getStatsHistory } from '@/utils/api/moddex/public';
 import { Growth } from '@/components/Home/Growth';
 import { HeroSearch } from '@/components/Home/HeroSearch';
 import { RoleCheck } from '@/components/Home/RoleCheck';
+import { HomeShop } from '@/components/Home/HomeShop';
+import { auth } from '@/auth';
+import { getChannelConnection } from '@/utils/api/moddex/me';
 import { JsonLd, siteGraph } from '@/components/JsonLd';
 import { Metadata } from 'next';
 import { CSSProperties, FC, ReactNode } from 'react';
@@ -103,11 +106,16 @@ export default async function Home({ params }: MetaProps) {
   const t = getTranslator(locale);
   const rich = getRich(locale);
 
-  const [stats, recent, history] = await Promise.all([
+  const [stats, recent, history, session] = await Promise.all([
     getIndexStats(),
     fetchChannels('read', 5, 0),
-    getStatsHistory(30).catch(() => [])
+    getStatsHistory(30).catch(() => []),
+    auth()
   ]);
+  const viewer = session?.user?.id;
+  const connected = viewer
+    ? (await getChannelConnection(viewer).catch(() => null))?.connected === true
+    : false;
 
   return (
     <main id="main" className="flex-grow">
@@ -163,34 +171,36 @@ export default async function Home({ params }: MetaProps) {
           <RoleCheck />
         </section>
 
-        <section
-          className="enter pb-12"
-          style={{ '--i': 2 } as CSSProperties}
-          aria-labelledby="home-live"
-        >
-          <div className="panel flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
-            <div className="min-w-0">
-              <div className="flex items-center gap-3 mb-2">
-                <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
-                  <span className="absolute inset-0 rounded-full bg-mod opacity-60 motion-safe:animate-ping" />
-                  <span className="relative w-2.5 h-2.5 rounded-full bg-mod" />
-                </span>
-                <h2 id="home-live" className="text-h2">
-                  {t('home.live.title')}
-                </h2>
+        {!connected && (
+          <section
+            className="enter pb-12"
+            style={{ '--i': 2 } as CSSProperties}
+            aria-labelledby="home-live"
+          >
+            <div className="panel flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
+              <div className="min-w-0">
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
+                    <span className="absolute inset-0 rounded-full bg-mod opacity-60 motion-safe:animate-ping" />
+                    <span className="relative w-2.5 h-2.5 rounded-full bg-mod" />
+                  </span>
+                  <h2 id="home-live" className="text-h2">
+                    {t('home.live.title')}
+                  </h2>
+                </div>
+                <p className="text-read text-primary-300 max-w-[56ch]">{t('home.live.body')}</p>
               </div>
-              <p className="text-read text-primary-300 max-w-[56ch]">{t('home.live.body')}</p>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a
+                href="/api/connect/channel"
+                className="btn btn-twitch shrink-0 self-start sm:self-auto"
+              >
+                <TwitchIcon size={16} color="text-white" />
+                {t('home.live.action')}
+              </a>
             </div>
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a
-              href="/api/connect/channel"
-              className="btn btn-twitch shrink-0 self-start sm:self-auto"
-            >
-              <TwitchIcon size={16} color="text-white" />
-              {t('home.live.action')}
-            </a>
-          </div>
-        </section>
+          </section>
+        )}
 
         <section
           className="enter pb-12"
@@ -277,6 +287,10 @@ export default async function Home({ params }: MetaProps) {
 
         <section className="enter pb-12" style={{ '--i': 4 } as CSSProperties}>
           <Growth points={history} locale={locale} />
+        </section>
+
+        <section className="enter pb-12" style={{ '--i': 5 } as CSSProperties}>
+          <HomeShop locale={locale} />
         </section>
 
         {recent.items.length > 0 && (
