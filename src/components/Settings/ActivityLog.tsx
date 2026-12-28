@@ -107,7 +107,7 @@ const Entry: FC<{ rows: AuditEntry[]; names: Names; me: string; when: Formatters
         <div className="min-w-0">
           {rows.length === 1 ? (
             <p className="font-semibold break-words">
-              <AuditSentence row={worded} activity />
+              <AuditSentence row={worded} raw={first} activity />
             </p>
           ) : (
             <button

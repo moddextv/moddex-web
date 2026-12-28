@@ -13,32 +13,49 @@ type Row = Pick<AuditEntry, 'message' | 'event' | 'data'> &
 const NOT_A_BADGE = new Set(['none', 'animated', 'still']);
 
 const Named: FC<{ slug: string | null; text: string }> = ({ slug, text }) => (
-  <span className="inline-flex items-center gap-1 align-middle font-semibold whitespace-nowrap">
+  <span className="font-semibold whitespace-nowrap">
     {slug && !NOT_A_BADGE.has(slug) && (
-      <BadgeTile slug={slug} name={text} size={20} label={false} className="rounded-[3px]" />
+      <BadgeTile
+        slug={slug}
+        name={text}
+        size={20}
+        label={false}
+        className="inline-block align-[-0.3em] mr-1 rounded-[3px]"
+      />
     )}
     {text}
   </span>
 );
 
-export const AuditSentence: FC<{ row: Row; activity?: boolean }> = ({ row, activity = false }) => {
+// raw keeps the slugs when row carries display names in their place
+export const AuditSentence: FC<{ row: Row; raw?: Row; activity?: boolean; lead?: boolean }> = ({
+  row,
+  raw,
+  activity = false,
+  lead = false
+}) => {
   const { t, rich } = useI18n();
 
-  if (row.event !== 'chatBadgeSet')
-    return <>{activity ? activityText(t, row) : auditText(t, row)}</>;
+  if (row.event !== 'chatBadgeSet') {
+    return <>{activity ? activityText(t, row) : auditText(t, row, lead)}</>;
+  }
 
-  const change = chatChange(t, row.data ?? {}, activity ? '' : nameOf(row.subject));
+  const who = activity ? '' : nameOf(row.subject);
+  const words = chatChange(t, row.data ?? {}, who);
+  const slugs = chatChange(t, (raw ?? row).data ?? {}, who);
+  const doer = lead ? nameOf(row.actor ?? row.subject) : '';
   return (
     <>
+      {doer && `${doer}: `}
       {rich(
-        change.key,
+        words.key,
         {
-          from: (text) => <Named slug={change.from} text={text} />,
-          to: (text) => <Named slug={change.to} text={text} />
+          from: (text) => <Named slug={slugs.from} text={text} />,
+          to: (text) => <Named slug={slugs.to} text={text} />
         },
-        change.vars
+        words.vars
       )}
-      {!activity && change.extra && `, ${change.extra}`}
+      {!activity && words.extra && `, ${words.extra}`}
     </>
   );
 };

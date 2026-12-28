@@ -1,10 +1,10 @@
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import clsx from 'clsx';
 
 import { Empty } from '@/components/Dashboard/kit';
 import type { Translator } from '@/i18n/translate';
 import type { Member } from '@/utils/api/moddex/admin';
-import { auditText } from '@/utils/auditText';
+import { AuditSentence } from '@/components/AuditSentence';
 
 type Tone = 'money' | 'design' | 'gift' | 'admin' | 'quiet';
 
@@ -12,7 +12,7 @@ type Item = {
   key: string;
   at: string;
   tone: Tone;
-  text: string;
+  text: ReactNode;
   cents?: number;
   struck?: boolean;
   faded?: boolean;
@@ -75,7 +75,7 @@ const itemsOf = (member: Member, t: Translator): Item[] => {
         key: `a${entry.id}`,
         at: entry.createdAt ?? '',
         tone: entry.actor && entry.actor.id !== me ? ('admin' as const) : ('quiet' as const),
-        text: auditText(t, entry, Boolean(entry.actor && entry.actor.id !== me))
+        text: <AuditSentence row={entry} lead={Boolean(entry.actor && entry.actor.id !== me)} />
       })),
     ...(member.logins
       ? [
