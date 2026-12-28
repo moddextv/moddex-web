@@ -234,12 +234,15 @@ const neon = ({ neon: n }) => {
     `<filter id="tube" x="-50%" y="-50%" width="200%" height="200%">${halo(n.tube)}${halo(n.tube, true)}</filter>` +
     `<filter id="frame" x="-50%" y="-50%" width="200%" height="200%">${halo(frame)}${halo(frame, true)}</filter></defs>\n` +
     `  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>\n` +
-    `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="${frame}" stroke-width="3" filter="url(#frame)"/>\n` +
-    `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="${n.frame ? '#A1A1AA' : n.core}" stroke-width="1"/>\n` +
+    `  <rect x="6.5" y="6.5" width="115" height="115" rx="25.5" fill="none" stroke="${frame}" stroke-width="3" filter="url(#frame)"/>\n` +
+    `  <rect x="6.5" y="6.5" width="115" height="115" rx="25.5" fill="none" stroke="${n.frame ? '#A1A1AA' : n.core}" stroke-width="1"/>\n` +
     `  <g filter="url(#tube)">${mark(n.core)}</g>\n` +
     `</svg>\n`
   );
 };
+
+// flat tiles reach 4..124 like the neon tiles and the designs, so a row reads one size
+const GROW = 'translate(64 64) scale(1.153846) translate(-64 -64)';
 
 // a dark tile with the drawing in gold leaf, the founders' badge
 const GOLD_STOPS = [
@@ -252,10 +255,11 @@ const GOLD_STOPS = [
 const goldTile = (inner) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">\n` +
   `  <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">${GOLD_STOPS.map(([at, color]) => `<stop offset="${at}" stop-color="${color}"/>`).join('')}</linearGradient></defs>\n` +
+  `  <g transform="${GROW}">\n` +
   `  <rect x="12" y="12" width="104" height="104" rx="22" fill="#1C1405"/>\n` +
   `  <rect x="15" y="15" width="98" height="98" rx="19" fill="none" stroke="url(#gold)" stroke-width="3"/>\n` +
   `  ${inner}\n` +
-  `  <rect x="3" y="3" width="122" height="122" rx="26" fill="none" stroke="#B7791F" stroke-width="4" opacity="0.55"/>\n` +
+  `  </g>\n` +
   `</svg>\n`;
 
 // a neon tile whose mark may carry a colour per half, the logo's own green and pink
@@ -267,8 +271,8 @@ const tube = ({ dim, bg, frame, line, glow, ink, halo = [glow, glow] }) => {
     `  <defs><radialGradient id="bg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="${dim}"/><stop offset="1" stop-color="${bg}"/></radialGradient>` +
     `${shine('frame', frame)}${shine('a', halo[0], 3)}${shine('b', halo[1], 3)}</defs>\n` +
     `  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>\n` +
-    `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="${frame}" stroke-width="3" filter="url(#frame)"/>\n` +
-    `  <rect x="9" y="9" width="110" height="110" rx="23" fill="none" stroke="${line}" stroke-width="1"/>\n` +
+    `  <rect x="6.5" y="6.5" width="115" height="115" rx="25.5" fill="none" stroke="${frame}" stroke-width="3" filter="url(#frame)"/>\n` +
+    `  <rect x="6.5" y="6.5" width="115" height="115" rx="25.5" fill="none" stroke="${line}" stroke-width="1"/>\n` +
     `  <g transform="translate(28 28) scale(2.25)"><path d="${MARK[0]}" fill="${ink[0]}" filter="url(#a)"/><path d="${MARK[1]}" fill="${ink[1]}" filter="url(#b)"/></g>\n` +
     `</svg>\n`
   );
@@ -295,9 +299,10 @@ const svgFor = (badge, glyphName) => {
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">\n` +
+    `  <g transform="${GROW}">\n` +
     `  <rect x="12" y="12" width="104" height="104" rx="22" fill="${badge.fill}"/>\n` +
     `  ${draw(ink, badge.fill)}\n` +
-    `  <rect x="3" y="3" width="122" height="122" rx="26" fill="none" stroke="${badge.fill}" stroke-width="4" opacity="0.55"/>\n` +
+    `  </g>\n` +
     `</svg>\n`
   );
 };
