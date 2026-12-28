@@ -5,7 +5,8 @@ import { FC } from 'react';
 
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Card, Empty, Person, Pill, Stat, Stats, type Tone } from '@/components/Dashboard/kit';
-import { auditText, auditType } from '@/utils/auditText';
+import { auditType } from '@/utils/auditText';
+import { AuditSentence } from '@/components/AuditSentence';
 import { backupLate, nightlyRuns, size } from '@/utils/jobHealth';
 import type {
   AdminOverview,
@@ -142,7 +143,14 @@ const attention = (health: JobHealth | null, t: Translator): Note[] => {
   return notes;
 };
 
-const kindLabel = (t: Translator, kind: string) => t(`dash.pay.kind.${kind}`);
+const contentLabel = (t: Translator, payment: PaymentEntry) =>
+  [
+    payment.supportCents > 0 && t('dash.ov.support'),
+    payment.designCents > 0 && t('dash.ov.designs'),
+    payment.patronCents > 0 && t('dash.ov.patron')
+  ]
+    .filter(Boolean)
+    .join(' + ') || t(`dash.pay.kind.${payment.kind}`);
 
 export const Overview: FC<{
   overview: AdminOverview | null;
@@ -190,6 +198,65 @@ export const Overview: FC<{
         </Card>
       )}
 
+      {health && (
+        <div className="pb-6">
+          <Card
+            title={t('dash.ov.system')}
+            action={
+              <span className="flex flex-wrap items-center justify-end gap-2">
+                {notes.map((note) => (
+                  <LocaleLink key={note.text} href={note.href}>
+                    <Pill tone={note.tone}>{note.text}</Pill>
+                  </LocaleLink>
+                ))}
+                <LocaleLink href="/dashboard/jobs" className="btn btn-ghost">
+                  {t('dash.nav.jobs')}
+                </LocaleLink>
+              </span>
+            }
+          >
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <span className="text-micro text-primary-400 block">
+                  {t('dash.accountsIndexed')}
+                </span>
+                <span className="text-h3 tabular block">
+                  {t.number(health.snapshot.users ?? 0)}
+                </span>
+                <span className="text-micro text-primary-400">
+                  {health.snapshot.lastAt
+                    ? t('dash.readAgo', { ago: t.ago(health.snapshot.lastAt) })
+                    : t('dash.noSnapshotYet')}
+                </span>
+              </div>
+              <div>
+                <span className="text-micro text-primary-400 block">{t('dash.sweepHead')}</span>
+                <span className="text-h3 block">
+                  {health.sweepHead ? t.ago(health.sweepHead) : t('dash.never')}
+                </span>
+                <span className="text-micro text-primary-400">{t('dash.oldestNotRevisited')}</span>
+              </div>
+              <div>
+                <span className="text-micro text-primary-400 block">{t('dash.lastBackup')}</span>
+                <span className="text-h3 block">
+                  {health.backup ? t.ago(health.backup.at) : t('dash.never')}
+                </span>
+                <span className="text-micro text-primary-400">
+                  {health.backup ? size(health.backup.bytes) : t('dash.nothingWritten')}
+                </span>
+              </div>
+              <div>
+                <span className="text-micro text-primary-400 block">{t('dash.nav.channels')}</span>
+                <span className="text-h3 tabular block">
+                  {t.number(overview?.counts.channels ?? 0)}
+                </span>
+                <span className="text-micro text-primary-400">{t('dash.ov.connected')}</span>
+              </div>
+            </div>
+          </Card>
+        </div>
+      )}
+
       {overview && (
         <div className="pb-6">
           <Revenue overview={overview} t={t} />
@@ -214,7 +281,7 @@ export const Overview: FC<{
                   <Person person={payment.user} fallback={t('dash.pay.anonymous')} />
                   <span className="flex items-center gap-3 shrink-0">
                     <span className="text-micro text-primary-400 hidden sm:inline">
-                      {kindLabel(t, payment.kind)} · {payment.paidAt ? t.ago(payment.paidAt) : ''}
+                      {contentLabel(t, payment)} · {payment.paidAt ? t.ago(payment.paidAt) : ''}
                     </span>
                     <span
                       className={
@@ -246,7 +313,9 @@ export const Overview: FC<{
             <ul className="dash-list">
               {audit.map((entry) => (
                 <li key={entry.id} className="flex flex-col gap-0.5">
-                  <span className="text-ui line-clamp-2">{auditText(t, entry, true)}</span>
+                  <span className="text-ui line-clamp-2">
+                    <AuditSentence row={entry} lead />
+                  </span>
                   <span className="text-micro text-primary-400">
                     {auditType(t, entry.type)} · {entry.createdAt ? t.ago(entry.createdAt) : ''}
                   </span>
@@ -280,59 +349,6 @@ export const Overview: FC<{
           )}
         </Card>
       </div>
-
-      {health && (
-        <Card
-          title={t('dash.ov.system')}
-          action={
-            <span className="flex flex-wrap items-center justify-end gap-2">
-              {notes.map((note) => (
-                <LocaleLink key={note.text} href={note.href}>
-                  <Pill tone={note.tone}>{note.text}</Pill>
-                </LocaleLink>
-              ))}
-              <LocaleLink href="/dashboard/jobs" className="btn btn-ghost">
-                {t('dash.nav.jobs')}
-              </LocaleLink>
-            </span>
-          }
-        >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div>
-              <span className="text-micro text-primary-400 block">{t('dash.accountsIndexed')}</span>
-              <span className="text-h3 tabular block">{t.number(health.snapshot.users ?? 0)}</span>
-              <span className="text-micro text-primary-400">
-                {health.snapshot.lastAt
-                  ? t('dash.readAgo', { ago: t.ago(health.snapshot.lastAt) })
-                  : t('dash.noSnapshotYet')}
-              </span>
-            </div>
-            <div>
-              <span className="text-micro text-primary-400 block">{t('dash.sweepHead')}</span>
-              <span className="text-h3 block">
-                {health.sweepHead ? t.ago(health.sweepHead) : t('dash.never')}
-              </span>
-              <span className="text-micro text-primary-400">{t('dash.oldestNotRevisited')}</span>
-            </div>
-            <div>
-              <span className="text-micro text-primary-400 block">{t('dash.lastBackup')}</span>
-              <span className="text-h3 block">
-                {health.backup ? t.ago(health.backup.at) : t('dash.never')}
-              </span>
-              <span className="text-micro text-primary-400">
-                {health.backup ? size(health.backup.bytes) : t('dash.nothingWritten')}
-              </span>
-            </div>
-            <div>
-              <span className="text-micro text-primary-400 block">{t('dash.nav.channels')}</span>
-              <span className="text-h3 tabular block">
-                {t.number(overview?.counts.channels ?? 0)}
-              </span>
-              <span className="text-micro text-primary-400">{t('dash.ov.connected')}</span>
-            </div>
-          </div>
-        </Card>
-      )}
     </>
   );
 };
