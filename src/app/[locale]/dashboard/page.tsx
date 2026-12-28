@@ -5,6 +5,7 @@ import { Metadata } from 'next';
 
 import { auth } from '@/auth';
 import { Overview } from '@/components/Dashboard/Overview';
+import { getBadges } from '@/utils/api/moddex/public';
 import { PageHead } from '@/components/Dashboard/kit';
 import {
   fetchJobHealth,
@@ -45,12 +46,13 @@ export default async function DashboardPage({ params }: MetaProps) {
     );
   }
 
-  const [overview, health, payments, audit, members] = await Promise.all([
+  const [overview, health, payments, audit, members, catalogue] = await Promise.all([
     fetchOverview(),
     fetchJobHealth(),
     listPayments(),
     listAudit('actions'),
-    listMembers('new')
+    listMembers('new'),
+    getBadges().catch(() => [])
   ]);
 
   return (
@@ -62,6 +64,7 @@ export default async function DashboardPage({ params }: MetaProps) {
         payments={payments.ok ? payments.data.items.slice(0, 6) : []}
         audit={audit.ok ? audit.data.items.slice(0, 6) : []}
         members={members.ok ? members.data.items.slice(0, 6) : []}
+        catalogue={catalogue}
         locale={locale}
       />
     </>

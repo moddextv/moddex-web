@@ -29,6 +29,7 @@ export interface BadgeCatalogueEntry {
   saleUntil: string | null;
   visibility?: 'public' | 'private' | 'draft';
   holders: number | null;
+  wearers?: number;
   images: {
     icon: { svg: string; png: string };
     chat: ChatUrls;

@@ -639,7 +639,19 @@
       "unreadable": "無法載入總覽。",
       "vsBefore": "與前 30 天相比 {change}%",
       "revenueSplit": "近 12 個月 {year} · 累計 {total}",
-      "newMembers": "新加入成員"
+      "newMembers": "新加入成員",
+      "liveTitle": "今天的身分",
+      "liveAdded": "新增",
+      "liveRemoved": "已移除",
+      "liveEvent": "透過 EventSub 即時收到",
+      "liveFirehose": "從聊天讀取的頻道",
+      "liveSince": "自 {time} 起",
+      "endingTitle": "14 天內到期的 Patron",
+      "endingNone": "接下來 14 天沒有人到期。",
+      "endingRenews": "訂閱",
+      "shopTitle": "被配戴的設計",
+      "shopNone": "還沒有賣出任何設計。",
+      "shopWorn": "{wearers} 人配戴 · {holders} 人擁有"
     },
     "patrons": {
       "active": "有效",

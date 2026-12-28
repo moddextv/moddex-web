@@ -7,6 +7,8 @@ import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Card, Empty, Person, Pill, Stat, Stats, type Tone } from '@/components/Dashboard/kit';
 import { auditType } from '@/utils/auditText';
 import { AuditSentence } from '@/components/AuditSentence';
+import { BadgeTile } from '@/components/ChatBadgePicker';
+import type { BadgeCatalogueEntry } from '@/misc/badges';
 import { backupLate, nightlyRuns, size } from '@/utils/jobHealth';
 import type {
   AdminOverview,
@@ -152,14 +154,36 @@ const contentLabel = (t: Translator, payment: PaymentEntry) =>
     .filter(Boolean)
     .join(' + ') || t(`dash.pay.kind.${payment.kind}`);
 
+// shop designs by how many wear them, then how many own them; the animated twin counts with its still
+const worn = (catalogue: BadgeCatalogueEntry[]) => {
+  const groups = new Map<
+    string,
+    { slug: string; name: string; wearers: number; holders: number }
+  >();
+  for (const entry of catalogue) {
+    const slug = entry.staticOf ?? entry.slug;
+    const base = catalogue.find((one) => one.slug === slug) ?? entry;
+    if (base.priceCents === null) continue;
+    const group = groups.get(slug) ?? { slug, name: base.name, wearers: 0, holders: 0 };
+    group.wearers += entry.wearers ?? 0;
+    if (!entry.staticOf) group.holders = entry.holders ?? 0;
+    groups.set(slug, group);
+  }
+  return [...groups.values()]
+    .filter((group) => group.holders > 0)
+    .sort((a, b) => b.wearers - a.wearers || b.holders - a.holders)
+    .slice(0, 6);
+};
+
 export const Overview: FC<{
   overview: AdminOverview | null;
   health: JobHealth | null;
   payments: PaymentEntry[];
   audit: AuditEntry[];
   members: MemberEntry[];
+  catalogue: BadgeCatalogueEntry[];
   locale: Locale;
-}> = ({ overview, health, payments, audit, members, locale }) => {
+}> = ({ overview, health, payments, audit, members, catalogue, locale }) => {
   const t = getTranslator(locale);
   const notes = attention(health, t);
 
@@ -260,6 +284,115 @@ export const Overview: FC<{
       {overview && (
         <div className="pb-6">
           <Revenue overview={overview} t={t} />
+        </div>
+      )}
+
+      {overview && (
+        <div className="grid gap-6 lg:grid-cols-2 2xl:grid-cols-3 pb-6">
+          <Card title={t('dash.ov.liveTitle')}>
+            {overview.live ? (
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-wrap gap-x-8 gap-y-3">
+                  <div>
+                    <span className="text-micro text-primary-400 block">
+                      {t('dash.ov.liveAdded')}
+                    </span>
+                    <span className="text-h2 font-bold tabular text-mod">
+                      {t.number(overview.live.added)}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-micro text-primary-400 block">
+                      {t('dash.ov.liveRemoved')}
+                    </span>
+                    <span className="text-h2 font-bold tabular text-vip">
+                      {t.number(overview.live.removed)}
+                    </span>
+                  </div>
+                </div>
+                <ul className="dash-list">
+                  <li className="flex justify-between gap-3 text-ui">
+                    <span>{t('dash.ov.liveEvent')}</span>
+                    <span className="tabular font-bold">{t.number(overview.live.byEvent)}</span>
+                  </li>
+                  <li className="flex justify-between gap-3 text-ui">
+                    <span>{t('dash.ov.liveFirehose')}</span>
+                    <span className="tabular font-bold">
+                      {t.number(overview.live.firehoseChannels)}
+                    </span>
+                  </li>
+                </ul>
+                <span className="text-micro text-primary-400">
+                  {t('dash.ov.liveSince', { time: t.time(overview.live.since) })}
+                </span>
+              </div>
+            ) : (
+              <Empty>{t('dash.ov.unreadable')}</Empty>
+            )}
+          </Card>
+
+          <Card
+            title={t('dash.ov.endingTitle')}
+            action={
+              <LocaleLink href="/dashboard/patrons" className="btn btn-ghost">
+                {t('dash.ov.all')}
+              </LocaleLink>
+            }
+          >
+            {!overview.ending?.length ? (
+              <Empty>{t('dash.ov.endingNone')}</Empty>
+            ) : (
+              <ul className="dash-list">
+                {overview.ending.map((patron) => (
+                  <li key={patron.id} className="flex items-center justify-between gap-3">
+                    <Person person={patron} />
+                    <span className="flex items-center gap-3 shrink-0">
+                      {patron.paying && <Pill tone="good">{t('dash.ov.endingRenews')}</Pill>}
+                      <span className="text-micro text-primary-400 tabular">
+                        {t.date(patron.until)}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+
+          <Card
+            title={t('dash.ov.shopTitle')}
+            action={
+              <LocaleLink href="/dashboard/codes" className="btn btn-ghost">
+                {t('dash.ov.all')}
+              </LocaleLink>
+            }
+          >
+            {!worn(catalogue).length ? (
+              <Empty>{t('dash.ov.shopNone')}</Empty>
+            ) : (
+              <ul className="dash-list">
+                {worn(catalogue).map((design) => (
+                  <li key={design.slug} className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-3 min-w-0">
+                      <BadgeTile
+                        slug={design.slug}
+                        name={design.name}
+                        size={28}
+                        label={false}
+                        className="rounded"
+                      />
+                      <span className="text-ui font-semibold truncate">{design.name}</span>
+                    </span>
+                    <span className="text-micro text-primary-400 shrink-0">
+                      {t('dash.ov.shopWorn', {
+                        wearers: t.number(design.wearers),
+                        holders: t.number(design.holders)
+                      })}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
         </div>
       )}
 

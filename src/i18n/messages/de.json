@@ -639,7 +639,19 @@
       "unreadable": "Die Übersicht konnte nicht geladen werden.",
       "vsBefore": "{change} % gegenüber den 30 Tagen davor",
       "revenueSplit": "{year} in 12 Monaten · {total} insgesamt",
-      "newMembers": "Neu dabei"
+      "newMembers": "Neu dabei",
+      "liveTitle": "Rollen heute",
+      "liveAdded": "Neu",
+      "liveRemoved": "Weg",
+      "liveEvent": "Live über EventSub",
+      "liveFirehose": "Kanäle aus dem Chat gelesen",
+      "liveSince": "seit {time}",
+      "endingTitle": "Patrons, die in 14 Tagen auslaufen",
+      "endingNone": "In den nächsten 14 Tagen läuft niemand aus.",
+      "endingRenews": "Abo",
+      "shopTitle": "Getragene Designs",
+      "shopNone": "Noch kein Design verkauft.",
+      "shopWorn": "{wearers} tragen · {holders} besitzen"
     },
     "patrons": {
       "active": "Aktiv",

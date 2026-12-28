@@ -639,7 +639,19 @@
       "unreadable": "No se pudo cargar el resumen.",
       "vsBefore": "{change} % frente a los 30 días anteriores",
       "revenueSplit": "{year} en 12 meses · {total} en total",
-      "newMembers": "Recién llegados"
+      "newMembers": "Recién llegados",
+      "liveTitle": "Roles hoy",
+      "liveAdded": "Nuevos",
+      "liveRemoved": "Ya no",
+      "liveEvent": "En directo por EventSub",
+      "liveFirehose": "Canales leídos del chat",
+      "liveSince": "desde {time}",
+      "endingTitle": "Patrons que terminan en 14 días",
+      "endingNone": "Nadie termina en los próximos 14 días.",
+      "endingRenews": "suscripción",
+      "shopTitle": "Diseños usados",
+      "shopNone": "Aún no se ha vendido ningún diseño.",
+      "shopWorn": "{wearers} lo usan · {holders} lo tienen"
     },
     "patrons": {
       "active": "Activos",

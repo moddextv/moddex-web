@@ -220,6 +220,7 @@ type CatalogueEntry = {
   variantOf?: string;
   unlock?: number;
   holders: number;
+  wearers?: number;
   visibility?: 'public' | 'private' | 'draft';
 };
 
@@ -239,6 +240,7 @@ export const fromApi = (entry: CatalogueEntry): BadgeCatalogueEntry => {
     saleUntil: entry.sale?.until ?? null,
     visibility: entry.visibility,
     holders: entry.holders,
+    wearers: entry.wearers ?? 0,
     images: { icon: { svg: icon, png: icon.replace(/\.svg$/, '.png') }, chat }
   };
 };

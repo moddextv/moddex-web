@@ -639,7 +639,19 @@
       "unreadable": "Impossible de charger la vue d'ensemble.",
       "vsBefore": "{change} % par rapport aux 30 jours précédents",
       "revenueSplit": "{year} sur 12 mois · {total} au total",
-      "newMembers": "Nouveaux venus"
+      "newMembers": "Nouveaux venus",
+      "liveTitle": "Rôles aujourd'hui",
+      "liveAdded": "Ajoutés",
+      "liveRemoved": "Partis",
+      "liveEvent": "En direct via EventSub",
+      "liveFirehose": "Chaînes lues depuis le chat",
+      "liveSince": "depuis {time}",
+      "endingTitle": "Patrons qui finissent sous 14 jours",
+      "endingNone": "Personne ne finit dans les 14 prochains jours.",
+      "endingRenews": "abonnement",
+      "shopTitle": "Designs portés",
+      "shopNone": "Aucun design vendu pour le moment.",
+      "shopWorn": "{wearers} le portent · {holders} le possèdent"
     },
     "patrons": {
       "active": "Actifs",

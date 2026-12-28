@@ -464,6 +464,14 @@ export interface AdminOverview {
   people: { signedIn: number; new7: number; new30: number; active7: number };
   donations: { count30: number; cents30: number };
   counts: { reversed30: number; channels: number; keys: number };
+  live?: {
+    since: string;
+    added: number;
+    removed: number;
+    byEvent: number;
+    firehoseChannels: number;
+  };
+  ending?: (AdminPerson & { until: string; paying: boolean })[];
 }
 
 export const getAdminOverview = (actor: string) =>

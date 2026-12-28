@@ -639,7 +639,19 @@
       "unreadable": "The overview could not be loaded.",
       "vsBefore": "{change}% against the 30 days before",
       "revenueSplit": "{year} in 12 months · {total} all time",
-      "newMembers": "Just joined"
+      "newMembers": "Just joined",
+      "liveTitle": "Roles today",
+      "liveAdded": "Added",
+      "liveRemoved": "Gone",
+      "liveEvent": "Live from EventSub",
+      "liveFirehose": "Channels read from chat",
+      "liveSince": "since {time}",
+      "endingTitle": "Patrons ending in 14 days",
+      "endingNone": "Nobody ends in the next 14 days.",
+      "endingRenews": "subscription",
+      "shopTitle": "Designs worn",
+      "shopNone": "No design sold yet.",
+      "shopWorn": "{wearers} wearing · {holders} own"
     },
     "patrons": {
       "active": "Active",
