@@ -52,6 +52,18 @@ const glyphs = {
     `<rect x="50" y="83" width="28" height="8" rx="4"/>` +
     `</g>`,
 
+  // the bot with its face replaced by a tick: a bot somebody vouches for
+  botCheck: (ink, fill) =>
+    `<g fill="${ink}">` +
+    `<circle cx="64" cy="34" r="7"/>` +
+    `<rect x="61" y="38" width="6" height="12"/>` +
+    `<rect x="30" y="64" width="8" height="20" rx="4"/>` +
+    `<rect x="90" y="64" width="8" height="20" rx="4"/>` +
+    `<rect x="36" y="48" width="56" height="52" rx="14"/>` +
+    `</g>` +
+    `<path d="M49 75 L60 86 L80 63" fill="none" stroke="${fill}" stroke-width="10" ` +
+    `stroke-linecap="round" stroke-linejoin="round"/>`,
+
   boost: (ink) =>
     `<g fill="none" stroke="${ink}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">` +
     `<path d="M40 62 L64 40 L88 62"/><path d="M40 92 L64 70 L88 92"/></g>`,
@@ -113,6 +125,7 @@ const BADGES = [
     glyph: 'mark'
   },
   { slug: 'bot', fill: '#008585', ink: PAPER, glyph: 'robot' },
+  { slug: 'verified-bot', fill: '#008585', ink: PAPER, glyph: 'botCheck' },
   { slug: 'booster', fill: '#FF73FA', ink: INK, glyph: 'boost' },
   { slug: 'translator', fill: '#2563EB', ink: PAPER, glyph: 'globe' },
   { slug: 'verified', fill: '#0EA5E9', ink: INK, glyph: 'fingerprint' },

@@ -1417,6 +1417,7 @@
       "admin": "Admin",
       "translator": "Translator",
       "bot": "Bot",
+      "verified-bot": "Verified bot",
       "booster": "Booster",
       "staff": "Staff",
       "partner": "Partner",
@@ -1618,6 +1619,7 @@
     },
     "how": {
       "bot": "A known chat bot. The team adds them by hand, so a bot never passes for a person.",
+      "verified-bot": "A chat bot the team vouches for. Granted by hand.",
       "admin": "The people who run moddex.",
       "translator": "Brought moddex into another language.",
       "top-supporter": "Whoever has given the most, one account at a time. It moves when somebody passes you.",

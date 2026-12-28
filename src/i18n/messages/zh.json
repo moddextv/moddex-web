@@ -1417,6 +1417,7 @@
       "admin": "管理員",
       "translator": "譯者",
       "bot": "機器人",
+      "verified-bot": "已驗證機器人",
       "booster": "加成者",
       "staff": "員工",
       "partner": "合作夥伴",
@@ -1618,6 +1619,7 @@
     },
     "how": {
       "bot": "已知的聊天機器人。由團隊手動加入，讓機器人不會被當成真人。",
+      "verified-bot": "團隊擔保的聊天機器人，由人工授予。",
       "admin": "營運 moddex 的人。",
       "translator": "把 moddex 帶到另一種語言。",
       "top-supporter": "贊助最多的人，同時只有一個帳號。有人超過你時就會轉移。",
