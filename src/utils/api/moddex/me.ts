@@ -114,15 +114,25 @@ export const clearChannelConnection = (channelId: string) =>
     actor: channelId
   });
 
-export const setModeratedChannels = (
-  userId: string,
-  channels: { id: string; login: string }[],
-  complete: boolean
-) =>
-  call<{ userId: string; channels: number; revoked: number; complete: boolean }>(
-    '/v1/me/moderated-channels',
-    { authenticated: true, method: 'POST', actor: userId, body: { channels, complete } }
-  );
+const moderatedRun = <T>(userId: string, body: Record<string, unknown>) =>
+  call<T>('/v1/me/moderated-channels', {
+    authenticated: true,
+    method: 'POST',
+    actor: userId,
+    body
+  });
+
+export const startModeratedShare = (userId: string) =>
+  moderatedRun<{ running: boolean }>(userId, { run: 'start' });
+
+export const addModeratedPart = (userId: string, channels: { id: string; login: string }[]) =>
+  moderatedRun<{ channels: number }>(userId, { run: 'part', channels });
+
+export const finishModeratedShare = (userId: string, complete: boolean) =>
+  moderatedRun<{ channels: number; revoked: number; complete: boolean }>(userId, {
+    run: 'finish',
+    complete
+  });
 
 export const getMyDonations = (userId: string) =>
   call<{ userId: string; totalCents: number; top: boolean }>('/v1/me/donations', {
@@ -136,6 +146,8 @@ export const getModeratedShare = (userId: string) =>
     sharedAt: string | null;
     channels: number | null;
     complete: boolean | null;
+    running?: boolean;
+    progress?: number;
   }>('/v1/me/moderated-channels', { authenticated: true, actor: userId });
 
 export const takeGiftNotices = (userId: string) =>

@@ -52,7 +52,8 @@ export const authorizeUrl = (
 interface ConnectResult {
   userId: string;
   scopes: string[];
-  moderated: { channels: { id: string; login: string }[]; complete: boolean } | null;
+  accessToken: string;
+  canReadModerated: boolean;
 }
 
 export const exchangeCode = async (code: string): Promise<ConnectResult | null> => {
@@ -79,79 +80,106 @@ export const exchangeCode = async (code: string): Promise<ConnectResult | null> 
 
   if (typeof userId !== 'string' || !/^[0-9]{1,20}$/.test(userId)) return null;
 
-  const moderated = grant.scopes.includes(MODERATED_SCOPE)
-    ? await fetchModeratedChannels(grant.accessToken, userId)
-    : null;
-
-  return { userId, scopes: grant.scopes, moderated };
+  // the token is used for the walk and held in memory only, never stored
+  return {
+    userId,
+    scopes: grant.scopes,
+    accessToken: grant.accessToken,
+    canReadModerated: grant.scopes.includes(MODERATED_SCOPE)
+  };
 };
 
 const MODERATED_PAGE_SIZE = 100;
+const ATTEMPTS = 8;
 
-export const fetchModeratedChannels = async (
-  accessToken: string,
-  userId: string
-): Promise<{ channels: { id: string; login: string }[]; complete: boolean }> => {
-  const channels: { id: string; login: string }[] = [];
-  let cursor = '';
-  let size = MODERATED_PAGE_SIZE;
-  let reread = false;
+type Moderated = { id: string; login: string };
 
-  for (let page = 0; page < 200; page += 1) {
-    const at = cursor;
-    const before = channels.length;
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    const params = new URLSearchParams({
-      user_id: userId,
-      first: String(size)
-    });
-    if (cursor) params.set('after', cursor);
-
-    let response: Response;
-
+// a hiccup or a rate limit is waited out; only a refusal ends the walk
+const readPage = async (url: string, accessToken: string): Promise<Response | null> => {
+  for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
     try {
-      response = await fetch(`${MODERATED_CHANNELS}?${params.toString()}`, {
+      const response = await fetch(url, {
         signal: AbortSignal.timeout(15_000),
         headers: {
           Authorization: `Bearer ${accessToken}`,
           'Client-Id': serverConfig.twitch.clientId
         }
       });
-    } catch {
-      return { channels, complete: false };
-    }
 
-    if (!response.ok) return { channels, complete: false };
+      if (response.ok) return response;
+      if (response.status !== 429 && !(response.status >= 500)) return null;
+
+      // Ratelimit-Reset is a unix time in seconds
+      const reset = Number(response.headers?.get?.('ratelimit-reset')) * 1000 - Date.now();
+      await pause(
+        response.status === 429 && reset > 0 ? Math.min(reset, 60_000) : 1000 * 2 ** attempt
+      );
+    } catch {
+      await pause(1000 * 2 ** attempt);
+    }
+  }
+
+  return null;
+};
+
+// pages go to onPage as they arrive, so a list of millions is never held at once
+export const fetchModeratedChannels = async (
+  accessToken: string,
+  userId: string,
+  onPage?: (channels: Moderated[]) => Promise<void>
+): Promise<{ channels: Moderated[]; complete: boolean; count: number }> => {
+  const channels: Moderated[] = [];
+  let count = 0;
+  let cursor = '';
+  let size = MODERATED_PAGE_SIZE;
+  let reread = false;
+
+  const keep = async (entries: Moderated[]) => {
+    count += entries.length;
+    if (onPage) await onPage(entries);
+    else channels.push(...entries);
+  };
+
+  for (;;) {
+    const params = new URLSearchParams({ user_id: userId, first: String(size) });
+    if (cursor) params.set('after', cursor);
+
+    const response = await readPage(`${MODERATED_CHANNELS}?${params.toString()}`, accessToken);
+    if (!response) return { channels, complete: false, count };
 
     const body = (await response.json().catch(() => null)) as {
       data?: { broadcaster_id?: string; broadcaster_login?: string }[];
       pagination?: { cursor?: string };
     } | null;
 
-    if (!body) return { channels, complete: false };
+    if (!body) return { channels, complete: false, count };
 
-    const entries = body.data ?? [];
+    const entries = (body.data ?? [])
+      .filter((entry) => entry.broadcaster_id)
+      .map((entry) => ({ id: String(entry.broadcaster_id), login: entry.broadcaster_login ?? '' }));
 
-    for (const entry of entries) {
-      if (entry.broadcaster_id) {
-        channels.push({ id: String(entry.broadcaster_id), login: entry.broadcaster_login ?? '' });
-      }
+    const next = body.pagination?.cursor ?? '';
+
+    if (next) {
+      await keep(entries);
+      cursor = next;
+      continue;
     }
 
-    cursor = body.pagination?.cursor ?? '';
+    if (entries.length < size) {
+      await keep(entries);
+      return { channels, complete: true, count };
+    }
 
-    if (cursor) continue;
-
-    if (entries.length < size) return { channels, complete: true };
-
-    // a full page without cursor may be short: retry one narrower
-    if (reread) return { channels, complete: false };
+    // a full page without cursor may be short: read the same place again one narrower
+    if (reread) {
+      await keep(entries);
+      return { channels, complete: false, count };
+    }
 
     reread = true;
     size -= 1;
-    cursor = at;
-    channels.length = before;
   }
-
-  return { channels, complete: false };
 };

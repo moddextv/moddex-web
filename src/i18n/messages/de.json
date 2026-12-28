@@ -1332,7 +1332,8 @@
         "one": "{n} Kanal darin.",
         "other": "{n} Kanäle darin."
       },
-      "note": "Nimmt alle Kanäle auf, die du moderierst, auch kleine."
+      "note": "Nimmt alle Kanäle auf, die du moderierst, auch kleine.",
+      "reading": "Deine Liste wird von Twitch gelesen, bisher {n}."
     },
     "moderatedStatus": {
       "shared": "Danke, deine Liste ist gespeichert. Kanäle, die wir noch nicht kannten, werden in den nächsten Minuten gelesen.",

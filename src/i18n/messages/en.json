@@ -1332,7 +1332,8 @@
         "one": "{n} channel in it.",
         "other": "{n} channels in it."
       },
-      "note": "Adds every channel you mod, even small ones."
+      "note": "Adds every channel you mod, even small ones.",
+      "reading": "Reading your list from Twitch, {n} so far."
     },
     "moderatedStatus": {
       "shared": "Thanks, your list is saved. Channels we did not know yet get read within a few minutes.",

@@ -1332,7 +1332,8 @@
         "one": "{n} chaîne dedans.",
         "other": "{n} chaînes dedans."
       },
-      "note": "Ajoute toutes les chaînes que tu modères, même les petites."
+      "note": "Ajoute toutes les chaînes que tu modères, même les petites.",
+      "reading": "Lecture de ta liste sur Twitch, {n} pour l’instant."
     },
     "moderatedStatus": {
       "shared": "Merci, ta liste est enregistrée. Les chaînes que nous ne connaissions pas encore seront lues dans quelques minutes.",

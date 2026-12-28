@@ -5,6 +5,7 @@ import {
   type ActivityPage,
   clearChannelConnection,
   clearUserSocial,
+  getModeratedShare,
   createMyKey,
   getActivity,
   getMyKeys,
@@ -135,4 +136,13 @@ export async function swapMyKey(id: number): Promise<ActionResult<MintedKey>> {
 
 export async function killMyKey(id: number): Promise<ActionResult<{ revoked: boolean }>> {
   return attempt('killMyKey', async () => revokeMyKey(await requireUserId(), keyId(id)));
+}
+
+export async function moderatedShareState(): Promise<
+  ActionResult<{ running: boolean; progress: number }>
+> {
+  return attempt('moderatedShareState', async () => {
+    const share = await getModeratedShare(await requireUserId());
+    return { running: Boolean(share.running), progress: Number(share.progress ?? 0) };
+  });
 }

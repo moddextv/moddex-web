@@ -21,6 +21,7 @@ import {
   getUserChatBadges
 } from '@/utils/api/moddex/me';
 import { TwitchIcon } from '@/components/Icons';
+import { ModeratedProgress } from '@/components/Settings/ModeratedProgress';
 import { HiddenChannels } from '@/components/Settings/HiddenChannels';
 import { Patron } from '@/components/Settings/Patron';
 import { patronRenewal } from '@/utils/stripe';
@@ -89,7 +90,8 @@ export default async function SettingsPage({
     channel: channelStatus,
     moderated: sharedStatus
   } = await searchParams;
-  const sharedMessage = optional(t, sharedStatus && `settings.moderatedStatus.${sharedStatus}`);
+  const sharedKey = sharedStatus === 'sharing' ? null : sharedStatus;
+  const sharedMessage = optional(t, sharedKey && `settings.moderatedStatus.${sharedKey}`);
   const channelMessage = optional(t, channelStatus && `settings.channelStatus.${channelStatus}`);
   const discordMessage = optional(t, discordStatus && `settings.discordStatus.${discordStatus}`);
   const session = await auth();
@@ -251,7 +253,18 @@ export default async function SettingsPage({
                 </a>
               }
             >
-              {status(sharedMessage)}
+              {share?.running ? (
+                <ModeratedProgress initial={share.progress ?? 0} />
+              ) : (
+                status(
+                  sharedStatus === 'sharing'
+                    ? optional(
+                        t,
+                        `settings.moderatedStatus.${share?.complete ? 'shared' : 'partial'}`
+                      )
+                    : sharedMessage
+                )
+              )}
             </Setting>
             <Setting
               title={t('settings.live.title')}

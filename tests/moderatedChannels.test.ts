@@ -9,6 +9,7 @@ process.env.STRIPE_DONATION_PRICE = 'price_test';
 
 type Walk = typeof import('../src/utils/api/twitchConnect').fetchModeratedChannels;
 let fetchModeratedChannels: Walk;
+const source = require('node:fs').readFileSync('src/utils/api/twitchConnect.ts', 'utf8') as string;
 
 beforeAll(async () => {
   ({ fetchModeratedChannels } = await import('../src/utils/api/twitchConnect'));
@@ -104,5 +105,45 @@ describe('fetchModeratedChannels', () => {
 
     expect(result.channels).toHaveLength(0);
     expect(result.complete).toBe(false);
+  });
+
+  it('hands pages over as they arrive and holds none of them itself', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(page(100, 'c1'))
+        .mockResolvedValueOnce(page(100, 'c2'))
+        .mockResolvedValueOnce(page(3))
+    );
+    const seen: number[] = [];
+    const result = await fetchModeratedChannels('token', '1', async (entries) => {
+      seen.push(entries.length);
+    });
+    expect(seen).toEqual([100, 100, 3]);
+    expect(result.channels).toHaveLength(0);
+    expect(result.count).toBe(203);
+    expect(result.complete).toBe(true);
+  });
+
+  it('waits out a twitch hiccup instead of giving up', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce({ ok: false, status: 503, headers: new Headers() })
+        .mockResolvedValueOnce(page(5))
+    );
+    const pending = fetchModeratedChannels('token', '1');
+    await vi.runAllTimersAsync();
+    const result = await pending;
+    vi.useRealTimers();
+    expect(result.channels).toHaveLength(5);
+    expect(result.complete).toBe(true);
+  });
+
+  it('has no page limit, so a list of any length is walked to its end', () => {
+    expect(source).not.toMatch(/page < \d+/);
   });
 });

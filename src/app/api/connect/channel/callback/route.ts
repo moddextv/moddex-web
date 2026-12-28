@@ -1,8 +1,8 @@
 import { NextRequest } from 'next/server';
 import { backToSettings } from '@/utils/api/connectRedirect';
 import { auth } from '@/auth';
-import { setChannelConnection, setModeratedChannels } from '@/utils/api/moddex/me';
-import { logger } from '@/misc/Logger';
+import { setChannelConnection } from '@/utils/api/moddex/me';
+import { shareModeratedInBackground } from '@/utils/api/moderatedRun';
 import {
   REQUIRED_SCOPES,
   exchangeCode,
@@ -37,11 +37,11 @@ export async function GET(request: NextRequest) {
     if (result.userId !== twitchId) return backToSettings(flow, 'mismatch');
 
     if (sharing) {
-      if (!result.moderated) return backToSettings(flow, 'scopes');
+      if (!result.canReadModerated) return backToSettings(flow, 'scopes');
 
-      await setModeratedChannels(twitchId, result.moderated.channels, result.moderated.complete);
+      shareModeratedInBackground(result.accessToken, twitchId);
 
-      return backToSettings(flow, result.moderated.complete ? 'shared' : 'partial');
+      return backToSettings(flow, 'sharing');
     }
 
     const missing = REQUIRED_SCOPES.filter((scope) => !result.scopes.includes(scope));
@@ -49,14 +49,7 @@ export async function GET(request: NextRequest) {
 
     await setChannelConnection(twitchId, result.scopes);
 
-    if (result.moderated) {
-      try {
-        await setModeratedChannels(twitchId, result.moderated.channels, result.moderated.complete);
-      } catch (error) {
-        logger.warn(`connected ${twitchId} but could not store their moderated channels`, error);
-        return backToSettings(flow, 'connected-nosync');
-      }
-    }
+    if (result.canReadModerated) shareModeratedInBackground(result.accessToken, twitchId);
 
     return backToSettings(flow, 'connected');
   } catch {

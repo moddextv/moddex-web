@@ -1332,7 +1332,8 @@
         "one": "{n} canal en ella.",
         "other": "{n} canales en ella."
       },
-      "note": "Añade todos los canales que moderas, incluso los pequeños."
+      "note": "Añade todos los canales que moderas, incluso los pequeños.",
+      "reading": "Leyendo tu lista de Twitch, {n} hasta ahora."
     },
     "moderatedStatus": {
       "shared": "Gracias, tu lista está guardada. Los canales que aún no conocíamos se leerán en unos minutos.",
