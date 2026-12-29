@@ -42,7 +42,9 @@ export const HomeShop = async ({ locale }: { locale: Locale }) => {
             className="rounded-lg border border-[var(--line)] p-2 flex flex-col items-center gap-1.5 hover:border-[var(--line-strong)] hover:bg-[var(--raised)]"
           >
             <BadgeTile slug={one.slug} name={names[one.slug]!} size={48} animated />
-            <span className="text-micro font-semibold truncate max-w-full">{names[one.slug]}</span>
+            <span className="text-micro font-semibold text-center leading-tight line-clamp-2 max-w-full">
+              {names[one.slug]}
+            </span>
           </LocaleLink>
         ))}
       </div>

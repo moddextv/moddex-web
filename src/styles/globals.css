@@ -704,6 +704,10 @@
 			height: 56px;
 			padding: 0 8px 0 16px;
 		}
+
+		.search input::placeholder {
+			font-size: 0.875rem;
+		}
 	}
 
 	/* the same field at button height, for a form that is not the hero */
@@ -1345,8 +1349,8 @@
 			display: none;
 		}
 
-		/* vips goes, not mods: the column the board ranks by is the one to keep */
-		.cols-holders > :nth-child(3) {
+		/* only mods stays: the column the board ranks by is the one to keep */
+		.cols-holders > :nth-child(n + 3) {
 			display: none;
 		}
 

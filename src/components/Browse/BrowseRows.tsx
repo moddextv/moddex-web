@@ -63,7 +63,7 @@ export const BrowseRows: FC<{ kind: BrowseKind; items: BrowseEntry[]; locale: Lo
                 <span className="row-name text-base font-bold truncate">
                   {entry.name || entry.login}
                 </span>
-                <Badges badges={entry.badges} size={18} />
+                <Badges badges={entry.badges} size={18} className="shrink-0 flex-nowrap" />
               </span>
               <span className="block text-micro text-primary-400">
                 {t.number(entry.followers || 0)}{' '}

@@ -150,12 +150,12 @@ const YearLine: FC<{ year: string; steps: CareerStep[]; index: number; locale: L
           <span className="text-base font-bold tabular w-12 shrink-0">{year}</span>
           <span className="flex items-center gap-3 flex-wrap text-ui">
             {tally.map(([role, count]) => (
-              <span key={role} className={TONE[role].tone}>
+              <span key={role} className={clsx('whitespace-nowrap', TONE[role].tone)}>
                 {t(`career.count.${role}`, { count, n: t.number(count) })}
               </span>
             ))}
           </span>
-          <span className="career-faces ml-auto" aria-hidden="true">
+          <span className="career-faces ml-auto hidden sm:flex" aria-hidden="true">
             {biggest.map((step) => (
               <Avatar
                 key={`${step.role}-${step.channel.id}`}

@@ -45,18 +45,20 @@ const Side: FC<{
     prefetch={false}
     href={localePath(locale, `/channel/${account.login}`)}
     className={clsx(
-      'compare-side flex items-center gap-4 min-w-0',
-      align === 'right' && 'flex-row-reverse text-right'
+      'compare-side flex flex-col items-center gap-2 text-center min-w-0 sm:gap-4',
+      align === 'right' ? 'sm:flex-row-reverse sm:text-right' : 'sm:flex-row sm:text-left'
     )}
   >
     <Avatar
       src={account.avatar}
       name={account.name || account.login}
       size={64}
-      className="w-16 h-16 shrink-0"
+      className="w-12 h-12 shrink-0 sm:w-16 sm:h-16"
     />
-    <span className="min-w-0">
-      <span className="block text-h2 font-bold truncate">{account.name || account.login}</span>
+    <span className="min-w-0 max-w-full">
+      <span className="block text-lead font-bold truncate sm:text-h2">
+        {account.name || account.login}
+      </span>
       <span className="block text-ui font-mono text-primary-400 truncate">@{account.login}</span>
     </span>
   </Link>
