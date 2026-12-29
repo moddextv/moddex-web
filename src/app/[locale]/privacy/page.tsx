@@ -87,6 +87,15 @@ export default async function PrivacyPage({ params }: PageProps) {
         <Para>
           If Twitch reports an account as banned or deactivated, we mark it and stop displaying it.
         </Para>
+        <Para>
+          Some roles we notice through public chat. A chat message carries the badges its sender
+          wears, and we read those badges through public chat log services. A moderator, VIP or
+          founder badge we don&apos;t know yet makes us read that channel&apos;s list from Twitch.
+          Twitch has no such list for artists, so there we keep the badge itself: which account wore
+          it in which channel, the day we first saw it and the month we last did. The message is
+          never stored. Artists are not shown on this site yet, only moddex admins can see them. We
+          record none for an account or channel that has opted out.
+        </Para>
       </Clause>
 
       <Clause id="signing-in" title="4. Signing in and linked accounts">
@@ -163,11 +172,12 @@ export default async function PrivacyPage({ params }: PageProps) {
 
       <Clause id="not-collected" title="6. What is never collected">
         <Para>
-          Chat messages, private messages, Twitch email addresses, who follows whom, and anything
-          else that isn&apos;t publicly visible on Twitch. No Twitch token is kept: a sign-in hands
-          over an id and a name, and a channel connection leaves the grant at Twitch. There are no
-          advertising trackers on this site, nothing here follows you elsewhere, and we don&apos;t
-          sell or share data for marketing. We do count page views, which is the next section.
+          The text of chat messages, private messages, Twitch email addresses, who follows whom, and
+          anything else that isn&apos;t publicly visible on Twitch. No Twitch token is kept: a
+          sign-in hands over an id and a name, and a channel connection leaves the grant at Twitch.
+          There are no advertising trackers on this site, nothing here follows you elsewhere, and we
+          don&apos;t sell or share data for marketing. We do count page views, which is the next
+          section.
         </Para>
       </Clause>
 

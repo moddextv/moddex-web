@@ -11,7 +11,6 @@ import type { AuditEntry, AuditPage, AuditParty } from '@/utils/api/moddex/admin
 
 const VIEWS: { id: AuditView; key: string }[] = [
   { id: 'everything', key: 'dash.auditEverything' },
-  { id: 'actions', key: 'dash.auditActions' },
   { id: 'money', key: 'dash.nav.money' },
   { id: 'badges', key: 'dash.nav.badges' },
   { id: 'patron', key: 'dash.nav.patrons' },
@@ -53,7 +52,7 @@ export const AuditLog: FC<{ initial: AuditPage; user?: { id: string; name: strin
   user
 }) => {
   const t = useT();
-  const [view, setView] = useState<AuditView>(user ? 'everything' : 'actions');
+  const [view, setView] = useState<AuditView>('everything');
   const [page, setPage] = useState(initial);
   const [rows, setRows] = useState(initial.items);
   const [busy, setBusy] = useState(false);

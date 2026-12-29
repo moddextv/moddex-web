@@ -210,11 +210,22 @@
     }
   },
   "dash": {
+    "artists": {
+      "artists": "藝術家",
+      "channels": "頻道",
+      "pairs": "藝術家身分",
+      "today": "今日新增",
+      "perDay": "每日新增",
+      "top": "藝術家最多的頻道",
+      "recent": "最近發現",
+      "none": "尚未看到任何藝術家。",
+      "unreadable": "無法讀取藝術家資料。",
+      "since": "自 {date} 起"
+    },
     "accountsIndexed": "已索引帳號",
     "amount": "金額",
     "asOf": "截至 {date}",
     "auditAbout": "這件事涉及的帳號",
-    "auditActions": "操作",
     "auditDidIt": "操作者",
     "auditEmpty": "這個篩選下還沒有紀錄。",
     "auditEverything": "全部",
@@ -593,6 +604,7 @@
       "assigned": "已指派"
     },
     "nav": {
+      "artists": "藝術家",
       "audit": "稽核紀錄",
       "badges": "徽章",
       "channels": "頻道",

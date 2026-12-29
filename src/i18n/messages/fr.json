@@ -210,11 +210,22 @@
     }
   },
   "dash": {
+    "artists": {
+      "artists": "Artistes",
+      "channels": "Chaînes",
+      "pairs": "Rôles d’artiste",
+      "today": "Nouveaux aujourd’hui",
+      "perDay": "Nouveaux par jour",
+      "top": "Chaînes avec le plus d’artistes",
+      "recent": "Derniers trouvés",
+      "none": "Aucun artiste vu pour le moment.",
+      "unreadable": "Impossible de lire les artistes.",
+      "since": "depuis le {date}"
+    },
     "accountsIndexed": "Comptes indexés",
     "amount": "Montant",
     "asOf": "au {date}",
     "auditAbout": "le compte concerné",
-    "auditActions": "Actions",
     "auditDidIt": "qui l'a fait",
     "auditEmpty": "Rien d'enregistré sous ce filtre pour l'instant.",
     "auditEverything": "Tout",
@@ -593,6 +604,7 @@
       "assigned": "attribué"
     },
     "nav": {
+      "artists": "Artistes",
       "audit": "Journal d'audit",
       "badges": "Badges",
       "channels": "Chaînes",
