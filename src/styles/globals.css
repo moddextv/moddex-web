@@ -3030,6 +3030,8 @@
 }
 
 .timeline-item {
+	/* middle of the first text-ui line */
+	--mid: calc(7px + 0.875rem * 0.75);
 	position: relative;
 	display: flex;
 	align-items: baseline;
@@ -3048,17 +3050,17 @@
 }
 
 .timeline-item:first-child::before {
-	top: 14px;
+	top: var(--mid);
 }
 
 .timeline-item:last-child::before {
-	bottom: calc(100% - 14px);
+	bottom: calc(100% - var(--mid));
 }
 
 .timeline-dot {
 	position: absolute;
 	left: 0;
-	top: 11px;
+	top: calc(var(--mid) - 3.5px);
 	width: 7px;
 	height: 7px;
 	border-radius: 999px;
