@@ -1366,7 +1366,7 @@ export const Support: FC<{
                     </div>
                   </div>
                   <div
-                    className="flex flex-wrap items-center gap-1.5 mb-4"
+                    className="flex flex-wrap items-center gap-3 mb-4"
                     role="group"
                     aria-label={t('shopPage.hueLabel')}
                   >
@@ -1496,7 +1496,10 @@ export const Support: FC<{
                           </p>
                           {series && (
                             <div
-                              className="flex flex-wrap justify-center gap-1.5 mb-3"
+                              className="grid justify-center gap-1.5 mb-3"
+                              style={{
+                                gridTemplateColumns: `repeat(${Math.ceil(members.length / Math.ceil(members.length / 10))}, 20px)`
+                              }}
                               role="group"
                               aria-label={t('shopPage.hueLabel')}
                             >
