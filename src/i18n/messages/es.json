@@ -870,7 +870,10 @@
         "saleFrom": "lanzamiento",
         "saleUntil": "a la venta hasta",
         "visibility": "visibilidad",
-        "order": "orden"
+        "order": "orden",
+        "series": "serie",
+        "hues": "colores",
+        "swatch": "muestra"
       },
       "files": {
         "one": "1 archivo subido",

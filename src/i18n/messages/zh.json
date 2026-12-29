@@ -870,7 +870,10 @@
         "saleFrom": "上架",
         "saleUntil": "販售至",
         "visibility": "可見度",
-        "order": "順序"
+        "order": "順序",
+        "series": "系列",
+        "hues": "顏色",
+        "swatch": "色票"
       },
       "files": {
         "one": "{count} 個檔案",

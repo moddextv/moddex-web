@@ -870,7 +870,10 @@
         "saleFrom": "drop",
         "saleUntil": "on sale until",
         "visibility": "visibility",
-        "order": "order"
+        "order": "order",
+        "series": "series",
+        "hues": "colours",
+        "swatch": "swatch"
       },
       "files": {
         "one": "1 file",

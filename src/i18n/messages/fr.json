@@ -870,7 +870,10 @@
         "saleFrom": "sortie",
         "saleUntil": "en vente jusqu’au",
         "visibility": "visibilité",
-        "order": "ordre"
+        "order": "ordre",
+        "series": "série",
+        "hues": "couleurs",
+        "swatch": "pastille"
       },
       "files": {
         "one": "1 fichier envoyé",

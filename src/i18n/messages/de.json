@@ -870,7 +870,10 @@
         "saleFrom": "Drop",
         "saleUntil": "Verkauf bis",
         "visibility": "Sichtbarkeit",
-        "order": "Reihenfolge"
+        "order": "Reihenfolge",
+        "series": "Serie",
+        "hues": "Farben",
+        "swatch": "Farbtupfer"
       },
       "files": {
         "one": "1 Datei",
