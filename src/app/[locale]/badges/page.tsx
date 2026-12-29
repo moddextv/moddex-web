@@ -61,6 +61,21 @@ export default async function BadgesPage({ params }: PageProps) {
   const moves = (slug: string) => catalogue.some((one) => one.staticOf === slug);
   const order = (one: BadgeCatalogueEntry) => one.order ?? 0;
   const shop = shown.filter((one) => one.priceCents != null).sort((a, b) => order(a) - order(b));
+  const seriesOf = new Map<string, BadgeCatalogueEntry[]>();
+  for (const one of shop) {
+    if (!one.series) continue;
+    seriesOf.set(one.series, [...(seriesOf.get(one.series) ?? []), one]);
+  }
+  const series = [...seriesOf.values()].filter((members) => members.length > 1);
+  const singles = shop.filter((one) => !one.series || (seriesOf.get(one.series)?.length ?? 0) < 2);
+  const sharedName = (face: BadgeCatalogueEntry, members: BadgeCatalogueEntry[]) => {
+    const [first = [], ...rest] = members.map((one) => (names[one.slug] ?? one.slug).split(' '));
+    const shared = first.filter(
+      (word, i) => i < first.length - 1 && rest.every((w) => w.length > i + 1 && w[i] === word)
+    );
+    const cut = shared.findIndex((word, i) => word !== first[i]);
+    return (cut < 0 ? shared : shared.slice(0, cut)).join(' ') || (face.series ?? face.slug);
+  };
 
   const Icon: FC<{ slug: string; size: number; animate?: boolean }> = ({
     slug,
@@ -268,7 +283,56 @@ export default async function BadgesPage({ params }: PageProps) {
               index={BLOCKS.length + 1}
             >
               <ul className="grid gap-x-8 sm:grid-cols-2">
-                {shop.map((badge) => (
+                {series.map(([face, ...rest]) => {
+                  if (!face) return null;
+                  const members = [face, ...rest];
+                  const prices = new Set(members.map((one) => one.priceCents));
+
+                  return (
+                    <li
+                      key={face.slug}
+                      id={face.series ?? face.slug}
+                      className="flex items-center gap-4 border-b border-[var(--line)] py-3.5 scroll-mt-24 sm:col-span-2"
+                    >
+                      <span className="relative block shrink-0">
+                        <Icon slug={face.slug} size={64} animate />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <LocaleLink
+                          href={`/shop?item=${face.slug}`}
+                          className="text-lead font-bold hover:underline"
+                        >
+                          {sharedName(face, members)}
+                        </LocaleLink>
+                        <ul className="mt-2 flex flex-wrap gap-1.5">
+                          {members.map((one) => (
+                            <li key={one.slug} id={one.slug} className="scroll-mt-24">
+                              <LocaleLink
+                                href={`/shop?item=${one.slug}`}
+                                title={names[one.slug]}
+                                aria-label={names[one.slug]}
+                                className="block rounded-md transition-transform hover:scale-110"
+                              >
+                                <Icon slug={one.slug} size={26} />
+                              </LocaleLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <span className="ml-auto self-start whitespace-nowrap font-mono text-micro text-primary-300 tabular">
+                        {prices.size === 1
+                          ? t.money(face.priceCents!, 'USD')
+                          : t('badgePage.from', {
+                              amount: t.money(
+                                Math.min(...members.map((one) => one.priceCents!)),
+                                'USD'
+                              )
+                            })}
+                      </span>
+                    </li>
+                  );
+                })}
+                {singles.map((badge) => (
                   <li
                     key={badge.slug}
                     id={badge.slug}
