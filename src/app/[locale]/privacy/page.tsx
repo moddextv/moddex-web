@@ -80,9 +80,10 @@ export default async function PrivacyPage({ params }: PageProps) {
 
       <Clause id="source" title="3. Where it comes from">
         <Para>
-          From Twitch, through their public interfaces, and only for channels somebody has looked up
-          at least once. We don&apos;t buy data, import it from other sites, or combine it with
-          anything from elsewhere.
+          From Twitch, through their public interfaces. We read the channels somebody looks up here,
+          channels that are live, and channels we come across in the role lists of others. So a
+          channel can be on {name} without anyone having searched for it. We don&apos;t buy data.
+          The only outside source is public chat, described below.
         </Para>
         <Para>
           If Twitch reports an account as banned or deactivated, we mark it and stop displaying it.
