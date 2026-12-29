@@ -7,7 +7,7 @@ import clsx from 'clsx';
 
 const WINDOW = 2;
 
-const windowed = (page: number, last: number): number[] => {
+export const windowed = (page: number, last: number): number[] => {
   const pages = new Set<number>([1, last]);
 
   for (let n = page - WINDOW; n <= page + WINDOW; n++) {

@@ -246,7 +246,6 @@
       "nobodyConnected": "還沒有人連結頻道。這裡是空的時候 EventSub 分片仍可能正常，兩者回答的是不同問題。",
       "none": "無",
       "optedOut": "已退出",
-      "capped": "{total} 個中最新的 {shown} 個。",
       "nobodyWithdrew": "沒有人中斷連結。",
       "until": "至 {date}",
       "liveRoles": "即時",

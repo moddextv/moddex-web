@@ -2385,6 +2385,11 @@
 		border-top: 0;
 	}
 
+	/* the hover box bleeds out so the label lines up with the title and the edge */
+	.dash-card-action > .btn-ghost {
+		margin: -8px -18px -8px 0;
+	}
+
 	.dash-bars {
 		display: flex;
 		align-items: flex-end;

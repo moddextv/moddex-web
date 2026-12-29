@@ -246,7 +246,6 @@
       "nobodyConnected": "Nadie ha conectado un canal todavía. Los shards de eventsub pueden estar sanos aunque esto esté vacío. Responden a preguntas distintas.",
       "none": "ninguno",
       "optedOut": "excluido",
-      "capped": "Los {shown} más recientes de {total}.",
       "nobodyWithdrew": "Nadie se ha desconectado.",
       "until": "hasta el {date}",
       "liveRoles": "en directo",
@@ -1637,10 +1636,10 @@
       "title": "Se ven en",
       "soon": "Próximamente",
       "kinds": {
-        "client": "Cliente de chat",
-        "overlay": "Overlay",
-        "extension": "Extensión",
-        "tool": "Herramienta"
+        "client": "Clientes de chat",
+        "overlay": "Overlays",
+        "extension": "Extensiones",
+        "tool": "Herramientas"
       }
     },
     "notes": {

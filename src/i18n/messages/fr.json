@@ -246,7 +246,6 @@
       "nobodyConnected": "Personne n'a encore connecté de chaîne. Les shards eventsub peuvent être en bonne santé pendant que ceci est vide. Ils répondent à des questions différentes.",
       "none": "aucune",
       "optedOut": "retiré de l'index",
-      "capped": "Les {shown} plus récentes sur {total}.",
       "nobodyWithdrew": "Personne ne s’est déconnecté.",
       "until": "jusqu'au {date}",
       "liveRoles": "en direct",
@@ -1637,10 +1636,10 @@
       "title": "Visibles dans",
       "soon": "Bientôt",
       "kinds": {
-        "client": "Client de chat",
-        "overlay": "Overlay",
-        "extension": "Extension",
-        "tool": "Outil"
+        "client": "Clients de chat",
+        "overlay": "Overlays",
+        "extension": "Extensions",
+        "tool": "Outils"
       }
     },
     "notes": {

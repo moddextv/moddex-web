@@ -9,7 +9,7 @@ import { CHAT_CLIENTS, CLIENT_KINDS } from '@/misc/chatClients';
 import { Container } from '@/components/UI/Container';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Metadata } from 'next';
-import { CSSProperties, FC, ReactNode } from 'react';
+import { CSSProperties, FC, ReactNode, Fragment } from 'react';
 import { CopyLink, OwnMark } from '@/components/Badges/BadgeTools';
 import { outbound } from '@/misc/outbound';
 
@@ -176,45 +176,63 @@ export default async function BadgesPage({ params }: PageProps) {
             <p className="text-lead text-primary-300 max-w-prose">{t('badgePage.lead')}</p>
           </header>
 
-          <ul className="enter mt-10 flex flex-wrap items-center gap-2 border-t border-[var(--line)] pt-5">
-            <li className="text-micro text-primary-400 mr-1.5">{t('badgePage.where.title')}</li>
-            {CLIENT_KINDS.flatMap((kind) => CHAT_CLIENTS.filter((one) => one.kind === kind)).map(
-              (client) => {
-                const inner = (
-                  <>
-                    <i
-                      className={`h-[7px] w-[7px] rounded-full ${client.live ? 'bg-[var(--mod)]' : 'bg-[var(--line-strong)]'}`}
-                    />
-                    <span className={client.live ? '' : 'text-primary-400'}>{client.name}</span>
-                    <small className="text-primary-400">
-                      {client.live
-                        ? t(`badgePage.where.kinds.${client.kind}`)
-                        : t('badgePage.where.soon')}
-                    </small>
-                  </>
-                );
-                const pill =
-                  'inline-flex items-center gap-2 rounded-full border border-[var(--line)] py-1 pl-2.5 pr-3 text-micro';
+          <div className="enter mt-10 border-t border-[var(--line)] pt-5">
+            <p className="text-ui text-primary-400 pb-4">{t('badgePage.where.title')}</p>
+            <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[9rem_1fr] sm:items-center">
+              {CLIENT_KINDS.map((kind) => {
+                const clients = CHAT_CLIENTS.filter((one) => one.kind === kind);
+                if (!clients.length) return null;
 
                 return (
-                  <li key={client.key}>
-                    {client.url ? (
-                      <a
-                        href={outbound(client.url)}
-                        target="_blank"
-                        rel="noopener"
-                        className={`${pill} transition-colors hover:border-[var(--line-strong)]`}
-                      >
-                        {inner}
-                      </a>
-                    ) : (
-                      <span className={pill}>{inner}</span>
-                    )}
-                  </li>
+                  <Fragment key={kind}>
+                    <dt className="text-micro text-primary-400">
+                      {t(`badgePage.where.kinds.${kind}`)}
+                    </dt>
+                    <dd>
+                      <ul className="flex flex-wrap gap-2.5">
+                        {clients.map((client) => {
+                          const inner = (
+                            <>
+                              <i
+                                className={`h-2 w-2 rounded-full ${client.live ? 'bg-[var(--mod)]' : 'bg-[var(--line-strong)]'}`}
+                              />
+                              <span className={client.live ? 'font-bold' : 'text-primary-400'}>
+                                {client.name}
+                              </span>
+                              {!client.live && (
+                                <small className="text-micro text-primary-400">
+                                  {t('badgePage.where.soon')}
+                                </small>
+                              )}
+                            </>
+                          );
+                          const pill =
+                            'inline-flex items-center gap-2 rounded-full border border-[var(--line)] py-2 pl-3.5 pr-4 text-ui';
+
+                          return (
+                            <li key={client.key}>
+                              {client.url ? (
+                                <a
+                                  href={outbound(client.url)}
+                                  target="_blank"
+                                  rel="noopener"
+                                  className={`${pill} transition-colors hover:border-[var(--line-strong)]`}
+                                >
+                                  {inner}
+                                </a>
+                              ) : (
+                                <span className={pill}>{inner}</span>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </dd>
+                  </Fragment>
                 );
-              }
-            )}
-          </ul>
+              })}
+            </dl>
+          </div>
 
           {BLOCKS.map((block, index) => {
             const listed = shown

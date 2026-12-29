@@ -246,7 +246,6 @@
       "nobodyConnected": "Bisher hat niemand einen Kanal verbunden. Die EventSub-Shards können in Ordnung sein, während hier nichts steht. Sie beantworten verschiedene Fragen.",
       "none": "keine",
       "optedOut": "ausgetragen",
-      "capped": "Die {shown} neuesten von {total}.",
       "nobodyWithdrew": "Niemand hat getrennt.",
       "until": "bis {date}",
       "liveRoles": "live",
@@ -1637,10 +1636,10 @@
       "title": "Zu sehen in",
       "soon": "Bald",
       "kinds": {
-        "client": "Chat-Client",
-        "overlay": "Overlay",
-        "extension": "Erweiterung",
-        "tool": "Tool"
+        "client": "Chat-Clients",
+        "overlay": "Overlays",
+        "extension": "Erweiterungen",
+        "tool": "Tools"
       }
     },
     "notes": {

@@ -114,11 +114,15 @@ export async function listAudit(
   });
 }
 
-export async function listConnections(): Promise<ActionResult<ChannelConnections>> {
+export async function listConnections(
+  view: 'live' | 'withdrawn',
+  page: number
+): Promise<ActionResult<ChannelConnections>> {
   return attempt('listConnections', async () => {
     const { userId } = await admin();
+    const safe = Number.isInteger(page) && page >= 1 && page <= 10_000 ? page : 1;
 
-    return getConnections(userId);
+    return getConnections(userId, view === 'withdrawn' ? 'withdrawn' : 'live', safe);
   });
 }
 

@@ -136,10 +136,18 @@ interface ChannelConnection {
 export interface ChannelConnections {
   items: ChannelConnection[];
   total: number;
+  limit: number;
+  offset: number;
+  counts: { live: number; withdrawn: number; shared: number };
 }
 
-export const getConnections = (actor: string) =>
-  call<ChannelConnections>('/v1/admin/connections', { authenticated: true, actor });
+export const CONNECTIONS_PAGE = 50;
+
+export const getConnections = (actor: string, view: 'live' | 'withdrawn', page: number) =>
+  call<ChannelConnections>(
+    `/v1/admin/connections?view=${view}&limit=${CONNECTIONS_PAGE}&offset=${(page - 1) * CONNECTIONS_PAGE}`,
+    { authenticated: true, actor }
+  );
 
 interface JobStatus {
   lastAt: string | null;

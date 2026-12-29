@@ -14,19 +14,10 @@ export const Connections: FC<{
 }> = ({ connections, view, eventsub = null, locale }) => {
   const t = getTranslator(locale);
   const subscribed = (eventsub?.enabledShards ?? 0) > 0;
-  const items = connections.items.filter((connection) =>
-    view === 'live' ? !connection.revokedAt : connection.revokedAt
-  );
-  const capped = connections.total > connections.items.length;
+  const items = connections.items;
 
   return (
-    <Card
-      blurb={
-        capped
-          ? t('dash.conn.capped', { shown: connections.items.length, total: connections.total })
-          : undefined
-      }
-    >
+    <Card>
       {items.length === 0 ? (
         <Empty>
           {view === 'live' ? t('dash.conn.nobodyConnected') : t('dash.conn.nobodyWithdrew')}

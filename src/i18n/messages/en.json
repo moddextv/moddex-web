@@ -246,7 +246,6 @@
       "nobodyConnected": "Nobody has connected a channel yet. The eventsub shards can be healthy while this is empty. They answer different questions.",
       "none": "none",
       "optedOut": "opted out",
-      "capped": "The {shown} newest of {total}.",
       "nobodyWithdrew": "Nobody has disconnected.",
       "until": "until {date}",
       "liveRoles": "live",
@@ -1637,10 +1636,10 @@
       "title": "Seen in",
       "soon": "Coming",
       "kinds": {
-        "client": "Chat client",
-        "overlay": "Overlay",
-        "extension": "Extension",
-        "tool": "Tool"
+        "client": "Chat clients",
+        "overlay": "Overlays",
+        "extension": "Extensions",
+        "tool": "Tools"
       }
     },
     "notes": {

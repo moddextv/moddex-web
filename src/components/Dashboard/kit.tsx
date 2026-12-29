@@ -2,6 +2,7 @@ import { FC, ReactNode } from 'react';
 import clsx from 'clsx';
 
 import { Avatar } from '@/components/UI/Avatar';
+import { windowed } from '@/components/Browse/BrowsePager';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import type { AdminPerson } from '@/utils/api/moddex/admin';
 
@@ -82,7 +83,7 @@ export const Card: FC<{
           {title && <h2 className="text-h3 font-bold">{title}</h2>}
           {blurb && <p className="text-ui text-primary-400 pt-0.5 max-w-prose">{blurb}</p>}
         </div>
-        {action}
+        {action && <div className="dash-card-action">{action}</div>}
       </div>
     )}
     {children}
@@ -145,3 +146,47 @@ export const Views: FC<{
     ))}
   </div>
 );
+
+export const Pager: FC<{
+  href: (page: number) => string;
+  page: number;
+  last: number;
+  labels: { nav: string; previous: string; next: string };
+}> = ({ href, page, last, labels }) => {
+  if (last < 2) return null;
+  const numbers = windowed(page, last);
+
+  return (
+    <nav className="flex items-center justify-center gap-2 flex-wrap pt-6" aria-label={labels.nav}>
+      {page > 1 && (
+        <LocaleLink href={href(page - 1)} rel="prev" className="btn btn-soft">
+          {labels.previous}
+        </LocaleLink>
+      )}
+      {numbers.map((number, index) => (
+        <span key={number} className="flex items-center gap-2">
+          {index > 0 && numbers[index - 1] !== number - 1 && (
+            <span className="text-ui text-primary-400" aria-hidden="true">
+              …
+            </span>
+          )}
+          <LocaleLink
+            href={href(number)}
+            aria-current={number === page ? 'page' : undefined}
+            className={clsx(
+              'chip tabular',
+              number === page && 'text-primary-100 font-bold pointer-events-none'
+            )}
+          >
+            {number}
+          </LocaleLink>
+        </span>
+      ))}
+      {page < last && (
+        <LocaleLink href={href(page + 1)} rel="next" className="btn btn-soft">
+          {labels.next}
+        </LocaleLink>
+      )}
+    </nav>
+  );
+};

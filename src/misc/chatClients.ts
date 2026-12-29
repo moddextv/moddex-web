@@ -1,5 +1,5 @@
 // where moddex badges show; reads are the client names /v1/admin/usage reports
-export const CLIENT_KINDS = ['client', 'overlay', 'tool', 'extension'] as const;
+export const CLIENT_KINDS = ['client', 'extension', 'overlay', 'tool'] as const;
 export type ClientKind = (typeof CLIENT_KINDS)[number];
 
 export interface ChatClient {
@@ -29,6 +29,22 @@ export const CHAT_CLIENTS: ChatClient[] = [
     reads: ['cyex-deck', 'cyex.tv']
   },
   {
+    key: 'solrino',
+    name: 'Solrino',
+    kind: 'client',
+    url: 'https://solrino.solrino-badge-server.workers.dev',
+    live: true,
+    reads: ['solrino', 'solrino.solrino-badge-server.workers.dev']
+  },
+  {
+    key: 'satorino',
+    name: 'Satorino',
+    kind: 'client',
+    url: 'https://satorino.satos.cc',
+    live: false,
+    reads: ['satorino', 'satorino.satos.cc']
+  },
+  {
     key: 'flosschat',
     name: 'FlossChat',
     kind: 'overlay',
@@ -36,7 +52,14 @@ export const CHAT_CLIENTS: ChatClient[] = [
     live: true,
     reads: ['flosschat.app', 'gxufy.com']
   },
-  { key: 'bchat', name: 'bChat', kind: 'overlay', live: false, reads: ['bchat-4uz.pages.dev'] },
+  {
+    key: 'bchat',
+    name: 'bChat',
+    kind: 'overlay',
+    url: 'https://bchat.itsbr0dyy.dev',
+    live: false,
+    reads: ['bchat-4uz.pages.dev', 'bchat.itsbr0dyy.dev']
+  },
   {
     key: 'vanity',
     name: 'Vanity Tester',
@@ -45,7 +68,22 @@ export const CHAT_CLIENTS: ChatClient[] = [
     live: true,
     reads: ['vanity tester', 'vanity.chat', 'vanity.zonian.dev']
   },
-  { key: 'ffz', name: 'FrankerFaceZ', kind: 'extension', live: false, reads: [] }
+  {
+    key: 'badgehq',
+    name: 'BadgeHQ',
+    kind: 'extension',
+    url: 'https://badgehq.xyz',
+    live: true,
+    reads: ['badgehq.xyz']
+  },
+  {
+    key: 'ffz',
+    name: 'FrankerFaceZ',
+    kind: 'extension',
+    url: 'https://www.frankerfacez.com',
+    live: false,
+    reads: []
+  }
 ];
 
 // named in /dashboard/api only, never on /badges
