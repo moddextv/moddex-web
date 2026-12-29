@@ -977,14 +977,6 @@
     "yourData": "Tus datos"
   },
   "home": {
-    "accountCard": {
-      "body": "Todos los canales indexados donde una cuenta tiene un rol. Esa es la dirección que Twitch no te enseña.",
-      "title": "Buscar una cuenta"
-    },
-    "channelCard": {
-      "body": "Quién es mod, VIP y fundador en un canal, y desde cuándo. Busca uno por primera vez y lo añades al índice.",
-      "title": "Buscar un canal"
-    },
     "chat": {
       "body": "La api responde con un número a secas. Redacta tú el mensaje, en Nightbot, StreamElements o Fossabot.",
       "copy": "Copiar",
@@ -1005,9 +997,6 @@
       }
     },
     "growth": {
-      "notMeasured": "aún sin medir",
-      "nothingToCompare": "aún no hay con qué comparar",
-      "oneDay": "un día hasta ahora",
       "overLastDays": {
         "one": "en el último día",
         "other": "en los últimos {count} días"
@@ -1125,7 +1114,6 @@
     "nothingMatches": "Nada coincide con \"{query}\".",
     "nothingMatchesFilters": "Nada coincide con los filtros.",
     "ofTotal": "de {total}",
-    "overTime": "A lo largo del tiempo",
     "pagination": "Paginación",
     "readingIndex": "leyendo el índice",
     "readingIndexLong": "Leyendo el índice…",
@@ -1239,10 +1227,9 @@
     "rank": "#{rank} de {of}",
     "rankTitle": "Puesto por roles, contado una vez por noche",
     "refresh": "Actualizar",
-    "refreshChannel": "Volver a leer este canal de Twitch",
-    "refreshProfile": "Volver a leer este perfil de Twitch",
     "rolesRead": "roles leídos",
-    "shareCard": "Compartir la tarjeta del perfil"
+    "shareCard": "Compartir la tarjeta del perfil",
+    "more": "Más"
   },
   "roleCheck": {
     "accountLogin": "Usuario de la cuenta",

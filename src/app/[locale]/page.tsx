@@ -3,7 +3,7 @@ import { getRich, getTranslator } from '@/i18n/dictionary';
 import { pageMetadata } from '@/misc/metadata';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { OptOutEffect, OptOutReversible } from '@/components/OptOutPromise';
-import { ArrowRightIcon, TwitchIcon } from '@/components/Icons';
+import { TwitchIcon } from '@/components/Icons';
 import { BrowseRows } from '@/components/Browse/BrowseRows';
 import { Container } from '@/components/UI/Container';
 import { Mark } from '@/components/UI/Mark';
@@ -24,50 +24,6 @@ import { Metadata } from 'next';
 import { CSSProperties, FC, ReactNode } from 'react';
 
 export const dynamic = 'force-dynamic';
-
-const Direction: FC<{
-  href: string;
-  corner: string;
-  tone: string;
-  hover: string;
-  title: string;
-  example: string;
-  children: string;
-}> = ({ href, corner, tone, hover, title, example, children }) => (
-  <LocaleLink
-    href={href}
-    className="panel group hover:bg-primary-700/25 transition-colors flex flex-col h-full"
-  >
-    <div className="flex items-center gap-3 mb-3">
-      <span aria-hidden="true" className={`corner ${corner} ${tone}`} />
-      <h2 className="text-h2">{title}</h2>
-    </div>
-    <p className="text-read text-primary-300 max-w-[42ch] mb-5">{children}</p>
-    <span
-      className={`mt-auto inline-flex items-center gap-2 text-ui font-mono text-primary-200 transition-colors ${hover}`}
-    >
-      {example}
-      <ArrowRightIcon size={14} />
-    </span>
-  </LocaleLink>
-);
-
-const Count: FC<{
-  label: string;
-  corner: string;
-  tone: string;
-  value: number;
-}> = ({ label, corner, tone, value }) => (
-  <div>
-    <p className="flex items-center gap-2.5 text-ui text-primary-400 mb-2">
-      <span className={`corner ${corner} ${tone}`} aria-hidden="true" />
-      {label}
-    </p>
-    <p className={`text-[clamp(1.625rem,2.4vw,2.125rem)] font-bold leading-none tabular ${tone}`}>
-      <CountUp value={value} />
-    </p>
-  </div>
-);
 
 const Live: FC<{ title: string; href: string; link: string; children: ReactNode }> = ({
   title,
@@ -141,36 +97,6 @@ export default async function Home({ params }: MetaProps) {
           <HeroSearch />
         </section>
 
-        <section
-          className="enter grid gap-5 md:grid-cols-2 pb-12"
-          style={{ '--i': 1 } as CSSProperties}
-        >
-          <Direction
-            href="/channel"
-            corner="corner-tl"
-            tone="text-mod"
-            hover="group-hover:text-mod"
-            title={t('home.channelCard.title')}
-            example={`${config.brand.domain}/c/forsen`}
-          >
-            {t('home.channelCard.body')}
-          </Direction>
-
-          <Direction
-            href="/user"
-            corner="corner-br"
-            tone="text-vip"
-            hover="group-hover:text-vip"
-            title={t('home.accountCard.title')}
-            example={`${config.brand.domain}/u/nymn`}
-          >
-            {t('home.accountCard.body')}
-          </Direction>
-        </section>
-        <section className="enter pb-12" style={{ '--i': 2 } as CSSProperties}>
-          <RoleCheck />
-        </section>
-
         {!connected && (
           <section
             className="enter pb-12"
@@ -207,9 +133,49 @@ export default async function Home({ params }: MetaProps) {
           </section>
         )}
 
+        <section className="enter pb-12" style={{ '--i': 2 } as CSSProperties}>
+          <Growth points={history} totals={stats} locale={locale} label={t('home.stats.label')}>
+            {rich(
+              'home.stats.across',
+              {
+                channels: () => (
+                  <span className="text-primary-100 font-bold tabular">
+                    <CountUp value={stats.channels} />
+                  </span>
+                ),
+                accounts: () => (
+                  <span className="text-primary-100 font-bold tabular">
+                    <CountUp value={stats.users} />
+                  </span>
+                )
+              },
+              {
+                channels: t.number(stats.channels),
+                accounts: t.number(stats.users)
+              }
+            )}
+          </Growth>
+        </section>
+
+        <section className="enter pb-12" style={{ '--i': 3 } as CSSProperties}>
+          <HomeShop locale={locale} />
+        </section>
+
+        {recent.items.length > 0 && (
+          <section className="enter pb-12" style={{ '--i': 5 } as CSSProperties}>
+            <Live title={t('home.recent.title')} href="/channel" link={t('home.recent.link')}>
+              <BrowseRows kind="channel" items={recent.items} locale={locale} />
+            </Live>
+          </section>
+        )}
+
+        <section className="enter pb-12" style={{ '--i': 5 } as CSSProperties}>
+          <RoleCheck />
+        </section>
+
         <section
           className="enter pb-12"
-          style={{ '--i': 3 } as CSSProperties}
+          style={{ '--i': 5 } as CSSProperties}
           aria-labelledby="home-chat"
         >
           <div className="panel">
@@ -237,74 +203,6 @@ export default async function Home({ params }: MetaProps) {
             </p>
           </div>
         </section>
-
-        <section
-          className="enter pb-14"
-          style={{ '--i': 3 } as CSSProperties}
-          aria-label={t('home.stats.label')}
-        >
-          <div className="flex flex-wrap items-end gap-x-12 gap-y-7">
-            <Count
-              label={t('home.stats.mods')}
-              corner="corner-tl"
-              tone="text-mod"
-              value={stats.mods}
-            />
-            <Count
-              label={t('home.stats.vips')}
-              corner="corner-br"
-              tone="text-vip"
-              value={stats.vips}
-            />
-
-            {stats.founders && (
-              <Count
-                label={t('home.stats.founders')}
-                corner="corner-bl"
-                tone="text-founder"
-                value={stats.founders}
-              />
-            )}
-
-            <p className="text-read text-primary-400 max-w-[30ch] leading-relaxed">
-              {rich(
-                'home.stats.across',
-                {
-                  channels: () => (
-                    <span className="text-primary-100 font-bold tabular">
-                      <CountUp value={stats.channels} />
-                    </span>
-                  ),
-                  accounts: () => (
-                    <span className="text-primary-100 font-bold tabular">
-                      <CountUp value={stats.users} />
-                    </span>
-                  )
-                },
-                {
-                  channels: t.number(stats.channels),
-                  accounts: t.number(stats.users)
-                }
-              )}
-            </p>
-          </div>
-        </section>
-
-        <section className="enter pb-12" style={{ '--i': 4 } as CSSProperties}>
-          <Growth points={history} locale={locale} />
-        </section>
-
-        <section className="enter pb-12" style={{ '--i': 5 } as CSSProperties}>
-          <HomeShop locale={locale} />
-        </section>
-
-        {recent.items.length > 0 && (
-          <section className="enter pb-12" style={{ '--i': 5 } as CSSProperties}>
-            <Live title={t('home.recent.title')} href="/channel" link={t('home.recent.link')}>
-              <BrowseRows kind="channel" items={recent.items} locale={locale} />
-            </Live>
-          </section>
-        )}
 
         <section className="enter pb-4" style={{ '--i': 6 } as CSSProperties}>
           <div className="panel flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">

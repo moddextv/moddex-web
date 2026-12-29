@@ -12,8 +12,10 @@ export const HomeShop = async ({ locale }: { locale: Locale }) => {
   const t = getTranslator(locale);
   const catalogue = await getBadges().catch(() => []);
   const now = Date.now();
-  const forSale = catalogue
-    .filter((entry) => entry.priceCents !== null && !entry.staticOf && onSale(entry, now))
+  const buyable = catalogue.filter(
+    (entry) => entry.priceCents !== null && !entry.staticOf && onSale(entry, now)
+  );
+  const forSale = [...buyable]
     .sort((a, b) => (b.order ?? 0) - (a.order ?? 0))
     .filter(
       (entry, index, all) =>
@@ -45,7 +47,7 @@ export const HomeShop = async ({ locale }: { locale: Locale }) => {
         ))}
       </div>
       <p className="text-ui text-primary-400 mt-3">
-        {t('shopPage.teaser', { count: forSale.length })}
+        {t('shopPage.teaser', { count: buyable.length })}
       </p>
     </div>
   );

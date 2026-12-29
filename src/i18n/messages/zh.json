@@ -977,14 +977,6 @@
     "yourData": "你的資料"
   },
   "home": {
-    "accountCard": {
-      "body": "一個帳號擁有身分的每個已索引頻道。這是 Twitch 不會給你看的方向。",
-      "title": "查一個帳號"
-    },
-    "channelCard": {
-      "body": "一個頻道裡誰是版主、VIP 和創始人，以及從什麼時候開始。第一次搜尋，就把它加進索引。",
-      "title": "查一個頻道"
-    },
     "chat": {
       "body": "API 只回傳一個數字。句子由你自己寫，在 Nightbot、StreamElements 或 Fossabot 裡。",
       "copy": "複製",
@@ -1005,9 +997,6 @@
       }
     },
     "growth": {
-      "notMeasured": "尚未測量",
-      "nothingToCompare": "還沒有可比較的資料",
-      "oneDay": "目前只有一天",
       "overLastDays": {
         "one": "最近一天",
         "other": "最近 {count} 天"
@@ -1125,7 +1114,6 @@
     "nothingMatches": "這裡沒有符合「{query}」的內容。",
     "nothingMatchesFilters": "這裡沒有符合篩選的內容。",
     "ofTotal": "共 {total} 個",
-    "overTime": "隨時間變化",
     "pagination": "分頁",
     "readingIndex": "讀取索引中",
     "readingIndexLong": "正在讀取索引…",
@@ -1239,10 +1227,9 @@
     "rank": "第 {rank} 名，共 {of}",
     "rankTitle": "依持有身分數排名，每晚計算一次",
     "refresh": "重新整理",
-    "refreshChannel": "從 Twitch 重新讀取這個頻道",
-    "refreshProfile": "從 Twitch 重新讀取這個個人頁",
     "rolesRead": "身分讀取於",
-    "shareCard": "分享個人檔案卡片"
+    "shareCard": "分享個人檔案卡片",
+    "more": "更多"
   },
   "roleCheck": {
     "accountLogin": "帳號登入名稱",

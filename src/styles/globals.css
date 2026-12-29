@@ -132,6 +132,8 @@
 	html {
 		scroll-behavior: smooth;
 		scrollbar-gutter: stable;
+		/* react-aria hides the root scrollbar while a menu is open */
+		overflow-y: scroll !important;
 	}
 
 	h1,

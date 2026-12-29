@@ -977,14 +977,6 @@
     "yourData": "Your data"
   },
   "home": {
-    "accountCard": {
-      "body": "Every indexed channel where one account holds a role. That's the direction Twitch won't show you.",
-      "title": "Look up an account"
-    },
-    "channelCard": {
-      "body": "Who holds mod, vip and founder in a channel, and since when. Search one for the first time and you add it to the index.",
-      "title": "Look up a channel"
-    },
     "chat": {
       "body": "The api answers a bare number. Phrase the message yourself, in Nightbot, StreamElements or Fossabot.",
       "copy": "Copy",
@@ -1005,9 +997,6 @@
       }
     },
     "growth": {
-      "notMeasured": "not measured yet",
-      "nothingToCompare": "nothing to compare yet",
-      "oneDay": "one day so far",
       "overLastDays": {
         "one": "over the last day",
         "other": "over the last {count} days"
@@ -1125,7 +1114,6 @@
     "nothingMatches": "Nothing here matches \"{query}\".",
     "nothingMatchesFilters": "Nothing here matches the filters.",
     "ofTotal": "of {total}",
-    "overTime": "Over time",
     "pagination": "Pagination",
     "readingIndex": "reading the index",
     "readingIndexLong": "Reading the index…",
@@ -1239,10 +1227,9 @@
     "rank": "#{rank} of {of}",
     "rankTitle": "Place by roles held, counted once a night",
     "refresh": "Refresh",
-    "refreshChannel": "Read this channel again from Twitch",
-    "refreshProfile": "Read this profile again from Twitch",
     "rolesRead": "roles read",
-    "shareCard": "Share profile card"
+    "shareCard": "Share profile card",
+    "more": "More"
   },
   "roleCheck": {
     "accountLogin": "Account login",

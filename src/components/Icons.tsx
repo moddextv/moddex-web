@@ -179,6 +179,37 @@ export const HeartIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
   </svg>
 );
 
+export const CompareIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className={color}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path stroke="currentColor" d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" />
+  </svg>
+);
+
+export const MoreIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className={color}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
+    <circle cx="5.5" cy="12" r="1.6" />
+    <circle cx="12" cy="12" r="1.6" />
+    <circle cx="18.5" cy="12" r="1.6" />
+  </svg>
+);
+
 export const GiftIcon: FC<SvgIconProps> = ({ size = 32, color = '' }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"

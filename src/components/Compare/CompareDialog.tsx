@@ -1,0 +1,60 @@
+'use client';
+
+import { useI18n } from '@/i18n/context';
+import { FC, MouseEvent, useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
+import { SearchBox } from '@/components/Search/SearchBox';
+
+export const CompareDialog: FC<{ login: string; open: boolean; onClose: () => void }> = ({
+  login,
+  open,
+  onClose
+}) => {
+  const { t, path } = useI18n();
+  const router = useRouter();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const node = dialog.current;
+    if (!node) return;
+
+    if (open && !node.open) {
+      node.showModal();
+      input.current?.focus();
+    }
+
+    if (!open && node.open) node.close();
+  }, [open]);
+
+  const onBackdrop = (event: MouseEvent<HTMLDialogElement>) => {
+    if (event.target === dialog.current) onClose();
+  };
+
+  const compare = (other: string) => {
+    onClose();
+    router.push(path(`/compare/${login}/${other.toLowerCase()}`));
+  };
+
+  return (
+    <dialog
+      ref={dialog}
+      className="dialog quick-search"
+      aria-label={t('compare.pick', { login })}
+      onClose={onClose}
+      onClick={onBackdrop}
+    >
+      {open && (
+        <div className="p-4">
+          <p className="text-ui text-primary-400 mb-3">{t('compare.pick', { login })}</p>
+          <SearchBox
+            scope="channel"
+            inputRef={input}
+            label={t('compare.pick', { login })}
+            onPick={compare}
+          />
+        </div>
+      )}
+    </dialog>
+  );
+};

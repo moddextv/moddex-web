@@ -6,10 +6,8 @@ import { User } from '@/misc/account';
 import { displayBio } from '@/utils/text';
 import { Avatar } from '@/components/UI/Avatar';
 import { FC, useEffect } from 'react';
-import { DiscordIcon, ReloadIcon, TwitchIcon } from '@/components/Icons';
-import { CopyButton } from '@/components/UI/CopyButton';
-import { ShareCard } from '@/components/User/ShareCard';
-import { CompareButton } from '@/components/Compare/CompareButton';
+import { DiscordIcon, TwitchIcon } from '@/components/Icons';
+import { ProfileMore } from '@/components/User/ProfileMore';
 import { UserProfileLoading } from '@/components/User/UserProfileLoading';
 import { useUserProfileData } from '@/hooks/useUserProfileData';
 import { useRouter } from 'next/navigation';
@@ -161,8 +159,6 @@ export const UserProfile: FC<{ user: User; isUser?: boolean }> = ({ user, isUser
         </div>
 
         <div className="profile-actions flex items-center gap-2 flex-wrap">
-          {!isUser && <CompareButton login={login} />}
-
           <a
             href={`https://twitch.tv/${login}`}
             target="_blank"
@@ -187,26 +183,12 @@ export const UserProfile: FC<{ user: User; isUser?: boolean }> = ({ user, isUser
             </a>
           )}
 
-          <CopyButton
-            label={t('profile.copyShortUrl')}
-            value={`${config.brand.url}/${isUser ? 'u' : 'c'}/${login}`}
-          />
-
-          <ShareCard
+          <ProfileMore
             login={login}
             isUser={!!isUser}
             url={`${config.brand.url}/${isUser ? 'u' : 'c'}/${login}`}
+            onRefresh={() => reloadUserProfile(login, true, true)}
           />
-
-          <button
-            type="button"
-            title={isUser ? t('profile.refreshProfile') : t('profile.refreshChannel')}
-            aria-label={t('profile.refresh')}
-            className="btn btn-soft w-10 p-0"
-            onClick={() => reloadUserProfile(login, true, true)}
-          >
-            <ReloadIcon size={16} />
-          </button>
         </div>
       </div>
 

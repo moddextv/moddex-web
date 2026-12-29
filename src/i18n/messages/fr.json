@@ -977,14 +977,6 @@
     "yourData": "Tes données"
   },
   "home": {
-    "accountCard": {
-      "body": "Toutes les chaînes indexées où un compte détient un rôle. C'est la direction que Twitch ne te montre pas.",
-      "title": "Chercher un compte"
-    },
-    "channelCard": {
-      "body": "Qui est mod, vip et fondateur dans une chaîne, et depuis quand. Cherche-en une pour la première fois et tu l'ajoutes à l'index.",
-      "title": "Chercher une chaîne"
-    },
     "chat": {
       "body": "L'API répond par un simple nombre. La phrase, tu l'écris toi-même, dans Nightbot, StreamElements ou Fossabot.",
       "copy": "Copier",
@@ -1005,9 +997,6 @@
       }
     },
     "growth": {
-      "notMeasured": "pas encore mesuré",
-      "nothingToCompare": "rien à comparer pour l'instant",
-      "oneDay": "un jour jusqu'ici",
       "overLastDays": {
         "one": "sur le dernier jour",
         "other": "sur les {count} derniers jours"
@@ -1125,7 +1114,6 @@
     "nothingMatches": "Rien ici ne correspond à « {query} ».",
     "nothingMatchesFilters": "Rien ici ne correspond aux filtres.",
     "ofTotal": "sur {total}",
-    "overTime": "Dans le temps",
     "pagination": "Pagination",
     "readingIndex": "lecture de l'index",
     "readingIndexLong": "Lecture de l'index…",
@@ -1239,10 +1227,9 @@
     "rank": "#{rank} sur {of}",
     "rankTitle": "Place selon les rôles détenus, comptée une fois par nuit",
     "refresh": "Rafraîchir",
-    "refreshChannel": "Relire cette chaîne depuis Twitch",
-    "refreshProfile": "Relire ce profil depuis Twitch",
     "rolesRead": "rôles lus",
-    "shareCard": "Partager la carte du profil"
+    "shareCard": "Partager la carte du profil",
+    "more": "Plus"
   },
   "roleCheck": {
     "accountLogin": "Identifiant du compte",

@@ -977,14 +977,6 @@
     "yourData": "Deine Daten"
   },
   "home": {
-    "accountCard": {
-      "body": "Jeder indexierte Kanal, in dem ein Account eine Rolle hält. Das ist die Richtung, die Twitch nicht zeigt.",
-      "title": "Einen Account nachschlagen"
-    },
-    "channelCard": {
-      "body": "Wer in einem Kanal Mod, VIP oder Founder ist, und seit wann. Wer einen Kanal zum ersten Mal sucht, nimmt ihn in den Index auf.",
-      "title": "Einen Kanal nachschlagen"
-    },
     "chat": {
       "body": "Die API antwortet mit einer nackten Zahl. Den Satz formulierst du selbst, in Nightbot, StreamElements oder Fossabot.",
       "copy": "Kopieren",
@@ -1005,9 +997,6 @@
       }
     },
     "growth": {
-      "notMeasured": "noch nicht gemessen",
-      "nothingToCompare": "noch nichts zu vergleichen",
-      "oneDay": "bisher ein Tag",
       "overLastDays": {
         "one": "über den letzten Tag",
         "other": "über die letzten {count} Tage"
@@ -1125,7 +1114,6 @@
     "nothingMatches": "Hier passt nichts zu „{query}“.",
     "nothingMatchesFilters": "Nichts hier passt zu den Filtern.",
     "ofTotal": "von {total}",
-    "overTime": "Im Zeitverlauf",
     "pagination": "Seitennavigation",
     "readingIndex": "Index wird gelesen",
     "readingIndexLong": "Der Index wird gelesen…",
@@ -1239,10 +1227,9 @@
     "rank": "#{rank} von {of}",
     "rankTitle": "Platz nach gehaltenen Rollen, einmal pro Nacht gezählt",
     "refresh": "Aktualisieren",
-    "refreshChannel": "Diesen Kanal erneut von Twitch lesen",
-    "refreshProfile": "Dieses Profil erneut von Twitch lesen",
     "rolesRead": "Rollen gelesen",
-    "shareCard": "Profilkarte teilen"
+    "shareCard": "Profilkarte teilen",
+    "more": "Mehr"
   },
   "roleCheck": {
     "accountLogin": "Account-Name",

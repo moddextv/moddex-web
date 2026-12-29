@@ -2,7 +2,7 @@ import { Locale } from '@/i18n/locales';
 import { getTranslator } from '@/i18n/dictionary';
 import { Container } from '@/components/UI/Container';
 import { Mark } from '@/components/UI/Mark';
-import { DiscordIcon, ExternalLinkIcon, GitHubIcon } from '@/components/Icons';
+import { DiscordIcon, ExternalLinkIcon, GitHubIcon, HeartIcon } from '@/components/Icons';
 import { config } from '@/config';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { FC, ReactNode } from 'react';
@@ -40,10 +40,10 @@ export const Footer: FC<{ locale: Locale }> = ({ locale }) => {
           </div>
           <p className="text-ui text-primary-400 leading-relaxed">{t('footer.blurb')}</p>
           <div className="mt-5 flex flex-col items-start gap-2.5">
-            <FooterLink href="/about" icon={<span className="w-[18px]" aria-hidden="true" />}>
+            <FooterLink href="/about" icon={<Mark size={18} />}>
               {t('pages.about', { brandName: config.brand.name })}
             </FooterLink>
-            <FooterLink href="/support" icon={<span className="w-[18px]" aria-hidden="true" />}>
+            <FooterLink href="/support" icon={<HeartIcon size={18} />}>
               {t('pages.support')}
             </FooterLink>
             <FooterLink

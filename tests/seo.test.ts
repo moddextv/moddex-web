@@ -400,7 +400,8 @@ describe('the home page carries the thing it tells you to use', () => {
     const config = readFileSync(join(ROOT, 'tailwind.config.mjs'), 'utf8');
 
     const display = config.match(/display:\s*\[\s*'clamp\([^,]+,[^,]+,\s*([\d.]+)rem\)/);
-    const counter = home.match(/text-\[clamp\([^,]+,[^,]+,([\d.]+)rem\)\]/);
+    const growth = readFileSync(join(ROOT, 'src/components/Home/Growth.tsx'), 'utf8');
+    const counter = growth.match(/text-\[clamp\([^,]+,[^,]+,([\d.]+)rem\)\]/);
 
     expect(display, 'the display step has moved or changed shape').toBeTruthy();
     expect(counter, 'the home counters have moved or changed shape').toBeTruthy();
