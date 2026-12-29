@@ -1678,6 +1678,21 @@
       "priceUp": "Más baratos primero",
       "priceDown": "Más caros primero"
     },
+    "hueLabel": "Color",
+    "hue": {
+      "red": "Rojo",
+      "orange": "Naranja",
+      "yellow": "Amarillo",
+      "green": "Verde",
+      "teal": "Turquesa",
+      "blue": "Azul",
+      "violet": "Violeta",
+      "pink": "Rosa",
+      "neutral": "Blanco y negro",
+      "multi": "Multicolor"
+    },
+    "ownedColor": "{name}, {state}",
+    "ownedState": "es tuyo",
     "empty": "Aquí no hay nada todavía."
   }
 }

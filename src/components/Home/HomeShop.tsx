@@ -14,7 +14,11 @@ export const HomeShop = async ({ locale }: { locale: Locale }) => {
   const now = Date.now();
   const forSale = catalogue
     .filter((entry) => entry.priceCents !== null && !entry.staticOf && onSale(entry, now))
-    .sort((a, b) => (b.order ?? 0) - (a.order ?? 0));
+    .sort((a, b) => (b.order ?? 0) - (a.order ?? 0))
+    .filter(
+      (entry, index, all) =>
+        !entry.series || all.findIndex((other) => other.series === entry.series) === index
+    );
 
   if (!forSale.length) return null;
 

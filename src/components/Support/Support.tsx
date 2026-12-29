@@ -15,12 +15,17 @@ import { asLocale, localePath } from '@/i18n/locales';
 import { BadgeTile, ChatBadgePicker, Wearable } from '@/components/ChatBadgePicker';
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Select } from '@/components/UI/Select';
+import { HUES, type Hue } from '@/misc/badges';
 
 export type { Wearable };
 
 export interface ShopItem {
   slug: string;
   name: string;
+  order: number;
+  series: string | null;
+  hues: Hue[];
+  swatch: string[];
   cents: number;
   until: string | null;
   fresh: boolean;
@@ -103,6 +108,8 @@ export const Support: FC<{
     item && items.some((one) => one.slug === item) ? item : null
   );
   const [filter, setFilter] = useState<Filter>('all');
+  const [hue, setHue] = useState<Hue | null>(null);
+  const [picks, setPicks] = useState<Record<string, string>>({});
   const [sort, setSort] = useState<Sort>('featured');
   const [look, setLook] = useState<Look>('dark');
   const [plan, setPlan] = useState<PlanKey>('year');
@@ -574,6 +581,7 @@ export const Support: FC<{
             ? owned.has(one.slug)
             : true
     )
+    .filter((one) => !hue || one.hues.includes(hue))
     .sort((a, b) =>
       sort === 'priceUp'
         ? a.cents - b.cents
@@ -581,6 +589,22 @@ export const Support: FC<{
           ? b.cents - a.cents
           : Number(Boolean(b.until)) - Number(Boolean(a.until))
     );
+
+  const cards: { key: string; item: ShopItem; members: ShopItem[] }[] = [];
+  for (const item of shelf) {
+    const key = item.series ? `series-${item.series}` : item.slug;
+    const card = item.series && cards.find((one) => one.key === key);
+    if (card) card.members.push(item);
+    else cards.push({ key, item, members: item.series ? [item] : [] });
+  }
+  for (const card of cards) {
+    if (card.members.length < 2) continue;
+    card.members.sort((a, b) => a.order - b.order);
+    card.item =
+      card.members.find((one) => one.slug === trying) ??
+      card.members.find((one) => one.slug === picks[card.key]) ??
+      card.members[0]!;
+  }
 
   const freshAfterCart = fresh(counted, total + countsTowardTotal);
   const freshAfterGiving = fresh(counted, after);
@@ -1341,6 +1365,25 @@ export const Support: FC<{
                       />
                     </div>
                   </div>
+                  <div
+                    className="flex flex-wrap items-center gap-1.5 mb-4"
+                    role="group"
+                    aria-label={t('shopPage.hueLabel')}
+                  >
+                    {HUES.filter((one) => forSale.some((item) => item.hues.includes(one))).map(
+                      (one) => (
+                        <button
+                          key={one}
+                          type="button"
+                          aria-pressed={hue === one}
+                          aria-label={t(`shopPage.hue.${one}`)}
+                          title={t(`shopPage.hue.${one}`)}
+                          onClick={() => setHue(hue === one ? null : one)}
+                          className={clsx('hue-dot', `hue-${one}`, hue === one && 'is-active')}
+                        />
+                      )
+                    )}
+                  </div>
                   {giftingDesign && itemOf(giftingDesign) && (
                     <form
                       id="design-gift"
@@ -1389,18 +1432,20 @@ export const Support: FC<{
                     </form>
                   )}
                   <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 auto-rows-fr">
-                    {shelf.map((item) => {
+                    {cards.map(({ key, item, members }) => {
                       const have = owned.has(item.slug);
+                      const series = members.length > 1;
                       const inCart = cart.some((line) => line.key === `badge-${item.slug}`);
                       const wearing = worn?.slug === item.slug;
                       const isTrying = trying === item.slug;
                       const left = item.until ? daysLeft(item.until) : null;
                       return (
                         <div
-                          key={item.slug}
+                          key={key}
                           id={`item-${item.slug}`}
                           className={clsx(
                             'rounded-lg border p-3 flex flex-col items-center text-center transition-colors scroll-mt-24',
+                            series && 'col-span-2',
                             item.until ? 'border-vip/50 bg-vip/5' : 'border-[var(--line)]',
                             (isTrying || inCart) && '!border-mod'
                           )}
@@ -1441,7 +1486,7 @@ export const Support: FC<{
                             <BadgeTile
                               slug={item.slug}
                               name={item.name}
-                              size={64}
+                              size={series ? 80 : 64}
                               animated={have && patron ? moving : preview}
                             />
                           </button>
@@ -1449,6 +1494,49 @@ export const Support: FC<{
                           <p className="text-meta text-primary-400 tabular mb-3">
                             {have ? t('support.shop.owned') : usd(item.cents)}
                           </p>
+                          {series && (
+                            <div
+                              className="flex flex-wrap justify-center gap-1.5 mb-3"
+                              role="group"
+                              aria-label={t('shopPage.hueLabel')}
+                            >
+                              {members.map((one) => {
+                                const mine = owned.has(one.slug);
+                                return (
+                                  <button
+                                    key={one.slug}
+                                    type="button"
+                                    aria-pressed={one.slug === item.slug}
+                                    aria-label={
+                                      mine
+                                        ? t('shopPage.ownedColor', {
+                                            name: one.name,
+                                            state: t('shopPage.ownedState')
+                                          })
+                                        : one.name
+                                    }
+                                    title={one.name}
+                                    onClick={() => {
+                                      setPicks((current) => ({ ...current, [key]: one.slug }));
+                                      setTrying(mine ? null : one.slug);
+                                    }}
+                                    className={clsx(
+                                      'swatch',
+                                      one.slug === item.slug && 'is-active'
+                                    )}
+                                    style={{
+                                      background:
+                                        one.swatch.length > 1
+                                          ? `linear-gradient(135deg, ${one.swatch[0]}, ${one.swatch[1]})`
+                                          : one.swatch[0]
+                                    }}
+                                  >
+                                    {mine && <CheckIcon size={12} />}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
                           <div className="flex gap-1.5 w-full mt-auto">
                             {have ? (
                               <button
@@ -1516,7 +1604,7 @@ export const Support: FC<{
                       </p>
                     )}
 
-                    {upcoming && filter === 'all' && (
+                    {upcoming && filter === 'all' && !hue && (
                       <div className="rounded-lg border border-dashed border-[var(--line)] p-3 flex flex-col items-center text-center">
                         <p className="text-micro font-bold uppercase tracking-wide h-4 mb-2 text-primary-400">
                           {t('support.shop.coming')}

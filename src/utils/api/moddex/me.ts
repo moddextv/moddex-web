@@ -134,6 +134,9 @@ export const finishModeratedShare = (userId: string, complete: boolean) =>
     complete
   });
 
+export const getMyChatColor = (userId: string) =>
+  call<{ color: string | null }>('/v1/me/chat-color', { authenticated: true, actor: userId });
+
 export const getMyDonations = (userId: string) =>
   call<{ userId: string; totalCents: number; top: boolean }>('/v1/me/donations', {
     authenticated: true,

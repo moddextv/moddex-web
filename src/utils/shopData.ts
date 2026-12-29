@@ -6,39 +6,16 @@ import { logger } from '@/misc/Logger';
 import { onSale } from '@/misc/shop';
 import { badgeNames, wearableList } from '@/misc/badgeNames';
 import type { Me, ShopItem, Upcoming } from '@/components/Support/Support';
-import { serverConfig } from '@/serverConfig';
 import { getBadges, getTopDonation } from '@/utils/api/moddex/public';
-import { getMyDonations, getUserChatBadges, takeGiftNotices } from '@/utils/api/moddex/me';
+import {
+  getMyChatColor,
+  getMyDonations,
+  getUserChatBadges,
+  takeGiftNotices
+} from '@/utils/api/moddex/me';
 import { patronRenewal } from '@/utils/stripe';
 
 const NEW_DESIGNS = 6;
-
-// the signed-in person's chat colour, straight from helix with an app token
-const chatColor = async (userId: string): Promise<string | null> => {
-  try {
-    const token = await fetch('https://id.twitch.tv/oauth2/token', {
-      method: 'POST',
-      body: new URLSearchParams({
-        client_id: serverConfig.twitch.clientId,
-        client_secret: serverConfig.twitch.clientSecret,
-        grant_type: 'client_credentials'
-      })
-    }).then((response) => response.json() as Promise<{ access_token?: string }>);
-    if (!token.access_token) return null;
-    const answer = await fetch(
-      `https://api.twitch.tv/helix/chat/color?user_id=${encodeURIComponent(userId)}`,
-      {
-        headers: {
-          'Client-Id': serverConfig.twitch.clientId,
-          Authorization: `Bearer ${token.access_token}`
-        }
-      }
-    ).then((response) => response.json() as Promise<{ data?: { color?: string }[] }>);
-    return answer.data?.[0]?.color || null;
-  } catch {
-    return null;
-  }
-};
 
 export const loadShop = async (locale: Locale) => {
   const t = getTranslator(locale);
@@ -56,18 +33,30 @@ export const loadShop = async (locale: Locale) => {
     .sort((a, b) => a.cents - b.cents);
 
   const now = Date.now();
+  const shelfFields = (entry: (typeof catalogue)[number]) => ({
+    slug: entry.slug,
+    name: names[entry.slug]!,
+    order: entry.order ?? 0,
+    series: entry.series ?? null,
+    hues: entry.hues ?? [],
+    swatch: entry.swatch ?? []
+  });
   const forSale = catalogue.filter((entry) => entry.priceCents !== null && !entry.staticOf);
+  const units: string[] = [];
   const items: ShopItem[] = forSale
     .filter((entry) => onSale(entry, now))
     .sort((a, b) => (b.order ?? 0) - (a.order ?? 0))
-    .map((entry, index) => ({
-      slug: entry.slug,
-      name: names[entry.slug]!,
-      cents: entry.priceCents!,
-      until: entry.saleUntil,
-      fresh: index < NEW_DESIGNS,
-      retired: false
-    }));
+    .map((entry) => {
+      const unit = entry.series ?? entry.slug;
+      if (!units.includes(unit)) units.push(unit);
+      return {
+        ...shelfFields(entry),
+        cents: entry.priceCents!,
+        until: entry.saleUntil,
+        fresh: units.indexOf(unit) < NEW_DESIGNS,
+        retired: false
+      };
+    });
   // sold out for good, listed only for those who own one
   const retired: ShopItem[] = forSale
     .filter(
@@ -76,8 +65,7 @@ export const loadShop = async (locale: Locale) => {
         (entry.visibility ?? 'public') !== 'public'
     )
     .map((entry) => ({
-      slug: entry.slug,
-      name: names[entry.slug]!,
+      ...shelfFields(entry),
       cents: entry.priceCents!,
       until: entry.saleUntil,
       fresh: false,
@@ -105,7 +93,9 @@ export const loadShop = async (locale: Locale) => {
       const [badges, donations, color, renewal, notices] = await Promise.all([
         getUserChatBadges<{ slug: string }[]>(userId),
         getMyDonations(userId),
-        chatColor(userId),
+        getMyChatColor(userId)
+          .then((answer) => answer.color)
+          .catch(() => null),
         patronRenewal(userId).catch(() => null),
         takeGiftNotices(userId).catch(() => ({ items: [] }))
       ]);

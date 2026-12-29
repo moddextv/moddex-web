@@ -1678,6 +1678,21 @@
       "priceUp": "價格由低到高",
       "priceDown": "價格由高到低"
     },
+    "hueLabel": "顏色",
+    "hue": {
+      "red": "紅色",
+      "orange": "橙色",
+      "yellow": "黃色",
+      "green": "綠色",
+      "teal": "青色",
+      "blue": "藍色",
+      "violet": "紫羅蘭",
+      "pink": "粉紅色",
+      "neutral": "黑白",
+      "multi": "彩虹"
+    },
+    "ownedColor": "{name}，{state}",
+    "ownedState": "已擁有",
     "empty": "這裡還沒有東西。"
   }
 }

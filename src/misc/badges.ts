@@ -15,6 +15,20 @@ export interface BadgesProps {
   className?: string;
 }
 
+export const HUES = [
+  'red',
+  'orange',
+  'yellow',
+  'green',
+  'teal',
+  'blue',
+  'violet',
+  'pink',
+  'neutral',
+  'multi'
+] as const;
+export type Hue = (typeof HUES)[number];
+
 // the catalogue entry, not the lean badge on a user; admin keys on name
 export interface BadgeCatalogueEntry {
   slug: string;
@@ -28,6 +42,9 @@ export interface BadgeCatalogueEntry {
   saleFrom: string | null;
   saleUntil: string | null;
   visibility?: 'public' | 'private' | 'draft';
+  series?: string | null;
+  hues?: Hue[];
+  swatch?: string[];
   holders: number | null;
   wearers?: number;
   images: {

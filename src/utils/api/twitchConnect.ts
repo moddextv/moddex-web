@@ -8,7 +8,7 @@ import { mintState, readState } from './oauthState';
 
 const AUTHORIZE = 'https://id.twitch.tv/oauth2/authorize';
 const TOKEN = 'https://id.twitch.tv/oauth2/token';
-const USERS = 'https://api.twitch.tv/helix/users';
+const VALIDATE = 'https://id.twitch.tv/oauth2/validate';
 const MODERATED_CHANNELS = 'https://api.twitch.tv/helix/moderation/channels';
 
 const PURPOSE = purposeOf('channel');
@@ -66,17 +66,14 @@ export const exchangeCode = async (code: string): Promise<ConnectResult | null> 
 
   if (!grant) return null;
 
-  const meResponse = await fetch(USERS, {
-    headers: {
-      Authorization: `Bearer ${grant.accessToken}`,
-      'Client-Id': serverConfig.twitch.clientId
-    }
+  const meResponse = await fetch(VALIDATE, {
+    headers: { Authorization: `OAuth ${grant.accessToken}` }
   });
 
   if (!meResponse.ok) return null;
 
-  const me = (await meResponse.json()) as { data?: { id?: string }[] };
-  const userId = me.data?.[0]?.id;
+  const me = (await meResponse.json()) as { user_id?: string };
+  const userId = me.user_id;
 
   if (typeof userId !== 'string' || !/^[0-9]{1,20}$/.test(userId)) return null;
 

@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 
 import type { User } from '@/misc/account';
-import type { Badge, BadgeCatalogueEntry } from '@/misc/badges';
+import type { Badge, BadgeCatalogueEntry, Hue } from '@/misc/badges';
 import type { BrowsePage } from '@/misc/browse';
 import type { RolePage } from '@/misc/roleList';
 import { asParams, call, query } from '@/utils/api/moddex/client';
@@ -222,6 +222,9 @@ type CatalogueEntry = {
   holders: number;
   wearers?: number;
   visibility?: 'public' | 'private' | 'draft';
+  series?: string;
+  hues?: Hue[];
+  swatch?: string[];
 };
 
 export const fromApi = (entry: CatalogueEntry): BadgeCatalogueEntry => {
@@ -239,6 +242,9 @@ export const fromApi = (entry: CatalogueEntry): BadgeCatalogueEntry => {
     saleFrom: entry.sale?.from ?? null,
     saleUntil: entry.sale?.until ?? null,
     visibility: entry.visibility,
+    series: entry.series ?? null,
+    hues: entry.hues ?? [],
+    swatch: entry.swatch ?? [],
     holders: entry.holders,
     wearers: entry.wearers ?? 0,
     images: { icon: { svg: icon, png: icon.replace(/\.svg$/, '.png') }, chat }
