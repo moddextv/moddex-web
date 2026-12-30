@@ -41,7 +41,7 @@ export const CHAT_CLIENTS: ChatClient[] = [
     name: 'Satorino',
     kind: 'client',
     url: 'https://satorino.satos.cc',
-    live: false,
+    live: true,
     reads: ['satorino', 'satorino.satos.cc']
   },
   {
