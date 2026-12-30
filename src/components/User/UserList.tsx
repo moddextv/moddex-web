@@ -178,6 +178,8 @@ export const UserList: FC<UserListProps> = ({ type, role, user, initial, tabbed 
 
         {roleKey === 'founder' ? (
           <p className="text-read text-primary-300 max-w-prose">{t('misc.noFoundersRead')}</p>
+        ) : roleKey === 'artist' ? (
+          <p className="text-read text-primary-300 max-w-prose">{t('misc.noArtistsRead')}</p>
         ) : (
           <p className="text-read text-primary-300 max-w-prose">{t('misc.noneRead')}</p>
         )}

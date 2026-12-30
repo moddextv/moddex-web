@@ -45,7 +45,7 @@ export type RoleKey = keyof typeof ROLES;
 
 export const ROLE_KEYS = Object.keys(ROLES) as RoleKey[];
 
-export const ACTIVE_ROLE_KEYS: RoleKey[] = ['mod', 'vip', 'founder'];
+export const ACTIVE_ROLE_KEYS: RoleKey[] = ['mod', 'vip', 'founder', 'artist'];
 
 export const roleByLabel = (label: string): RoleKey | undefined =>
   ROLE_KEYS.find((key) => ROLES[key].channelLabel === label || ROLES[key].userLabel === label);
@@ -77,7 +77,7 @@ export const roleTextClass: Record<RoleKey, string> = {
 
 export type UserType = 'channel' | 'user';
 
-type UserRoleType = 'modding' | 'viping' | 'founding';
-type ChannelRoleType = 'mods' | 'vips' | 'founders';
+type UserRoleType = 'modding' | 'viping' | 'founding' | 'arting';
+type ChannelRoleType = 'mods' | 'vips' | 'founders' | 'artists';
 
 export type RoleType = UserRoleType | ChannelRoleType;

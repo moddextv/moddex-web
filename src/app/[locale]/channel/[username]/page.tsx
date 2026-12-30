@@ -19,12 +19,13 @@ import { RoleTabs } from '@/components/User/RoleTabs';
 import { isEmpty, roleTabs, seedRoleLists } from '@/utils/roleSeed';
 import { CSSProperties } from 'react';
 
-const ROLES = ['mods', 'vips', 'founders'] as const;
+const ROLES = ['mods', 'vips', 'founders', 'artists'] as const;
 
 const CHANNEL_TABS = [
   { key: 'mod', label: 'roles.title.channel.mod', role: 'mods' },
   { key: 'vip', label: 'roles.title.channel.vip', role: 'vips' },
-  { key: 'founder', label: 'roles.title.channel.founder', role: 'founders' }
+  { key: 'founder', label: 'roles.title.channel.founder', role: 'founders' },
+  { key: 'artist', label: 'roles.title.channel.artist', role: 'artists' }
 ] as const;
 
 interface PageProps {
@@ -52,7 +53,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 
   return {
     title,
-    description: `Everyone holding mod, vip or founder in ${name}'s Twitch channel, and the date each role was granted.`,
+    description: `Everyone holding mod, vip, founder or artist in ${name}'s Twitch channel, and the date each role was granted.`,
     alternates: alternatesFor(`/channel/${user.login}`, locale),
     openGraph: {
       type: 'profile',
@@ -121,6 +122,7 @@ export default async function ChannelUsernamePage({ params }: PageProps) {
             <UserList type="channel" role="mods" user={user} initial={seeded.mods} tabbed />
             <UserList type="channel" role="vips" user={user} initial={seeded.vips} tabbed />
             <UserList type="channel" role="founders" user={user} initial={seeded.founders} tabbed />
+            <UserList type="channel" role="artists" user={user} initial={seeded.artists} tabbed />
           </RoleTabs>
         </section>
       </Container>

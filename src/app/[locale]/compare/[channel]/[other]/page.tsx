@@ -17,7 +17,8 @@ export const dynamic = 'force-dynamic';
 const ROLES: { key: Role; tone: string; bar: string }[] = [
   { key: 'mods', tone: 'text-mod', bar: 'bg-mod' },
   { key: 'vips', tone: 'text-vip', bar: 'bg-vip' },
-  { key: 'founders', tone: 'text-founder', bar: 'bg-founder' }
+  { key: 'founders', tone: 'text-founder', bar: 'bg-founder' },
+  { key: 'artists', tone: 'text-artist', bar: 'bg-artist' }
 ];
 
 interface PageProps {

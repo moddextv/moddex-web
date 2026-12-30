@@ -70,6 +70,7 @@
   "career": {
     "became": {
       "founders": "devenu fondateur",
+      "artists": "devenu artiste",
       "mods": "devenu mod",
       "vips": "devenu VIP"
     },
@@ -78,6 +79,10 @@
       "founders": {
         "one": "{n} fondateur",
         "other": "{n} fondateur"
+      },
+      "artists": {
+        "one": "{n} artiste",
+        "other": "{n} artiste"
       },
       "mods": {
         "one": "{n} mod",
@@ -135,6 +140,10 @@
         "one": "fondateur en commun",
         "other": "fondateurs en commun"
       },
+      "artists": {
+        "one": "artiste en commun",
+        "other": "artistes en commun"
+      },
       "mods": {
         "one": "mod en commun",
         "other": "mods en commun"
@@ -147,6 +156,7 @@
     "missing": "Une de ces chaînes n'est pas dans l'index moddex, ou a refusé d'y figurer.",
     "none": {
       "founders": "Personne n'est fondateur des deux chaînes.",
+      "artists": "Personne n'est artiste des deux chaînes.",
       "mods": "Personne ne modère les deux chaînes.",
       "vips": "Personne n'est VIP des deux chaînes."
     },
@@ -154,6 +164,7 @@
     "pick": "Comparer {login} avec…",
     "roles": {
       "founders": "Fondateurs",
+      "artists": "Artistes",
       "mods": "Mods",
       "vips": "VIP"
     },
@@ -1107,6 +1118,7 @@
     "matchingAccounts": "Comptes correspondants",
     "mostRoles": "Le plus de rôles",
     "noFoundersRead": "Aucun lu pour l'instant. Les badges fondateur viennent d'une requête Twitch différente de celle des mods et des vips, et elle tourne moins souvent. Une liste vide ici veut donc dire que nous ne les avons pas encore lus, pas qu'il n'y en a aucun.",
+    "noArtistsRead": "Aucun lu pour l'instant. Les artistes viennent d'une requête Twitch à part, et la liste d'une chaîne est lue au prochain passage. Une liste vide ici peut donc vouloir dire que nous ne l'avons pas encore lue, pas qu'il n'y en a aucun.",
     "noLoginStartsWith": "Aucun identifiant de cette liste ne commence par « {query} ». Cette liste cherche le début d'un identifiant, pas une partie quelconque d'un nom.",
     "noneRead": "Aucun lu pour l'instant.",
     "notYet": "pas encore",
@@ -1249,6 +1261,7 @@
   "roles": {
     "short": {
       "founder": "Fondateur",
+      "artist": "Artiste",
       "mod": "Mod",
       "vip": "VIP"
     },

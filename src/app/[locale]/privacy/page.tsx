@@ -41,9 +41,10 @@ export default async function PrivacyPage({ params }: PageProps) {
       <LegalLanguageNotice locale={locale} />
       <Clause id="summary" title="1. The short version">
         <Para>
-          We record which Twitch accounts hold moderator, VIP or founder status in which Twitch
-          channels, and the day they got it. All of it is already on Twitch for anyone who can view
-          the channel. We don&apos;t read anything private, and we don&apos;t sell anything.
+          We record which Twitch accounts hold moderator, VIP, founder or artist status in which
+          Twitch channels, and the day they got it. All of it is already on Twitch for anyone who
+          can view the channel. We don&apos;t read anything private, and we don&apos;t sell
+          anything.
         </Para>
         <Para>
           The rest of this page is the detail: what exactly is held, where it comes from, how long
@@ -90,12 +91,11 @@ export default async function PrivacyPage({ params }: PageProps) {
         </Para>
         <Para>
           Some roles we notice through public chat. A chat message carries the badges its sender
-          wears, and we read those badges through public chat log services. A moderator, VIP or
-          founder badge we don&apos;t know yet makes us read that channel&apos;s list from Twitch.
-          Twitch has no such list for artists, so there we keep the badge itself: which account wore
-          it in which channel, the day we first saw it and the month we last did. The message is
-          never stored. Artists are not shown on this site yet, only moddex admins can see them. We
-          record none for an account or channel that has opted out.
+          wears, and we read those badges through public chat log services. A moderator, VIP,
+          founder or artist badge we don&apos;t know yet makes us read that channel&apos;s list from
+          Twitch. For artists we also keep the badge itself: which account wore it in which channel,
+          the day we first saw it and the month we last did. The message is never stored. We record
+          none for an account or channel that has opted out.
         </Para>
       </Clause>
 

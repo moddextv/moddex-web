@@ -70,6 +70,7 @@
   "career": {
     "became": {
       "founders": "pasó a fundador",
+      "artists": "pasó a artista",
       "mods": "pasó a mod",
       "vips": "pasó a VIP"
     },
@@ -78,6 +79,10 @@
       "founders": {
         "one": "{n} fundador",
         "other": "{n} fundadores"
+      },
+      "artists": {
+        "one": "{n} artista",
+        "other": "{n} artistas"
       },
       "mods": {
         "one": "{n} mod",
@@ -135,6 +140,10 @@
         "one": "fundador en común",
         "other": "fundadores en común"
       },
+      "artists": {
+        "one": "artista en común",
+        "other": "artistas en común"
+      },
       "mods": {
         "one": "mod en común",
         "other": "mods en común"
@@ -147,6 +156,7 @@
     "missing": "Uno de estos canales no está en el índice de moddex, o ha pedido no aparecer.",
     "none": {
       "founders": "Nadie es fundador en ambos canales.",
+      "artists": "Nadie es artista en ambos canales.",
       "mods": "Nadie modera ambos canales.",
       "vips": "Nadie es VIP en ambos canales."
     },
@@ -154,6 +164,7 @@
     "pick": "Comparar {login} con…",
     "roles": {
       "founders": "Fundadores",
+      "artists": "Artistas",
       "mods": "Mods",
       "vips": "VIP"
     },
@@ -1107,6 +1118,7 @@
     "matchingAccounts": "Cuentas que coinciden",
     "mostRoles": "Más roles",
     "noFoundersRead": "Aún no se ha leído ninguno. Las insignias de fundador vienen de una consulta a Twitch distinta de la de mods y VIP, y se ejecuta con menos frecuencia. Así que una lista vacía aquí significa que aún no los hemos leído, no que no haya ninguno.",
+    "noArtistsRead": "Aún no se ha leído ninguno. Los artistas vienen de una consulta a Twitch propia, y la lista de un canal se lee la próxima vez que se recorre ese canal. Así que una lista vacía aquí puede significar que aún no la hemos leído, no que no haya ninguno.",
     "noLoginStartsWith": "Ningún usuario de esta lista empieza por \"{query}\". Esta lista busca por el principio del usuario, no por cualquier parte del nombre.",
     "noneRead": "Aún no se ha leído ninguno.",
     "notYet": "todavía no",
@@ -1249,6 +1261,7 @@
   "roles": {
     "short": {
       "founder": "Fundador",
+      "artist": "Artista",
       "mod": "Mod",
       "vip": "VIP"
     },

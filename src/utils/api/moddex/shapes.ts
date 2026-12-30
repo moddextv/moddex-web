@@ -84,5 +84,10 @@ const sharedRoleShape = object({ only: num, shared: num, otherOnly: num, items: 
 export const sharedRolesShape = object({
   channel: object({ id, login: str }),
   other: object({ id, login: str }),
-  roles: object({ mods: sharedRoleShape, vips: sharedRoleShape, founders: sharedRoleShape })
+  roles: object({
+    mods: sharedRoleShape,
+    vips: sharedRoleShape,
+    founders: sharedRoleShape,
+    artists: sharedRoleShape
+  })
 });

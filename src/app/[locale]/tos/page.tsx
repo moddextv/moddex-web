@@ -48,9 +48,9 @@ export default async function TosPage({ params }: PageProps) {
 
       <Clause id="service" title="2. What this service does">
         <Para>
-          {name} records which Twitch accounts hold moderator, VIP or founder status in which Twitch
-          channels, and when they got it. We read it from Twitch&apos;s own interfaces, and all of
-          it is visible to anyone who can view the channel.
+          {name} records which Twitch accounts hold moderator, VIP, founder or artist status in
+          which Twitch channels, and when they got it. We read it from Twitch&apos;s own interfaces,
+          and all of it is visible to anyone who can view the channel.
         </Para>
         <Para>
           A channel only gets indexed once somebody looks it up. We don&apos;t read chat messages,

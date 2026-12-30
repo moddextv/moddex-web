@@ -70,6 +70,7 @@
   "career": {
     "became": {
       "founders": "became founder",
+      "artists": "became artist",
       "mods": "became mod",
       "vips": "became VIP"
     },
@@ -78,6 +79,10 @@
       "founders": {
         "one": "{n} founder",
         "other": "{n} founder"
+      },
+      "artists": {
+        "one": "{n} artist",
+        "other": "{n} artist"
       },
       "mods": {
         "one": "{n} mod",
@@ -135,6 +140,10 @@
         "one": "founder in common",
         "other": "founders in common"
       },
+      "artists": {
+        "one": "artist in common",
+        "other": "artists in common"
+      },
       "mods": {
         "one": "mod in common",
         "other": "mods in common"
@@ -147,6 +156,7 @@
     "missing": "One of these channels is not in the moddex index, or has opted out of being listed.",
     "none": {
       "founders": "Nobody is a founder in both channels.",
+      "artists": "Nobody is an artist in both channels.",
       "mods": "Nobody moderates both channels.",
       "vips": "Nobody is a VIP in both channels."
     },
@@ -154,6 +164,7 @@
     "pick": "Compare {login} with…",
     "roles": {
       "founders": "Founders",
+      "artists": "Artists",
       "mods": "Mods",
       "vips": "VIPs"
     },
@@ -1107,6 +1118,7 @@
     "matchingAccounts": "Matching accounts",
     "mostRoles": "Most roles",
     "noFoundersRead": "None read yet. Founder badges come from a different Twitch query than mods and vips, and it runs on a slower schedule. So an empty list here means we haven't read them yet, not that there are none.",
+    "noArtistsRead": "None read yet. Artists come from a Twitch query of their own, and a channel's list is read the next time that channel is swept. So an empty list here can mean we haven't read it yet, not that there are none.",
     "noLoginStartsWith": "No login in this list starts with \"{query}\". This list searches the start of a login, not any part of a name.",
     "noneRead": "None read yet.",
     "notYet": "not yet",
@@ -1249,6 +1261,7 @@
   "roles": {
     "short": {
       "founder": "Founder",
+      "artist": "Artist",
       "mod": "Mod",
       "vip": "VIP"
     },

@@ -17,11 +17,10 @@ describe('the role segment after a profile login', () => {
     expect(roleTabIndex('mods')).toBe(0);
     expect(roleTabIndex('vips')).toBe(1);
     expect(roleTabIndex('founders')).toBe(2);
+    expect(roleTabIndex('artists')).toBe(3);
   });
 
-  // artists is a key in ROLES and still closed on the api, so a url for it is
-  // as wrong as any other word
-  it.each(['mod', 'artists', 'modding', 'VIPs', ''])('rejects %j', (segment) => {
+  it.each(['mod', 'artist', 'arting', 'modding', 'VIPs', ''])('rejects %j', (segment) => {
     expect(roleTabIndex(segment)).toBeNull();
   });
 });

@@ -7,9 +7,9 @@ import { getPastRolePage, getRolePage, type RolePage } from '@/utils/api/moddex/
 
 const notFound = (error: unknown) => error instanceof ModdexApiError && error.status === 404;
 
-const ROLE_FOR: Record<UserType, Record<string, 'mods' | 'vips' | 'founders'>> = {
-  channel: { mods: 'mods', vips: 'vips', founders: 'founders' },
-  user: { modding: 'mods', viping: 'vips', founding: 'founders' }
+const ROLE_FOR: Record<UserType, Record<string, 'mods' | 'vips' | 'founders' | 'artists'>> = {
+  channel: { mods: 'mods', vips: 'vips', founders: 'founders', artists: 'artists' },
+  user: { modding: 'mods', viping: 'vips', founding: 'founders', arting: 'artists' }
 };
 
 const PAST_PAGE_SIZE = 25;

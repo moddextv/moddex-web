@@ -11,7 +11,8 @@ import type { Membership } from '@/utils/api/moddex/public';
 const ROLES = [
   { key: 'mod', label: 'roles.short.mod', tone: 'text-mod', corner: 'corner-tl' },
   { key: 'vip', label: 'roles.short.vip', tone: 'text-vip', corner: 'corner-br' },
-  { key: 'founder', label: 'roles.short.founder', tone: 'text-founder', corner: 'corner-bl' }
+  { key: 'founder', label: 'roles.short.founder', tone: 'text-founder', corner: 'corner-bl' },
+  { key: 'artist', label: 'roles.short.artist', tone: 'text-artist', corner: 'corner-tr' }
 ] as const;
 
 type Asked = { account: string; channel: string };

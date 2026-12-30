@@ -70,6 +70,7 @@
   "career": {
     "became": {
       "founders": "成為創始人",
+      "artists": "成為藝術家",
       "mods": "成為版主",
       "vips": "成為 VIP"
     },
@@ -78,6 +79,10 @@
       "founders": {
         "one": "{n} 創始人",
         "other": "{n} 創始人"
+      },
+      "artists": {
+        "one": "{n} 藝術家",
+        "other": "{n} 藝術家"
       },
       "mods": {
         "one": "{n} 版主",
@@ -135,6 +140,10 @@
         "one": "位共同創始人",
         "other": "位共同創始人"
       },
+      "artists": {
+        "one": "位共同藝術家",
+        "other": "位共同藝術家"
+      },
       "mods": {
         "one": "位共同版主",
         "other": "位共同版主"
@@ -147,6 +156,7 @@
     "missing": "其中一個頻道不在 moddex 索引中，或已選擇不被列出。",
     "none": {
       "founders": "沒有人同時是這兩個頻道的創始人。",
+      "artists": "沒有人同時是這兩個頻道的藝術家。",
       "mods": "沒有人同時管理這兩個頻道。",
       "vips": "沒有人同時是這兩個頻道的 VIP。"
     },
@@ -154,6 +164,7 @@
     "pick": "將 {login} 與…比較",
     "roles": {
       "founders": "創始人",
+      "artists": "藝術家",
       "mods": "版主",
       "vips": "VIP"
     },
@@ -1107,6 +1118,7 @@
     "matchingAccounts": "符合的帳號",
     "mostRoles": "身分最多",
     "noFoundersRead": "還沒讀取。創始人徽章來自和版主、VIP 不同的 Twitch 查詢，而且排程比較慢。所以這裡是空的表示我們還沒讀取，不代表沒有。",
+    "noArtistsRead": "還沒讀取。藝術家來自獨立的 Twitch 查詢，頻道的名單會在下次掃描到該頻道時讀取。所以這裡是空的可能表示我們還沒讀取，不代表沒有。",
     "noLoginStartsWith": "這個清單裡沒有登入名稱以「{query}」開頭。這裡搜尋的是登入名稱的開頭，不是名稱的任何部分。",
     "noneRead": "還沒讀取。",
     "notYet": "還沒有",
@@ -1249,6 +1261,7 @@
   "roles": {
     "short": {
       "founder": "創始人",
+      "artist": "藝術家",
       "mod": "版主",
       "vip": "VIP"
     },

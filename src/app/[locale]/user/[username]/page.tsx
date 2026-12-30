@@ -24,12 +24,13 @@ import { CSSProperties } from 'react';
 // a career is read from its start, and the start of a chat bot is a hundred rows in
 const CAREER_LIMIT = 100;
 
-const ROLES = ['modding', 'viping', 'founding'] as const;
+const ROLES = ['modding', 'viping', 'founding', 'arting'] as const;
 
 const USER_TABS = [
   { key: 'mod', label: 'roles.title.user.mod', role: 'modding' },
   { key: 'vip', label: 'roles.title.user.vip', role: 'viping' },
-  { key: 'founder', label: 'roles.title.user.founder', role: 'founding' }
+  { key: 'founder', label: 'roles.title.user.founder', role: 'founding' },
+  { key: 'artist', label: 'roles.title.user.artist', role: 'arting' }
 ] as const;
 
 interface PageProps {
@@ -57,7 +58,7 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 
   return {
     title,
-    description: `Every indexed Twitch channel where ${name} holds mod, vip or founder, and the date each role was granted.`,
+    description: `Every indexed Twitch channel where ${name} holds mod, vip, founder or artist, and the date each role was granted.`,
     alternates: alternatesFor(`/user/${user.login}`, locale),
     openGraph: {
       type: 'profile',
@@ -143,6 +144,7 @@ export default async function UserUsernamePage({ params }: PageProps) {
             <UserList type="user" role="modding" user={user} initial={seeded.modding} tabbed />
             <UserList type="user" role="viping" user={user} initial={seeded.viping} tabbed />
             <UserList type="user" role="founding" user={user} initial={seeded.founding} tabbed />
+            <UserList type="user" role="arting" user={user} initial={seeded.arting} tabbed />
           </RoleTabs>
 
           <CareerTimeline steps={career} capped={capped} locale={locale} />

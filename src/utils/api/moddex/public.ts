@@ -19,7 +19,7 @@ import {
   userShape
 } from '@/utils/api/moddex/shapes';
 
-export type Role = 'mods' | 'vips' | 'founders';
+export type Role = 'mods' | 'vips' | 'founders' | 'artists';
 
 export type { RolePage } from '@/misc/roleList';
 
@@ -189,6 +189,7 @@ export interface Membership {
   mod: { grantedAt: string | null } | null;
   vip: { grantedAt: string | null } | null;
   founder: { grantedAt: string | null } | null;
+  artist: { grantedAt: string | null } | null;
 }
 
 // the internal token lets an opt-out say so instead of 404

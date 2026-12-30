@@ -21,7 +21,8 @@ const FACES = 6;
 const TONE: Record<Role, { corner: string; tone: string }> = {
   mods: { corner: 'corner-tl', tone: 'text-mod' },
   vips: { corner: 'corner-br', tone: 'text-vip' },
-  founders: { corner: 'corner-bl', tone: 'text-founder' }
+  founders: { corner: 'corner-bl', tone: 'text-founder' },
+  artists: { corner: 'corner-tr', tone: 'text-artist' }
 };
 
 const byYear = (steps: CareerStep[]) =>
