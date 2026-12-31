@@ -4,11 +4,11 @@ import { getUser } from '@/utils/user';
 import { isUsername } from '@/utils/username';
 import { logger } from '@/misc/Logger';
 
-const ROLES = ['mods', 'vips', 'founders'] as const;
+const ROLES = ['mods', 'vips', 'founders', 'artists'] as const;
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = 'moddex | Twitch mod, vip and founder lists';
+export const alt = 'moddex | Twitch mod, vip, founder and artist lists';
 
 interface ImageProps {
   params: Promise<{ username: string }>;

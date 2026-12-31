@@ -123,6 +123,7 @@ export const getStats = () =>
     mods: number;
     vips: number;
     founders: number | null;
+    artists?: number | null;
     takenAt: string | null;
     connected?: number;
   }>('/v1/stats', { expect: statsShape });
@@ -134,6 +135,7 @@ export interface HistoryPoint {
   mods: number;
   vips: number;
   founders: number | null;
+  artists?: number | null;
 }
 
 export const getStatsHistory = (days = 30) =>
@@ -142,7 +144,7 @@ export const getStatsHistory = (days = 30) =>
     expect: historyShape
   });
 
-export type LeaderScale = 'mod' | 'vip' | 'founder' | 'roles';
+export type LeaderScale = 'mod' | 'vip' | 'founder' | 'artist' | 'roles';
 
 export interface LeaderRow {
   place: number;
@@ -173,6 +175,7 @@ const BOARD_PATH: Record<LeaderScale, string> = {
   mod: 'mods',
   vip: 'vips',
   founder: 'founders',
+  artist: 'artists',
   roles: 'roles'
 };
 

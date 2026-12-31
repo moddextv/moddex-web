@@ -21,6 +21,7 @@ const SCALES: { key: LeaderScale; corner: string | null; tone: string }[] = [
   { key: 'mod', corner: 'corner-tl', tone: 'text-mod' },
   { key: 'vip', corner: 'corner-br', tone: 'text-vip' },
   { key: 'founder', corner: 'corner-bl', tone: 'text-founder' },
+  { key: 'artist', corner: 'corner-tr', tone: 'text-artist' },
   { key: 'roles', corner: null, tone: '' }
 ];
 

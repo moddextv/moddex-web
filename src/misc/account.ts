@@ -32,7 +32,7 @@ export interface RoleUser extends Account {
 export interface User extends Account {
   bio?: string | null;
   // the account axis only: counts, nightly ranks and the size of each scale
-  roles?: Record<'mod' | 'vip' | 'founder' | 'total', RoleScale> | null;
+  roles?: Record<'mod' | 'vip' | 'founder' | 'artist' | 'total', RoleScale> | null;
   discord?: string | null;
   createdAt?: string | null;
   updatedAt?: string | null;

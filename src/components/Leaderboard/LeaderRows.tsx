@@ -12,6 +12,7 @@ const TONE: Record<string, string> = {
   mod: 'text-mod',
   vip: 'text-vip',
   founder: 'text-founder',
+  artist: 'text-artist',
   roles: 'text-primary-100'
 };
 

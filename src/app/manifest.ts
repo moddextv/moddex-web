@@ -3,9 +3,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${config.brand.name} | Twitch mod, vip and founder lists`,
+    name: `${config.brand.name} | Twitch mod, vip, founder and artist lists`,
     short_name: config.brand.name,
-    description: `Every channel a Twitch account holds mod, vip or founder in, and the day they got it.`,
+    description: `Every channel a Twitch account holds mod, vip, founder or artist in, and the day they got it.`,
     start_url: '/',
     display: 'standalone',
     background_color: '#0b0b0c',

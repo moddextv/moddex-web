@@ -139,7 +139,8 @@ export default async function SettingsPage({
                   [
                     ['mod', 'corner-tl', 'text-mod'],
                     ['vip', 'corner-br', 'text-vip'],
-                    ['founder', 'corner-bl', 'text-founder']
+                    ['founder', 'corner-bl', 'text-founder'],
+                    ['artist', 'corner-tr', 'text-artist']
                   ] as const
                 ).map(([role, corner, tone]) => (
                   <div key={role}>

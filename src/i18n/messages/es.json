@@ -15,7 +15,7 @@
       "one": "{name} empezó con el nombre modchecker.com. En agosto de 2026 el proyecto se separó de ese dominio y de su propietario original, se mudó a {domain} y por el camino se reconstruyó en servicios separados.",
       "title": "Antes era modchecker.com"
     },
-    "lead": "{name} registra qué cuentas de Twitch son moderadores, VIP o fundadores en qué canales, y el día en que lo consiguieron. Twitch le muestra a cada streamer su propia lista. {name} guarda la otra mitad.",
+    "lead": "{name} registra qué cuentas de Twitch son moderadores, VIP, fundadores o artistas en qué canales, y el día en que lo consiguieron. Twitch le muestra a cada streamer su propia lista. {name} guarda la otra mitad.",
     "metaDescription": "Quién lleva {domain}, de dónde viene y qué pasó con las donaciones hechas cuando era modchecker.com.",
     "who": {
       "one": "Una persona, y ese es todo el equipo. El dominio, el servidor, la base de datos y el código están en las mismas manos, y ninguna parte de {name} la gestiona otra persona.",
@@ -41,9 +41,9 @@
       "walk": "O recorre todo el índice: <link>cuentas por número de roles</link>."
     },
     "channels": {
-      "lead": "Quién es mod, VIP y fundador en un canal, y desde cuándo. Busca un canal por primera vez y lo añades al índice.",
+      "lead": "Quién es mod, VIP, fundador y artista en un canal, y desde cuándo. Busca un canal por primera vez y lo añades al índice.",
       "listTitle": "Canales indexados",
-      "metaDescription": "Los canales de Twitch que {brandName} ha indexado. Busca uno para ver quién es mod, VIP y fundador en él.",
+      "metaDescription": "Los canales de Twitch que {brandName} ha indexado. Busca uno para ver quién es mod, VIP, fundador y artista en él.",
       "totalLabel": "canales indexados",
       "walk": "O recorre todo el índice: <link>canales por roles concedidos</link>."
     },
@@ -51,6 +51,7 @@
       "account": "Cuenta",
       "channel": "Canal",
       "founding": "Fundador en",
+      "arting": "Artista en",
       "modding": "Mod en",
       "mods": "Mods",
       "read": "Leído",
@@ -1014,7 +1015,7 @@
       }
     },
     "heading": "Quién modera dónde en Twitch.",
-    "kicker": "<mod>Mods</mod>, <vip>VIP</vip> y fundadores. Busca a quien quieras.",
+    "kicker": "<mod>Mods</mod>, <vip>VIP</vip>, fundadores y artistas. Busca a quien quieras.",
     "lead": "Busca una cuenta para ver todos los canales donde es mod o VIP, y desde cuándo. Busca un canal para ver todo su equipo.",
     "optOut": {
       "action": "Excluirte",
@@ -1029,6 +1030,7 @@
     "stats": {
       "across": "en <channels>{channels}</channels> canales y <accounts>{accounts}</accounts> cuentas.",
       "founders": "registros de fundador",
+      "artists": "registros de artista",
       "label": "Lo que contiene el índice",
       "mods": "registros de moderador",
       "vips": "registros de VIP"
@@ -1038,7 +1040,7 @@
   "leaderboard": {
     "empty": "Aún no hay nada. El recuento diario no se ha ejecutado desde que se añadió esta lista.",
     "lead": "Quién tiene más roles en todos los canales que {brandName} ha leído. Se actualiza una vez al día.",
-    "metaDescription": "Quién tiene más roles de mod, VIP y fundador en Twitch, según el recuento de {brandName}.",
+    "metaDescription": "Quién tiene más roles de mod, VIP, fundador y artista en Twitch, según el recuento de {brandName}.",
     "movedHead": "7 días",
     "movedNote": "La última columna marca las cuentas cuyo puesto cambió en la última semana, para arriba o para abajo. En blanco significa que mantuvo el puesto.",
     "notRanked": "La clasificación empieza en dos roles",
@@ -1047,6 +1049,10 @@
       "founder": {
         "label": "Roles de fundador",
         "tab": "Fundadores"
+      },
+      "artist": {
+        "label": "Roles de artista",
+        "tab": "Artistas"
       },
       "mod": {
         "label": "Roles de mod",
@@ -1390,14 +1396,15 @@
       "mod": "Mod en",
       "vip": "VIP en",
       "founder": "Fundador en",
+      "artist": "Artista en",
       "rank": "Puesto",
       "live": "Canal en directo",
       "profile": "Tu perfil"
     }
   },
   "site": {
-    "description": "Todos los canales donde una cuenta de Twitch es mod, VIP o fundador, y el día en que lo consiguió. Twitch le muestra a cada streamer su propia lista. {brandName} guarda la otra mitad.",
-    "tagline": "Listas de mods, VIP y fundadores de Twitch"
+    "description": "Todos los canales donde una cuenta de Twitch es mod, VIP, fundador o artista, y el día en que lo consiguió. Twitch le muestra a cada streamer su propia lista. {brandName} guarda la otra mitad.",
+    "tagline": "Listas de mods, VIP, fundadores y artistas de Twitch"
   },
   "support": {
     "metaDescription": "Ayuda a que {brandName} siga funcionando y consigue insignias para el chat de Twitch: colores que se suman, Patron, regalos y una tienda.",

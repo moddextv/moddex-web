@@ -11,13 +11,14 @@ import clsx from 'clsx';
 type BrowseKind = 'channel' | 'account';
 
 // takes the locale, rendered from server and client alike
-const HEADS: Record<BrowseKind, [string, string, string, string?]> = {
+const HEADS: Record<BrowseKind, [string, string, string, string?, string?]> = {
   channel: ['browse.heads.channel', 'browse.heads.mods', 'browse.heads.vips', 'browse.heads.read'],
   account: [
     'browse.heads.account',
     'browse.heads.modding',
     'browse.heads.viping',
-    'browse.heads.founding'
+    'browse.heads.founding',
+    'browse.heads.arting'
   ]
 };
 
@@ -34,7 +35,7 @@ export const BrowseRows: FC<{ kind: BrowseKind; items: BrowseEntry[]; locale: Lo
 }) => {
   const t = getTranslator(locale);
   const cols = kind === 'channel' ? 'cols-channels' : 'cols-holders';
-  const [first, second, third, fourth] = HEADS[kind];
+  const [first, second, third, fourth, fifth] = HEADS[kind];
 
   return (
     <div className="rows">
@@ -43,6 +44,7 @@ export const BrowseRows: FC<{ kind: BrowseKind; items: BrowseEntry[]; locale: Lo
         <span className="text-right">{t(second)}</span>
         <span className="text-right">{t(third)}</span>
         {fourth && <span className="text-right">{t(fourth)}</span>}
+        {fifth && <span className="text-right">{t(fifth)}</span>}
       </div>
 
       {items.map((entry) => (
@@ -77,6 +79,10 @@ export const BrowseRows: FC<{ kind: BrowseKind; items: BrowseEntry[]; locale: Lo
 
           {kind === 'account' && (
             <Count value={entry.counts.founder ?? 0} tone="text-founder" t={t} />
+          )}
+
+          {kind === 'account' && (
+            <Count value={entry.counts.artist ?? 0} tone="text-artist" t={t} />
           )}
 
           {kind === 'channel' && (

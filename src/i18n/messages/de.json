@@ -15,7 +15,7 @@
       "one": "{name} startete unter dem Namen modchecker.com. Im August 2026 hat sich das Projekt von dieser Domain und ihrem ursprünglichen Besitzer getrennt, ist auf {domain} umgezogen und wurde dabei in eigenständige Dienste zerlegt.",
       "title": "Früher war es modchecker.com"
     },
-    "lead": "{name} hält fest, welche Twitch-Accounts in welchen Kanälen Mod, VIP oder Founder sind, und seit wann. Twitch zeigt einem Streamer die eigene Liste. {name} führt die andere Hälfte.",
+    "lead": "{name} hält fest, welche Twitch-Accounts in welchen Kanälen Mod, VIP, Founder oder Artist sind, und seit wann. Twitch zeigt einem Streamer die eigene Liste. {name} führt die andere Hälfte.",
     "metaDescription": "Wer {domain} betreibt, woher es kommt, und was aus Spenden wurde, die noch an modchecker.com gingen.",
     "who": {
       "one": "Eine Person, und das ist das ganze Team. Domain, Server, Datenbank und Code liegen in denselben Händen, und kein Teil von {name} wird von jemand anderem betrieben.",
@@ -41,9 +41,9 @@
       "walk": "Oder den ganzen Index durchgehen: <link>Accounts nach Rollenzahl</link>."
     },
     "channels": {
-      "lead": "Wer in einem Kanal Mod, VIP oder Founder ist, und seit wann. Wer einen Kanal zum ersten Mal sucht, nimmt ihn in den Index auf.",
+      "lead": "Wer in einem Kanal Mod, VIP, Founder oder Artist ist, und seit wann. Wer einen Kanal zum ersten Mal sucht, nimmt ihn in den Index auf.",
       "listTitle": "Indexierte Kanäle",
-      "metaDescription": "Die Twitch-Kanäle, die {brandName} indexiert hat. Schlag einen nach, um zu sehen, wer dort Mod, VIP oder Founder ist.",
+      "metaDescription": "Die Twitch-Kanäle, die {brandName} indexiert hat. Schlag einen nach, um zu sehen, wer dort Mod, VIP, Founder oder Artist ist.",
       "totalLabel": "indexierte Kanäle",
       "walk": "Oder den ganzen Index durchgehen: <link>Kanäle nach vergebenen Rollen</link>."
     },
@@ -51,6 +51,7 @@
       "account": "Account",
       "channel": "Kanal",
       "founding": "Founder in",
+      "arting": "Artist in",
       "modding": "Mod in",
       "mods": "Mods",
       "read": "Gelesen",
@@ -1014,7 +1015,7 @@
       }
     },
     "heading": "Wer wo auf Twitch moddet.",
-    "kicker": "<mod>Mods</mod>, <vip>VIPs</vip> und Founder. Schau nach, wen du willst.",
+    "kicker": "<mod>Mods</mod>, <vip>VIPs</vip>, Founder und Artists. Schau nach, wen du willst.",
     "lead": "Such einen Account und sieh jeden Kanal, in dem er Mod oder VIP ist, und seit wann. Such einen Kanal und sieh sein ganzes Team.",
     "optOut": {
       "action": "Opt-out",
@@ -1029,6 +1030,7 @@
     "stats": {
       "across": "über <channels>{channels}</channels> Kanäle und <accounts>{accounts}</accounts> Accounts.",
       "founders": "Founder-Einträge",
+      "artists": "Artist-Einträge",
       "label": "Was der Index enthält",
       "mods": "Mod-Einträge",
       "vips": "VIP-Einträge"
@@ -1038,7 +1040,7 @@
   "leaderboard": {
     "empty": "Hier ist noch nichts. Die tägliche Zählung lief seit dem Anlegen dieser Liste noch nicht.",
     "lead": "Wer über alle von {brandName} indexierten Kanäle hinweg die meisten Rollen hält. Wird einmal täglich aktualisiert.",
-    "metaDescription": "Wer auf Twitch die meisten Mod-, VIP- und Founder-Rollen hält, gezählt von {brandName}.",
+    "metaDescription": "Wer auf Twitch die meisten Mod-, VIP-, Founder- und Artist-Rollen hält, gezählt von {brandName}.",
     "movedHead": "7 Tage",
     "movedNote": "Die letzte Spalte markiert die Konten, deren Platz sich in der vergangenen Woche verändert hat, nach oben oder unten. Leer heisst: Platz gehalten.",
     "notRanked": "Ränge gibt es ab zwei Rollen",
@@ -1047,6 +1049,10 @@
       "founder": {
         "label": "Founder-Rollen",
         "tab": "Founder"
+      },
+      "artist": {
+        "label": "Artist-Rollen",
+        "tab": "Artists"
       },
       "mod": {
         "label": "Mod-Rollen",
@@ -1390,14 +1396,15 @@
       "mod": "Mod in",
       "vip": "VIP in",
       "founder": "Founder in",
+      "artist": "Artist in",
       "rank": "Rang",
       "live": "Kanal live",
       "profile": "Dein Profil"
     }
   },
   "site": {
-    "description": "Jeder Kanal, in dem ein Twitch-Account Mod, VIP oder Founder ist, und der Tag, an dem er die Rolle bekam. Twitch zeigt einem Streamer die eigene Liste. {brandName} hält die andere Hälfte.",
-    "tagline": "Twitch-Listen für Mod, VIP und Founder"
+    "description": "Jeder Kanal, in dem ein Twitch-Account Mod, VIP, Founder oder Artist ist, und der Tag, an dem er die Rolle bekam. Twitch zeigt einem Streamer die eigene Liste. {brandName} hält die andere Hälfte.",
+    "tagline": "Twitch-Listen für Mod, VIP, Founder und Artist"
   },
   "support": {
     "metaDescription": "Halte {brandName} am Laufen und hol dir Badges für den Twitch-Chat: Farben, die sich summieren, Patron, Geschenke und einen Shop.",

@@ -4,6 +4,7 @@ interface BrowseCounts {
   mod: number;
   vip: number;
   founder: number;
+  artist?: number;
   total: number;
 }
 

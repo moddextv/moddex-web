@@ -33,12 +33,21 @@ export const statsShape = object({
   mods: num,
   vips: num,
   founders: nullable(num),
+  artists: (value: unknown, at: string) => (value === undefined ? null : nullable(num)(value, at)),
   takenAt: nullable(str),
   connected: (value: unknown, at: string) => (value === undefined ? undefined : num(value, at))
 });
 
 export const historyShape = arrayOf(
-  object({ day: str, channels: num, users: num, mods: num, vips: num, founders: nullable(num) })
+  object({
+    day: str,
+    channels: num,
+    users: num,
+    mods: num,
+    vips: num,
+    founders: nullable(num),
+    artists: (value: unknown, at: string) => (value === undefined ? null : nullable(num)(value, at))
+  })
 );
 
 export const rolePageShape = object({

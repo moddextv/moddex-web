@@ -1045,7 +1045,7 @@
 	}
 
 	.cols-holders {
-		grid-template-columns: minmax(0, 1fr) 100px 100px 100px;
+		grid-template-columns: minmax(0, 1fr) 100px 100px 100px 100px;
 	}
 
 	.cols-fact {

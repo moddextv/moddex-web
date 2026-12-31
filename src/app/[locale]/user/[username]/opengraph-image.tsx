@@ -8,7 +8,7 @@ const ROLES = ['modding', 'viping'] as const;
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = 'moddex | Twitch mod, vip and founder lists';
+export const alt = 'moddex | Twitch mod, vip, founder and artist lists';
 
 interface ImageProps {
   params: Promise<{ username: string }>;

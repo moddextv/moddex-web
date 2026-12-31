@@ -15,7 +15,7 @@
       "one": "{name} 最初叫做 modchecker.com。2026 年 8 月，專案與那個網域及其原持有人分開，搬到了 {domain}，並在過程中重建為獨立的服務。",
       "title": "它以前叫 modchecker.com"
     },
-    "lead": "{name} 記錄哪些 Twitch 帳號在哪些頻道擁有版主、VIP 或創始人身分，以及取得的日期。Twitch 只給實況主看自己的名單。{name} 保存另一半。",
+    "lead": "{name} 記錄哪些 Twitch 帳號在哪些頻道擁有版主、VIP、創始人或藝術家身分，以及取得的日期。Twitch 只給實況主看自己的名單。{name} 保存另一半。",
     "metaDescription": "誰經營 {domain}、它從哪裡來，以及 modchecker.com 時期的贊助後來怎麼了。",
     "who": {
       "one": "一個人，這就是整個團隊。網域、伺服器、資料庫和程式碼都在同一雙手裡，{name} 沒有任何部分由其他人營運。",
@@ -41,9 +41,9 @@
       "walk": "或者瀏覽整個索引：<link>依身分數量排列的帳號</link>。"
     },
     "channels": {
-      "lead": "一個頻道裡誰是版主、VIP 和創始人，以及從什麼時候開始。第一次搜尋一個頻道，就把它加進索引。",
+      "lead": "一個頻道裡誰是版主、VIP、創始人和藝術家，以及從什麼時候開始。第一次搜尋一個頻道，就把它加進索引。",
       "listTitle": "已索引的頻道",
-      "metaDescription": "{brandName} 已索引的 Twitch 頻道。查一個頻道，看看誰在裡面是版主、VIP 和創始人。",
+      "metaDescription": "{brandName} 已索引的 Twitch 頻道。查一個頻道，看看誰在裡面是版主、VIP、創始人和藝術家。",
       "totalLabel": "已索引頻道",
       "walk": "或者瀏覽整個索引：<link>依授予身分數量排列的頻道</link>。"
     },
@@ -51,6 +51,7 @@
       "account": "帳號",
       "channel": "頻道",
       "founding": "創始人於",
+      "arting": "藝術家於",
       "modding": "版主於",
       "mods": "版主",
       "read": "讀取",
@@ -1014,7 +1015,7 @@
       }
     },
     "heading": "誰在 Twitch 的哪裡當版主。",
-    "kicker": "<mod>版主</mod>、<vip>VIP</vip> 和創始人，想查誰都行。",
+    "kicker": "<mod>版主</mod>、<vip>VIP</vip>、創始人和藝術家，想查誰都行。",
     "lead": "搜尋一個帳號，就能看到它擔任版主或 VIP 的每個頻道，以及從何時開始。搜尋一個頻道，就能看到它的整個團隊。",
     "optOut": {
       "action": "退出索引",
@@ -1029,6 +1030,7 @@
     "stats": {
       "across": "遍布 <channels>{channels}</channels> 個頻道和 <accounts>{accounts}</accounts> 個帳號。",
       "founders": "筆創始人紀錄",
+      "artists": "筆藝術家紀錄",
       "label": "索引裡有什麼",
       "mods": "筆版主紀錄",
       "vips": "筆 VIP 紀錄"
@@ -1038,7 +1040,7 @@
   "leaderboard": {
     "empty": "還沒有內容。自這個清單加入以來，每日計數還沒執行過。",
     "lead": "在 {brandName} 讀過的所有頻道中，誰擁有最多身分。每天更新一次。",
-    "metaDescription": "Twitch 上誰擁有最多版主、VIP 和創始人身分，由 {brandName} 計算。",
+    "metaDescription": "Twitch 上誰擁有最多版主、VIP、創始人和藝術家身分，由 {brandName} 計算。",
     "movedHead": "7 天",
     "movedNote": "最後一欄標記過去一週名次有變動的帳號，上升或下降。空白表示名次沒變。",
     "notRanked": "持有兩個以上角色才會排名",
@@ -1047,6 +1049,10 @@
       "founder": {
         "label": "創始人身分",
         "tab": "創始人"
+      },
+      "artist": {
+        "label": "藝術家身分",
+        "tab": "藝術家"
       },
       "mod": {
         "label": "版主身分",
@@ -1390,14 +1396,15 @@
       "mod": "版主於",
       "vip": "VIP 於",
       "founder": "創始人於",
+      "artist": "藝術家於",
       "rank": "排名",
       "live": "頻道即時",
       "profile": "你的個人頁"
     }
   },
   "site": {
-    "description": "一個 Twitch 帳號擁有版主、VIP 或創始人身分的每個頻道，以及取得的日期。Twitch 給實況主看自己的名單。{brandName} 保存另一半。",
-    "tagline": "Twitch 版主、VIP 和創始人名單"
+    "description": "一個 Twitch 帳號擁有版主、VIP、創始人或藝術家身分的每個頻道，以及取得的日期。Twitch 給實況主看自己的名單。{brandName} 保存另一半。",
+    "tagline": "Twitch 版主、VIP、創始人和藝術家名單"
   },
   "support": {
     "metaDescription": "幫助 {brandName} 持續運作，並換得 Twitch 聊天室徽章：會累積的顏色、Patron、禮物和商店。",

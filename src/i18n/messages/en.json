@@ -15,7 +15,7 @@
       "one": "{name} started out under the name modchecker.com. In August 2026 the project separated from that domain and from its original owner, moved to {domain}, and was rebuilt along the way into separate services.",
       "title": "It used to be modchecker.com"
     },
-    "lead": "{name} records which Twitch accounts hold moderator, VIP or founder status in which channels, and the day they got it. Twitch shows a broadcaster their own list. {name} keeps the other half.",
+    "lead": "{name} records which Twitch accounts hold moderator, VIP, founder or artist status in which channels, and the day they got it. Twitch shows a broadcaster their own list. {name} keeps the other half.",
     "metaDescription": "Who runs {domain}, where it came from, and what happened to donations made back when it was modchecker.com.",
     "who": {
       "one": "One person, and that is the whole team. The domain, the server, the database and the code all sit in the same pair of hands, and no part of {name} is operated by anybody else.",
@@ -41,9 +41,9 @@
       "walk": "Or walk the whole index: <link>accounts by role count</link>."
     },
     "channels": {
-      "lead": "Who holds mod, vip and founder in a channel, and since when. Search a channel for the first time and you add it to the index.",
+      "lead": "Who holds mod, vip, founder and artist in a channel, and since when. Search a channel for the first time and you add it to the index.",
       "listTitle": "Indexed channels",
-      "metaDescription": "The Twitch channels {brandName} has indexed. Look one up to see who holds mod, vip and founder in it.",
+      "metaDescription": "The Twitch channels {brandName} has indexed. Look one up to see who holds mod, vip, founder and artist in it.",
       "totalLabel": "channels indexed",
       "walk": "Or walk the whole index: <link>channels by roles handed out</link>."
     },
@@ -51,6 +51,7 @@
       "account": "Account",
       "channel": "Channel",
       "founding": "Founder in",
+      "arting": "Artist in",
       "modding": "Mod in",
       "mods": "Mods",
       "read": "Read",
@@ -1014,7 +1015,7 @@
       }
     },
     "heading": "Who mods where on Twitch.",
-    "kicker": "<mod>Mods</mod>, <vip>VIPs</vip> and founders. Look anyone up.",
+    "kicker": "<mod>Mods</mod>, <vip>VIPs</vip>, founders and artists. Look anyone up.",
     "lead": "Search an account to see every channel it mods or VIPs in, and since when. Search a channel to see its whole team.",
     "optOut": {
       "action": "Opt out",
@@ -1029,6 +1030,7 @@
     "stats": {
       "across": "across <channels>{channels}</channels> channels and <accounts>{accounts}</accounts> accounts.",
       "founders": "founder records",
+      "artists": "artist records",
       "label": "What the index holds",
       "mods": "moderator records",
       "vips": "VIP records"
@@ -1038,7 +1040,7 @@
   "leaderboard": {
     "empty": "Nothing here yet. The daily count has not run since this list was added.",
     "lead": "Who holds the most roles across every channel {brandName} has read. Updates once a day.",
-    "metaDescription": "Who holds the most mod, vip and founder roles on Twitch, counted by {brandName}.",
+    "metaDescription": "Who holds the most mod, vip, founder and artist roles on Twitch, counted by {brandName}.",
     "movedHead": "7 days",
     "movedNote": "The last column marks the accounts whose place changed in the past week, up or down. Blank means the place held.",
     "notRanked": "Ranks start at two roles",
@@ -1047,6 +1049,10 @@
       "founder": {
         "label": "Founder roles",
         "tab": "Founders"
+      },
+      "artist": {
+        "label": "Artist roles",
+        "tab": "Artists"
       },
       "mod": {
         "label": "Mod roles",
@@ -1390,14 +1396,15 @@
       "mod": "Mod in",
       "vip": "VIP in",
       "founder": "Founder in",
+      "artist": "Artist in",
       "rank": "Rank",
       "live": "Channel live",
       "profile": "Your profile"
     }
   },
   "site": {
-    "description": "Every channel a Twitch account holds mod, vip or founder in, and the day they got it. Twitch shows a broadcaster their own list. {brandName} keeps the other half.",
-    "tagline": "Twitch mod, vip and founder lists"
+    "description": "Every channel a Twitch account holds mod, vip, founder or artist in, and the day they got it. Twitch shows a broadcaster their own list. {brandName} keeps the other half.",
+    "tagline": "Twitch mod, vip, founder and artist lists"
   },
   "support": {
     "metaDescription": "Keep {brandName} running and get badges for Twitch chat: colours that add up, Patron, gifts and a shop.",

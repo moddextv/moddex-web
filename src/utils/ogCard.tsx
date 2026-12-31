@@ -280,7 +280,7 @@ export const brandCard = async (): Promise<Response> => {
               color: TEXT_ALT
             }}
           >
-            Twitch mod, vip and founder lists
+            Twitch mod, vip, founder and artist lists
           </div>
         </Frame>,
         { ...OG_SIZE, fonts }
@@ -375,7 +375,14 @@ export const profileCard = async ({
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 22, flexShrink: 0 }}>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: stats.length > 3 ? 4 : 22,
+                flexShrink: 0
+              }}
+            >
               {standing ? (
                 <div
                   style={{

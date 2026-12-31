@@ -69,7 +69,7 @@ const Spark: FC<{ series: Series; t: Translator }> = ({ series, t }) => {
 
 export const Growth: FC<{
   points: HistoryPoint[];
-  totals: { mods: number; vips: number; founders?: number | null };
+  totals: { mods: number; vips: number; founders?: number | null; artists?: number | null };
   locale: Locale;
   label: string;
   children: ReactNode;
@@ -102,6 +102,18 @@ export const Growth: FC<{
             color: 'var(--founder)',
             total: totals.founders,
             values: points.map((point) => point.founders)
+          }
+        ]
+      : []),
+    ...(totals.artists
+      ? [
+          {
+            label: t('home.stats.artists'),
+            corner: 'corner-tr',
+            tone: 'text-artist',
+            color: 'var(--artist)',
+            total: totals.artists,
+            values: points.map((point) => point.artists ?? null)
           }
         ]
       : [])
