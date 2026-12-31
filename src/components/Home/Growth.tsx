@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { Locale } from '@/i18n/locales';
 import { Translator } from '@/i18n/translate';
 import { getTranslator } from '@/i18n/dictionary';
@@ -121,7 +122,12 @@ export const Growth: FC<{
 
   return (
     <div className="panel" role="group" aria-label={label}>
-      <div className="grid gap-8 sm:grid-cols-3">
+      <div
+        className={clsx(
+          'grid gap-8',
+          series.length > 3 ? 'sm:grid-cols-2 xl:grid-cols-4' : 'sm:grid-cols-3'
+        )}
+      >
         {series.map((one) => (
           <Spark key={one.label} series={one} t={t} />
         ))}
