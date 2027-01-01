@@ -661,7 +661,17 @@
       "endingRenews": "Abo",
       "shopTitle": "Getragene Designs",
       "shopNone": "Noch kein Design verkauft.",
-      "shopWorn": "{wearers} tragen · {holders} besitzen"
+      "shopWorn": "{wearers} tragen · {holders} besitzen",
+      "liveFresh": "Bei Twitch vergeben (48 h)",
+      "liveFreshOf": {
+        "one": "{count} neu",
+        "other": "{count} neu"
+      },
+      "daysTitle": "Rollen pro Tag",
+      "daysBlurb": "Dazu und weg pro Rolle. Vergeben heisst, Twitch hat die Rolle in den letzten 48 Stunden vergeben, der Rest wurde erst jetzt gefunden.",
+      "daysDay": "Tag",
+      "daysFresh": "Vergeben",
+      "daysChat": "Aus dem Chat"
     },
     "patrons": {
       "active": "Aktiv",

@@ -661,7 +661,17 @@
       "endingRenews": "訂閱",
       "shopTitle": "被配戴的設計",
       "shopNone": "還沒有賣出任何設計。",
-      "shopWorn": "{wearers} 人配戴 · {holders} 人擁有"
+      "shopWorn": "{wearers} 人配戴 · {holders} 人擁有",
+      "liveFresh": "Twitch 上新授予（48 小時）",
+      "liveFreshOf": {
+        "one": "{count} 個新",
+        "other": "{count} 個新"
+      },
+      "daysTitle": "每日角色",
+      "daysBlurb": "每個角色的新增與移除。「新授予」表示 Twitch 在過去 48 小時內授予該角色，其餘只是現在才發現。",
+      "daysDay": "日期",
+      "daysFresh": "新授予",
+      "daysChat": "來自聊天"
     },
     "patrons": {
       "active": "有效",

@@ -37,7 +37,7 @@ export default async function PrivacyPage({ params }: PageProps) {
   const { name, domain, email } = config.brand;
 
   return (
-    <LegalPage title="Privacy" sections={SECTIONS} updated="December 2026">
+    <LegalPage title="Privacy" sections={SECTIONS} updated="January 2027">
       <LegalLanguageNotice locale={locale} />
       <Clause id="summary" title="1. The short version">
         <Para>
@@ -93,9 +93,7 @@ export default async function PrivacyPage({ params }: PageProps) {
           Some roles we notice through public chat. A chat message carries the badges its sender
           wears, and we read those badges through public chat log services. A moderator, VIP,
           founder or artist badge we don&apos;t know yet makes us read that channel&apos;s list from
-          Twitch. For artists we also keep the badge itself: which account wore it in which channel,
-          the day we first saw it and the month we last did. The message is never stored. We record
-          none for an account or channel that has opted out.
+          Twitch. The message itself is never stored, and neither is who wore which badge.
         </Para>
       </Clause>
 

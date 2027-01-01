@@ -661,7 +661,17 @@
       "endingRenews": "suscripción",
       "shopTitle": "Diseños usados",
       "shopNone": "Aún no se ha vendido ningún diseño.",
-      "shopWorn": "{wearers} lo usan · {holders} lo tienen"
+      "shopWorn": "{wearers} lo usan · {holders} lo tienen",
+      "liveFresh": "Otorgados en Twitch (48 h)",
+      "liveFreshOf": {
+        "one": "{count} nuevo",
+        "other": "{count} nuevos"
+      },
+      "daysTitle": "Roles por día",
+      "daysBlurb": "Añadidos y retirados por rol. Otorgados significa que Twitch otorgó el rol en las últimas 48 horas, el resto solo se encontró ahora.",
+      "daysDay": "Día",
+      "daysFresh": "Otorgados",
+      "daysChat": "Del chat"
     },
     "patrons": {
       "active": "Activos",

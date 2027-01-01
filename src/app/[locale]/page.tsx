@@ -179,12 +179,9 @@ export default async function Home({ params }: MetaProps) {
           aria-labelledby="home-chat"
         >
           <div className="panel">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="corner corner-bl text-founder" aria-hidden="true" />
-              <h2 id="home-chat" className="text-h2">
-                {t('home.chat.title')}
-              </h2>
-            </div>
+            <h2 id="home-chat" className="text-h2 mb-2">
+              {t('home.chat.title')}
+            </h2>
             <p className="text-read text-primary-300 max-w-prose mb-5">{t('home.chat.body')}</p>
 
             <BotCommands apiUrl={config.brand.apiUrl} />

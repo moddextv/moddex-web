@@ -5,6 +5,7 @@ import { FC } from 'react';
 
 import { LocaleLink } from '@/components/UI/LocaleLink';
 import { Card, Empty, Person, Pill, Stat, Stats, type Tone } from '@/components/Dashboard/kit';
+import { RoleDays } from '@/components/Dashboard/RoleDays';
 import { auditType } from '@/utils/auditText';
 import { AuditSentence } from '@/components/AuditSentence';
 import { BadgeTile } from '@/components/ChatBadgePicker';
@@ -13,6 +14,7 @@ import { backupLate, nightlyRuns, size } from '@/utils/jobHealth';
 import type {
   AdminOverview,
   AuditEntry,
+  RoleDay,
   JobHealth,
   PaymentEntry,
   MemberEntry
@@ -326,6 +328,11 @@ export const Overview: FC<{
                           <span className="text-mod">
                             +{t.number(overview.live!.byRole![role].added)}
                           </span>
+                          <span className="text-primary-400 w-20 text-right font-normal">
+                            {t('dash.ov.liveFreshOf', {
+                              count: overview.live!.byRole![role].fresh ?? 0
+                            })}
+                          </span>
                           <span className="text-vip w-16 text-right">
                             −{t.number(overview.live!.byRole![role].removed)}
                           </span>
@@ -335,6 +342,10 @@ export const Overview: FC<{
                   </ul>
                 )}
                 <ul className="dash-list">
+                  <li className="flex justify-between gap-3 text-ui">
+                    <span>{t('dash.ov.liveFresh')}</span>
+                    <span className="tabular font-bold">{t.number(overview.live.fresh ?? 0)}</span>
+                  </li>
                   <li className="flex justify-between gap-3 text-ui">
                     <span>{t('dash.ov.liveEvent')}</span>
                     <span className="tabular font-bold">{t.number(overview.live.byEvent)}</span>
@@ -346,9 +357,11 @@ export const Overview: FC<{
                     </span>
                   </li>
                 </ul>
-                <span className="text-micro text-primary-400">
-                  {t('dash.ov.liveSince', { time: t.time(overview.live.since) })}
-                </span>
+                {overview.live.since && (
+                  <span className="text-micro text-primary-400">
+                    {t('dash.ov.liveSince', { time: t.time(overview.live.since) })}
+                  </span>
+                )}
               </div>
             ) : (
               <Empty>{t('dash.ov.unreadable')}</Empty>
@@ -420,6 +433,17 @@ export const Overview: FC<{
         </div>
       )}
 
+      {overview?.liveDays && overview.liveDays.length > 1 && (
+        <div className="pb-6">
+          <RoleDays
+            days={overview.liveDays.filter(
+              (day): day is RoleDay & { day: string; byRole: NonNullable<RoleDay['byRole']> } =>
+                Boolean(day.day && day.byRole)
+            )}
+            t={t}
+          />
+        </div>
+      )}
       <div className="grid gap-6 lg:grid-cols-2 2xl:grid-cols-3 pb-6">
         <Card
           title={t('dash.ov.latestPayments')}

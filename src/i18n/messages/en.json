@@ -661,7 +661,17 @@
       "endingRenews": "subscription",
       "shopTitle": "Designs worn",
       "shopNone": "No design sold yet.",
-      "shopWorn": "{wearers} wearing · {holders} own"
+      "shopWorn": "{wearers} wearing · {holders} own",
+      "liveFresh": "Given out at Twitch (48 h)",
+      "liveFreshOf": {
+        "one": "{count} new",
+        "other": "{count} new"
+      },
+      "daysTitle": "Roles per day",
+      "daysBlurb": "Added and gone per role. Given out means Twitch handed the role out in the last 48 hours, the rest was only found now.",
+      "daysDay": "Day",
+      "daysFresh": "Given out",
+      "daysChat": "From chat"
     },
     "patrons": {
       "active": "Active",

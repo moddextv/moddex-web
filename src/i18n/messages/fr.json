@@ -661,7 +661,17 @@
       "endingRenews": "abonnement",
       "shopTitle": "Designs portés",
       "shopNone": "Aucun design vendu pour le moment.",
-      "shopWorn": "{wearers} le portent · {holders} le possèdent"
+      "shopWorn": "{wearers} le portent · {holders} le possèdent",
+      "liveFresh": "Attribués sur Twitch (48 h)",
+      "liveFreshOf": {
+        "one": "{count} nouveau",
+        "other": "{count} nouveaux"
+      },
+      "daysTitle": "Rôles par jour",
+      "daysBlurb": "Ajoutés et retirés par rôle. Attribués signifie que Twitch a attribué le rôle dans les dernières 48 heures, le reste vient seulement d’être trouvé.",
+      "daysDay": "Jour",
+      "daysFresh": "Attribués",
+      "daysChat": "Depuis le chat"
     },
     "patrons": {
       "active": "Actifs",

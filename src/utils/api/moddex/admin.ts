@@ -472,15 +472,23 @@ export interface AdminOverview {
   people: { signedIn: number; new7: number; new30: number; active7: number };
   donations: { count30: number; cents30: number };
   counts: { reversed30: number; channels: number; keys: number };
-  live?: {
-    since: string;
-    added: number;
-    removed: number;
-    byEvent: number;
-    byRole?: Record<'mod' | 'vip' | 'founder' | 'artist', { added: number; removed: number }>;
-    firehoseChannels: number;
-  };
+  live?: RoleDay | null;
+  liveDays?: RoleDay[];
   ending?: (AdminPerson & { until: string; paying: boolean })[];
+}
+
+export interface RoleDay {
+  day?: string;
+  since: string | null;
+  added: number;
+  fresh?: number;
+  removed: number;
+  byEvent: number;
+  byRole?: Record<
+    'mod' | 'vip' | 'founder' | 'artist',
+    { added: number; fresh?: number; removed: number }
+  >;
+  firehoseChannels: number;
 }
 
 export const getAdminOverview = (actor: string) =>
