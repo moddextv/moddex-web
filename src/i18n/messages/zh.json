@@ -1750,6 +1750,7 @@
     },
     "grantedAt": "{ago}授予",
     "recentTitle": "最近變更",
-    "more": "顯示全部"
+    "more": "顯示全部",
+    "connected": "即時，變更會立即顯示"
   }
 }

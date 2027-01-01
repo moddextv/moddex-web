@@ -1750,6 +1750,7 @@
     },
     "grantedAt": "given {ago}",
     "recentTitle": "Recent changes",
-    "more": "Show all"
+    "more": "Show all",
+    "connected": "Live, changes arrive as we notice them"
   }
 }

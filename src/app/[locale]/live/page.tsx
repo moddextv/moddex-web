@@ -143,6 +143,7 @@ export default async function LiveRoute({ params: routeParams, searchParams }: P
             initial={page}
             filter={filter}
             apiUrl={config.brand.apiUrl}
+            wsUrl={config.brand.wsUrl}
           />
           <p className="text-ui text-primary-400 mt-6 max-w-prose">{t('live.note')}</p>
         </section>

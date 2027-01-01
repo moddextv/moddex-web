@@ -5,6 +5,7 @@ export const config = {
     url: 'https://moddex.tv',
     statusUrl: 'https://status.moddex.tv',
     apiUrl: 'https://api.moddex.tv',
+    wsUrl: 'wss://ws.moddex.tv',
     docsUrl: 'https://api.moddex.tv/docs',
     githubUrl: 'https://github.com/moddextv',
     authorUrl: 'https://maersux.dev',

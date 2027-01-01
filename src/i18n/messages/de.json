@@ -1750,6 +1750,7 @@
     },
     "grantedAt": "vergeben {ago}",
     "recentTitle": "Zuletzt",
-    "more": "Alle zeigen"
+    "more": "Alle zeigen",
+    "connected": "Live, Änderungen kommen sofort"
   }
 }

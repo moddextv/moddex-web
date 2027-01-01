@@ -12,10 +12,15 @@ import {
   LiveFilter,
   LivePage,
   LiveRole,
-  liveQuery
+  LIVE_DISPATCH,
+  liveQuery,
+  matches
 } from '@/utils/api/moddex/live';
 
 const POLL_MS = 15_000;
+// with the socket up the poll is only a net for a dropped push
+const SAFETY_POLL_MS = 60_000;
+const RETRY_MS = [2_000, 5_000, 15_000, 30_000];
 const KEEP = 400;
 const LATE_MS = 5 * 60_000;
 
@@ -59,10 +64,11 @@ export const LiveFeed: FC<{
   initial: LivePage;
   filter: LiveFilter;
   apiUrl: string;
+  wsUrl?: string;
   compact?: boolean;
   fold?: number;
   showFollowers?: boolean;
-}> = ({ initial, filter, apiUrl, compact = false, fold, showFollowers = true }) => {
+}> = ({ initial, filter, apiUrl, wsUrl, compact = false, fold, showFollowers = true }) => {
   const { t, rich, path } = useI18n();
   const [items, setItems] = useState(initial.items);
   const [today, setToday] = useState(initial.today);
@@ -72,34 +78,100 @@ export const LiveFeed: FC<{
   const [loading, setLoading] = useState(false);
   const [checkedAt, setCheckedAt] = useState(() => Date.now());
   const [, tick] = useState(0);
+  const [connected, setConnected] = useState(false);
   const top = useRef(initial.items[0]?.id ?? 0);
+
+  // newest first, anything already shown is dropped
+  const accept = useCallback((events: LiveEvent[]) => {
+    const newer = events.filter((event) => event.id > top.current);
+    setCheckedAt(Date.now());
+    if (!newer.length) return;
+
+    top.current = newer[0]?.id ?? top.current;
+    setFresh(new Set(newer.map((event) => event.id)));
+    setItems((current) => [...newer, ...current].slice(0, KEEP));
+  }, []);
 
   const poll = useCallback(async () => {
     try {
       const response = await fetch(`${apiUrl}/v1/live${liveQuery(filter)}`);
       if (!response.ok) return;
       const page = (await response.json()) as LivePage;
-      const newer = page.items.filter((event) => event.id > top.current);
-
-      setCheckedAt(Date.now());
       if (page.today) setToday(page.today);
-      if (!newer.length) return;
-
-      top.current = newer[0]?.id ?? top.current;
-      setFresh(new Set(newer.map((event) => event.id)));
-      setItems((current) => [...newer, ...current].slice(0, KEEP));
+      accept(page.items);
     } catch {
       // a missed poll is caught up by the next one
     }
-  }, [apiUrl, filter]);
+  }, [apiUrl, filter, accept]);
 
   useEffect(() => {
     if (paused || compact) return;
-    const timer = setInterval(() => {
-      if (document.visibilityState === 'visible') void poll();
-    }, POLL_MS);
+    const timer = setInterval(
+      () => {
+        if (document.visibilityState === 'visible') void poll();
+      },
+      connected ? SAFETY_POLL_MS : POLL_MS
+    );
     return () => clearInterval(timer);
-  }, [paused, compact, poll]);
+  }, [paused, compact, connected, poll]);
+
+  useEffect(() => {
+    if (paused || compact || !wsUrl || typeof WebSocket === 'undefined') return;
+
+    let socket: WebSocket | null = null;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    let attempt = 0;
+    let stopped = false;
+    let opened = false;
+
+    const open = () => {
+      socket = new WebSocket(wsUrl);
+      socket.onmessage = (message) => {
+        const { op, d } = JSON.parse(String(message.data)) as {
+          op: string;
+          d: { topic?: string; type?: string; items?: LiveEvent[] } | null;
+        };
+        if (op === 'HELLO') socket?.send(JSON.stringify({ op: 'SUBSCRIBE', d: { topic: 'live' } }));
+        if (op === 'SUBSCRIBED' && d?.topic === 'live') {
+          attempt = 0;
+          setConnected(true);
+          // nothing is replayed, so a reconnect reads what it missed over http
+          if (opened) void poll();
+          opened = true;
+        }
+        if (op === 'DISPATCH' && d?.type === LIVE_DISPATCH && d.items) {
+          setToday((current) => {
+            if (!current) return current;
+            const next = {
+              ...current,
+              granted: { ...current.granted },
+              removed: { ...current.removed }
+            };
+            for (const event of d.items ?? []) {
+              if (!event.role) continue;
+              const side = event.kind === 'granted' ? next.granted : next.removed;
+              side[event.role] = (side[event.role] ?? 0) + 1;
+            }
+            return next;
+          });
+          accept(d.items.filter((event) => matches(filter, event)).sort((a, b) => b.id - a.id));
+        }
+      };
+      socket.onclose = () => {
+        setConnected(false);
+        if (stopped) return;
+        retry = setTimeout(open, RETRY_MS[Math.min(attempt++, RETRY_MS.length - 1)]);
+      };
+    };
+
+    open();
+    return () => {
+      stopped = true;
+      clearTimeout(retry);
+      socket?.close();
+      setConnected(false);
+    };
+  }, [paused, compact, wsUrl, filter, poll, accept]);
 
   useEffect(() => {
     const timer = setInterval(() => tick((n) => n + 1), 5_000);
@@ -221,7 +293,9 @@ export const LiveFeed: FC<{
           )}
           {paused
             ? t('live.paused')
-            : t('live.checked', { ago: t.ago(new Date(checkedAt).toISOString()) })}
+            : connected
+              ? t('live.connected')
+              : t('live.checked', { ago: t.ago(new Date(checkedAt).toISOString()) })}
         </span>
         <button type="button" className="chip ml-auto" onClick={() => setPaused(!paused)}>
           {paused ? t('live.resume') : t('live.pause')}

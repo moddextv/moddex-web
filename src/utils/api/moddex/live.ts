@@ -53,3 +53,15 @@ export const liveQuery = (
   const text = params.toString();
   return text ? `?${text}` : '';
 };
+
+// the socket carries every event, the page shows the ones its filter asks for
+export const matches = (filter: LiveFilter, event: LiveEvent) =>
+  (!filter.role || event.role === filter.role) &&
+  (!filter.kind || event.kind === filter.kind) &&
+  (!filter.min || (event.channel.followers ?? 0) >= filter.min) &&
+  (filter.bots !== 'exclude' || !event.user.bot) &&
+  (!filter.channelId || event.channel.id === filter.channelId) &&
+  (!filter.userId || event.user.id === filter.userId);
+
+// moddex-ws dispatch type, a template so the i18n key scan does not read it as a key
+export const LIVE_DISPATCH = `live.events`;
