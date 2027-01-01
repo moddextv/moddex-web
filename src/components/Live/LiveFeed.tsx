@@ -55,11 +55,14 @@ const grouped = (items: LiveEvent[]): Group[] => {
   return out;
 };
 
-export const LiveFeed: FC<{ initial: LivePage; filter: LiveFilter; apiUrl: string }> = ({
-  initial,
-  filter,
-  apiUrl
-}) => {
+export const LiveFeed: FC<{
+  initial: LivePage;
+  filter: LiveFilter;
+  apiUrl: string;
+  compact?: boolean;
+  fold?: number;
+  showFollowers?: boolean;
+}> = ({ initial, filter, apiUrl, compact = false, fold, showFollowers = true }) => {
   const { t, rich, path } = useI18n();
   const [items, setItems] = useState(initial.items);
   const [today, setToday] = useState(initial.today);
@@ -91,12 +94,12 @@ export const LiveFeed: FC<{ initial: LivePage; filter: LiveFilter; apiUrl: strin
   }, [apiUrl, filter]);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || compact) return;
     const timer = setInterval(() => {
       if (document.visibilityState === 'visible') void poll();
     }, POLL_MS);
     return () => clearInterval(timer);
-  }, [paused, poll]);
+  }, [paused, compact, poll]);
 
   useEffect(() => {
     const timer = setInterval(() => tick((n) => n + 1), 5_000);
@@ -185,11 +188,14 @@ export const LiveFeed: FC<{ initial: LivePage; filter: LiveFilter; apiUrl: strin
       </span>
     );
 
-  const groups = grouped(items);
+  const [unfolded, setUnfolded] = useState(false);
+  const all = grouped(items);
+  const folded = Boolean(fold && !unfolded && all.length > fold);
+  const groups = folded ? all.slice(0, fold) : all;
 
   return (
     <div className="flex flex-col gap-6">
-      {today && (
+      {today && !compact && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {LIVE_ROLES.map((role) => (
             <div key={role} className="panel flex flex-col gap-1.5 py-4">
@@ -206,7 +212,7 @@ export const LiveFeed: FC<{ initial: LivePage; filter: LiveFilter; apiUrl: strin
         </div>
       )}
 
-      <div className="flex items-center gap-3 flex-wrap">
+      <div className={clsx('flex items-center gap-3 flex-wrap', compact && 'hidden')}>
         <span className="flex items-center gap-2 text-ui text-primary-200" suppressHydrationWarning>
           {paused ? (
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary-500" />
@@ -303,7 +309,7 @@ export const LiveFeed: FC<{ initial: LivePage; filter: LiveFilter; apiUrl: strin
                       ))}
                     </span>
                   )}
-                  {followers(head)}
+                  {showFollowers && followers(head)}
                 </span>
 
                 {when(head)}
@@ -315,7 +321,17 @@ export const LiveFeed: FC<{ initial: LivePage; filter: LiveFilter; apiUrl: strin
         <p className="panel text-ui text-primary-400">{t('live.empty')}</p>
       )}
 
-      {older.hasMore && (
+      {folded && (
+        <button
+          type="button"
+          className="btn btn-soft self-center"
+          onClick={() => setUnfolded(true)}
+        >
+          {t('live.more')}
+        </button>
+      )}
+
+      {older.hasMore && !folded && (
         <button
           type="button"
           className="btn btn-soft self-center"

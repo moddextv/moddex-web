@@ -1,3 +1,4 @@
+import { RecentChanges } from '@/components/Live/RecentChanges';
 import { asLocale, localePath, ogLocale } from '@/i18n/locales';
 import { getTranslator } from '@/i18n/dictionary';
 import { alternatesFor } from '@/misc/metadata';
@@ -140,6 +141,7 @@ export default async function UserUsernamePage({ params }: PageProps) {
         />
 
         <section className="enter pb-6" style={{ '--i': 2 } as CSSProperties}>
+          <RecentChanges userId={user.id} />
           <RoleTabs tabs={roleTabs(seeded, USER_TABS, t, path)} initial={tab}>
             <UserList type="user" role="modding" user={user} initial={seeded.modding} tabbed />
             <UserList type="user" role="viping" user={user} initial={seeded.viping} tabbed />

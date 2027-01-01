@@ -1748,6 +1748,8 @@
       "granted": "{count} neue <role>{role}</role> bei <channel>{channel}</channel>",
       "removed": "{count} <role>{role}</role> weg bei <channel>{channel}</channel>"
     },
-    "grantedAt": "vergeben {ago}"
+    "grantedAt": "vergeben {ago}",
+    "recentTitle": "Zuletzt",
+    "more": "Alle zeigen"
   }
 }

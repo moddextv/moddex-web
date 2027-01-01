@@ -1748,6 +1748,8 @@
       "granted": "<channel>{channel}</channel> 新增 {count} 位 <role>{role}</role>",
       "removed": "<channel>{channel}</channel> 少了 {count} 位 <role>{role}</role>"
     },
-    "grantedAt": "{ago}授予"
+    "grantedAt": "{ago}授予",
+    "recentTitle": "最近變更",
+    "more": "顯示全部"
   }
 }

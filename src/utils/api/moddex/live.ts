@@ -35,11 +35,17 @@ export interface LiveFilter {
   kind?: 'granted' | 'removed';
   min?: number;
   bots?: 'include' | 'exclude';
+  channelId?: string;
+  userId?: string;
+  limit?: number;
 }
 
 export const LIVE_ROLES: LiveRole[] = ['mod', 'vip', 'founder', 'artist'];
 
-export const liveQuery = (filter: LiveFilter, extra: Record<string, number> = {}): string => {
+export const liveQuery = (
+  filter: LiveFilter,
+  extra: Record<string, number | string> = {}
+): string => {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries({ ...filter, ...extra })) {
     if (value !== undefined && value !== null) params.set(key, String(value));

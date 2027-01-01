@@ -1,3 +1,4 @@
+import { RecentChanges } from '@/components/Live/RecentChanges';
 import { asLocale, localePath, ogLocale } from '@/i18n/locales';
 import { getTranslator } from '@/i18n/dictionary';
 import { alternatesFor } from '@/misc/metadata';
@@ -118,6 +119,7 @@ export default async function ChannelUsernamePage({ params }: PageProps) {
         />
 
         <section className="enter pb-6" style={{ '--i': 2 } as CSSProperties}>
+          <RecentChanges channelId={user.id} />
           <RoleTabs tabs={roleTabs(seeded, CHANNEL_TABS, t, path)} initial={tab}>
             <UserList type="channel" role="mods" user={user} initial={seeded.mods} tabbed />
             <UserList type="channel" role="vips" user={user} initial={seeded.vips} tabbed />
