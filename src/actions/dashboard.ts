@@ -9,8 +9,6 @@ import {
   rotateClientKey,
   type ClientKeyEntry,
   getApiUsage,
-  getArtistSightings,
-  type ArtistSightings,
   getAuditLog,
   getConnections,
   getDonorBoard,
@@ -125,14 +123,6 @@ export async function listConnections(
     const safe = Number.isInteger(page) && page >= 1 && page <= 10_000 ? page : 1;
 
     return getConnections(userId, view === 'withdrawn' ? 'withdrawn' : 'live', safe);
-  });
-}
-
-export async function fetchArtistSightings(): Promise<ActionResult<ArtistSightings>> {
-  return attempt('fetchArtistSightings', async () => {
-    const { userId } = await admin();
-
-    return getArtistSightings(userId);
   });
 }
 

@@ -149,19 +149,6 @@ export const getConnections = (actor: string, view: 'live' | 'withdrawn', page: 
     { authenticated: true, actor }
   );
 
-export interface ArtistSightings {
-  pairs: number;
-  artists: number;
-  channels: number;
-  since: string | null;
-  days: { day: string; pairs: number }[];
-  topChannels: { channel: AdminPerson; artists: number }[];
-  recent: { firstSeen: string; artist: AdminPerson; channel: AdminPerson }[];
-}
-
-export const getArtistSightings = (actor: string) =>
-  call<ArtistSightings>('/v1/admin/artists', { authenticated: true, actor });
-
 interface JobStatus {
   lastAt: string | null;
   dueSince: string;
@@ -490,6 +477,7 @@ export interface AdminOverview {
     added: number;
     removed: number;
     byEvent: number;
+    byRole?: Record<'mod' | 'vip' | 'founder' | 'artist', { added: number; removed: number }>;
     firehoseChannels: number;
   };
   ending?: (AdminPerson & { until: string; paying: boolean })[];

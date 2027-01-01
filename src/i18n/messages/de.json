@@ -222,18 +222,6 @@
     }
   },
   "dash": {
-    "artists": {
-      "artists": "Artists",
-      "channels": "Kanäle",
-      "pairs": "Artist-Rollen",
-      "today": "Neu heute",
-      "perDay": "Neu pro Tag",
-      "top": "Kanäle mit den meisten Artists",
-      "recent": "Zuletzt entdeckt",
-      "none": "Noch keine Artists gesehen.",
-      "unreadable": "Die Artists konnten nicht gelesen werden.",
-      "since": "seit {date}"
-    },
     "accountsIndexed": "Indexierte Accounts",
     "amount": "Betrag",
     "asOf": "Stand {date}",
@@ -616,7 +604,6 @@
       "assigned": "zugewiesen"
     },
     "nav": {
-      "artists": "Artists",
       "audit": "Audit-Log",
       "badges": "Badges",
       "channels": "Kanäle",

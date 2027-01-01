@@ -65,12 +65,6 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M8 3l4 4 4-4" />
     </>
   ),
-  artists: (
-    <>
-      <path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-1.3-1-1.6-1-2.7 0-.9.7-1.4 1.7-1.4H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z" />
-      <path d="M7.5 12h.01M9.5 8h.01M14.5 8h.01" />
-    </>
-  ),
   jobs: (
     <>
       <circle cx="12" cy="12" r="9" />
@@ -95,7 +89,7 @@ const GROUPS = [
   ['overview'],
   ['members', 'badges', 'api'],
   ['payments', 'patrons', 'codes'],
-  ['channels', 'artists', 'jobs', 'keys', 'audit']
+  ['channels', 'jobs', 'keys', 'audit']
 ];
 
 const hrefOf = (id: string) => (id === 'overview' ? '/dashboard' : `/dashboard/${id}`);

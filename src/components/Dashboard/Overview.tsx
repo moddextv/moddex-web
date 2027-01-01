@@ -18,6 +18,13 @@ import type {
   MemberEntry
 } from '@/utils/api/moddex/admin';
 
+const LIVE_ROLES = [
+  ['mod', 'text-mod'],
+  ['vip', 'text-vip'],
+  ['founder', 'text-founder'],
+  ['artist', 'text-artist']
+] as const;
+
 const usd = (t: Translator, cents: number) => t.money(cents, 'USD');
 
 const delta = (t: Translator, now: number, before: number): { note: string; tone: Tone } => {
@@ -310,6 +317,23 @@ export const Overview: FC<{
                     </span>
                   </div>
                 </div>
+                {overview.live.byRole && (
+                  <ul className="dash-list">
+                    {LIVE_ROLES.map(([role, tone]) => (
+                      <li key={role} className="flex items-baseline justify-between gap-3 text-ui">
+                        <span className={tone}>{t(`roles.short.${role}`)}</span>
+                        <span className="flex gap-4 tabular font-bold">
+                          <span className="text-mod">
+                            +{t.number(overview.live!.byRole![role].added)}
+                          </span>
+                          <span className="text-vip w-16 text-right">
+                            −{t.number(overview.live!.byRole![role].removed)}
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <ul className="dash-list">
                   <li className="flex justify-between gap-3 text-ui">
                     <span>{t('dash.ov.liveEvent')}</span>
