@@ -5,6 +5,7 @@ import type { Badge, BadgeCatalogueEntry, Hue } from '@/misc/badges';
 import type { BrowsePage } from '@/misc/browse';
 import type { RolePage } from '@/misc/roleList';
 import { asParams, call, query } from '@/utils/api/moddex/client';
+import { LiveFilter, LivePage, liveQuery } from '@/utils/api/moddex/live';
 import { isCrawler } from '@/misc/crawler';
 import {
   badgesShape,
@@ -282,3 +283,6 @@ export const getSharedRoles = (login: string, other: string) =>
     `/v1/channels/${encodeURIComponent(login)}/shared/${encodeURIComponent(other)}`,
     { revalidate: 300, expect: sharedRolesShape }
   );
+
+export const getLive = (filter: LiveFilter): Promise<LivePage> =>
+  call(`/v1/live${liveQuery(filter)}`, { revalidate: 10 });

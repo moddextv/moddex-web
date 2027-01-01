@@ -267,6 +267,15 @@ export const NavMenu: FC<NavMenuProps> = ({ session }) => {
                 >
                   {t('pages.leaderboard')}
                 </DropdownItem>
+
+                <DropdownItem
+                  key="live"
+                  textValue={t('pages.live')}
+                  href={path('/live')}
+                  {...here(path('/live'))}
+                >
+                  {t('pages.live')}
+                </DropdownItem>
               </DropdownSection>,
 
               <DropdownSection key="site" showDivider>

@@ -19,6 +19,7 @@ export const LOCALIZED_SEGMENTS = [
   'design',
   'donate',
   'leaderboard',
+  'live',
   'login-failed',
   'privacy',
   'redeem',

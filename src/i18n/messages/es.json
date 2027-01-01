@@ -801,7 +801,8 @@
         "user": "Perfil",
         "userRole": "Roles de una cuenta",
         "userPast": "Roles anteriores de una cuenta",
-        "userInChannel": "Rol en un canal"
+        "userInChannel": "Rol en un canal",
+        "live": "Feed en directo"
       }
     },
     "auditEvent": {
@@ -1207,7 +1208,8 @@
     "support": "Apoyar",
     "badges": "Insignias",
     "shop": "Tienda",
-    "activity": "Actividad"
+    "activity": "Actividad",
+    "live": "En directo"
   },
   "past": {
     "toggle": "Anteriores",
@@ -1713,5 +1715,39 @@
     "ownedColor": "{name}, {state}",
     "ownedState": "es tuyo",
     "empty": "Aquí no hay nada todavía."
+  },
+  "live": {
+    "metaDescription": "Quién acaba de convertirse en moderador, VIP, fundador o artista en Twitch, y quién ya no lo es.",
+    "lead": "A quién acaba de nombrar Twitch mod, VIP, fundador o artista, y quién perdió el rol. Aquí solo aparecen roles otorgados en los últimos dos días, nunca los que {brandName} encuentra ahora por primera vez.",
+    "filters": "Filtros",
+    "role": "Rol",
+    "kind": "Cambio",
+    "size": "Canal",
+    "all": "Todos",
+    "atLeast": "{n}+ seguidores",
+    "kinds": {
+      "granted": "Otorgados",
+      "removed": "Retirados"
+    },
+    "note": "Una retirada aparece cuando la notamos. Ocurrió después de la fecha indicada como visto por última vez. Las cuentas dadas de baja y los canales ocultos nunca aparecen.",
+    "eventsub": "Enviado por Twitch en el mismo momento",
+    "seenAfter": "visto el {date}",
+    "followers": {
+      "one": "{n} seguidor",
+      "other": "{n} seguidores"
+    },
+    "paused": "En pausa",
+    "checked": "En vivo, comprobado {ago}",
+    "resume": "Continuar",
+    "pause": "Pausar",
+    "empty": "Aún nada con estos filtros. Los cambios nuevos aparecen aquí solos.",
+    "older": "Ver anteriores",
+    "granted": "<user>{user}</user> ahora es <role>{role}</role> en <channel>{channel}</channel>",
+    "removed": "<user>{user}</user> ya no es <role>{role}</role> en <channel>{channel}</channel>",
+    "group": {
+      "granted": "{count} <role>{role}</role> nuevos en <channel>{channel}</channel>",
+      "removed": "{count} <role>{role}</role> menos en <channel>{channel}</channel>"
+    },
+    "grantedAt": "otorgado {ago}"
   }
 }

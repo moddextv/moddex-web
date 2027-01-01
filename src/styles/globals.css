@@ -3444,3 +3444,22 @@
 	outline: 2px solid rgb(var(--text-rgb));
 	outline-offset: 2px;
 }
+
+.live-row.is-new {
+	animation: live-new 4s ease-out;
+}
+
+@keyframes live-new {
+	from {
+		background: rgb(var(--mod-rgb) / 0.14);
+	}
+	to {
+		background: transparent;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.live-row.is-new {
+		animation: none;
+	}
+}

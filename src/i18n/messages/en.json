@@ -801,7 +801,8 @@
         "user": "Profile",
         "userRole": "Roles of an account",
         "userPast": "Former roles of an account",
-        "userInChannel": "Role in a channel"
+        "userInChannel": "Role in a channel",
+        "live": "Live feed"
       }
     },
     "auditEvent": {
@@ -1207,7 +1208,8 @@
     "support": "Support",
     "badges": "Badges",
     "shop": "Shop",
-    "activity": "Activity"
+    "activity": "Activity",
+    "live": "Live"
   },
   "past": {
     "toggle": "Earlier",
@@ -1713,5 +1715,39 @@
     "ownedColor": "{name}, {state}",
     "ownedState": "owned",
     "empty": "Nothing here yet."
+  },
+  "live": {
+    "metaDescription": "Who became a moderator, VIP, founder or artist on Twitch just now, and who stopped being one.",
+    "lead": "Who Twitch just made a mod, VIP, founder or artist, and who lost it. Only roles handed out in the last two days show up here, never ones {brandName} only found now.",
+    "filters": "Filters",
+    "role": "Role",
+    "kind": "Event",
+    "size": "Channel",
+    "all": "All",
+    "atLeast": "{n}+ followers",
+    "kinds": {
+      "granted": "Given",
+      "removed": "Taken"
+    },
+    "note": "A removal shows when we noticed it. It happened after the date shown as last seen. Opted-out accounts and hidden channels never appear.",
+    "eventsub": "Sent by Twitch the moment it happened",
+    "seenAfter": "last seen {date}",
+    "followers": {
+      "one": "{n} follower",
+      "other": "{n} followers"
+    },
+    "paused": "Paused",
+    "checked": "Live, checked {ago}",
+    "resume": "Resume",
+    "pause": "Pause",
+    "empty": "Nothing yet for these filters. New changes appear here by themselves.",
+    "older": "Show older",
+    "granted": "<user>{user}</user> is now <role>{role}</role> in <channel>{channel}</channel>",
+    "removed": "<user>{user}</user> is no longer <role>{role}</role> in <channel>{channel}</channel>",
+    "group": {
+      "granted": "{count} new <role>{role}</role> in <channel>{channel}</channel>",
+      "removed": "{count} <role>{role}</role> gone in <channel>{channel}</channel>"
+    },
+    "grantedAt": "given {ago}"
   }
 }

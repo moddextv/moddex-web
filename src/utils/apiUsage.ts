@@ -243,6 +243,7 @@ const ENDPOINT_NAMES: Record<string, string> = {
   '/v1/donations/top': 'donors',
   '/v1/eventsub/health': 'eventsub',
   '/v1/leaderboards/:role': 'leaderboard',
+  '/v1/live': 'live',
   '/v1/search': 'search',
   '/v1/stats': 'stats',
   '/v1/stats/history': 'statsHistory',
